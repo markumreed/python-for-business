@@ -6,6 +6,10 @@ Markum Reed, Ph.D. (2026)
 
 ## Read the book
 
+**Read it online:** [markumreed.github.io/python-for-business](https://markumreed.github.io/python-for-business/)
+
+You can also download it:
+
 | File | For |
 | :--- | :--- |
 | [Python-for-Business.pdf](Python-for-Business.pdf) | Reading on screen or printing (616 pages) |
