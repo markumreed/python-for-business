@@ -8,7 +8,7 @@ Markum Reed, Ph.D. (2026)
 
 | File | For |
 | :--- | :--- |
-| [Python-for-Business.pdf](Python-for-Business.pdf) | Reading on screen or printing (612 pages) |
+| [Python-for-Business.pdf](Python-for-Business.pdf) | Reading on screen or printing (616 pages) |
 | [Python-for-Business.epub](Python-for-Business.epub) | E-readers and reading apps |
 
 To keep a copy, open the file and choose **Download raw file**.
@@ -16,7 +16,7 @@ To keep a copy, open the file and choose **Download raw file**.
 The student files the book uses, such as its datasets and example programs, are in the
 companion repository, [python-for-business-companion](https://github.com/markumreed/python-for-business-companion).
 
-This edition: December 18, 2026.
+This edition: December 22, 2026.
 
 ## License
 
