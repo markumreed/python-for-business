@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+
+<title>Appendix D — Google Colab, Git, and GitHub – Python for Business in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/e-crit-prompting.html" rel="next">
+<link href="../appendices/c-visualization-reference.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="Appendix D — Google Colab, Git, and GitHub – Python for Business in the Age of AI">
+<meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Python for Business in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Python for Business in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/business-app-dev/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Business Application Development</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/d-colab-git-github.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Business Thinking in the Age of AI</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-ai-enabled-business.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The AI-Enabled Business Professional</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Python as a Language for Business Thinking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-python-data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Representing Business Information with Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-conditions-and-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Business Rules, Decisions, and Repetition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-functions-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Functions, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Professional and Reproducible Analytics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-github-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">GitHub, Documentation, and Reproducibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Working with Business Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-business-data-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Business Data and pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Data Cleaning and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-sales-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Descriptive Analytics and Sales Performance</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Visualizing Data and Understanding Performance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-business-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Business Measures and Data Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-marketing-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Communicating Marketing Insights</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Integrating Data and Analyzing Operations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-joining-business-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Combining Business Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-operations-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Operations Analytics and the Danger of Misleading Comparisons</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Financial Analysis and Business Recommendations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-dates-financial-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Dates, Trends, and Financial Performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-business-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">From Analysis to Business Decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Becoming an AI-Enabled Business Analyst</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-professional-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Building a Professional Analytics Portfolio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python-essentials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-pandas-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">pandas Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-visualization-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Data Visualization Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-colab-git-github.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-crit-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">CRIT and AI Prompting Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-verification-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Analytical Verification Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-business-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Business Metrics Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Analytical Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-additional-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Additional Python and pandas Techniques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/companion-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Companion Resource Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/index-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proposed Index Terms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#notebooks-and-runtime-state" id="toc-notebooks-and-runtime-state" class="nav-link active" data-scroll-target="#notebooks-and-runtime-state"><span class="header-section-number">D.1</span> Notebooks and runtime state</a></li>
+  <li><a href="#getting-the-course-data-into-colab" id="toc-getting-the-course-data-into-colab" class="nav-link" data-scroll-target="#getting-the-course-data-into-colab"><span class="header-section-number">D.2</span> Getting the course data into Colab</a></li>
+  <li><a href="#installing-a-stated-package-version" id="toc-installing-a-stated-package-version" class="nav-link" data-scroll-target="#installing-a-stated-package-version"><span class="header-section-number">D.3</span> Installing a stated package version</a></li>
+  <li><a href="#saving-notebooks" id="toc-saving-notebooks" class="nav-link" data-scroll-target="#saving-notebooks"><span class="header-section-number">D.4</span> Saving notebooks</a></li>
+  <li><a href="#repositories-commits-and-history" id="toc-repositories-commits-and-history" class="nav-link" data-scroll-target="#repositories-commits-and-history"><span class="header-section-number">D.5</span> Repositories, commits, and history</a></li>
+  <li><a href="#protecting-credentials" id="toc-protecting-credentials" class="nav-link" data-scroll-target="#protecting-credentials"><span class="header-section-number">D.6</span> Protecting credentials</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">D.7</span> Troubleshooting</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/d-colab-git-github.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appendix-d" class="quarto-section-identifier">Appendix D — Google Colab, Git, and GitHub</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This appendix is the practical reference for the book’s working environment: running notebooks in Google Colab, getting the course data into a notebook, installing a stated package version, and keeping work in a GitHub repository. We introduce notebooks in Chapter 1 and version control in Chapter 5, with the work of the fictional HarborPoint Retail Group, and here we collect the steps. No paid service is required for anything here.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Implementation note · interfaces change
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Colab and GitHub change their menus and buttons without notice. Therefore, we describe what each step does and quote the services’ documentation where it states a rule. We name menu items only where that documentation names them. If a menu differs from this description, your instructor will confirm the current steps.</p>
+</div>
+</div>
+<section id="notebooks-and-runtime-state" class="level2" data-number="D.1">
+<h2 data-number="D.1" class="anchored" data-anchor-id="notebooks-and-runtime-state"><span class="header-section-number">D.1</span> Notebooks and runtime state</h2>
+<p>“Colab is a hosted Jupyter Notebook service that requires no setup to use and provides free of charge access to computing resources,” and “Colab notebooks are stored in Google Drive, or can be loaded from GitHub” <span class="citation" data-cites="colab2026">(<a href="../references.html#ref-colab2026" role="doc-biblioref">Google, n.d.-a</a>)</span>. A notebook holds two kinds of cells. In a code cell, the code “is sent to the kernel associated with the notebook,” and the results “are then displayed in the notebook as the cell’s output”; Markdown cells let you “document the computational process in a literate way, alternating descriptive text with code” <span class="citation" data-cites="jupyternb2026">(<a href="../references.html#ref-jupyternb2026" role="doc-biblioref">Project Jupyter, n.d.</a>)</span>.</p>
+<p>The kernel remembers every name created by every cell you have run, in the order you ran them, which may differ from the order the cells appear. That memory is the <strong>runtime state</strong>, and it is why a notebook can appear to work while depending on a deleted cell or on cells run out of order. The remedy, used throughout the book, is to <strong>restart the runtime and run all cells</strong> from the top before trusting, sharing, or committing a notebook. Colab adds a second reason to expect a fresh start: “Code is executed in a virtual machine private to your account. Virtual machines are deleted when idle for a while, and have a maximum lifetime enforced by the Colab service” <span class="citation" data-cites="colab2026">(<a href="../references.html#ref-colab2026" role="doc-biblioref">Google, n.d.-a</a>)</span>. Anything you created or uploaded into the virtual machine is gone when it is deleted. However, your notebook itself is saved separately.</p>
+</section>
+<section id="getting-the-course-data-into-colab" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="getting-the-course-data-into-colab"><span class="header-section-number">D.2</span> Getting the course data into Colab</h2>
+<p>The lab notebooks begin with a data-folder cell that looks for a folder named <code class="nobreak">datasets</code> and prints <code class="nobreak">None</code> if it cannot find one. The Colab FAQ advises that “it’s a good idea to include cells which install and load any custom libraries or files that your notebook needs” <span class="citation" data-cites="colab2026">(<a href="../references.html#ref-colab2026" role="doc-biblioref">Google, n.d.-a</a>)</span>. Therefore, the most reliable method puts the data step in a cell that runs at the start of every session.</p>
+<p><strong>Method 1: copy the data from the companion repository with a cell.</strong> In a notebook, “any input line beginning with a <code class="nobreak">!</code> character is passed verbatim (minus the <code class="nobreak">!</code>, of course) to the underlying operating system” <span class="citation" data-cites="ipython2026">(<a href="../references.html#ref-ipython2026" role="doc-biblioref">IPython development team, n.d.</a>)</span>. Cloning a repository “pulls down a full copy of all the repository data” <span class="citation" data-cites="github2026m">(<a href="../references.html#ref-github2026m" role="doc-biblioref">GitHub, n.d.-e</a>)</span>. This book’s companion repository is public, so the cell needs no sign-in.</p>
+<pre class="text"><code># Colab cell: copy the course datasets into this runtime (once per session)
+!git clone https://github.com/markumreed/python-for-business-companion companion
+!cp -r companion/datasets datasets</code></pre>
+<p>Next, run the lab’s data-folder cell again. It should now print <code class="nobreak">datasets</code>. Because the virtual machine is deleted after a period of inactivity, run this cell again at the start of each session. If you ever need files from a private repository, use Method 2, and never paste a password or token into a notebook to clone it (see “Protecting credentials”).</p>
+<p><strong>Method 2: upload the files.</strong> Colab’s file browser can upload files from your own computer into the virtual machine. Uploaded files live only as long as the virtual machine, so they must be uploaded again in a later session. Whatever the route, the data must end up in a folder named <code class="nobreak">datasets</code> beside the notebook, with the subfolders (<code class="nobreak">raw/</code>, <code class="nobreak">clean/</code>, <code class="nobreak">synthetic/</code>, <code class="nobreak">small/</code>) unchanged, because every path in the labs is written relative to it.</p>
+<p><strong>Google Drive.</strong> Colab can also mount your Google Drive, but the FAQ states the consequence plainly. “Mounting Google Drive on Colab allows any code in your notebook to access any files in your Google Drive” <span class="citation" data-cites="colab2026">(<a href="../references.html#ref-colab2026" role="doc-biblioref">Google, n.d.-a</a>)</span>. For course work, the two methods above are safer, because a notebook you did not write, or code an assistant suggested, gets no access to the rest of your files.</p>
+</section>
+<section id="installing-a-stated-package-version" class="level2" data-number="D.3">
+<h2 data-number="D.3" class="anchored" data-anchor-id="installing-a-stated-package-version"><span class="header-section-number">D.3</span> Installing a stated package version</h2>
+<p>We ran the book’s examples with pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2, and seaborn 0.13.2. Never assume Colab provides those versions. Check them instead. The packaging guide gives the form of the install command: “To install a specific version:” followed by <code>python3 -m pip install "SomeProject==1.4"</code> <span class="citation" data-cites="pypa2026">(<a href="../references.html#ref-pypa2026" role="doc-biblioref">Python Packaging Authority, n.d.</a>)</span>. In a notebook, the same command runs from a <code class="nobreak">!</code> line:</p>
+<pre class="text"><code># Colab cell: install the book's pandas version, then check it
+!python -m pip install "pandas==3.1.2"
+import pandas as pd
+print(pd.__version__)</code></pre>
+<p>If pandas had already been imported in the session, the old version stays loaded until the runtime restarts. Therefore, restart the runtime after installing, then run all cells, and confirm the printed version before running the analysis. A project records its versions in <code class="nobreak">requirements.txt</code>. With a terminal and a virtual environment, <code>python -m pip install -r requirements.txt</code> installs all of them at once.</p>
+</section>
+<section id="saving-notebooks" class="level2" data-number="D.4">
+<h2 data-number="D.4" class="anchored" data-anchor-id="saving-notebooks"><span class="header-section-number">D.4</span> Saving notebooks</h2>
+<p>The Colab FAQ describes both saving routes: “Choose File→Save a copy in Drive or File→Save a copy to GitHub and follow the resulting prompts. To save a Colab notebook to GitHub requires giving Colab permission to push the commit to your repository” <span class="citation" data-cites="colabgh2026">(<a href="../references.html#ref-colabgh2026" role="doc-biblioref">Google, n.d.-b</a>)</span>. Restart the runtime and run all cells before saving to GitHub, so the saved outputs are the outputs of the code as written. Colab “can load public github notebooks directly, with no required authorization step” <span class="citation" data-cites="colabgh2026">(<a href="../references.html#ref-colabgh2026" role="doc-biblioref">Google, n.d.-b</a>)</span>, which is how a reader opens your portfolio notebooks.</p>
+</section>
+<section id="repositories-commits-and-history" class="level2" data-number="D.5">
+<h2 data-number="D.5" class="anchored" data-anchor-id="repositories-commits-and-history"><span class="header-section-number">D.5</span> Repositories, commits, and history</h2>
+<div id="tbl-appd-repo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appd-repo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;D.1: Common repository tasks
+</figcaption>
+<div aria-describedby="tbl-appd-repo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 72%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">How</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Create a repository</td>
+<td style="text-align: left;">On GitHub, a new repository with a README; public for course work, private for an employer’s work</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026l">GitHub (<a href="../references.html#ref-github2026l" role="doc-biblioref">n.d.-a</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Add files</td>
+<td style="text-align: left;"><strong>Add file → Upload files</strong>, then a commit message; browser uploads are limited to 25 MiB per file</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026o">GitHub (<a href="../references.html#ref-github2026o" role="doc-biblioref">n.d.-c</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Commit</td>
+<td style="text-align: left;">Each commit gets “a unique ID, called a SHA or hash” and must have a message</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026c">GitHub (<a href="../references.html#ref-github2026c" role="doc-biblioref">n.d.-f</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">See history</td>
+<td style="text-align: left;">A file’s history “shows commits that affected that file”; append <code class="nobreak">/compare</code> to compare versions</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026d">GitHub (<a href="../references.html#ref-github2026d" role="doc-biblioref">n.d.-g</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Branch</td>
+<td style="text-align: left;">Branches let you “safely experiment with new ideas in a contained area of your repository”</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026b">GitHub (<a href="../references.html#ref-github2026b" role="doc-biblioref">n.d.-d</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pull request</td>
+<td style="text-align: left;">“Proposals to merge code changes into a project,” reviewed before merging</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026f">GitHub (<a href="../references.html#ref-github2026f" role="doc-biblioref">n.d.-j</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">README</td>
+<td style="text-align: left;">Added “to communicate important information about your project”</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026j">GitHub (<a href="../references.html#ref-github2026j" role="doc-biblioref">n.d.-b</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Permalink</td>
+<td style="text-align: left;">Press “y” on a file page for “a permalink to the exact version of the file you see”</td>
+<td style="text-align: left;"><span class="citation" data-cites="github2026i">GitHub (<a href="../references.html#ref-github2026i" role="doc-biblioref">n.d.-h</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>“Public repositories are accessible to everyone on the internet. Private repositories are only accessible to you, people you explicitly share access with, and, for organization repositories, certain organization members” <span class="citation" data-cites="github2026l">(<a href="../references.html#ref-github2026l" role="doc-biblioref">GitHub, n.d.-a</a>)</span>. Publish only synthetic, course-provided, or explicitly approved public data. A permalink matters because a branch link shows “the version at the current head of a branch” <span class="citation" data-cites="github2026i">(<a href="../references.html#ref-github2026i" role="doc-biblioref">GitHub, n.d.-h</a>)</span>, which changes with the next commit. A permalink to a commit, on the other hand, keeps pointing at the evidence you cited.</p>
+<p>In a public repository, the email address in each commit is public too. For changes made on GitHub’s website, the setting <strong>Keep my email addresses private</strong> hides yours. For commits made in a terminal, Git uses its own settings, and it stops with an error until you give it a name and an address. Before your first commit, set ones you are willing to publish with <code>git config --global user.name "YOUR_NAME"</code> and <code>git config --global user.email "YOUR_EMAIL"</code>; earlier commits keep the old address <span class="citation" data-cites="github2026au">(<a href="../references.html#ref-github2026au" role="doc-biblioref">GitHub, n.d.-l</a>)</span>.</p>
+<p>Working from a terminal is optional in this book. If you do, the basic cycle follows Git’s three states, in which files are “modified, staged, and committed” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>repository-address<span class="op">&gt;</span>        <span class="co"># copy a repository to your computer</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                            <span class="co"># what has changed?</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add analysis.py README.md         <span class="co"># stage the changes to record</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Compare stores on the same calendar days"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                              <span class="co"># send the commits to GitHub</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                     <span class="co"># the history, one line per commit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="protecting-credentials" class="level2" data-number="D.6">
+<h2 data-number="D.6" class="anchored" data-anchor-id="protecting-credentials"><span class="header-section-number">D.6</span> Protecting credentials</h2>
+<p>“Treat your access tokens like passwords” <span class="citation" data-cites="github2026z">(<a href="../references.html#ref-github2026z" role="doc-biblioref">GitHub, n.d.-i</a>)</span>, and “never git add, commit, or push sensitive information, for example passwords or API keys, to a remote repository” <span class="citation" data-cites="github2026o">(<a href="../references.html#ref-github2026o" role="doc-biblioref">GitHub, n.d.-c</a>)</span>. GitHub’s push protection can “block uploading a file to the repository if the file contains a supported secret, such as a token” <span class="citation" data-cites="github2026o">(<a href="../references.html#ref-github2026o" role="doc-biblioref">GitHub, n.d.-c</a>)</span>, but it is a safety net and does not replace good practice. If a credential is published by accident, the order of steps matters: “first revoke or rotate the secret. Once the secret has been revoked or rotated and can no longer be used for access, you generally don’t need to rewrite repository history” <span class="citation" data-cites="github2026k">(<a href="../references.html#ref-github2026k" role="doc-biblioref">GitHub, n.d.-k</a>)</span>. Deleting the file in a new commit does not remove it from the history, and anyone who copied it before then still has it. Once the credential is revoked, however, the copy is useless.</p>
+</section>
+<section id="troubleshooting" class="level2" data-number="D.7">
+<h2 data-number="D.7" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">D.7</span> Troubleshooting</h2>
+<div id="tbl-appd-trouble" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appd-trouble-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;D.2: Troubleshooting notebooks and repositories
+</figcaption>
+<div aria-describedby="tbl-appd-trouble-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Likely cause</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The data-folder cell prints <code class="nobreak">None</code></td>
+<td style="text-align: left;">the <code class="nobreak">datasets</code> folder is not beside the notebook</td>
+<td style="text-align: left;">run Method 1 again, or check the uploaded folder’s name</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code class="nobreak">FileNotFoundError</code> after a break</td>
+<td style="text-align: left;">the virtual machine was deleted, and the data with it</td>
+<td style="text-align: left;">rerun the data cell; then restart and run all</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">NameError</code> after a restart</td>
+<td style="text-align: left;">a cell that defined the name was deleted or not run</td>
+<td style="text-align: left;">restore the cell in order; restart and run all</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A different pandas version is printed</td>
+<td style="text-align: left;">the runtime was not restarted after installing</td>
+<td style="text-align: left;">restart, run all, check the version again</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">ModuleNotFoundError</code></td>
+<td style="text-align: left;">the package is not installed in this runtime</td>
+<td style="text-align: left;">install it with a <code>!python -m pip install</code> line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Save a copy to GitHub” fails</td>
+<td style="text-align: left;">Colab lacks permission to push to that repository</td>
+<td style="text-align: left;">follow the authorization prompt; check the repository name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A pushed file contains a secret</td>
+<td style="text-align: left;">committed by mistake</td>
+<td style="text-align: left;">revoke or rotate it first, then clean up</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A link in your README shows different code now</td>
+<td style="text-align: left;">it points at a branch, not a commit</td>
+<td style="text-align: left;">replace it with a permalink</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For further study, <span class="citation" data-cites="chacon2014">Chacon &amp; Straub (<a href="../references.html#ref-chacon2014" role="doc-biblioref">2014</a>)</span> covers Git in depth, and GitHub’s documentation is the reference for its current interface.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-chacon2014" class="csl-entry" role="listitem">
+Chacon, S., &amp; Straub, B. (2014). <em>Pro <span>Git</span></em> (2nd ed.). Apress. <a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a>
+</div>
+<div id="ref-github2026l" class="csl-entry" role="listitem">
+GitHub. (n.d.-a). <em>About repositories</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories</a>
+</div>
+<div id="ref-github2026j" class="csl-entry" role="listitem">
+GitHub. (n.d.-b). <em>About the repository <span>README</span> file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a>
+</div>
+<div id="ref-github2026o" class="csl-entry" role="listitem">
+GitHub. (n.d.-c). <em>Adding a file to a repository</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository</a>
+</div>
+<div id="ref-github2026b" class="csl-entry" role="listitem">
+GitHub. (n.d.-d). <em>Branches</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/branches">https://docs.github.com/en/pull-requests/reference/branches</a>
+</div>
+<div id="ref-github2026m" class="csl-entry" role="listitem">
+GitHub. (n.d.-e). <em>Cloning a repository</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository</a>
+</div>
+<div id="ref-github2026c" class="csl-entry" role="listitem">
+GitHub. (n.d.-f). <em>Commits</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/commits">https://docs.github.com/en/pull-requests/reference/commits</a>
+</div>
+<div id="ref-github2026d" class="csl-entry" role="listitem">
+GitHub. (n.d.-g). <em>Comparing commits</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits">https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits</a>
+</div>
+<div id="ref-github2026i" class="csl-entry" role="listitem">
+GitHub. (n.d.-h). <em>Getting permanent links to files</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files">https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files</a>
+</div>
+<div id="ref-github2026z" class="csl-entry" role="listitem">
+GitHub. (n.d.-i). <em>Managing your personal access tokens</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens</a>
+</div>
+<div id="ref-github2026f" class="csl-entry" role="listitem">
+GitHub. (n.d.-j). <em>Pull requests</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/pull-requests">https://docs.github.com/en/pull-requests/reference/pull-requests</a>
+</div>
+<div id="ref-github2026k" class="csl-entry" role="listitem">
+GitHub. (n.d.-k). <em>Removing sensitive data from a repository</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a>
+</div>
+<div id="ref-github2026au" class="csl-entry" role="listitem">
+GitHub. (n.d.-l). <em>Setting your commit email address</em>. GitHub Docs. Retrieved December 17, 2026, from <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address</a>
+</div>
+<div id="ref-colab2026" class="csl-entry" role="listitem">
+Google. (n.d.-a). <em><span>Google</span> <span>Colab</span>: Frequently asked questions</em>. Retrieved December 15, 2026, from <a href="https://research.google.com/colaboratory/faq.html">https://research.google.com/colaboratory/faq.html</a>
+</div>
+<div id="ref-colabgh2026" class="csl-entry" role="listitem">
+Google. (n.d.-b). <em>Using <span>Google</span> <span>Colab</span> with <span>GitHub</span></em>. googlecolab/colabtools repository. Retrieved December 15, 2026, from <a href="https://github.com/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb">https://github.com/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb</a>
+</div>
+<div id="ref-ipython2026" class="csl-entry" role="listitem">
+IPython development team. (n.d.). <em><span>IPython</span> reference</em>. IPython documentation. Retrieved December 16, 2026, from <a href="https://ipython.readthedocs.io/en/stable/interactive/reference.html">https://ipython.readthedocs.io/en/stable/interactive/reference.html</a>
+</div>
+<div id="ref-jupyternb2026" class="csl-entry" role="listitem">
+Project Jupyter. (n.d.). <em>The <span>Jupyter Notebook</span></em>. Jupyter Notebook 7.7.0 documentation. Retrieved December 15, 2026, from <a href="https://jupyter-notebook.readthedocs.io/en/stable/notebook.html">https://jupyter-notebook.readthedocs.io/en/stable/notebook.html</a>
+</div>
+<div id="ref-pypa2026" class="csl-entry" role="listitem">
+Python Packaging Authority. (n.d.). <em>Installing packages</em>. Python Packaging User Guide. Retrieved December 14, 2026, from <a href="https://packaging.python.org/en/latest/tutorials/installing-packages/">https://packaging.python.org/en/latest/tutorials/installing-packages/</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/python-for-business\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendices/c-visualization-reference.html" class="pagination-link" aria-label="Data Visualization Reference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Data Visualization Reference</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/e-crit-prompting.html" class="pagination-link" aria-label="CRIT and AI Prompting Patterns">
+        <span class="nav-page-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">CRIT and AI Prompting Patterns</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

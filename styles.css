@@ -1,0 +1,19 @@
+/* Tables are set a little smaller than body text, so six-column tables (the AI development
+   logs) fit the text column. */
+main table {
+  font-size: 0.9em;
+}
+
+/* Code without spaces stays whole in tables (marked by filters/table-code-nobreak.lua);
+   tools/table_widths.py sizes its column to fit. */
+main table code.nobreak {
+  white-space: nowrap;
+}
+
+/* Code blocks are set so that 88 monospace characters, the examples' line length
+   (ruff.toml), fit the text column on a desktop screen; narrower screens wrap. */
+main div.sourceCode pre code,
+main pre.sourceCode code,
+main pre > code {
+  font-size: 13.6px;
+}

@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+
+<title>Appendix A — Python Essentials – Python for Business in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/b-pandas-reference.html" rel="next">
+<link href="../references.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="Appendix A — Python Essentials – Python for Business in the Age of AI">
+<meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Python for Business in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Python for Business in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/business-app-dev/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Business Application Development</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Business Thinking in the Age of AI</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-ai-enabled-business.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The AI-Enabled Business Professional</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Python as a Language for Business Thinking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-python-data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Representing Business Information with Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-conditions-and-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Business Rules, Decisions, and Repetition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-functions-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Functions, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Professional and Reproducible Analytics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-github-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">GitHub, Documentation, and Reproducibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Working with Business Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-business-data-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Business Data and pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Data Cleaning and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-sales-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Descriptive Analytics and Sales Performance</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Visualizing Data and Understanding Performance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-business-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Business Measures and Data Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-marketing-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Communicating Marketing Insights</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Integrating Data and Analyzing Operations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-joining-business-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Combining Business Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-operations-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Operations Analytics and the Danger of Misleading Comparisons</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Financial Analysis and Business Recommendations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-dates-financial-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Dates, Trends, and Financial Performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-business-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">From Analysis to Business Decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Becoming an AI-Enabled Business Analyst</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-professional-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Building a Professional Analytics Portfolio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python-essentials.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-pandas-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">pandas Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-visualization-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Data Visualization Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-colab-git-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-crit-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">CRIT and AI Prompting Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-verification-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Analytical Verification Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-business-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Business Metrics Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Analytical Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-additional-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Additional Python and pandas Techniques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/companion-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Companion Resource Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/index-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proposed Index Terms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#values-types-and-operators" id="toc-values-types-and-operators" class="nav-link active" data-scroll-target="#values-types-and-operators"><span class="header-section-number">A.1</span> Values, types, and operators</a></li>
+  <li><a href="#collections" id="toc-collections" class="nav-link" data-scroll-target="#collections"><span class="header-section-number">A.2</span> Collections</a></li>
+  <li><a href="#conditions-loops-and-functions" id="toc-conditions-loops-and-functions" class="nav-link" data-scroll-target="#conditions-loops-and-functions"><span class="header-section-number">A.3</span> Conditions, loops, and functions</a></li>
+  <li><a href="#exceptions-modules-and-files" id="toc-exceptions-modules-and-files" class="nav-link" data-scroll-target="#exceptions-modules-and-files"><span class="header-section-number">A.4</span> Exceptions, modules, and files</a></li>
+  <li><a href="#common-built-in-functions" id="toc-common-built-in-functions" class="nav-link" data-scroll-target="#common-built-in-functions"><span class="header-section-number">A.5</span> Common built-in functions</a></li>
+  <li><a href="#style" id="toc-style" class="nav-link" data-scroll-target="#style"><span class="header-section-number">A.6</span> Style</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/a-python-essentials.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appendix-a" class="quarto-section-identifier">Appendix A — Python Essentials</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This appendix is a reference for the core Python we use in the book. It is not a second course. We teach each topic, with a business problem and exercises, in the chapter named in <a href="#tbl-appa-map" class="quarto-xref">Table&nbsp;<span>A.1</span></a>, and here we collect the rules in one place for review. The official Python tutorial “introduces the reader informally to the basic concepts and features of the Python language and system” <span class="citation" data-cites="pythondocs2026z">(<a href="../references.html#ref-pythondocs2026z" role="doc-biblioref">Python Software Foundation, 2026m</a>)</span>, and it is the best next step for any topic here. All examples use Python 3.12.</p>
+<div id="tbl-appa-map" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appa-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.1: Core Python topics, where each is taught, and the rule to remember
+</figcaption>
+<div aria-describedby="tbl-appa-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 13%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Where it is taught</th>
+<th style="text-align: left;">What to remember</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Variables and assignment</td>
+<td style="text-align: left;">Chapter 2</td>
+<td style="text-align: left;">A name refers to a value; assignment never copies a list</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Data types and conversions</td>
+<td style="text-align: left;">Chapter 2</td>
+<td style="text-align: left;"><code class="nobreak">int</code>, <code class="nobreak">float</code>, <code class="nobreak">str</code>, <code class="nobreak">bool</code>; <code class="nobreak">int()</code> truncates, it does not round</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Arithmetic and rounding</td>
+<td style="text-align: left;">Chapters 2 and 4</td>
+<td style="text-align: left;"><code class="nobreak">/</code> gives a float; <code class="nobreak">round()</code> breaks exact ties toward even</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Money</td>
+<td style="text-align: left;">Chapters 2 and 4</td>
+<td style="text-align: left;">Floats are binary approximations; use cents or <code class="nobreak">Decimal</code> for exact sums</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comparisons and Boolean logic</td>
+<td style="text-align: left;">Chapter 3</td>
+<td style="text-align: left;"><code class="nobreak">and</code>, <code class="nobreak">or</code>, <code class="nobreak">not</code>; boundaries (<code class="nobreak">&gt;</code> versus <code class="nobreak">&gt;=</code>) are business rules</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strings</td>
+<td style="text-align: left;">Chapters 2 and 3</td>
+<td style="text-align: left;"><code class="nobreak">strip</code>, <code class="nobreak">split</code>, <code class="nobreak">title</code>, slicing, f-strings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lists, dictionaries, sets, tuples</td>
+<td style="text-align: left;">Chapter 2</td>
+<td style="text-align: left;">Order and position; lookup by key; uniqueness; fixed records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Conditions and loops</td>
+<td style="text-align: left;">Chapter 3</td>
+<td style="text-align: left;"><code class="nobreak">if</code>/<code class="nobreak">elif</code>/<code class="nobreak">else</code>; <code class="nobreak">for</code> over a sequence; accumulators</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Functions and arguments</td>
+<td style="text-align: left;">Chapter 4</td>
+<td style="text-align: left;">Parameters, defaults, keyword arguments, <code class="nobreak">return</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lambda functions</td>
+<td style="text-align: left;">Chapter 4</td>
+<td style="text-align: left;">A one-expression function, used mainly as a sort key</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exceptions</td>
+<td style="text-align: left;">Chapter 4</td>
+<td style="text-align: left;">Read the last line first; raise an error rather than return a wrong number</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Modules and packages</td>
+<td style="text-align: left;">Chapters 3, 4, and 5</td>
+<td style="text-align: left;"><code class="nobreak">import</code>; <code>if __name__ == "__main__":</code>; pinned versions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Files</td>
+<td style="text-align: left;">Chapters 3 and 6</td>
+<td style="text-align: left;"><code>with open(...)</code>; the <code class="nobreak">csv</code> module; <code class="nobreak">encoding="utf-8"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="values-types-and-operators" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="values-types-and-operators"><span class="header-section-number">A.1</span> Values, types, and operators</h2>
+<p>Python has “three distinct numeric types: integers, floating-point numbers, and complex numbers,” and Booleans “are a subtype of integers” <span class="citation" data-cites="pythondocs2026st">(<a href="../references.html#ref-pythondocs2026st" role="doc-biblioref">Python Software Foundation, 2026d</a>)</span>. Business programs use four types constantly: <code class="nobreak">int</code> for counts, <code class="nobreak">float</code> for measurements and displayed money, <code class="nobreak">str</code> for identifiers and text, and <code class="nobreak">bool</code> for yes-or-no facts. Identifiers that look like numbers, such as store and product codes or ZIP codes, are text. This is because arithmetic on them is meaningless, and converting them to numbers can drop leading zeros.</p>
+<p>Division with <code class="nobreak">/</code> “always returns a float”; <code class="nobreak">//</code> gives the floor of the quotient <span class="citation" data-cites="pythondocs2026t">(<a href="../references.html#ref-pythondocs2026t" role="doc-biblioref">Python Software Foundation, 2026a</a>)</span>, and <code class="nobreak">%</code> gives the remainder. Multiplication and division bind more tightly than addition and subtraction, and operators in the same group are evaluated left to right <span class="citation" data-cites="pythondocs2026ex">(<a href="../references.html#ref-pythondocs2026ex" role="doc-biblioref">Python Software Foundation, 2026h</a>)</span>. We can use parentheses to make an intended order explicit. Rounding has two traps. First, <code class="nobreak">round()</code> rounds an exact tie “toward the even choice (so, for example, both round(0.5) and round(-0.5) are 0, and round(1.5) is 2)” <span class="citation" data-cites="pythondocs2026fn">(<a href="../references.html#ref-pythondocs2026fn" role="doc-biblioref">Python Software Foundation, 2026c</a>)</span>, which is not the half-up rule many people learned. Second, floating-point numbers “are represented in computer hardware as base 2 (binary) fractions,” so <code>0.1 + 0.2 == 0.3</code> is <code class="nobreak">False</code> <span class="citation" data-cites="pythondocs2026fp">(<a href="../references.html#ref-pythondocs2026fp" role="doc-biblioref">Python Software Foundation, 2026i</a>)</span>. For exact decimal arithmetic, the documentation suggests “the decimal module which implements decimal arithmetic suitable for accounting applications” <span class="citation" data-cites="pythondocs2026fp">(<a href="../references.html#ref-pythondocs2026fp" role="doc-biblioref">Python Software Foundation, 2026i</a>)</span>.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appendices/a_values.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="examples/appendices/a_values.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Appendix A: values, types, operators, and collections at a glance."""</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> ROUND_HALF_UP, Decimal</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Types and conversions</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>.<span class="va">__name__</span>, <span class="bu">float</span>.<span class="va">__name__</span>, <span class="bu">str</span>.<span class="va">__name__</span>, <span class="bu">bool</span>.<span class="va">__name__</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="st">"42"</span>), <span class="bu">float</span>(<span class="st">"19.99"</span>), <span class="bu">int</span>(<span class="fl">19.99</span>), <span class="bu">str</span>(<span class="dv">5</span>) <span class="op">+</span> <span class="st">" units"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Arithmetic: / always gives a float; // and % give the quotient and remainder</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span>, <span class="dv">2</span><span class="op">**</span><span class="dv">3</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Rounding: round() goes to the even choice on exact ties; Decimal can round half up</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(<span class="fl">2.5</span>), <span class="bu">round</span>(<span class="fl">3.5</span>), <span class="bu">round</span>(<span class="fl">0.125</span>, <span class="dv">2</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Decimal(<span class="st">"0.125"</span>).quantize(Decimal(<span class="st">"0.01"</span>), rounding<span class="op">=</span>ROUND_HALF_UP))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>, Decimal(<span class="st">"0.1"</span>) <span class="op">+</span> Decimal(<span class="st">"0.2"</span>) <span class="op">==</span> Decimal(<span class="st">"0.3"</span>))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Formatting</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="fl">1234.5</span><span class="sc">:,.2f}</span><span class="ss"> | </span><span class="sc">{</span><span class="fl">0.4567</span><span class="sc">:.1%}</span><span class="ss"> | </span><span class="sc">{</span><span class="dv">42</span><span class="sc">:&gt;6}</span><span class="ss">|"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparisons and Boolean logic</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>quantity <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">0</span> <span class="op">&lt;</span> quantity <span class="op">&lt;=</span> <span class="dv">10</span>, quantity <span class="op">&gt;</span> <span class="dv">10</span> <span class="kw">and</span> quantity <span class="op">&lt;</span> <span class="dv">20</span>, <span class="kw">not</span> quantity)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Strings</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" kitchen "</span>.strip().title(), [<span class="st">"S01"</span>, <span class="st">"S02"</span>, <span class="st">"S03"</span>], <span class="st">"P058"</span>[<span class="dv">1</span>:], <span class="bu">len</span>(<span class="st">"P058"</span>))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Collections</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>stores <span class="op">=</span> [<span class="st">"S01"</span>, <span class="st">"S02"</span>]</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>stores.append(<span class="st">"S03"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> {<span class="st">"P001"</span>: <span class="fl">64.0</span>, <span class="st">"P002"</span>: <span class="fl">24.0</span>}</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>seen <span class="op">=</span> {<span class="st">"S01"</span>, <span class="st">"S02"</span>, <span class="st">"S03"</span>}</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>opened <span class="op">=</span> (<span class="st">"S08"</span>, <span class="st">"2026-08-15"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>store, date <span class="op">=</span> opened  <span class="co"># tuple unpacking</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stores, prices.get(<span class="st">"P003"</span>, <span class="st">"no price"</span>), <span class="bu">sorted</span>(seen <span class="op">-</span> {<span class="st">"S02"</span>}), store, date)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(prices.items(), key<span class="op">=</span><span class="kw">lambda</span> item: item[<span class="dv">1</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appendices/a_values.py"><code>int float str bool
+42 19.99 19 5 units
+3.5 3 1 8
+2 4 0.12
+0.13
+False True
+1,234.50 | 45.7% |     42|
+False True False
+Kitchen ['S01', 'S02', 'S03'] 058 4
+['S01', 'S02', 'S03'] no price ['S01', 'S03'] S08 2026-08-15
+[('P002', 24.0), ('P001', 64.0)]</code></pre>
+<p>Try to predict each line of output before you read it. <code class="nobreak">int(19.99)</code> is <code class="nobreak">19</code> because <code class="nobreak">int()</code> truncates. <code>round(0.125, 2)</code> prints <code class="nobreak">0.12</code>. The reason for this is that 0.125 is one-eighth, which binary stores exactly, so this is a true tie, and <code class="nobreak">round()</code> takes the even choice. However, most half-cent amounts are not exact ties. The float nearest 2.675 is slightly less than 2.675, so <code>round(2.675, 2)</code> gives <code class="nobreak">2.67</code> without the tie rule being used at all. <code class="nobreak">Decimal</code> avoids both surprises, because it holds the value as written, and it can be told to round half up, which gives <code class="nobreak">0.13</code> here. The formatting codes <code class="nobreak">,.2f</code> (thousands separator, two decimals), <code class="nobreak">.1%</code> (multiply by 100, one decimal, a percent sign), and <code class="nobreak">&gt;6</code> (right-align in six characters) cover most business displays <span class="citation" data-cites="pythondocs2026io">(<a href="../references.html#ref-pythondocs2026io" role="doc-biblioref">Python Software Foundation, 2026j</a>)</span>.</p>
+</section>
+<section id="collections" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="collections"><span class="header-section-number">A.2</span> Collections</h2>
+<p>A <strong>list</strong> holds values in order and is found by position; a <strong>dictionary</strong> holds key–value pairs and is found by key; a <strong>set</strong> holds unique values in no particular order; a <strong>tuple</strong> is a fixed sequence, often a small record. The tutorial puts the dictionary rule precisely: think of it “as a set of key: value pairs, with the requirement that the keys are unique (within one dictionary)” <span class="citation" data-cites="pythondocs2026s">(<a href="../references.html#ref-pythondocs2026s" role="doc-biblioref">Python Software Foundation, 2026f</a>)</span>. Two behaviors cause most collection bugs. First, assigning a list to a second name does not copy it, so a change through either name is seen through both <span class="citation" data-cites="pythondocs2026t">(<a href="../references.html#ref-pythondocs2026t" role="doc-biblioref">Python Software Foundation, 2026a</a>)</span>. Second, a set has no order, so a program that prints a set can print its members in a different order on another run. For this reason, we sort the set in the listing before printing it.</p>
+<p><code>dict.get(key, default)</code> returns the default instead of raising <code class="nobreak">KeyError</code> when a key is missing. However, use it only when a default is genuinely correct. A missing price is a data problem, and a default of zero would hide it.</p>
+</section>
+<section id="conditions-loops-and-functions" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="conditions-loops-and-functions"><span class="header-section-number">A.3</span> Conditions, loops, and functions</h2>
+<p>An <code class="nobreak">if</code> statement may have “zero or more elif parts, and the else part is optional” <span class="citation" data-cites="pythondocs2026b">(<a href="../references.html#ref-pythondocs2026b" role="doc-biblioref">Python Software Foundation, 2026l</a>)</span>; the first true condition wins, and therefore we order the tests from most to least specific. A <code class="nobreak">for</code> loop “iterates over the items of any sequence (a list or a string), in the order that they appear in the sequence,” and <code class="nobreak">range(10)</code> stops before 10 <span class="citation" data-cites="pythondocs2026b">(<a href="../references.html#ref-pythondocs2026b" role="doc-biblioref">Python Software Foundation, 2026l</a>)</span>. An accumulator starts at zero before the loop and adds in each iteration. When an accumulated total is wrong, the usual causes are an accumulator reset inside the loop or a condition that skips the boundary case.</p>
+<p>A function names a calculation so that it can be tested once and reused. Parameters may have defaults, and callers may pass arguments by keyword, which makes a call such as <code>line_net_sales(2, 19.99, discount=4.0)</code> readable. A <code class="nobreak">lambda</code> is a one-expression function without a name, and we use it almost only as a <code class="nobreak">key=</code> for sorting, as in the last line of the previous listing. When a function receives an input it cannot handle, it should raise an exception rather than return a plausible wrong number.</p>
+</section>
+<section id="exceptions-modules-and-files" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="exceptions-modules-and-files"><span class="header-section-number">A.4</span> Exceptions, modules, and files</h2>
+<p>“Errors detected during execution are called exceptions,” and “the last line of the error message indicates what happened” <span class="citation" data-cites="pythondocs2026r">(<a href="../references.html#ref-pythondocs2026r" role="doc-biblioref">Python Software Foundation, 2026g</a>)</span>. The common ones have exact meanings: a <code class="nobreak">ValueError</code> is an argument of “the right type but an inappropriate value,” a <code class="nobreak">TypeError</code> is an operation “applied to an object of inappropriate type,” a <code class="nobreak">NameError</code> is a name that is “not found,” and a <code class="nobreak">KeyError</code> is a missing dictionary key <span class="citation" data-cites="pythondocs2026be">(<a href="../references.html#ref-pythondocs2026be" role="doc-biblioref">Python Software Foundation, 2026b</a>)</span>. A <code class="nobreak">try</code> statement handles an exception you expect. It should name that exception and never catch everything silently.</p>
+<p>“A module is a file containing Python definitions and statements,” and the test <code>if __name__ == "__main__":</code> makes a file “usable as a script as well as an importable module” <span class="citation" data-cites="pythondocs2026u">(<a href="../references.html#ref-pythondocs2026u" role="doc-biblioref">Python Software Foundation, 2026k</a>)</span>. A package is installed into an environment and imported by name, and its version belongs in the project’s <code class="nobreak">requirements.txt</code> (Appendix D). Files are opened with <code class="nobreak">with</code>, so that they are closed even when an error occurs <span class="citation" data-cites="pythondocs2026io">(<a href="../references.html#ref-pythondocs2026io" role="doc-biblioref">Python Software Foundation, 2026j</a>)</span>. The <code class="nobreak">csv</code> module reads each row as “a list of strings,” with no automatic conversion <span class="citation" data-cites="pythondocs2026cs">(<a href="../references.html#ref-pythondocs2026cs" role="doc-biblioref">Python Software Foundation, 2026e</a>)</span>. Therefore, we must convert every number explicitly.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appendices/a_functions_files.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="examples/appendices/a_functions_files.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Appendix A: functions, exceptions, and reading and writing a small file."""</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> line_net_sales(quantity: <span class="bu">int</span>, unit_price: <span class="bu">float</span>, discount: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.0</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return a line's net sales; refuse a negative quantity."""</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> quantity <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"quantity cannot be negative: </span><span class="sc">{</span>quantity<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">round</span>(quantity <span class="op">*</span> unit_price <span class="op">-</span> discount, <span class="dv">2</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(line_net_sales(<span class="dv">2</span>, <span class="fl">19.99</span>), line_net_sales(<span class="dv">2</span>, <span class="fl">19.99</span>, discount<span class="op">=</span><span class="fl">4.0</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    line_net_sales(<span class="op">-</span><span class="dv">1</span>, <span class="fl">19.99</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> error:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Refused:"</span>, error)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">"output"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [{<span class="st">"line"</span>: <span class="st">"L1"</span>, <span class="st">"net"</span>: <span class="st">"39.98"</span>}, {<span class="st">"line"</span>: <span class="st">"L2"</span>, <span class="st">"net"</span>: <span class="st">"35.98"</span>}]</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"output/lines.csv"</span>, <span class="st">"w"</span>, newline<span class="op">=</span><span class="st">""</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.DictWriter(<span class="bu">file</span>, fieldnames<span class="op">=</span>[<span class="st">"line"</span>, <span class="st">"net"</span>])</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    writer.writeheader()</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    writer.writerows(rows)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"output/lines.csv"</span>, newline<span class="op">=</span><span class="st">""</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">float</span>(row[<span class="st">"net"</span>]) <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(<span class="bu">file</span>))</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total from the file:"</span>, <span class="bu">round</span>(total, <span class="dv">2</span>))</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">"output/missing.csv"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.read()</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span> <span class="im">as</span> error:</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Not found:"</span>, error.filename)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appendices/a_functions_files.py"><code>39.98 35.98
+Refused: quantity cannot be negative: -1
+Total from the file: 75.96
+Not found: output/missing.csv</code></pre>
+</section>
+<section id="common-built-in-functions" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="common-built-in-functions"><span class="header-section-number">A.5</span> Common built-in functions</h2>
+<div id="tbl-appa-builtins" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appa-builtins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.2: Built-in functions for business programs
+</figcaption>
+<div aria-describedby="tbl-appa-builtins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Returns</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">len(x)</code></td>
+<td style="text-align: left;">the number of items</td>
+<td style="text-align: left;"><code>len(["S01", "S02"])</code> is <code class="nobreak">2</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code class="nobreak">sum(x)</code>, <code class="nobreak">min(x)</code>, <code class="nobreak">max(x)</code></td>
+<td style="text-align: left;">the total, smallest, largest</td>
+<td style="text-align: left;"><code>sum([1.5, 2.5])</code> is <code class="nobreak">4.0</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sorted(x, key=..., reverse=...)</code></td>
+<td style="text-align: left;">a new sorted list</td>
+<td style="text-align: left;"><code>sorted(prices.items(), key=...)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>round(x, n)</code></td>
+<td style="text-align: left;"><code class="nobreak">x</code> rounded to <code class="nobreak">n</code> places, ties to even</td>
+<td style="text-align: left;"><code>round(2.675, 2)</code> is <code class="nobreak">2.67</code> (binary)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">abs(x)</code></td>
+<td style="text-align: left;">the absolute value</td>
+<td style="text-align: left;"><code class="nobreak">abs(-4.0)</code> is <code class="nobreak">4.0</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code class="nobreak">type(x)</code></td>
+<td style="text-align: left;">the type of a value</td>
+<td style="text-align: left;"><code class="nobreak">type(42)</code> is <code class="nobreak">int</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">int()</code>, <code class="nobreak">float()</code>, <code class="nobreak">str()</code>, <code class="nobreak">bool()</code></td>
+<td style="text-align: left;">a converted value</td>
+<td style="text-align: left;"><code class="nobreak">int("042")</code> is <code class="nobreak">42</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>range(start, stop, step)</code></td>
+<td style="text-align: left;">integers, stopping before <code class="nobreak">stop</code></td>
+<td style="text-align: left;"><code>range(1, 4)</code> gives 1, 2, 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code class="nobreak">enumerate(x)</code>, <code>zip(a, b)</code></td>
+<td style="text-align: left;">positions; pairs</td>
+<td style="text-align: left;"><code>zip(a, b, strict=True)</code> checks equal lengths</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>isinstance(x, t)</code></td>
+<td style="text-align: left;">whether <code class="nobreak">x</code> is of type <code class="nobreak">t</code></td>
+<td style="text-align: left;"><code>isinstance(1.0, float)</code> is <code class="nobreak">True</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>print(..., end=..., sep=...)</code></td>
+<td style="text-align: left;">nothing; writes text</td>
+<td style="text-align: left;"><code>print("a", "b", sep="")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="style" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="style"><span class="header-section-number">A.6</span> Style</h2>
+<p>Readable code is an important part of verifiable code. In this book we follow the conventions of Python’s style guide: four-space indentation, lowercase names with underscores for variables and functions, a blank line between logical steps, and a comment that says <em>why</em> rather than repeating <em>what</em>. Our listings are at most 88 characters wide, the width the book’s linter enforces. Names should carry business meaning (<code class="nobreak">net_sales</code> rather than <code class="nobreak">x2</code>) and units where they matter (<code class="nobreak">discount_amount</code>, <code class="nobreak">spend_usd</code>).</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-pythondocs2026t" class="csl-entry" role="listitem">
+Python Software Foundation. (2026a). <em>An informal introduction to <span>Python</span></em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/introduction.html">https://docs.python.org/3.12/tutorial/introduction.html</a>
+</div>
+<div id="ref-pythondocs2026be" class="csl-entry" role="listitem">
+Python Software Foundation. (2026b). <em>Built-in exceptions</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/exceptions.html">https://docs.python.org/3.12/library/exceptions.html</a>
+</div>
+<div id="ref-pythondocs2026fn" class="csl-entry" role="listitem">
+Python Software Foundation. (2026c). <em>Built-in functions</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/functions.html">https://docs.python.org/3.12/library/functions.html</a>
+</div>
+<div id="ref-pythondocs2026st" class="csl-entry" role="listitem">
+Python Software Foundation. (2026d). <em>Built-in types</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/stdtypes.html">https://docs.python.org/3.12/library/stdtypes.html</a>
+</div>
+<div id="ref-pythondocs2026cs" class="csl-entry" role="listitem">
+Python Software Foundation. (2026e). <em>Csv: <span>CSV</span> file reading and writing</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/csv.html">https://docs.python.org/3.12/library/csv.html</a>
+</div>
+<div id="ref-pythondocs2026s" class="csl-entry" role="listitem">
+Python Software Foundation. (2026f). <em>Data structures</em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/datastructures.html">https://docs.python.org/3.12/tutorial/datastructures.html</a>
+</div>
+<div id="ref-pythondocs2026r" class="csl-entry" role="listitem">
+Python Software Foundation. (2026g). <em>Errors and exceptions</em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/errors.html">https://docs.python.org/3.12/tutorial/errors.html</a>
+</div>
+<div id="ref-pythondocs2026ex" class="csl-entry" role="listitem">
+Python Software Foundation. (2026h). <em>Expressions</em>. The <span>Python</span> language reference (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+</div>
+<div id="ref-pythondocs2026fp" class="csl-entry" role="listitem">
+Python Software Foundation. (2026i). <em>Floating-point arithmetic: Issues and limitations</em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/tutorial/floatingpoint.html">https://docs.python.org/3.12/tutorial/floatingpoint.html</a>
+</div>
+<div id="ref-pythondocs2026io" class="csl-entry" role="listitem">
+Python Software Foundation. (2026j). <em>Input and output</em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/inputoutput.html">https://docs.python.org/3.12/tutorial/inputoutput.html</a>
+</div>
+<div id="ref-pythondocs2026u" class="csl-entry" role="listitem">
+Python Software Foundation. (2026k). <em>Modules</em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/modules.html">https://docs.python.org/3.12/tutorial/modules.html</a>
+</div>
+<div id="ref-pythondocs2026b" class="csl-entry" role="listitem">
+Python Software Foundation. (2026l). <em>More control flow tools</em>. The <span>Python</span> tutorial (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/controlflow.html">https://docs.python.org/3.12/tutorial/controlflow.html</a>
+</div>
+<div id="ref-pythondocs2026z" class="csl-entry" role="listitem">
+Python Software Foundation. (2026m). <em>The python tutorial</em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/tutorial/index.html">https://docs.python.org/3.12/tutorial/index.html</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/python-for-business\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">References</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/b-pandas-reference.html" class="pagination-link" aria-label="pandas Reference">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">pandas Reference</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

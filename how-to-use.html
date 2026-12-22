@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+
+<title>How to Use This Book – Python for Business in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/01-ai-enabled-business.html" rel="next">
+<link href="./preface.html" rel="prev">
+<link href="./web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="web/web.css">
+<meta property="og:title" content="How to Use This Book – Python for Business in the Age of AI">
+<meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Python for Business in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Python for Business in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/business-app-dev/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Business Application Development</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./how-to-use.html">How to Use This Book</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./how-to-use.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Business Thinking in the Age of AI</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-ai-enabled-business.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The AI-Enabled Business Professional</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Python as a Language for Business Thinking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-python-data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Representing Business Information with Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-conditions-and-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Business Rules, Decisions, and Repetition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-functions-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Functions, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Professional and Reproducible Analytics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-github-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">GitHub, Documentation, and Reproducibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Working with Business Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-business-data-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Business Data and pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Data Cleaning and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-sales-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Descriptive Analytics and Sales Performance</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Visualizing Data and Understanding Performance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-business-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Business Measures and Data Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-marketing-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Communicating Marketing Insights</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Integrating Data and Analyzing Operations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-joining-business-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Combining Business Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-operations-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Operations Analytics and the Danger of Misleading Comparisons</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Financial Analysis and Business Recommendations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-dates-financial-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Dates, Trends, and Financial Performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-business-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">From Analysis to Business Decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Becoming an AI-Enabled Business Analyst</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-professional-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Building a Professional Analytics Portfolio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-python-essentials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-pandas-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">pandas Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/c-visualization-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Data Visualization Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/d-colab-git-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/e-crit-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">CRIT and AI Prompting Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/f-verification-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Analytical Verification Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/g-business-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Business Metrics Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/h-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Analytical Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/i-additional-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Additional Python and pandas Techniques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/companion-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Companion Resource Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/index-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proposed Index Terms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link active" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#the-business-analytics-methodology" id="toc-the-business-analytics-methodology" class="nav-link" data-scroll-target="#the-business-analytics-methodology">The business analytics methodology</a></li>
+  <li><a href="#the-programming-practice" id="toc-the-programming-practice" class="nav-link" data-scroll-target="#the-programming-practice">The programming practice</a></li>
+  <li><a href="#directing-ai-with-crit" id="toc-directing-ai-with-crit" class="nav-link" data-scroll-target="#directing-ai-with-crit">Directing AI with CRIT</a></li>
+  <li><a href="#the-continuous-case-harborpoint-retail-group" id="toc-the-continuous-case-harborpoint-retail-group" class="nav-link" data-scroll-target="#the-continuous-case-harborpoint-retail-group">The continuous case: HarborPoint Retail Group</a></li>
+  <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link" data-scroll-target="#what-you-need">What you need</a></li>
+  <li><a href="#using-ai-responsibly-in-this-book" id="toc-using-ai-responsibly-in-this-book" class="nav-link" data-scroll-target="#using-ai-responsibly-in-this-book">Using AI responsibly in this book</a></li>
+  <li><a href="#independent-and-ai-assisted-activities" id="toc-independent-and-ai-assisted-activities" class="nav-link" data-scroll-target="#independent-and-ai-assisted-activities">Independent and AI-assisted activities</a></li>
+  <li><a href="#how-each-chapter-is-organized" id="toc-how-each-chapter-is-organized" class="nav-link" data-scroll-target="#how-each-chapter-is-organized">How each chapter is organized</a></li>
+  <li><a href="#recurring-features" id="toc-recurring-features" class="nav-link" data-scroll-target="#recurring-features">Recurring features</a></li>
+  <li><a href="#companion-materials" id="toc-companion-materials" class="nav-link" data-scroll-target="#companion-materials">Companion materials</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How to Use This Book</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this section we explain the methods, tools, features, and rules that every chapter relies on. Read it once before Chapter 1 and return to it when a chapter refers back.</p>
+<section id="what-you-will-be-able-to-do" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of the book you should be able to:</p>
+<ol type="1">
+<li>Frame a business question as a descriptive analysis with defined measures, groups, and time periods.</li>
+<li>Read, trace, write, and modify short Python programs that use variables, data types, conditions, loops, functions, lists, and dictionaries.</li>
+<li>Direct a generative AI tool using the CRIT process to produce analysis code, then inspect, verify, correct, and explain the result.</li>
+<li>Inspect, clean, filter, join, and summarize business data with pandas, documenting cleaning decisions and reconciling counts and totals.</li>
+<li>Compare groups and trends using meaningful measures and create accurately labeled charts.</li>
+<li>Verify an analysis independently and state its limitations.</li>
+<li>Recommend a business action supported by evidence and explain the decision.</li>
+<li>Publish a reproducible, documented analysis using Google Colab and a GitHub repository with meaningful version history.</li>
+</ol>
+<p>Each chapter opens with five to eight objectives of its own, written as things you will be able to do, and each of these contributes to one or more of the eight above. We state objectives as performances rather than topics. This follows John Biggs’s idea of constructive alignment, in which the “performances of understanding” named in the objectives are “used to systematically align the teaching methods and the assessment” <span class="citation" data-cites="biggs1996">(<a href="references.html#ref-biggs1996" role="doc-biblioref">Biggs, 1996, p. 347</a>)</span>.</p>
+</section>
+<section id="the-business-analytics-methodology" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-business-analytics-methodology">The business analytics methodology</h2>
+<p>Every analysis in the book moves through nine stages (<a href="#fig-methodology" class="quarto-xref">Figure&nbsp;<span>1</span></a>). We assembled the stages for this book as an instructional synthesis of familiar practice in analytics, software testing, and reproducible research. They are not an industry standard, and working analysts name and divide the work in many different ways. Therefore, the names are less important than the responsibility each stage carries and the evidence it leaves behind.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="Nine stages in sequence: Frame, Direct, Inspect, Prepare, Analyze, Visualize, Verify, Decide, Publish. Dashed arrows lead from Verify back to Frame, Inspect, and Prepare, and from Decide back to Frame, showing that the process is iterative." data-label="fig-methodology">%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 30}}}%%
+flowchart TB
+    F[Frame] --&gt; D[Direct] --&gt; I[Inspect] --&gt; P[Prepare] --&gt; A[Analyze]
+    A --&gt; V[Visualize] --&gt; VE[Verify] --&gt; DE[Decide] --&gt; PU[Publish]
+    VE -.-&gt; F
+    VE -.-&gt; I
+    VE -.-&gt; P
+    DE -.-&gt; F
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The book’s business analytics methodology. Dashed arrows show that problems found in later stages send the analyst back to earlier ones.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="tbl-methodology" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The nine stages and the evidence each produces
+</figcaption>
+<div aria-describedby="tbl-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 51%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Responsibility</th>
+<th style="text-align: left;">Evidence produced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Frame</td>
+<td style="text-align: left;">Define the business question and the decision it supports</td>
+<td style="text-align: left;">Question statement and measure definitions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct</td>
+<td style="text-align: left;">Guide an AI assistant with the business and technical context</td>
+<td style="text-align: left;">CRIT interaction and analytical plan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inspect</td>
+<td style="text-align: left;">Understand the structure and quality of the data</td>
+<td style="text-align: left;">Dataset inspection and quality assessment</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prepare</td>
+<td style="text-align: left;">Clean, transform, filter, and combine records</td>
+<td style="text-align: left;">Cleaned data and cleaning log</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Analyze</td>
+<td style="text-align: left;">Calculate meaningful descriptive measures</td>
+<td style="text-align: left;">Summary tables and group comparisons</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Visualize</td>
+<td style="text-align: left;">Communicate patterns accurately</td>
+<td style="text-align: left;">Charts and their explanations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Verify</td>
+<td style="text-align: left;">Check calculations, transformations, and conclusions independently</td>
+<td style="text-align: left;">Verification records and reconciliations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Decide</td>
+<td style="text-align: left;">Recommend a defensible business action</td>
+<td style="text-align: left;">Recommendation and limitations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Publish</td>
+<td style="text-align: left;">Document and preserve reproducible work</td>
+<td style="text-align: left;">Notebook, README, and repository version</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The process is iterative. During analysis or verification you may discover that the question was poorly defined, a measure was inappropriate, important data was missing, a denominator was wrong, the data contained duplicates, a join multiplied transaction values, a chart concealed a meaningful difference, an AI-generated calculation rested on a wrong assumption, or the evidence simply did not support the recommendation you expected to make. Each discovery sends you back to an earlier stage. This does not mean that the method has failed, because going back is how the method is supposed to work.</p>
+<p>The companion book on application development describes its work in seven stages: <strong>Understand → Specify → Direct → Inspect → Verify → Refine → Defend</strong>. How do the two methods fit together? <em>Understand</em> and <em>Specify</em> are what an analyst does in Frame, and <em>Refine</em> is the return to earlier stages shown by the dashed arrows. <em>Defend</em> is what Decide and Publish ask of you, which is to state a recommendation, show the evidence for it, and answer for both. Our nine stages name the steps that work with data requires, which are preparing it, analyzing it, and showing it.</p>
+</section>
+<section id="the-programming-practice" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-programming-practice">The programming practice</h2>
+<p>Inside the methodology, each piece of code follows a smaller routine:</p>
+<p><strong>Specify → Predict → Write or Generate → Inspect → Execute → Verify → Explain → Record</strong></p>
+<p><em>Specify</em> what the code must do in business terms. <em>Predict</em> the result, or at least its size and shape, before anything runs. <em>Write</em> the code yourself or <em>Generate</em> it with an assistant. <em>Inspect</em> it line by line until you can say what each consequential line does. <em>Execute</em> it. <em>Verify</em> the result against something independent of the code. <em>Explain</em> the result in business language. <em>Record</em> what you did and decided.</p>
+<p>The step that is easiest to skip is Predict, and it is the step we insist on in this book. If we make a prediction before running code, then the output becomes evidence. If the result matches, you have learned something. If it does not, either the code or your understanding is wrong, and you have found out before anyone acted on it.</p>
+<p>Verification needs an <strong>independent reference</strong>, which is a source for the correct answer that does not depend on the code or the assistant being checked. Software testers call this a <em>test oracle</em>. Telling correct behavior from incorrect behavior is hard enough to have a name in the testing research, the “test oracle problem,” and a survey of that research concludes that the final source of test-oracle information “remains the human” <span class="citation" data-cites="barr2015">(<a href="references.html#ref-barr2015" role="doc-biblioref">Barr et al., 2015</a>)</span>. In business analytics, independent references include:</p>
+<ul>
+<li>values calculated by hand or on a calculator;</li>
+<li>the source business records themselves;</li>
+<li>financial totals that have already been verified;</li>
+<li>documented business rules;</li>
+<li>small datasets whose correct results are known in advance;</li>
+<li>spreadsheet calculations built separately; and</li>
+<li>expected relationships, such as “the category totals must add up to the overall total.”</li>
+</ul>
+<p>If we ask a second AI assistant to check the first, this is not independent verification. Similarly, running the same formula a second time is not verification at all.</p>
+<p>It is important to separate three similar terms, because they name different checks. <strong>Analytical verification</strong>, the subject of this book, asks whether a calculation, a table, or a chart is right, and whether a conclusion follows from it. <strong>Data validation</strong> asks whether records obey the rules they are supposed to obey, such as a quantity that is never negative. However, valid records can still be wrong. <strong>Software validation</strong>, which belongs to application development, asks whether a working program meets the needs of the people who use it. Passing one check says little about the other two.</p>
+</section>
+<section id="directing-ai-with-crit" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="directing-ai-with-crit">Directing AI with CRIT</h2>
+<p>Throughout the book we use one recurring method for directing a generative AI assistant, which is Geoff Woods’s CRIT framework <span class="citation" data-cites="woods2026">(<a href="references.html#ref-woods2026" role="doc-biblioref">Woods, n.d.</a>)</span>. CRIT stands for Context, Role, Interview, and Task.</p>
+<p><strong>Context.</strong> Describe the situation in detail. Woods’s own summary is “Describe it in vivid detail.” For an analysis, context means the organization, the business question, who needs the answer, the datasets, the column names and their meanings, the units, the business rules, the technical constraints, the known data problems, and what a useful result would look like.</p>
+<p><strong>Role.</strong> Ask the assistant to take a suitable role (“Cast the expert you need”), such as a Python tutor, a business data analyst, a data-quality reviewer, a visualization specialist, or an independent reviewer. A role shapes the style and focus of the response. However, it does not give the assistant real expertise, and it does not make the response accurate.</p>
+<p><strong>Interview.</strong> Ask the assistant to question you before it produces a substantial answer, one question at a time (“One question at a time, up to three,” in Woods’s summary). This is because each answer can change the next question, and a list of ten invites ten quick guesses. Good clarifying questions expose decisions you had not made: What does each row represent? Are returns included in sales? Which denominator defines the conversion rate? Some questions can be answered only by a stakeholder or by the organization’s documentation. When that happens, get the answer from the person or document that owns it, and never let the assistant guess it for you.</p>
+<p><strong>Task.</strong> State exactly what you want. This includes the calculations, the expected outputs, the technical requirements, a level of complexity you can understand, the checks to include, the documentation required, any constraints on changing the data, and a requirement to separate findings from assumptions.</p>
+<p>A complete CRIT prompt for an early analysis might read as follows.</p>
+<blockquote class="blockquote">
+<p><strong>Context:</strong> I am analyzing a fictional retailer’s transaction data to determine which product categories contribute most to net sales revenue. Each row represents a transaction line. The dataset contains transaction identifiers, product categories, quantities, prices, discounts, and return indicators. I am an introductory Python student using Google Colab and pandas.</p>
+<p><strong>Role:</strong> Act as a business data analyst and Python tutor.</p>
+<p><strong>Interview:</strong> Ask me clarifying questions one at a time until the business question, calculation definitions, treatment of returns, and desired outputs are clear.</p>
+<p><strong>Task:</strong> Help me develop an understandable Python analysis that calculates net revenue by product category. Explain the consequential lines of code, identify assumptions, and suggest checks that I can perform independently. Do not invent missing data or business policies.</p>
+</blockquote>
+<p>We introduce CRIT in Chapter 1 with a much smaller problem, and then use it in later chapters for increasingly demanding work. Appendix E collects reusable CRIT prompts for common analytical tasks.</p>
+</section>
+<section id="the-continuous-case-harborpoint-retail-group" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-continuous-case-harborpoint-retail-group">The continuous case: HarborPoint Retail Group</h2>
+<p>HarborPoint Retail Group is a fictional home-goods retailer, and its records are synthetic. It sells kitchenware, bedding and bath products, small appliances, home decor, and storage products through eight stores in four regions, a website, and (from July 2026) a third-party marketplace. Its people are fictional too. You will meet them as the chapters need them:</p>
+<div id="tbl-people" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-people-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: HarborPoint’s people
+</figcaption>
+<div aria-describedby="tbl-people-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 66%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Person (fictional)</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Main chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Paula Monteiro</td>
+<td style="text-align: left;">Chief Executive Officer</td>
+<td style="text-align: left;">1, 14, 15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ravi Mehta</td>
+<td style="text-align: left;">Vice President of Merchandising</td>
+<td style="text-align: left;">1–8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Claire Brennan</td>
+<td style="text-align: left;">Vice President of Marketing</td>
+<td style="text-align: left;">9–10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tomás Herrera</td>
+<td style="text-align: left;">Director of Fulfillment Operations</td>
+<td style="text-align: left;">11–12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Adaeze Okonkwo</td>
+<td style="text-align: left;">Chief Financial Officer</td>
+<td style="text-align: left;">13–14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wen Zhao</td>
+<td style="text-align: left;">Data Platform Manager, who owns the data extracts</td>
+<td style="text-align: left;">5–13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jordan Ellis</td>
+<td style="text-align: left;">Junior business analyst (they/them), whose work the chapters follow</td>
+<td style="text-align: left;">All</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The data arrives gradually. In Chapters 1 through 5 we use a handful of transaction lines typed directly into small programs, so that every result can be checked by hand. In Chapter 6 we introduce the company’s 2026 sales export, and later chapters add product, store, supplier, customer, order, shipment, advertising, inventory, and finance records. The companion materials include a data dictionary that defines every column, unit, key, and business measure. Treat it as you would a real organization’s documentation. It describes what the data is supposed to contain, and therefore part of your job is to check whether the data actually does.</p>
+</section>
+<section id="what-you-need" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-you-need">What you need</h2>
+<p>Everything the book requires is available without charge.</p>
+<ul>
+<li><strong>A notebook environment.</strong> We use Google Colab, a hosted Jupyter notebook service that runs in a web browser and requires no setup <span class="citation" data-cites="colab2026">(<a href="references.html#ref-colab2026" role="doc-biblioref">Google, n.d.</a>)</span>. A Google account is needed. If you prefer to work on your own computer, Jupyter notebooks <span class="citation" data-cites="jupyter2026">(<a href="references.html#ref-jupyter2026" role="doc-biblioref">Project Jupyter, n.d.</a>)</span> with Python 3.12 work equally well.</li>
+<li><strong>A GitHub account</strong> (free) for saving and publishing your work.</li>
+<li><strong>A generative AI assistant.</strong> Any general-purpose assistant that can read and write Python will do, including free versions. No activity requires a paid subscription, paid API access, or a particular provider. If your course or employer specifies a tool, use that one.</li>
+<li><strong>Optionally, a spreadsheet program</strong>, which is a convenient independent reference for checking totals.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Implementation note · versions (checked December 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We ran the examples in this book with Python 3.12 and these package versions: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2, and seaborn 0.13.2. Google Colab updates its software on its own schedule, so the versions you have may differ. To see yours, run <code>import sys, pandas; print(sys.version, pandas.__version__)</code> in a notebook cell. Most examples behave the same across recent versions, and where a difference matters, we say so in the chapter. Colab’s virtual machines are deleted when idle and have a maximum lifetime <span class="citation" data-cites="colab2026">(<a href="references.html#ref-colab2026" role="doc-biblioref">Google, n.d.</a>)</span>. As a result, anything you have not saved to your repository or your Drive can disappear. Each lab therefore begins with a setup cell that loads everything it needs.</p>
+</div>
+</div>
+</section>
+<section id="using-ai-responsibly-in-this-book" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="using-ai-responsibly-in-this-book">Using AI responsibly in this book</h2>
+<p>We expect you to use an AI assistant, and we expect you to remain responsible for everything you submit. Seven rules apply throughout.</p>
+<ol type="1">
+<li><strong>Your course’s policy comes first.</strong> If your instructor’s rules differ from this book’s, follow your instructor’s.</li>
+<li><strong>Attempt independent exercises without AI.</strong> Exercises marked <em>Independent</em> build the knowledge you need to evaluate AI-generated work. Attempt them on your own first. Afterward, you can use an assistant for explanations or hints, if your course allows it.</li>
+<li><strong>Never share confidential or personal information with an assistant.</strong> HarborPoint’s data is synthetic, so it is safe to use. However, real business data usually is not, and many employers restrict which tools may see it.</li>
+<li><strong>Expect confident errors.</strong> Generative systems can produce what the U.S. National Institute of Standards and Technology calls confabulation: “confidently stated but erroneous or false content” that can mislead users <span class="citation" data-cites="nist2024">(<a href="references.html#ref-nist2024" role="doc-biblioref">National Institute of Standards and Technology, 2024</a>)</span>. Therefore, a fluent answer is not evidence of an accurate one.</li>
+<li><strong>Guard against automation bias.</strong> People tend to over-rely on automated aids, and research on automated decision support finds that this happens to experts as well as novices and is not prevented simply by training or instructions <span class="citation" data-cites="parasuraman2010">(<a href="references.html#ref-parasuraman2010" role="doc-biblioref">Parasuraman &amp; Manzey, 2010</a>)</span>. Our defense is procedural. We predict, inspect, and verify every consequential result.</li>
+<li><strong>Verify independently.</strong> Check results against an independent reference, never only against another AI answer.</li>
+<li><strong>Document and disclose.</strong> Record consequential AI suggestions and what you did with them (accepted, modified, or rejected) in an AI interaction log, and write an AI decision record for each business case. You must be able to explain every line you submit without the assistant’s help.</li>
+</ol>
+<p>AI responses printed in this book are constructed teaching examples unless a passage states otherwise, and each one is labeled <em>Illustrative AI response (constructed for teaching)</em>. Real assistants will word their answers differently, and their behavior changes over time. Therefore, look for the kind of reasoning or error each example shows rather than its exact text.</p>
+</section>
+<section id="independent-and-ai-assisted-activities" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="independent-and-ai-assisted-activities">Independent and AI-assisted activities</h2>
+<p>We separate two kinds of competence. <strong>Independent programming competence</strong> is the ability to read, trace, predict, write, and explain code without help. It is built by the <em>Independent</em> exercises and measured by closed-book knowledge checks. <strong>AI-assisted analytical competence</strong> is the ability to direct an assistant, evaluate what it produces, correct it, verify the result, and document the decisions. It is built by the <em>AI-assisted</em> exercises, the labs, and the business cases. Neither substitutes for the other, and research on learners using AI tools suggests why. The help that raises performance on a task does not necessarily raise what learners can do once the help is removed, and the effect depends on how the tool is designed and used <span class="citation" data-cites="kazemitabaar2023 bastani2025">(<a href="references.html#ref-bastani2025" role="doc-biblioref">Bastani et al., 2025</a>; <a href="references.html#ref-kazemitabaar2023" role="doc-biblioref">Kazemitabaar et al., 2023</a>)</span>. We look at that research more closely in Chapter 1.</p>
+<p>We group each chapter’s exercises by the kind of thinking they practice: conceptual questions, code reading, prediction or calculation by hand, independent programming, AI-assisted work, verification, critical thinking, creative work, communication, ethics, and reflection. In Chapters 9 to 14, the exercises in prediction become calculations by hand, and the order of the groups changes. Only the <em>AI-assisted</em> exercises call for an assistant. For any of the others, it is good practice to ask an assistant to challenge your answer once you have one of your own. However, it is not good practice to ask for the answer first.</p>
+</section>
+<section id="how-each-chapter-is-organized" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="how-each-chapter-is-organized">How each chapter is organized</h2>
+<p>Every chapter follows the same structure, so you always know where to find things:</p>
+<ul>
+<li><strong>Opening:</strong> a business scenario, the chapter’s business question, why it matters, the learning objectives, key terms, and connections to earlier chapters.</li>
+<li><strong>The Business Problem:</strong> the stakeholders, objectives, information, constraints, and open questions.</li>
+<li><strong>Essential Concepts:</strong> the business, technical, and research foundations.</li>
+<li><strong>Think Before You Code:</strong> reasoning and prediction before any code is written.</li>
+<li><strong>Python in Practice:</strong> complete, tested examples with their actual output.</li>
+<li><strong>Working with AI:</strong> CRIT prompts, clarifying questions, and generated code that is accepted, modified, or rejected.</li>
+<li><strong>Verify the Evidence:</strong> independent checks of code, data, calculations, and charts.</li>
+<li><strong>When Things Go Wrong:</strong> realistic errors and how to investigate them.</li>
+<li><strong>The Business Decision:</strong> what has been established, what remains uncertain, and what the evidence supports.</li>
+<li><strong>Closing:</strong> summary, key terms, exercises, the lab, a portfolio deliverable where it fits, and references.</li>
+</ul>
+<p>Every code listing names the file it comes from, and every output shown beside a listing is what that file actually printed. The files are in the companion materials, organized by chapter, which allows you to run any example yourself.</p>
+</section>
+<section id="recurring-features" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="recurring-features">Recurring features</h2>
+<p>Seventeen recurring features mark particular kinds of thinking. Each appears only where it helps, so you will not find all of them in every chapter. Most are shared with the companion book on application development.</p>
+<div id="tbl-features" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: The book’s recurring features
+</figcaption>
+<div aria-describedby="tbl-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 76%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">What it asks of you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Business Question</td>
+<td style="text-align: left;">Consider the organizational question that motivates the topic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Think Before You Code</td>
+<td style="text-align: left;">Reason about the problem before writing or generating code</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Predict the Output</td>
+<td style="text-align: left;">Predict a program’s result before running it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Under the Hood</td>
+<td style="text-align: left;">Understand the mechanism behind a Python, pandas, or analytical result</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AI in Practice</td>
+<td style="text-align: left;">See responsible AI-assisted programming and analysis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CRIT in Action</td>
+<td style="text-align: left;">Follow a complete CRIT interaction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">When AI Gets It Wrong</td>
+<td style="text-align: left;">Find the consequential error in plausible AI output</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Verify It</td>
+<td style="text-align: left;">Check a calculation, transformation, chart, or conclusion independently</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Business Measure</td>
+<td style="text-align: left;">Learn a performance indicator’s formula, denominator, and limits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Data Quality Alert</td>
+<td style="text-align: left;">Notice a consequential problem in business records</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Compare Carefully</td>
+<td style="text-align: left;">Examine a comparison that may mislead</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chart Check</td>
+<td style="text-align: left;">Confirm that a chart shows what its table and title say</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ethics Check</td>
+<td style="text-align: left;">Weigh privacy, fairness, transparency, or stakeholder consequences</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Manager’s Perspective</td>
+<td style="text-align: left;">See what a nontechnical decision-maker needs to know</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Business Impact</td>
+<td style="text-align: left;">Connect a technical decision to organizational outcomes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Decision Checkpoint</td>
+<td style="text-align: left;">Return to what action the evidence supports</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Portfolio Evidence</td>
+<td style="text-align: left;">Identify work that demonstrates your competence</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="companion-materials" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="companion-materials">Companion materials</h2>
+<p>The companion repository contains the datasets and data dictionary, every example program, the lab notebooks, intentionally defective notebooks for debugging practice, the four business cases, documentation templates, and the portfolio guide. It is public, at <a href="https://github.com/markumreed/python-for-business-companion" class="uri">https://github.com/markumreed/python-for-business-companion</a>, and the Companion Resource Guide at the back of the book, after the glossary, describes each folder and how to set it up. Instructor-only resources (answer keys, solutions, rubrics with exemplars, and expected results) are distributed separately and are not part of the student materials.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-barr2015" class="csl-entry" role="listitem">
+Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., &amp; Yoo, S. (2015). The oracle problem in software testing: A survey. <em>IEEE Transactions on Software Engineering</em>, <em>41</em>(5), 507–525. <a href="https://doi.org/10.1109/TSE.2014.2372785">https://doi.org/10.1109/TSE.2014.2372785</a>
+</div>
+<div id="ref-bastani2025" class="csl-entry" role="listitem">
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative <span>AI</span> without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences</em>, <em>122</em>(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a>
+</div>
+<div id="ref-biggs1996" class="csl-entry" role="listitem">
+Biggs, J. (1996). Enhancing teaching through constructive alignment. <em>Higher Education</em>, <em>32</em>(3), 347–364. <a href="https://doi.org/10.1007/BF00138871">https://doi.org/10.1007/BF00138871</a>
+</div>
+<div id="ref-colab2026" class="csl-entry" role="listitem">
+Google. (n.d.). <em><span>Google</span> <span>Colab</span>: Frequently asked questions</em>. Retrieved December 15, 2026, from <a href="https://research.google.com/colaboratory/faq.html">https://research.google.com/colaboratory/faq.html</a>
+</div>
+<div id="ref-kazemitabaar2023" class="csl-entry" role="listitem">
+Kazemitabaar, M., Chow, J., Ma, C. K. T., Ericson, B. J., Weintrop, D., &amp; Grossman, T. (2023). Studying the effect of <span>AI</span> code generators on supporting novice learners in introductory programming. <em>Proceedings of the 2023 <span>CHI</span> Conference on Human Factors in Computing Systems</em>, 1–23. <a href="https://doi.org/10.1145/3544548.3580919">https://doi.org/10.1145/3544548.3580919</a>
+</div>
+<div id="ref-nist2024" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2024). <em>Artificial intelligence risk management framework: Generative artificial intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>
+</div>
+<div id="ref-parasuraman2010" class="csl-entry" role="listitem">
+Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. <em>Human Factors</em>, <em>52</em>(3), 381–410. <a href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a>
+</div>
+<div id="ref-jupyter2026" class="csl-entry" role="listitem">
+Project Jupyter. (n.d.). <em>Jupyter</em>. Retrieved December 15, 2026, from <a href="https://jupyter.org/">https://jupyter.org/</a>
+</div>
+<div id="ref-woods2026" class="csl-entry" role="listitem">
+Woods, G. (n.d.). <em>The <span>AI</span>-driven leader: The <span>CRIT</span> framework</em>. AI Leadership (book website). Retrieved December 14, 2026, from <a href="https://www.aileadership.com/book">https://www.aileadership.com/book</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/python-for-business\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./preface.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/01-ai-enabled-business.html" class="pagination-link" aria-label="The AI-Enabled Business Professional">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The AI-Enabled Business Professional</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

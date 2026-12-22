@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+
+<title>References – Python for Business in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendices/a-python-essentials.html" rel="next">
+<link href="./chapters/15-professional-portfolio.html" rel="prev">
+<link href="./web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="web/web.css">
+<meta property="og:title" content="References – Python for Business in the Age of AI">
+<meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Python for Business in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Python for Business in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business/blob/main/Python-for-Business.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/python-for-business-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/business-app-dev/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Business Application Development</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./how-to-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Business Thinking in the Age of AI</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-ai-enabled-business.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The AI-Enabled Business Professional</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Python as a Language for Business Thinking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-python-data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Representing Business Information with Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-conditions-and-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Business Rules, Decisions, and Repetition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-functions-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Functions, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Professional and Reproducible Analytics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-github-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">GitHub, Documentation, and Reproducibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Working with Business Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-business-data-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Business Data and pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-data-cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Data Cleaning and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-sales-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Descriptive Analytics and Sales Performance</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Visualizing Data and Understanding Performance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-business-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Business Measures and Data Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-marketing-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Communicating Marketing Insights</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Integrating Data and Analyzing Operations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-joining-business-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Combining Business Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-operations-analytics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Operations Analytics and the Danger of Misleading Comparisons</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Financial Analysis and Business Recommendations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-dates-financial-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Dates, Trends, and Financial Performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-business-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">From Analysis to Business Decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Becoming an AI-Enabled Business Analyst</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-professional-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Building a Professional Analytics Portfolio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-python-essentials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-pandas-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">pandas Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/c-visualization-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Data Visualization Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/d-colab-git-github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Google Colab, Git, and GitHub</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/e-crit-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">CRIT and AI Prompting Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/f-verification-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Analytical Verification Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/g-business-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Business Metrics Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/h-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Analytical Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/i-additional-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Additional Python and pandas Techniques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/companion-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Companion Resource Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/index-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proposed Index Terms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-acm2018" class="csl-entry" role="listitem">
+Association for Computing Machinery. (2018). <em><span>ACM</span> code
+of ethics and professional conduct</em>. <a href="https://www.acm.org/code-of-ethics">https://www.acm.org/code-of-ethics</a>
+</div>
+<div id="ref-barr2015" class="csl-entry" role="listitem">
+Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., &amp; Yoo, S. (2015).
+The oracle problem in software testing: A survey. <em>IEEE Transactions
+on Software Engineering</em>, <em>41</em>(5), 507–525. <a href="https://doi.org/10.1109/TSE.2014.2372785">https://doi.org/10.1109/TSE.2014.2372785</a>
+</div>
+<div id="ref-bastani2025" class="csl-entry" role="listitem">
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman,
+R. (2025). Generative <span>AI</span> without guardrails can harm
+learning: Evidence from high school mathematics. <em>Proceedings of the
+National Academy of Sciences</em>, <em>122</em>(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a>
+</div>
+<div id="ref-beck2002" class="csl-entry" role="listitem">
+Beck, K. (2002). <em>Test driven development: By example</em>.
+Addison-Wesley Professional.
+</div>
+<div id="ref-becker2023" class="csl-entry" role="listitem">
+Becker, B. A., Denny, P., Finnie-Ansley, J., Luxton-Reilly, A., Prather,
+J., &amp; Santos, E. A. (2023). Programming is hard – or at least it
+used to be: Educational opportunities and challenges of <span>AI</span>
+code generation. <em>Proceedings of the 54th <span>ACM</span> Technical
+Symposium on Computer Science Education v. 1</em>, 500–506. <a href="https://doi.org/10.1145/3545945.3569759">https://doi.org/10.1145/3545945.3569759</a>
+</div>
+<div id="ref-becker2025" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <em>Measuring
+the impact of early-2025 <span>AI</span> on experienced open-source
+developer productivity</em>. <a href="https://doi.org/10.48550/arXiv.2507.09089">https://doi.org/10.48550/arXiv.2507.09089</a>
+</div>
+<div id="ref-metr2026" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Cunningham, T., Rein, D., &amp; Mahamud, K. (2026,
+February 24). <em>We are changing our developer productivity experiment
+design</em>. METR. <a href="https://metr.org/blog/2026-02-24-uplift-update/">https://metr.org/blog/2026-02-24-uplift-update/</a>
+</div>
+<div id="ref-biggs1996" class="csl-entry" role="listitem">
+Biggs, J. (1996). Enhancing teaching through constructive alignment.
+<em>Higher Education</em>, <em>32</em>(3), 347–364. <a href="https://doi.org/10.1007/BF00138871">https://doi.org/10.1007/BF00138871</a>
+</div>
+<div id="ref-blake2015" class="csl-entry" role="listitem">
+Blake, T., Nosko, C., &amp; Tadelis, S. (2015). Consumer heterogeneity
+and paid search effectiveness: A large-scale field experiment.
+<em>Econometrica</em>, <em>83</em>(1), 155–174. <a href="https://doi.org/10.3982/ECTA12423">https://doi.org/10.3982/ECTA12423</a>
+</div>
+<div id="ref-booth2016" class="csl-entry" role="listitem">
+Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J., &amp;
+FitzGerald, W. T. (2016). <em>The craft of research</em> (4th ed.).
+University of Chicago Press.
+</div>
+<div id="ref-bostrom1977" class="csl-entry" role="listitem">
+Bostrom, R. P., &amp; Heinen, J. S. (1977). <span>MIS</span> problems
+and failures: A socio-technical perspective. Part <span>I</span>: The
+causes. <em>MIS Quarterly</em>, <em>1</em>(3), 17–32. <a href="https://doi.org/10.2307/248710">https://doi.org/10.2307/248710</a>
+</div>
+<div id="ref-brown2003" class="csl-entry" role="listitem">
+Brown, S. D., Ryan Krane, N. E., Brecheisen, J., Castelino, P., Budisin,
+I., Miller, M., &amp; Edens, L. (2003). Critical ingredients of career
+choice interventions: More analyses and new hypotheses. <em>Journal of
+Vocational Behavior</em>, <em>62</em>(3), 411–428. <a href="https://doi.org/10.1016/S0001-8791(02)00052-0">https://doi.org/10.1016/S0001-8791(02)00052-0</a>
+</div>
+<div id="ref-wcag2024" class="csl-entry" role="listitem">
+Campbell, A., Adams, C., Bradley Montgomery, R., Cooper, M., &amp;
+Kirkpatrick, A. (Eds.). (2024). <em>Web content accessibility guidelines
+(<span>WCAG</span>) 2.2</em> [W3C Recommendation]. World Wide Web
+Consortium. <a href="https://www.w3.org/TR/2024/REC-WCAG22-20241212/">https://www.w3.org/TR/2024/REC-WCAG22-20241212/</a>
+</div>
+<div id="ref-chacon2014" class="csl-entry" role="listitem">
+Chacon, S., &amp; Straub, B. (2014). <em>Pro <span>Git</span></em> (2nd
+ed.). Apress. <a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a>
+</div>
+<div id="ref-cleveland1984" class="csl-entry" role="listitem">
+Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory,
+experimentation, and application to the development of graphical
+methods. <em>Journal of the American Statistical Association</em>,
+<em>79</em>(387), 531–554. <a href="https://doi.org/10.1080/01621459.1984.10478080">https://doi.org/10.1080/01621459.1984.10478080</a>
+</div>
+<div id="ref-codd1970" class="csl-entry" role="listitem">
+Codd, E. F. (1970). A relational model of data for large shared data
+banks. <em>Communications of the ACM</em>, <em>13</em>(6), 377–387. <a href="https://doi.org/10.1145/362384.362685">https://doi.org/10.1145/362384.362685</a>
+</div>
+<div id="ref-dignazio2020" class="csl-entry" role="listitem">
+D’Ignazio, C., &amp; Klein, L. F. (2020). <em>Data feminism</em>. MIT
+Press. <a href="https://data-feminism.mitpress.mit.edu/">https://data-feminism.mitpress.mit.edu/</a>
+</div>
+<div id="ref-dellacqua2023" class="csl-entry" role="listitem">
+Dell’Acqua, F., McFowland, E., III, Mollick, E. R., Lifshitz-Assaf, H.,
+Kellogg, K., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K.
+R. (2023). <em>Navigating the jagged technological frontier: Field
+experimental evidence of the effects of <span>AI</span> on knowledge
+worker productivity and quality</em> [Working Paper No. 24-013]. Harvard
+Business School. <a href="https://doi.org/10.2139/ssrn.4573321">https://doi.org/10.2139/ssrn.4573321</a>
+</div>
+<div id="ref-denny2024" class="csl-entry" role="listitem">
+Denny, P., Prather, J., Becker, B. A., Finnie-Ansley, J., Hellas, A.,
+Leinonen, J., Luxton-Reilly, A., Reeves, B. N., Santos, E. A., &amp;
+Sarsa, S. (2024). Computing education in the era of generative
+<span>AI</span>. <em>Communications of the ACM</em>, <em>67</em>(2),
+56–67. <a href="https://doi.org/10.1145/3624720">https://doi.org/10.1145/3624720</a>
+</div>
+<div id="ref-dijkstra1972" class="csl-entry" role="listitem">
+Dijkstra, E. W. (1972). <em>The humble programmer (<span>EWD</span>
+340)</em>. E. W. Dijkstra Archive, University of Texas at Austin. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html">https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html</a>
+</div>
+<div id="ref-downey2026" class="csl-entry" role="listitem">
+Downey, A. B. (n.d.). <em>Think <span>Python</span></em> (3rd ed.).
+Green Tea Press. Retrieved December 14, 2026, from <a href="https://allendowney.github.io/ThinkPython/">https://allendowney.github.io/ThinkPython/</a>
+</div>
+<div id="ref-evans2019" class="csl-entry" role="listitem">
+Evans, J. R. (2019). <em>Business analytics</em>. Pearson.
+</div>
+<div id="ref-facione1990" class="csl-entry" role="listitem">
+Facione, P. A. (1990). <em>Critical thinking: A statement of expert
+consensus for purposes of educational assessment and instruction.
+Research findings and recommendations</em> (ERIC Document Reproduction
+Service No. ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423">https://eric.ed.gov/?id=ED315423</a>
+</div>
+<div id="ref-farris2015" class="csl-entry" role="listitem">
+Farris, P. W., Bendle, N., Pfeifer, P. E., &amp; Reibstein, D. (2015).
+<em>Marketing metrics: The manager’s guide to measuring marketing
+performance</em>. Pearson FT Press.
+</div>
+<div id="ref-few2004" class="csl-entry" role="listitem">
+Few, S. (2004). <em>Show me the numbers: Designing tables and graphs to
+enlighten</em>. Analytics Press.
+</div>
+<div id="ref-gitscm2026d" class="csl-entry" role="listitem">
+Git. (n.d.-a). <em>Git-config documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-config">https://git-scm.com/docs/git-config</a>
+</div>
+<div id="ref-gitscm2026c" class="csl-entry" role="listitem">
+Git. (n.d.-b). <em>Git-restore documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-restore">https://git-scm.com/docs/git-restore</a>
+</div>
+<div id="ref-gitscm2026a" class="csl-entry" role="listitem">
+Git. (n.d.-c). <em>Git-revert documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-revert">https://git-scm.com/docs/git-revert</a>
+</div>
+<div id="ref-gitforwindows2026" class="csl-entry" role="listitem">
+Git for Windows. (n.d.). <em>Symbolic links</em>. Retrieved December 16,
+2026, from <a href="https://gitforwindows.org/symbolic-links">https://gitforwindows.org/symbolic-links</a>
+</div>
+<div id="ref-github2026n" class="csl-entry" role="listitem">
+GitHub. (n.d.-a). <em>About issues</em>. GitHub Docs. Retrieved December
+14, 2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues">https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues</a>
+</div>
+<div id="ref-github2026an" class="csl-entry" role="listitem">
+GitHub. (n.d.-b). <em>About protected branches</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</a>
+</div>
+<div id="ref-github2026l" class="csl-entry" role="listitem">
+GitHub. (n.d.-c). <em>About repositories</em>. GitHub Docs. Retrieved
+December 14, 2026, from <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories</a>
+</div>
+<div id="ref-github2026j" class="csl-entry" role="listitem">
+GitHub. (n.d.-d). <em>About the repository <span>README</span>
+file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a>
+</div>
+<div id="ref-github2026o" class="csl-entry" role="listitem">
+GitHub. (n.d.-e). <em>Adding a file to a repository</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository</a>
+</div>
+<div id="ref-github2026ad" class="csl-entry" role="listitem">
+GitHub. (n.d.-f). <em>Basic writing and formatting syntax</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax</a>
+</div>
+<div id="ref-github2026b" class="csl-entry" role="listitem">
+GitHub. (n.d.-g). <em>Branches</em>. GitHub Docs. Retrieved December 15,
+2026, from <a href="https://docs.github.com/en/pull-requests/reference/branches">https://docs.github.com/en/pull-requests/reference/branches</a>
+</div>
+<div id="ref-github2026m" class="csl-entry" role="listitem">
+GitHub. (n.d.-h). <em>Cloning a repository</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository</a>
+</div>
+<div id="ref-github2026c" class="csl-entry" role="listitem">
+GitHub. (n.d.-i). <em>Commits</em>. GitHub Docs. Retrieved December 15,
+2026, from <a href="https://docs.github.com/en/pull-requests/reference/commits">https://docs.github.com/en/pull-requests/reference/commits</a>
+</div>
+<div id="ref-github2026d" class="csl-entry" role="listitem">
+GitHub. (n.d.-j). <em>Comparing commits</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits">https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits</a>
+</div>
+<div id="ref-github2026e" class="csl-entry" role="listitem">
+GitHub. (n.d.-k). <em>Editing files</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files</a>
+</div>
+<div id="ref-github2026x" class="csl-entry" role="listitem">
+GitHub. (n.d.-l). <em>Forks</em>. GitHub Docs. Retrieved December 15,
+2026, from <a href="https://docs.github.com/en/pull-requests/reference/forks">https://docs.github.com/en/pull-requests/reference/forks</a>
+</div>
+<div id="ref-github2026i" class="csl-entry" role="listitem">
+GitHub. (n.d.-m). <em>Getting permanent links to files</em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files">https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files</a>
+</div>
+<div id="ref-github2026z" class="csl-entry" role="listitem">
+GitHub. (n.d.-n). <em>Managing your personal access tokens</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens</a>
+</div>
+<div id="ref-github2026w" class="csl-entry" role="listitem">
+GitHub. (n.d.-o). <em>Permission levels for a personal account
+repository</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository</a>
+</div>
+<div id="ref-github2026g" class="csl-entry" role="listitem">
+GitHub. (n.d.-p). <em>Pull request reviews</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews">https://docs.github.com/en/pull-requests/reference/pull-request-reviews</a>
+</div>
+<div id="ref-github2026f" class="csl-entry" role="listitem">
+GitHub. (n.d.-q). <em>Pull requests</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/pull-requests">https://docs.github.com/en/pull-requests/reference/pull-requests</a>
+</div>
+<div id="ref-github2026k" class="csl-entry" role="listitem">
+GitHub. (n.d.-r). <em>Removing sensitive data from a repository</em>.
+GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a>
+</div>
+<div id="ref-github2026au" class="csl-entry" role="listitem">
+GitHub. (n.d.-s). <em>Setting your commit email address</em>. GitHub
+Docs. Retrieved December 17, 2026, from <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address</a>
+</div>
+<div id="ref-github2026u" class="csl-entry" role="listitem">
+GitHub. (n.d.-t). <em>What is <span>GitHub</span>?</em> GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/start-your-journey/what-is-github">https://docs.github.com/en/get-started/start-your-journey/what-is-github</a>
+</div>
+<div id="ref-gfm2019" class="csl-entry" role="listitem">
+GitHub. (2019). <em><span>GitHub</span> flavored <span>Markdown</span>
+spec</em> (Versions 0.29-gfm). <a href="https://github.github.com/gfm/">https://github.github.com/gfm/</a>
+</div>
+<div id="ref-goodger2001" class="csl-entry" role="listitem">
+Goodger, D., &amp; Rossum, G. van. (2001). <em><span>PEP</span> 257 –
+docstring conventions</em>. Python Enhancement Proposals. <a href="https://peps.python.org/pep-0257/">https://peps.python.org/pep-0257/</a>
+</div>
+<div id="ref-colab2026" class="csl-entry" role="listitem">
+Google. (n.d.-a). <em><span>Google</span> <span>Colab</span>: Frequently
+asked questions</em>. Retrieved December 15, 2026, from <a href="https://research.google.com/colaboratory/faq.html">https://research.google.com/colaboratory/faq.html</a>
+</div>
+<div id="ref-colabgh2026" class="csl-entry" role="listitem">
+Google. (n.d.-b). <em>Using <span>Google</span> <span>Colab</span> with
+<span>GitHub</span></em>. googlecolab/colabtools repository. Retrieved
+December 15, 2026, from <a href="https://github.com/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb">https://github.com/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb</a>
+</div>
+<div id="ref-google2025" class="csl-entry" role="listitem">
+Google. (2025). <em>Audience</em>. Technical Writing One, Google for
+Developers. <a href="https://developers.google.com/tech-writing/one/audience">https://developers.google.com/tech-writing/one/audience</a>
+</div>
+<div id="ref-gordon2019" class="csl-entry" role="listitem">
+Gordon, B. R., Zettelmeyer, F., Bhargava, N., &amp; Chapsky, D. (2019).
+A comparison of approaches to advertising measurement: Evidence from big
+field experiments at <span>F</span>acebook. <em>Marketing Science</em>,
+<em>38</em>(2), 193–225. <a href="https://doi.org/10.1287/mksc.2018.1135">https://doi.org/10.1287/mksc.2018.1135</a>
+</div>
+<div id="ref-gdqh2020" class="csl-entry" role="listitem">
+Government Data Quality Hub. (2020). <em>The government data quality
+framework</em>. GOV.UK. <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework</a>
+</div>
+<div id="ref-grover2013" class="csl-entry" role="listitem">
+Grover, S., &amp; Pea, R. (2013). Computational thinking in
+<span>K</span>–12: A review of the state of the field. <em>Educational
+Researcher</em>, <em>42</em>(1), 38–43. <a href="https://doi.org/10.3102/0013189X12463051">https://doi.org/10.3102/0013189X12463051</a>
+</div>
+<div id="ref-guo2013" class="csl-entry" role="listitem">
+Guo, P. J. (2013). <span>Online Python Tutor</span>: Embeddable
+web-based program visualization for <span>CS</span> education.
+<em>Proceedings of the 44th <span>ACM</span> Technical Symposium on
+Computer Science Education</em>, 579–584. <a href="https://doi.org/10.1145/2445196.2445368">https://doi.org/10.1145/2445196.2445368</a>
+</div>
+<div id="ref-heer2010" class="csl-entry" role="listitem">
+Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception:
+Using <span>M</span>echanical <span>T</span>urk to assess visualization
+design. <em>Proceedings of the <span>SIGCHI</span> Conference on Human
+Factors in Computing Systems</em>, 203–212. <a href="https://doi.org/10.1145/1753326.1753357">https://doi.org/10.1145/1753326.1753357</a>
+</div>
+<div id="ref-informs2026" class="csl-entry" role="listitem">
+INFORMS. (n.d.). <em>Operations research &amp; analytics</em>. Retrieved
+December 15, 2026, from <a href="https://www.informs.org/Explore/Operations-Research-Analytics">https://www.informs.org/Explore/Operations-Research-Analytics</a>
+</div>
+<div id="ref-ieee2020" class="csl-entry" role="listitem">
+Institute of Electrical and Electronics Engineers. (2020).
+<em><span>IEEE</span> code of ethics</em>. <a href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf">https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf</a>
+</div>
+<div id="ref-ipython2026" class="csl-entry" role="listitem">
+IPython development team. (n.d.). <em><span>IPython</span>
+reference</em>. IPython documentation. Retrieved December 16, 2026, from
+<a href="https://ipython.readthedocs.io/en/stable/interactive/reference.html">https://ipython.readthedocs.io/en/stable/interactive/reference.html</a>
+</div>
+<div id="ref-ji2023" class="csl-entry" role="listitem">
+Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang,
+Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in
+natural language generation. <em>ACM Computing Surveys</em>,
+<em>55</em>(12), 1–38. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a>
+</div>
+<div id="ref-kandel2012" class="csl-entry" role="listitem">
+Kandel, S., Paepcke, A., Hellerstein, J. M., &amp; Heer, J. (2012).
+Enterprise data analysis and visualization: An interview study. <em>IEEE
+Transactions on Visualization and Computer Graphics</em>,
+<em>18</em>(12), 2917–2926. <a href="https://doi.org/10.1109/TVCG.2012.219">https://doi.org/10.1109/TVCG.2012.219</a>
+</div>
+<div id="ref-kazemitabaar2023" class="csl-entry" role="listitem">
+Kazemitabaar, M., Chow, J., Ma, C. K. T., Ericson, B. J., Weintrop, D.,
+&amp; Grossman, T. (2023). Studying the effect of <span>AI</span> code
+generators on supporting novice learners in introductory programming.
+<em>Proceedings of the 2023 <span>CHI</span> Conference on Human Factors
+in Computing Systems</em>, 1–23. <a href="https://doi.org/10.1145/3544548.3580919">https://doi.org/10.1145/3544548.3580919</a>
+</div>
+<div id="ref-knaflic2015" class="csl-entry" role="listitem">
+Knaflic, C. N. (2015). <em>Storytelling with data: A data visualization
+guide for business professionals</em>. Wiley.
+</div>
+<div id="ref-lee2025" class="csl-entry" role="listitem">
+Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks,
+R., &amp; Wilson, N. (2025). The impact of generative <span>AI</span> on
+critical thinking: Self-reported reductions in cognitive effort and
+confidence effects from a survey of knowledge workers. <em>Proceedings
+of the 2025 <span>CHI</span> Conference on Human Factors in Computing
+Systems</em>, 1–22. <a href="https://doi.org/10.1145/3706598.3713778">https://doi.org/10.1145/3706598.3713778</a>
+</div>
+<div id="ref-leidig2022" class="csl-entry" role="listitem">
+Leidig, P. M., &amp; Salmela, H. (2022). The <span>ACM/AIS</span>
+<span>IS2020</span> competency model for undergraduate programs in
+information systems: A joint <span>ACM/AIS</span> task force report.
+<em>Communications of the Association for Information Systems</em>,
+<em>50</em>(1), 470–480. <a href="https://doi.org/10.17705/1CAIS.05021">https://doi.org/10.17705/1CAIS.05021</a>
+</div>
+<div id="ref-lent1994" class="csl-entry" role="listitem">
+Lent, R. W., Brown, S. D., &amp; Hackett, G. (1994). Toward a unifying
+social cognitive theory of career and academic interest, choice, and
+performance. <em>Journal of Vocational Behavior</em>, <em>45</em>(1),
+79–122. <a href="https://doi.org/10.1006/jvbe.1994.1027">https://doi.org/10.1006/jvbe.1994.1027</a>
+</div>
+<div id="ref-manski1990" class="csl-entry" role="listitem">
+Manski, C. F. (1990). Nonparametric bounds on treatment effects.
+<em>American Economic Review</em>, <em>80</em>(2), 319–323.
+</div>
+<div id="ref-matplotlib2026cm" class="csl-entry" role="listitem">
+Matplotlib development team. (2026a). <em>Choosing colormaps in
+<span>M</span>atplotlib</em>. Matplotlib 3.11.2 documentation. <a href="https://matplotlib.org/stable/users/explain/colors/colormaps.html">https://matplotlib.org/stable/users/explain/colors/colormaps.html</a>
+</div>
+<div id="ref-matplotlib2026bx" class="csl-entry" role="listitem">
+Matplotlib development team. (2026b). <em><span class="nocase">matplotlib.axes.Axes.boxplot</span></em>. Matplotlib
+3.11.2 documentation. <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.boxplot.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.boxplot.html</a>
+</div>
+<div id="ref-matplotlib2026" class="csl-entry" role="listitem">
+Matplotlib development team. (2026c). <em>Quick start guide</em>.
+Matplotlib 3.11.2 documentation. <a href="https://matplotlib.org/stable/users/explain/quick_start.html">https://matplotlib.org/stable/users/explain/quick_start.html</a>
+</div>
+<div id="ref-mckinney2022" class="csl-entry" role="listitem">
+McKinney, W. (2022). <em>Python for data analysis: Data wrangling with
+pandas, <span>NumPy</span>, and <span>Jupyter</span></em> (3rd ed.).
+O’Reilly Media. <a href="https://wesmckinney.com/book/">https://wesmckinney.com/book/</a>
+</div>
+<div id="ref-mollick2024" class="csl-entry" role="listitem">
+Mollick, E. (2024). <em>Co-intelligence: Living and working with
+<span>AI</span></em>. Portfolio.
+</div>
+<div id="ref-munzner2014" class="csl-entry" role="listitem">
+Munzner, T. (2014). <em>Visualization analysis and design</em>. A K
+Peters/CRC Press.
+</div>
+<div id="ref-nist2023" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2023). <em>Artificial
+intelligence risk management framework (<span>AI RMF</span> 1.0)</em>
+(NIST AI 100-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a>
+</div>
+<div id="ref-nist2024" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2024). <em>Artificial
+intelligence risk management framework: Generative artificial
+intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce.
+<a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>
+</div>
+<div id="ref-nistsematech2026bp" class="csl-entry" role="listitem">
+National Institute of Standards and Technology, &amp; SEMATECH.
+(n.d.-a). <em>Box plot</em>. NIST/SEMATECH e-Handbook of Statistical
+Methods. Retrieved December 16, 2026, from <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm</a>
+</div>
+<div id="ref-nistsematech2026ms" class="csl-entry" role="listitem">
+National Institute of Standards and Technology, &amp; SEMATECH.
+(n.d.-b). <em>Measures of scale</em>. NIST/SEMATECH e-Handbook of
+Statistical Methods. Retrieved December 16, 2026, from <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm</a>
+</div>
+<div id="ref-nistsematech2026" class="csl-entry" role="listitem">
+National Institute of Standards and Technology, &amp; SEMATECH.
+(n.d.-c). <em>What is <span>EDA</span>?</em> NIST/SEMATECH e-Handbook of
+Statistical Methods. Retrieved December 15, 2026, from <a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm</a>
+</div>
+<div id="ref-numpy2026w" class="csl-entry" role="listitem">
+NumPy Developers. (2026a). <em><span class="nocase">numpy.where</span></em>. NumPy v2.5 Manual. <a href="https://numpy.org/doc/stable/reference/generated/numpy.where.html">https://numpy.org/doc/stable/reference/generated/numpy.where.html</a>
+</div>
+<div id="ref-numpy2026" class="csl-entry" role="listitem">
+NumPy Developers. (2026b). <em>What is <span>NumPy</span>?</em> NumPy
+v2.5 Manual. <a href="https://numpy.org/doc/stable/user/whatisnumpy.html">https://numpy.org/doc/stable/user/whatisnumpy.html</a>
+</div>
+<div id="ref-oecd2024" class="csl-entry" role="listitem">
+OECD. (2024). <em><span>OECD</span> <span>AI</span> principles</em>. <a href="https://oecd.ai/en/ai-principles">https://oecd.ai/en/ai-principles</a>
+</div>
+<div id="ref-pandas2026vz" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026a). <em>Chart
+visualization</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/visualization.html">https://pandas.pydata.org/docs/user_guide/visualization.html</a>
+</div>
+<div id="ref-pandas2026gb" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026b). <em>Group
+by: Split-apply-combine</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/groupby.html">https://pandas.pydata.org/docs/user_guide/groupby.html</a>
+</div>
+<div id="ref-pandas2026ix" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026c).
+<em>Indexing and selecting data</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/indexing.html">https://pandas.pydata.org/docs/user_guide/indexing.html</a>
+</div>
+<div id="ref-pandas2026ds" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026d). <em>Intro
+to data structures</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/dsintro.html">https://pandas.pydata.org/docs/user_guide/dsintro.html</a>
+</div>
+<div id="ref-pandas2026mr" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026e). <em>Merge,
+join, concatenate and compare</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/merging.html">https://pandas.pydata.org/docs/user_guide/merging.html</a>
+</div>
+<div id="ref-pandas2026mi" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026f).
+<em><span>MultiIndex</span> / advanced indexing</em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/user_guide/advanced.html">https://pandas.pydata.org/docs/user_guide/advanced.html</a>
+</div>
+<div id="ref-pandas2026ag" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026g). <em><span class="nocase">pandas.api.typing.DataFrameGroupBy.agg</span></em>.
+pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html">https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html</a>
+</div>
+<div id="ref-pandas2026" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026h). <em><span class="nocase">pandas.DataFrame</span></em>. pandas 3.1.2 documentation.
+<a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html</a>
+</div>
+<div id="ref-pandas2026de" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026i). <em><span class="nocase">pandas.DataFrame.describe</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html</a>
+</div>
+<div id="ref-pandas2026dd" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026j). <em><span class="nocase">pandas.DataFrame.drop_duplicates</span></em>. pandas
+3.1.2 documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html</a>
+</div>
+<div id="ref-pandas2026dn" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026k). <em><span class="nocase">pandas.DataFrame.dropna</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html</a>
+</div>
+<div id="ref-pandas2026dp" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026l). <em><span class="nocase">pandas.DataFrame.duplicated</span></em>. pandas
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html</a>
+</div>
+<div id="ref-pandas2026in" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026m). <em><span class="nocase">pandas.DataFrame.info</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html</a>
+</div>
+<div id="ref-pandas2026m" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026n). <em><span class="nocase">pandas.DataFrame.merge</span></em>. pandas documentation.
+<a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html</a>
+</div>
+<div id="ref-pandas2026qy" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026o). <em><span class="nocase">pandas.DataFrame.query</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html</a>
+</div>
+<div id="ref-pandas2026rs" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026p). <em><span class="nocase">pandas.DataFrame.resample</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html</a>
+</div>
+<div id="ref-pandas2026sv" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026q). <em><span class="nocase">pandas.DataFrame.sort_values</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html</a>
+</div>
+<div id="ref-pandas2026tc" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026r). <em><span class="nocase">pandas.DataFrame.to_csv</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html</a>
+</div>
+<div id="ref-pandas2026ml" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026s). <em><span class="nocase">pandas.melt</span></em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.melt.html">https://pandas.pydata.org/docs/reference/api/pandas.melt.html</a>
+</div>
+<div id="ref-pandas2026ma" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026t). <em><span class="nocase">pandas.merge_asof</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html">https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html</a>
+</div>
+<div id="ref-pandas2026mo" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026u). <em><span class="nocase">pandas.merge_ordered</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.merge_ordered.html">https://pandas.pydata.org/docs/reference/api/pandas.merge_ordered.html</a>
+</div>
+<div id="ref-pandas2026pt" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026v). <em><span class="nocase">pandas.pivot_table</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html">https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html</a>
+</div>
+<div id="ref-pandas2026co" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026w). <em><span class="nocase">pandas.Series.corr</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.corr.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.corr.html</a>
+</div>
+<div id="ref-pandas2026cu" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026x). <em><span class="nocase">pandas.Series.cumsum</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.cumsum.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.cumsum.html</a>
+</div>
+<div id="ref-pandas2026dt" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026y). <em><span class="nocase">pandas.Series.dt</span></em>. pandas 3.1.2 documentation.
+<a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html</a>
+</div>
+<div id="ref-pandas2026fn" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026z). <em><span class="nocase">pandas.Series.fillna</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.fillna.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.fillna.html</a>
+</div>
+<div id="ref-pandas2026is" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026aa). <em><span class="nocase">pandas.Series.isin</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html</a>
+</div>
+<div id="ref-pandas2026mp" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ab). <em><span class="nocase">pandas.Series.map</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html</a>
+</div>
+<div id="ref-pandas2026nu" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ac). <em><span class="nocase">pandas.Series.nunique</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.nunique.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.nunique.html</a>
+</div>
+<div id="ref-pandas2026pc" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ad). <em><span class="nocase">pandas.Series.pct_change</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.pct_change.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.pct_change.html</a>
+</div>
+<div id="ref-pandas2026pb" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ae). <em><span class="nocase">pandas.Series.plot.bar</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.plot.bar.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.plot.bar.html</a>
+</div>
+<div id="ref-pandas2026qt" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026af). <em><span class="nocase">pandas.Series.quantile</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html</a>
+</div>
+<div id="ref-pandas2026rp" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ag). <em><span class="nocase">pandas.Series.replace</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.replace.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.replace.html</a>
+</div>
+<div id="ref-pandas2026sd" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ah). <em><span class="nocase">pandas.Series.std</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html</a>
+</div>
+<div id="ref-pandas2026st" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ai). <em><span class="nocase">pandas.Series.str.strip</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.str.strip.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.str.strip.html</a>
+</div>
+<div id="ref-pandas2026vc" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026aj). <em><span class="nocase">pandas.Series.value_counts</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html</a>
+</div>
+<div id="ref-pandas2026td" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ak). <em><span class="nocase">pandas.to_datetime</span></em>. pandas 3.1.2
+documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html">https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html</a>
+</div>
+<div id="ref-pandas2026ts" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026al). <em>Time
+series / date functionality</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">https://pandas.pydata.org/docs/user_guide/timeseries.html</a>
+</div>
+<div id="ref-pandas2026w3" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026am).
+<em>What’s new in 3.0.0 (<span>January</span> 21, 2026)</em>. pandas
+3.1.2 documentation. <a href="https://pandas.pydata.org/docs/whatsnew/v3.0.0.html">https://pandas.pydata.org/docs/whatsnew/v3.0.0.html</a>
+</div>
+<div id="ref-pandas2026na" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026an).
+<em>Working with missing data</em>. pandas documentation. <a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">https://pandas.pydata.org/docs/user_guide/missing_data.html</a>
+</div>
+<div id="ref-pandas2026tx" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026ao).
+<em>Working with text data</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/user_guide/text.html">https://pandas.pydata.org/docs/user_guide/text.html</a>
+</div>
+<div id="ref-parasuraman2010" class="csl-entry" role="listitem">
+Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in
+human use of automation: An attentional integration. <em>Human
+Factors</em>, <em>52</em>(3), 381–410. <a href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a>
+</div>
+<div id="ref-peng2023" class="csl-entry" role="listitem">
+Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). <em>The
+impact of <span>AI</span> on developer productivity: Evidence from
+<span>GitHub Copilot</span></em>. <a href="https://doi.org/10.48550/arXiv.2302.06590">https://doi.org/10.48550/arXiv.2302.06590</a>
+</div>
+<div id="ref-porter2024" class="csl-entry" role="listitem">
+Porter, L., &amp; Zingaro, D. (2024). <em>Learn <span>AI</span>-assisted
+<span>Python</span> programming: With <span>GitHub Copilot</span> and
+<span>ChatGPT</span></em> (2nd ed.). Manning.
+</div>
+<div id="ref-prather2024" class="csl-entry" role="listitem">
+Prather, J., Reeves, B., Leinonen, J., MacNeil, S., Randrianasolo, A.
+S., Becker, B., Kimmel, B., Wright, J., &amp; Briggs, B. (2024). The
+widening gap: The benefits and harms of generative <span>AI</span> for
+novice programmers. <em>Proceedings of the 2024 <span>ACM</span>
+Conference on International Computing Education Research, Volume 1</em>,
+469–486. <a href="https://doi.org/10.1145/3632620.3671116">https://doi.org/10.1145/3632620.3671116</a>
+</div>
+<div id="ref-jupyter2026" class="csl-entry" role="listitem">
+Project Jupyter. (n.d.-a). <em>Jupyter</em>. Retrieved December 15,
+2026, from <a href="https://jupyter.org/">https://jupyter.org/</a>
+</div>
+<div id="ref-nbclient2026" class="csl-entry" role="listitem">
+Project Jupyter. (n.d.-b). <em><span class="nocase">nbclient</span></em>. nbclient documentation. Retrieved
+December 16, 2026, from <a href="https://nbclient.readthedocs.io/en/latest/">https://nbclient.readthedocs.io/en/latest/</a>
+</div>
+<div id="ref-jupyternb2026" class="csl-entry" role="listitem">
+Project Jupyter. (n.d.-c). <em>The <span>Jupyter Notebook</span></em>.
+Jupyter Notebook 7.7.0 documentation. Retrieved December 15, 2026, from
+<a href="https://jupyter-notebook.readthedocs.io/en/stable/notebook.html">https://jupyter-notebook.readthedocs.io/en/stable/notebook.html</a>
+</div>
+<div id="ref-provost2013" class="csl-entry" role="listitem">
+Provost, F., &amp; Fawcett, T. (2013). <em>Data science for business:
+What you need to know about data mining and data-analytic thinking</em>.
+O’Reilly Media.
+</div>
+<div id="ref-purdueowl2026" class="csl-entry" role="listitem">
+Purdue Writing Lab. (n.d.). <em>Toulmin argument</em>. Purdue OWL.
+Retrieved December 16, 2026, from <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html">https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html</a>
+</div>
+<div id="ref-pytest2026" class="csl-entry" role="listitem">
+<span class="nocase">pytest-dev team</span>. (n.d.). <em>Get
+started</em>. pytest documentation. Retrieved December 16, 2026, from <a href="https://docs.pytest.org/en/stable/getting-started.html">https://docs.pytest.org/en/stable/getting-started.html</a>
+</div>
+<div id="ref-pypa2026" class="csl-entry" role="listitem">
+Python Packaging Authority. (n.d.). <em>Installing packages</em>. Python
+Packaging User Guide. Retrieved December 14, 2026, from <a href="https://packaging.python.org/en/latest/tutorials/installing-packages/">https://packaging.python.org/en/latest/tutorials/installing-packages/</a>
+</div>
+<div id="ref-pythondocs2026t" class="csl-entry" role="listitem">
+Python Software Foundation. (2026a). <em>An informal introduction to
+<span>Python</span></em>. The <span>Python</span> tutorial
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/introduction.html">https://docs.python.org/3.12/tutorial/introduction.html</a>
+</div>
+<div id="ref-pythondocs2026be" class="csl-entry" role="listitem">
+Python Software Foundation. (2026b). <em>Built-in exceptions</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/exceptions.html">https://docs.python.org/3.12/library/exceptions.html</a>
+</div>
+<div id="ref-pythondocs2026fn" class="csl-entry" role="listitem">
+Python Software Foundation. (2026c). <em>Built-in functions</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/functions.html">https://docs.python.org/3.12/library/functions.html</a>
+</div>
+<div id="ref-pythondocs2026st" class="csl-entry" role="listitem">
+Python Software Foundation. (2026d). <em>Built-in types</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/stdtypes.html">https://docs.python.org/3.12/library/stdtypes.html</a>
+</div>
+<div id="ref-pythondocs2026cs" class="csl-entry" role="listitem">
+Python Software Foundation. (2026e). <em>Csv: <span>CSV</span> file
+reading and writing</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/csv.html">https://docs.python.org/3.12/library/csv.html</a>
+</div>
+<div id="ref-pythondocs2026s" class="csl-entry" role="listitem">
+Python Software Foundation. (2026f). <em>Data structures</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/datastructures.html">https://docs.python.org/3.12/tutorial/datastructures.html</a>
+</div>
+<div id="ref-pythondocs2026dt" class="csl-entry" role="listitem">
+Python Software Foundation. (2026g). <em><span class="nocase">datetime</span>: Basic date and time types</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/datetime.html">https://docs.python.org/3.12/library/datetime.html</a>
+</div>
+<div id="ref-pythondocs2026dc" class="csl-entry" role="listitem">
+Python Software Foundation. (2026h). <em><span class="nocase">decimal</span>: Decimal fixed-point and floating-point
+arithmetic</em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/decimal.html">https://docs.python.org/3.12/library/decimal.html</a>
+</div>
+<div id="ref-pythondocs2026r" class="csl-entry" role="listitem">
+Python Software Foundation. (2026i). <em>Errors and exceptions</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/errors.html">https://docs.python.org/3.12/tutorial/errors.html</a>
+</div>
+<div id="ref-pythondocs2026ex" class="csl-entry" role="listitem">
+Python Software Foundation. (2026j). <em>Expressions</em>. The
+<span>Python</span> language reference (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+</div>
+<div id="ref-pythondocs2026fp" class="csl-entry" role="listitem">
+Python Software Foundation. (2026k). <em>Floating-point arithmetic:
+Issues and limitations</em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/tutorial/floatingpoint.html">https://docs.python.org/3.12/tutorial/floatingpoint.html</a>
+</div>
+<div id="ref-pythondocs2026v" class="csl-entry" role="listitem">
+Python Software Foundation. (2026l). <em>Glossary</em>.
+<span>Python</span> 3.12 documentation. <a href="https://docs.python.org/3.12/glossary.html">https://docs.python.org/3.12/glossary.html</a>
+</div>
+<div id="ref-pythondocs2026io" class="csl-entry" role="listitem">
+Python Software Foundation. (2026m). <em>Input and output</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/inputoutput.html">https://docs.python.org/3.12/tutorial/inputoutput.html</a>
+</div>
+<div id="ref-pythondocs2026js" class="csl-entry" role="listitem">
+Python Software Foundation. (2026n). <em><span class="nocase">json</span>: <span>JSON</span> encoder and decoder</em>.
+Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/json.html">https://docs.python.org/3.12/library/json.html</a>
+</div>
+<div id="ref-pythondocs2026u" class="csl-entry" role="listitem">
+Python Software Foundation. (2026o). <em>Modules</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/modules.html">https://docs.python.org/3.12/tutorial/modules.html</a>
+</div>
+<div id="ref-pythondocs2026b" class="csl-entry" role="listitem">
+Python Software Foundation. (2026p). <em>More control flow tools</em>.
+The <span>Python</span> tutorial (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/tutorial/controlflow.html">https://docs.python.org/3.12/tutorial/controlflow.html</a>
+</div>
+<div id="ref-pythondocs2026i" class="csl-entry" role="listitem">
+Python Software Foundation. (2026q). <em>Os: Miscellaneous operating
+system interfaces</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/os.html">https://docs.python.org/3.12/library/os.html</a>
+</div>
+<div id="ref-pythondocs2026ss" class="csl-entry" role="listitem">
+Python Software Foundation. (2026r). <em>Simple statements</em>. The
+<span>Python</span> language reference (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/reference/simple_stmts.html">https://docs.python.org/3.12/reference/simple_stmts.html</a>
+</div>
+<div id="ref-pythondocs2026sx" class="csl-entry" role="listitem">
+Python Software Foundation. (2026s). <em><span class="nocase">statistics</span>: Mathematical statistics
+functions</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/statistics.html">https://docs.python.org/3.12/library/statistics.html</a>
+</div>
+<div id="ref-pythondocs2026sm" class="csl-entry" role="listitem">
+Python Software Foundation. (2026t). <em>String: Common string
+operations</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/string.html">https://docs.python.org/3.12/library/string.html</a>
+</div>
+<div id="ref-pythondocs2026z" class="csl-entry" role="listitem">
+Python Software Foundation. (2026u). <em>The python tutorial</em>.
+Python 3.12 documentation. <a href="https://docs.python.org/3.12/tutorial/index.html">https://docs.python.org/3.12/tutorial/index.html</a>
+</div>
+<div id="ref-pythondocs2026zi" class="csl-entry" role="listitem">
+Python Software Foundation. (2026v). <em><span class="nocase">zoneinfo</span>: <span>IANA</span> time zone
+support</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/zoneinfo.html">https://docs.python.org/3.12/library/zoneinfo.html</a>
+</div>
+<div id="ref-rudolph2017" class="csl-entry" role="listitem">
+Rudolph, C. W., Lavigne, K. N., &amp; Zacher, H. (2017). Career
+adaptability: A meta-analysis of relationships with measures of
+adaptivity, adapting responses, and adaptation results. <em>Journal of
+Vocational Behavior</em>, <em>98</em>, 17–34. <a href="https://doi.org/10.1016/j.jvb.2016.09.002">https://doi.org/10.1016/j.jvb.2016.09.002</a>
+</div>
+<div id="ref-sandve2013" class="csl-entry" role="listitem">
+Sandve, G. K., Nekrutenko, A., Taylor, J., &amp; Hovig, E. (2013). Ten
+simple rules for reproducible computational research. <em>PLoS
+Computational Biology</em>, <em>9</em>(10), e1003285. <a href="https://doi.org/10.1371/journal.pcbi.1003285">https://doi.org/10.1371/journal.pcbi.1003285</a>
+</div>
+<div id="ref-schon1983" class="csl-entry" role="listitem">
+Schön, D. A. (1983). <em>The reflective practitioner: How professionals
+think in action</em>. Basic Books.
+</div>
+<div id="ref-schulhoff2024" class="csl-entry" role="listitem">
+Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li,
+Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S.,
+Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava,
+A., … Resnik, P. (2024). <em>The prompt report: A systematic survey of
+prompt engineering techniques</em> (arXiv:2406.06608). arXiv. <a href="https://doi.org/10.48550/arXiv.2406.06608">https://doi.org/10.48550/arXiv.2406.06608</a>
+</div>
+<div id="ref-severance2026" class="csl-entry" role="listitem">
+Severance, C. R. (n.d.). <em>Python for everybody</em>. Retrieved
+December 14, 2026, from <a href="https://www.py4e.com/book">https://www.py4e.com/book</a>
+</div>
+<div id="ref-shafranovich2005" class="csl-entry" role="listitem">
+Shafranovich, Y. (2005). <em>Common format and <span>MIME</span> type
+for comma-separated values (<span>CSV</span>) files</em> (Request for
+Comments No. 4180). RFC Editor. <a href="https://doi.org/10.17487/RFC4180">https://doi.org/10.17487/RFC4180</a>
+</div>
+<div id="ref-shneiderman2020" class="csl-entry" role="listitem">
+Shneiderman, B. (2020). Human-centered artificial intelligence:
+Reliable, safe &amp; trustworthy. <em>International Journal of
+Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118">https://doi.org/10.1080/10447318.2020.1741118</a>
+</div>
+<div id="ref-shneiderman2022" class="csl-entry" role="listitem">
+Shneiderman, B. (2022). <em>Human-centered <span>AI</span></em>. Oxford
+University Press. <a href="https://doi.org/10.1093/oso/9780192845290.001.0001">https://doi.org/10.1093/oso/9780192845290.001.0001</a>
+</div>
+<div id="ref-simpson1951" class="csl-entry" role="listitem">
+Simpson, E. H. (1951). The interpretation of interaction in contingency
+tables. <em>Journal of the Royal Statistical Society: Series B
+(Methodological)</em>, <em>13</em>(2), 238–241. <a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">https://doi.org/10.1111/j.2517-6161.1951.tb00088.x</a>
+</div>
+<div id="ref-spracklen2024" class="csl-entry" role="listitem">
+Spracklen, J., Wijewickrama, R., Sakib, A. H. M. N., Maiti, A.,
+Viswanath, B., &amp; Jadliwala, M. (2024). <em>We have a package for
+you! <span>A</span> comprehensive analysis of package hallucinations by
+code generating <span>LLMs</span></em>. arXiv preprint arXiv:2406.10279.
+<a href="https://doi.org/10.48550/arXiv.2406.10279">https://doi.org/10.48550/arXiv.2406.10279</a>
+</div>
+<div id="ref-sprenger2021" class="csl-entry" role="listitem">
+Sprenger, J., &amp; Weinberger, N. (2021). Simpson’s paradox. In E. N.
+Zalta &amp; U. Nodelman (Eds.), <em>The <span>Stanford</span>
+encyclopedia of philosophy</em>. <a href="https://plato.stanford.edu/entries/paradox-simpson/">https://plato.stanford.edu/entries/paradox-simpson/</a>
+</div>
+<div id="ref-stackoverflow2026" class="csl-entry" role="listitem">
+Stack Overflow. (n.d.). <em>How to create a minimal, reproducible
+example</em>. Stack Overflow Help Center. Retrieved December 14, 2026,
+from <a href="https://stackoverflow.com/help/minimal-reproducible-example">https://stackoverflow.com/help/minimal-reproducible-example</a>
+</div>
+<div id="ref-missing2026" class="csl-entry" role="listitem">
+<em>The missing semester of your <span>CS</span> education</em>. (2026).
+Massachusetts Institute of Technology. <a href="https://missing.csail.mit.edu/">https://missing.csail.mit.edu/</a>
+</div>
+<div id="ref-tufte1983" class="csl-entry" role="listitem">
+Tufte, E. R. (1983). <em>The visual display of quantitative
+information</em>. Graphics Press.
+</div>
+<div id="ref-tukey1977" class="csl-entry" role="listitem">
+Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.
+</div>
+<div id="ref-vanrossum2001" class="csl-entry" role="listitem">
+<span class="nocase">van Rossum, G., Warsaw, B., &amp; Coghlan,
+A.</span> (2001). <em><span>PEP</span> 8 – style guide for
+<span>Python</span> code</em>. Python Enhancement Proposals. <a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a>
+</div>
+<div id="ref-vanderplas2016" class="csl-entry" role="listitem">
+VanderPlas, J. (2016). <em>Python data science handbook: Essential tools
+for working with data</em>. O’Reilly Media. <a href="https://jakevdp.github.io/PythonDataScienceHandbook/">https://jakevdp.github.io/PythonDataScienceHandbook/</a>
+</div>
+<div id="ref-wang1996" class="csl-entry" role="listitem">
+Wang, R. Y., &amp; Strong, D. M. (1996). Beyond accuracy: What data
+quality means to data consumers. <em>Journal of Management Information
+Systems</em>, <em>12</em>(4), 5–33. <a href="https://doi.org/10.1080/07421222.1996.11518099">https://doi.org/10.1080/07421222.1996.11518099</a>
+</div>
+<div id="ref-seaborn2026cl" class="csl-entry" role="listitem">
+Waskom, M. (2026a). <em>Choosing color palettes</em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/tutorial/color_palettes.html">https://seaborn.pydata.org/tutorial/color_palettes.html</a>
+</div>
+<div id="ref-seaborn2026ae" class="csl-entry" role="listitem">
+Waskom, M. (2026b). <em>Controlling figure aesthetics</em>. seaborn
+0.13.2 documentation. <a href="https://seaborn.pydata.org/tutorial/aesthetics.html">https://seaborn.pydata.org/tutorial/aesthetics.html</a>
+</div>
+<div id="ref-seaborn2026fo" class="csl-entry" role="listitem">
+Waskom, M. (2026c). <em>Overview of seaborn plotting functions</em>.
+seaborn 0.13.2 documentation. <a href="https://seaborn.pydata.org/tutorial/function_overview.html">https://seaborn.pydata.org/tutorial/function_overview.html</a>
+</div>
+<div id="ref-seaborn2026a" class="csl-entry" role="listitem">
+Waskom, M. (2026d). <em><span class="nocase">seaborn.barplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.barplot.html">https://seaborn.pydata.org/generated/seaborn.barplot.html</a>
+</div>
+<div id="ref-seaborn2026cp" class="csl-entry" role="listitem">
+Waskom, M. (2026e). <em><span class="nocase">seaborn.countplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.countplot.html">https://seaborn.pydata.org/generated/seaborn.countplot.html</a>
+</div>
+<div id="ref-seaborn2026fg" class="csl-entry" role="listitem">
+Waskom, M. (2026f). <em><span class="nocase">seaborn.FacetGrid</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.FacetGrid.html">https://seaborn.pydata.org/generated/seaborn.FacetGrid.html</a>
+</div>
+<div id="ref-seaborn2026hp" class="csl-entry" role="listitem">
+Waskom, M. (2026g). <em><span class="nocase">seaborn.histplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.histplot.html">https://seaborn.pydata.org/generated/seaborn.histplot.html</a>
+</div>
+<div id="ref-seaborn2026lp" class="csl-entry" role="listitem">
+Waskom, M. (2026h). <em><span class="nocase">seaborn.lineplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.lineplot.html">https://seaborn.pydata.org/generated/seaborn.lineplot.html</a>
+</div>
+<div id="ref-seaborn2026pp" class="csl-entry" role="listitem">
+Waskom, M. (2026i). <em><span class="nocase">seaborn.pointplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.pointplot.html">https://seaborn.pydata.org/generated/seaborn.pointplot.html</a>
+</div>
+<div id="ref-seaborn2026sp" class="csl-entry" role="listitem">
+Waskom, M. (2026j). <em><span class="nocase">seaborn.scatterplot</span></em>. seaborn 0.13.2
+documentation. <a href="https://seaborn.pydata.org/generated/seaborn.scatterplot.html">https://seaborn.pydata.org/generated/seaborn.scatterplot.html</a>
+</div>
+<div id="ref-seaborn2026b" class="csl-entry" role="listitem">
+Waskom, M. (2026k). <em>Statistical estimation and error bars</em>.
+seaborn 0.13.2 documentation. <a href="https://seaborn.pydata.org/tutorial/error_bars.html">https://seaborn.pydata.org/tutorial/error_bars.html</a>
+</div>
+<div id="ref-waskom2021" class="csl-entry" role="listitem">
+Waskom, M. L. (2021). Seaborn: Statistical data visualization.
+<em>Journal of Open Source Software</em>, <em>6</em>(60), 3021. <a href="https://doi.org/10.21105/joss.03021">https://doi.org/10.21105/joss.03021</a>
+</div>
+<div id="ref-watt2014" class="csl-entry" role="listitem">
+Watt, A., &amp; Eng, N. (2014). <em>Database design</em> (2nd ed.).
+BCcampus. <a href="https://opentextbc.ca/dbdesign01/">https://opentextbc.ca/dbdesign01/</a>
+</div>
+<div id="ref-whiston2017" class="csl-entry" role="listitem">
+Whiston, S. C., Li, Y., Goodrich Mitts, N., &amp; Wright, L. (2017).
+Effectiveness of career choice interventions: A meta-analytic
+replication and extension. <em>Journal of Vocational Behavior</em>,
+<em>100</em>, 175–184. <a href="https://doi.org/10.1016/j.jvb.2017.03.010">https://doi.org/10.1016/j.jvb.2017.03.010</a>
+</div>
+<div id="ref-wickham2014" class="csl-entry" role="listitem">
+Wickham, H. (2014). Tidy data. <em>Journal of Statistical Software</em>,
+<em>59</em>(10), 1–23. <a href="https://doi.org/10.18637/jss.v059.i10">https://doi.org/10.18637/jss.v059.i10</a>
+</div>
+<div id="ref-wickham2023" class="csl-entry" role="listitem">
+Wickham, H., Çetinkaya-Rundel, M., &amp; Grolemund, G. (2023). <em>R for
+data science: Import, tidy, transform, visualize, and model data</em>
+(2nd ed.). O’Reilly Media. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>
+</div>
+<div id="ref-wilke2019" class="csl-entry" role="listitem">
+Wilke, C. O. (2019). <em>Fundamentals of data visualization: A primer on
+making informative and compelling figures</em>. O’Reilly Media. <a href="https://clauswilke.com/dataviz/">https://clauswilke.com/dataviz/</a>
+</div>
+<div id="ref-wilson2017" class="csl-entry" role="listitem">
+Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., &amp;
+Teal, T. K. (2017). Good enough practices in scientific computing.
+<em>PLOS Computational Biology</em>, <em>13</em>(6), e1005510. <a href="https://doi.org/10.1371/journal.pcbi.1005510">https://doi.org/10.1371/journal.pcbi.1005510</a>
+</div>
+<div id="ref-wing2006" class="csl-entry" role="listitem">
+Wing, J. M. (2006). Computational thinking. <em>Communications of the
+ACM</em>, <em>49</em>(3), 33–35. <a href="https://doi.org/10.1145/1118178.1118215">https://doi.org/10.1145/1118178.1118215</a>
+</div>
+<div id="ref-woods2026" class="csl-entry" role="listitem">
+Woods, G. (n.d.). <em>The <span>AI</span>-driven leader: The
+<span>CRIT</span> framework</em>. AI Leadership (book website).
+Retrieved December 14, 2026, from <a href="https://www.aileadership.com/book">https://www.aileadership.com/book</a>
+</div>
+<div id="ref-wcag2026u" class="csl-entry" role="listitem">
+World Wide Web Consortium. (2026, November 16). <em>Understanding
+success criterion 1.4.1: Use of color</em>. WCAG 2.2 Understanding Docs.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html</a>
+</div>
+<div id="ref-zeller2024" class="csl-entry" role="listitem">
+Zeller, A. (2024). Introduction to debugging. In <em>The debugging
+book</em>. CISPA Helmholtz Center for Information Security. <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">https://www.debuggingbook.org/html/Intro_Debugging.html</a>
+</div>
+<div id="ref-zeller2025" class="csl-entry" role="listitem">
+Zeller, A. (2025). Reducing failure-inducing inputs. In <em>The
+debugging book</em>. CISPA Helmholtz Center for Information Security. <a href="https://www.debuggingbook.org/html/DeltaDebugger.html">https://www.debuggingbook.org/html/DeltaDebugger.html</a>
+</div>
+</div>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/python-for-business\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/15-professional-portfolio.html" class="pagination-link" aria-label="Building a Professional Analytics Portfolio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Building a Professional Analytics Portfolio</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendices/a-python-essentials.html" class="pagination-link" aria-label="Python Essentials">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

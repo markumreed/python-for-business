@@ -1,0 +1,53 @@
+/* Web book only (profile web); styles.css still applies to both HTML builds. */
+
+/* Wide tables scroll inside their own box on phones instead of widening the page. */
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  main {
+    overflow-wrap: break-word;
+  }
+
+  /* Long addresses and inline code break instead of running off the screen. */
+  main a,
+  main :not(pre) > code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  main pre > code {
+    overflow-wrap: anywhere;
+  }
+
+  /* A diagram wider than the phone scrolls inside its own box. */
+  main .cell-output-display,
+  main .quarto-figure,
+  main figure {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Inside a table, code marked nobreak stays whole; the table scrolls. */
+  main table code.nobreak {
+    white-space: nowrap;
+  }
+}
+
+/* Diagrams and charts are drawn for a white page, so they keep one in dark mode. */
+body.quarto-dark main img,
+body.quarto-dark main .mermaid,
+body.quarto-dark main svg.mermaid-js {
+  background: #fff;
+  border-radius: 4px;
+  padding: 0.5rem;
+}
+
+/* The "1" and "0..*" labels on class diagrams otherwise take the dark page's background. */
+body.quarto-dark main svg .edgeTerminals .edgeLabel {
+  background-color: #fff !important;
+}
