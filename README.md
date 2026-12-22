@@ -12,7 +12,7 @@ You can also download it:
 
 | File | For |
 | :--- | :--- |
-| [Python-for-Business.pdf](Python-for-Business.pdf) | Reading on screen or printing (616 pages) |
+| [Python-for-Business.pdf](Python-for-Business.pdf) | Reading on screen or printing (628 pages) |
 | [Python-for-Business.epub](Python-for-Business.epub) | E-readers and reading apps |
 
 To keep a copy, open the file and choose **Download raw file**.
