@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="figure">
+<title>Six Polished Charts Walked Into a Budget Meeting — HarborPoint Marketing Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Figure style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ececec;
+
+  --on-surface: #121212;
+  --on-surface-variant: #5f5f5f;
+
+  --outline: #8a8a8a;
+  --outline-variant: #e3e3e3;
+
+  --primary: #121212;
+  --on-primary: #ffffff;
+  --primary-container: #e8e8e8;
+  --on-primary-container: #121212;
+  --secondary: #1f5fa8;
+  --tertiary: #b43c0b;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #e8590c;
+  --data-2: #2f6db5;
+  --data-3: #1b8a6b;
+  --data-4: #8e5bb5;
+  --data-context: #c4c4c4;
+
+  --font-headline: 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Newsreader', serif;
+  --font-label: 'Roboto Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0;
+  --rounded-full: 0.25rem;
+
+  --ink-rule: 1px solid var(--on-surface);
+  --hairline: 1px solid var(--outline-variant);
+  --grid-dash: 2 3;
+  --story-stroke: 3px;
+  --compare-stroke: 2px;
+  --context-stroke: 1.4px;
+  --bar-height: 6px;
+  --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+  --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+  /* 2. Shared semantic & contrast-demo tokens */
+  --positive: #157347;
+  --warning: #9a5b00;
+  --focus: #1f5fa8;
+
+  --surface-story-tint: color-mix(in srgb, var(--data-1) 7%, var(--background));
+  --surface-compare-tint: color-mix(in srgb, var(--data-2) 7%, var(--background));
+  --surface-positive-tint: color-mix(in srgb, var(--positive) 8%, var(--background));
+
+  --swatch-book-blue: #257de0;
+  --swatch-book-orange: #f47230;
+  --swatch-book-green: #00b894;
+  --swatch-ink: #000000;
+
+  /* 3. Narrative type scale */
+  --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.85rem);
+  --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.3rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* 4. Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* 5. Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Narrative column discipline */
+.prose-col {
+  max-width: 66ch;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-sm);
+}
+
+.doc-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0 0 var(--space-md);
+  max-width: 22ch;
+}
+
+.doc-deck {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.32rem);
+  line-height: 1.48;
+  color: var(--on-surface-variant);
+  max-width: 60ch;
+  margin: 0 0 var(--space-lg);
+}
+
+.byline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-sm) 0;
+  border-top: var(--ink-rule);
+  border-bottom: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Ink-ruled stat strip */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.stat {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  border-radius: var(--rounded-lg);
+}
+
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.stat-value {
+  font-family: var(--font-label);
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+
+.stat-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+.stat-delta.story { color: var(--tertiary); font-weight: 500; }
+.stat-delta.compare { color: var(--secondary); font-weight: 500; }
+
+.stat-bar {
+  height: var(--bar-height);
+  background: var(--surface-container-high);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--data-1);
+  transform-origin: left center;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.stat-bar > span.compare { background: var(--data-2); }
+
+/* Section headers */
+.story-section {
+  padding-top: var(--space-xl);
+  border-top: var(--hairline);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.section-head {
+  max-width: 66ch;
+}
+
+.section-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+h2 {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 var(--space-sm);
+}
+
+h3 {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0 0 var(--space-xs);
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+p:last-child { margin-bottom: 0; }
+
+/* Color-keyed text highlights */
+.hl-1 {
+  background: var(--highlight-1);
+  color: var(--tertiary);
+  font-weight: 500;
+  padding: 0 0.15em;
+}
+.hl-2 {
+  background: var(--highlight-2);
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 0 0.15em;
+}
+
+.mono-num {
+  font-family: var(--font-label);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Figure Block */
+.figure-block {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.figure-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.chart-sub, .source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.source {
+  margin-top: var(--space-xs);
+  padding-top: var(--space-xs);
+  border-top: var(--hairline);
+}
+
+/* Controls & Tabs (Figure square buttons) */
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.btn {
+  font-family: var(--font-headline);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--surface-container-low);
+  border-color: var(--on-surface);
+}
+
+.btn.active, .btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn.active:hover, .btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 86%, var(--background));
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: 0.2rem 0.5rem;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border-radius: var(--rounded-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chip.story {
+  background: var(--surface-story-tint);
+  color: var(--tertiary);
+  font-weight: 500;
+}
+.chip.compare {
+  background: var(--surface-compare-tint);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.chip.positive {
+  background: var(--surface-positive-tint);
+  color: var(--positive);
+  font-weight: 500;
+}
+
+/* Forensic Deck Comparison Layout */
+.forensic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.forensic-panel {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+}
+
+.forensic-panel.verified {
+  border-top-color: var(--secondary);
+  border-top-width: 2px;
+}
+
+.forensic-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.forensic-claim {
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+  min-height: 2.5em;
+}
+
+.forensic-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  border-left: 3px solid var(--data-1);
+}
+
+.meta-item-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.meta-item-text {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Critique contrast box */
+.crit-toggle-box {
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--ink-rule);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.crit-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.crit-col {
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--outline-variant);
+}
+
+.crit-col.good {
+  border-left-color: var(--secondary);
+}
+
+.crit-col.bad {
+  border-left-color: var(--data-1);
+}
+
+/* SVG styling */
+.svg-wrap {
+  width: 100%;
+  min-height: 240px;
+}
+
+.svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+.series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; }
+.series-story   { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+.series-story-end { fill: var(--data-1); }
+.series-compare-end { fill: var(--data-2); }
+
+.label-story   { fill: var(--tertiary); font-family: var(--font-label); font-weight: 500; font-size: 12px; }
+.label-compare { fill: var(--secondary); font-family: var(--font-label); font-weight: 500; font-size: 12px; }
+.label-ink     { fill: var(--on-surface); font-family: var(--font-label); font-weight: 500; font-size: 12px; }
+.label-muted   { fill: var(--on-surface-variant); font-family: var(--font-label); font-weight: 400; font-size: 11px; }
+
+.gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+.baseline { stroke: var(--on-surface); stroke-width: 1; }
+.refline  { stroke: var(--on-surface); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+.draw-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-long) var(--ease-out);
+}
+
+/* Grayscale simulation mode */
+.grayscale-sim {
+  filter: grayscale(100%);
+}
+
+/* Margin Sensitivity Control Strip */
+.tool-strip {
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--ink-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.input-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.input-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 5.5rem;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+}
+
+.live-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-xl);
+  align-items: flex-end;
+}
+
+/* Tables (Figure rules: no vertical lines, no zebra fills, ink rule header, hairlines) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-label);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-table th {
+  text-align: left;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--ink-rule);
+}
+
+table.data-table td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--hairline);
+  color: var(--on-surface);
+}
+
+table.data-table th.num,
+table.data-table td.num {
+  text-align: right;
+}
+
+table.data-table tr.highlight-row td {
+  background: var(--surface-story-tint);
+  color: var(--tertiary);
+  font-weight: 500;
+}
+
+/* Dual-view grid for Overlap & Store Opening */
+.two-col-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.month-inspector {
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--data-2);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  align-items: center;
+}
+
+/* Craft Lab 3-part layout */
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.small-multiples-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.facet-card {
+  border-top: var(--hairline);
+  padding-top: var(--space-xs);
+}
+
+.facet-card.focal {
+  border-top: 2px solid var(--data-1);
+}
+
+.facet-title {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+/* Contrast Swatches */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.swatch-tile {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-xs);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.swatch-box {
+  height: 28px;
+  border-radius: var(--rounded);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.swatch-blue { background: var(--swatch-book-blue); color: var(--on-primary); }
+.swatch-orange { background: var(--swatch-book-orange); color: var(--on-surface); }
+.swatch-green { background: var(--swatch-book-green); color: var(--on-surface); }
+.swatch-pair { background: var(--swatch-book-orange); color: var(--swatch-book-blue); border: var(--hairline); }
+
+/* Decision Classifier */
+.classifier-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.classifier-item {
+  border-top: var(--hairline);
+  padding: var(--space-md) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.classifier-item:last-child {
+  border-bottom: var(--hairline);
+}
+
+.classifier-quote {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.classifier-feedback {
+  grid-column: 1 / -1;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container-low);
+  display: none;
+}
+
+.classifier-feedback.visible {
+  display: block;
+}
+
+.classifier-feedback.correct {
+  border-left: 3px solid var(--positive);
+  color: var(--positive);
+}
+
+.classifier-feedback.incorrect {
+  border-left: 3px solid var(--error);
+  color: var(--error);
+}
+
+/* FIR Table & Checkpoint */
+.checkpoint-box {
+  background: var(--surface-container-low);
+  border-left: 4px solid var(--on-surface);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.checkpoint-quote {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.sources-footer {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Responsive rules */
+@media (max-width: 860px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forensic-grid,
+  .forensic-meta-grid,
+  .crit-columns,
+  .tool-strip,
+  .two-col-charts,
+  .craft-grid,
+  .action-grid { grid-template-columns: 1fr; }
+  .small-multiples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .classifier-item { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .stat-grid { grid-template-columns: 1fr; }
+  .small-multiples-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- OPENING HOOK -->
+  <header>
+    <p class="kicker">HarborPoint Retail Group · January 2027 Budget Audit</p>
+    <h1 class="doc-title">Six Polished Charts Walked Into a Budget Meeting</h1>
+    <p class="doc-deck">
+      Two days before Christmas, VP of Marketing Claire Brennan forwarded an AI-generated slide deck with confident headlines—email converts twice as well as search, display is the priciest channel, retargeting lifted orders 13 percent. Analyst Jordan Ellis checked every bar against the verified ledger before CFO Adaeze Okonkwo asked what any of it did for profit.
+    </p>
+    <div class="byline-strip">
+      <span>Period: Jan 05 – Dec 06, 2026 (48 weeks)</span>
+      <span>10 Campaigns · 5 Channels</span>
+      <span>Online Net Sales: $655,860.25</span>
+    </div>
+
+    <div class="stat-grid" aria-label="2026 Marketing Baseline Summary">
+      <div class="stat">
+        <div class="stat-label">Total Ad Spend</div>
+        <div class="stat-value">$101,034</div>
+        <div class="stat-delta">Across 5 channels</div>
+        <div class="stat-bar"><span style="transform: scaleX(1)"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Break-Even ROAS</div>
+        <div class="stat-value">2.05×</div>
+        <div class="stat-delta compare">48.88% online gross margin</div>
+        <div class="stat-bar"><span class="compare" style="transform: scaleX(0.49)"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Claimed Rev / Net Sales</div>
+        <div class="stat-value">122.2%</div>
+        <div class="stat-delta story">Platforms claim &gt;100% of sales</div>
+        <div class="stat-bar"><span style="transform: scaleX(1)"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Conversions vs Orders</div>
+        <div class="stat-value">5,961 / 5,053</div>
+        <div class="stat-delta story">+75% overlap in November</div>
+        <div class="stat-bar"><span style="transform: scaleX(0.85)"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: FORENSIC AUDIT OF THE 6 CHARTS -->
+  <section class="story-section" aria-labelledby="sec1-title">
+    <div class="section-head">
+      <div class="section-num">01 · Diagnosing the Deck</div>
+      <h2 id="sec1-title">Every chart looked boardroom-ready—and every one misled</h2>
+      <p>
+        An attractive chart pleases the eye; an accurate chart shows the right numbers in a way that cannot be misread; a decision-relevant chart answers what someone has to decide. Select any of the six panels from Claire’s deck below to compare <span class="hl-1">what the AI deck drew</span> against <span class="hl-2">what HarborPoint’s verified data actually support</span>.
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div>
+          <h3 class="chart-title">Audit of the Six Assistant-Generated Deck Panels</h3>
+          <div class="chart-sub">Select a panel (a–f) to inspect the flaw, the check, and the corrected chart</div>
+        </div>
+        <div class="control-bar" role="tablist" aria-label="Select deck chart panel">
+          <button type="button" class="btn active" id="tab-deck-a" onclick="selectDeckPanel('a')">(a) Conversion Rate</button>
+          <button type="button" class="btn" id="tab-deck-b" onclick="selectDeckPanel('b')">(b) Channel CPA</button>
+          <button type="button" class="btn" id="tab-deck-c" onclick="selectDeckPanel('c')">(c) Spend Share</button>
+          <button type="button" class="btn" id="tab-deck-d" onclick="selectDeckPanel('d')">(d) Creative Lift</button>
+          <button type="button" class="btn" id="tab-deck-e" onclick="selectDeckPanel('e')">(e) Email vs Search</button>
+          <button type="button" class="btn" id="tab-deck-f" onclick="selectDeckPanel('f')">(f) Retargeting Lift</button>
+        </div>
+      </div>
+
+      <div class="forensic-grid">
+        <div class="forensic-panel">
+          <div class="forensic-panel-head">
+            <span class="chip story">As Drawn in Deck</span>
+            <span class="chart-sub" id="deck-drawn-tag">Wrong denominator</span>
+          </div>
+          <p class="forensic-claim" id="deck-drawn-claim"></p>
+          <div class="svg-wrap" id="svg-deck-drawn"></div>
+        </div>
+
+        <div class="forensic-panel verified">
+          <div class="forensic-panel-head">
+            <span class="chip compare">Verified Against Table</span>
+            <span class="chart-sub" id="deck-fixed-tag">Per-click formula</span>
+          </div>
+          <p class="forensic-claim" id="deck-fixed-claim"></p>
+          <div class="svg-wrap" id="svg-deck-fixed"></div>
+        </div>
+      </div>
+
+      <div class="forensic-meta-grid" aria-live="polite">
+        <div>
+          <div class="meta-item-label">What Is Wrong</div>
+          <p class="meta-item-text" id="deck-meta-wrong"></p>
+        </div>
+        <div>
+          <div class="meta-item-label">The Check That Finds It</div>
+          <p class="meta-item-text" id="deck-meta-check"></p>
+        </div>
+        <div>
+          <div class="meta-item-label">Decision Impact</div>
+          <p class="meta-item-text" id="deck-meta-impact"></p>
+        </div>
+      </div>
+
+      <!-- AI Critique vs CRIT Prompt -->
+      <div class="crit-toggle-box">
+        <div class="figure-header">
+          <div>
+            <div class="meta-item-label">Working With AI</div>
+            <h3 class="chart-title" style="font-size: 1.05rem;">Why asking an AI to “critique these charts” missed five of six errors</h3>
+          </div>
+          <button type="button" class="btn" id="btn-crit-toggle" onclick="toggleCritMode()">Show CRIT-Guided Prompt &amp; Check</button>
+        </div>
+        <div class="crit-columns" id="crit-columns-body">
+          <div class="crit-col bad">
+            <div class="meta-item-label">Prompt 1: Image Only (“Critique them”)</div>
+            <p class="meta-item-text">
+              The assistant praised the deck as “presentation-ready,” recommended keeping the truncated axis in panel (e) because it “zooms in effectively,” and suggested shading the causal story in panel (f). Without the data dictionary or summary table, it could not catch wrong denominators, unweighted averages, or missing Affiliate spend.
+            </p>
+          </div>
+          <div class="crit-col good" id="crit-right-col">
+            <div class="meta-item-label">Why Verification Still Belongs to the Analyst</div>
+            <p class="meta-item-text">
+              An AI shown only an image cannot compare a bar against a number it has never seen. Treat stylistic feedback as cosmetic noise until formulas, denominators, categories, periods, zero baselines, and alternative explanations are verified against the source table.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="source">Source: HarborPoint 2026 campaign audit (Table 10.1 &amp; Fig. 10.5 reconstruction); clean/campaigns_clean.csv &amp; synthetic/orders.csv.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EFFICIENCY, PROFITABILITY & BREAK-EVEN ROAS -->
+  <section class="story-section" aria-labelledby="sec2-title">
+    <div class="section-head">
+      <div class="section-num">02 · Profitability vs. ROAS</div>
+      <h2 id="sec2-title">One campaign failed to cover its goods and ad spend—even on platform credit</h2>
+      <p>
+        ROAS divides attributed revenue by ad spend, and revenue is not profit. HarborPoint keeps <span class="mono-num">48.88%</span> gross margin on online net sales, so a campaign needs <span class="mono-num">1 ÷ 0.4888 = 2.05</span> dollars of revenue per dollar spent just to break even on goods and advertising before shipping, staff, or overhead.
+      </p>
+      <p>
+        Plotting spend alongside ROAS against the <span class="mono-num">2.05×</span> threshold exposes <span class="hl-1">Display – Brand Awareness (CMP07)</span> immediately: it was the second-largest spend at <span class="mono-num">$18,670.29</span> yet returned only <span class="mono-num">$1.34</span> per dollar, leaving a <span class="mono-num">−$6,421.59</span> shortfall. All nine <span class="hl-2">remaining campaigns</span> clear break-even on platform credit—though platform credit is not proof of profit.
+      </p>
+    </div>
+
+    <!-- Interactive Margin Sensitivity Control -->
+    <div class="tool-strip">
+      <div class="input-group">
+        <label class="input-label" for="slider-margin">Test Online Gross Margin Sensitivity (%)</label>
+        <div class="slider-row">
+          <input type="range" id="slider-margin" min="25" max="80" step="0.01" value="48.88" oninput="syncMarginFromSlider(this.value)">
+          <input type="number" id="input-margin" min="25" max="80" step="0.01" value="48.88" aria-label="Gross margin percentage" oninput="syncMarginFromNumber(this.value)">
+          <button type="button" class="btn" id="btn-reset-margin" onclick="resetMargin()">Reset 48.88%</button>
+        </div>
+      </div>
+      <div class="live-readouts">
+        <div class="stat" style="min-width: 120px;">
+          <div class="stat-label">Break-Even ROAS</div>
+          <div class="stat-value" id="roas-breakeven-out">2.05×</div>
+        </div>
+        <div class="stat" style="min-width: 145px;">
+          <div class="stat-label">Campaigns Below</div>
+          <div class="stat-value" id="roas-below-count">1 of 10</div>
+        </div>
+        <div class="stat" style="min-width: 155px;">
+          <div class="stat-label">CMP07 GP − Spend</div>
+          <div class="stat-value" id="cmp07-gp-out">−$6,421.59</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div>
+          <h3 class="chart-title">Brand display was the only campaign below break-even, on the platforms’ own credit</h3>
+          <div class="chart-sub">Spend (thousands USD) and Attributed ROAS by campaign, 2026 · Sorted by spend</div>
+        </div>
+        <button type="button" class="btn" id="btn-toggle-gray-roas" onclick="toggleGrayscaleRoas()">Simulate Colorblind / Grayscale</button>
+      </div>
+      <div class="svg-wrap" id="svg-roas-chart"></div>
+      <div class="source">Source: clean/campaigns_clean.csv &amp; clean/sales_export_clean.csv (WEB, non-returned, costed lines). Verified outside pandas with Python Decimal.</div>
+    </div>
+
+    <div class="figure-block">
+      <h3 class="chart-title">Channel Summary: Efficiency, Sales Contribution, and Gross Profit Less Spend</h3>
+      <div class="chart-sub">Online net sales (Jan 05 – Dec 06, 2026): $655,860.25 · Total credited revenue equals 122.2% of net sales</div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th class="num">Spend ($)</th>
+              <th class="num">CPA ($)</th>
+              <th class="num">ROAS</th>
+              <th class="num">Rev % Net Sales</th>
+              <th class="num" id="th-gp-col">GP − Spend (at 48.88%)</th>
+            </tr>
+          </thead>
+          <tbody id="channel-table-body"></tbody>
+        </table>
+      </div>
+      <div class="source">Caution: “GP − Spend” assumes every credited order was caused solely by that channel—an assumption Section 3 disproves.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ATTRIBUTION OVERLAP & ALTERNATIVE EXPLANATION -->
+  <section class="story-section" aria-labelledby="sec3-title">
+    <div class="section-head">
+      <div class="section-num">03 · Overlap &amp; Alternative Explanations</div>
+      <h2 id="sec3-title">Platforms claimed 5,961 conversions for 5,053 orders—and missed a store opening</h2>
+      <p>
+        Attribution overlap happens when two platforms touch the same shopper and both claim the order. Each platform’s count is accurate under its own rule, yet their sum exceeds reality: <span class="hl-1">platforms credited 5,961 conversions</span> against <span class="hl-2">5,053 online orders placed</span> across 48 weeks, over-crediting 32 of 48 weeks and reaching <span class="mono-num">+75%</span> in November (<span class="mono-num">1,258</span> vs. <span class="mono-num">719</span>).
+      </p>
+      <p>
+        Meanwhile, New customers’ share of online orders climbed from <span class="mono-num">1.0%</span> in January to <span class="mono-num">10.3%</span> in November. Before crediting ads, check the loyalty join table: <span class="mono-num">346</span> members joined in August—<span class="mono-num">310</span> on August 15 alone, when the Canyon Gate store (<span class="mono-num">S08</span>) opened.
+      </p>
+    </div>
+
+    <div class="two-col-charts">
+      <!-- Left: Attribution Overlap Comparison -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Credited Conversions vs. Actual Orders Placed</h3>
+            <div class="chart-sub">Jan 05 – Nov 30, 2026 · Per-period totals &amp; weekly averages</div>
+          </div>
+          <div class="control-bar">
+            <button type="button" class="btn active" id="btn-overlap-totals" onclick="setOverlapView('totals')">Period Totals</button>
+            <button type="button" class="btn" id="btn-overlap-weekly" onclick="setOverlapView('weekly')">Weekly Rate</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-overlap-chart"></div>
+        <div class="source">Source: campaigns_clean.csv &amp; synthetic/orders.csv (cancelled included). 32 of 48 weeks exceeded orders placed.</div>
+      </div>
+
+      <!-- Right: New Customer Share vs August Store Opening -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">New Customer Order Share vs. Monthly Signups</h3>
+            <div class="chart-sub">Click or hover a month to inspect orders &amp; Canyon Gate spike</div>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-segments-chart"></div>
+        <div class="month-inspector" id="month-inspector" aria-live="polite">
+          <span><strong>2026-08 (Canyon Gate S08 opens Aug 15):</strong></span>
+          <span>New share: 7.4% (33 of 443 orders)</span>
+          <span>Joined: 346 (310 on Aug 15; 308 home store S08)</span>
+          <span>Pool to date: 559</span>
+        </div>
+        <div class="source">Source: synthetic/orders.csv &amp; synthetic/customers.csv (Jan–Nov 2026 whole months).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VISUALIZATION CRAFT & ACCESSIBILITY -->
+  <section class="story-section" aria-labelledby="sec4-title">
+    <div class="section-head">
+      <div class="section-num">04 · Chart Craft &amp; Accessibility</div>
+      <h2 id="sec4-title">Design choices decide whether a reader sees a pause—or misses it completely</h2>
+      <p>
+        Three quiet visualization bugs can distort a decision without a single wrong spreadsheet formula: bridging across missing weeks, letting small multiples pick independent y-axes, and relying on hue alone when two chart colors share nearly the same lightness.
+      </p>
+    </div>
+
+    <div class="craft-grid">
+      <!-- Craft Demo 1: Paused Weeks (CMP04) -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">1. Showing Absent Weeks: CMP04’s July Pause</h3>
+            <div class="chart-sub">14-week run (11 active weeks, 3 paused: Jul 06, Jul 13, Jul 20)</div>
+          </div>
+          <div class="control-bar">
+            <button type="button" class="btn active" id="btn-gap-break" onclick="setGapMode('break')">Break at Missing (Honest)</button>
+            <button type="button" class="btn" id="btn-gap-bridge" onclick="setGapMode('bridge')">Bridge Gap (seaborn default)</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-gap-chart"></div>
+        <div class="source" id="gap-caption">15.00 conversions/week run (165 ÷ 11 active wks) vs. 11.79/week of the 14-week run (fillna(0)). Schematic profile matching exact pause dates.</div>
+      </div>
+
+      <!-- Craft Demo 2: Small Multiples Shared vs Free Scale -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">2. Small Multiples: Shared vs. Free Vertical Scales</h3>
+            <div class="chart-sub">10 campaigns · Peak weekly conversions across 248 active campaign-weeks</div>
+          </div>
+          <div class="control-bar">
+            <button type="button" class="btn active" id="btn-scale-shared" onclick="setScaleMode('shared')">sharey=True (Top 96.5)</button>
+            <button type="button" class="btn" id="btn-scale-loose" onclick="setScaleMode('loose')">sharey=False (Own Tops)</button>
+          </div>
+        </div>
+        <div class="small-multiples-grid" id="small-multiples-grid"></div>
+        <div class="source" id="scale-caption">On a shared axis, CMP02 Holiday Search (peak 93) towers over CMP07 Brand Display (peak 8).</div>
+      </div>
+    </div>
+
+    <!-- Craft Demo 3: WCAG Contrast Audit -->
+    <div class="figure-block">
+      <div class="figure-header">
+        <div>
+          <h3 class="chart-title">3. Color With a Job: WCAG 2.2 Contrast Ratios</h3>
+          <div class="chart-sub">Graphical objects require ≥ 3:1 against adjacent colors; blue and orange differ in hue (1.43:1) but barely in lightness</div>
+        </div>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch-tile">
+          <div class="swatch-box swatch-blue">#257de0 on #ffffff</div>
+          <div class="stat-value" style="font-size: 1.25rem;">4.13 : 1</div>
+          <div><span class="chip positive">Passes 3:1 UI</span></div>
+        </div>
+        <div class="swatch-tile">
+          <div class="swatch-box swatch-orange">#f47230 on #ffffff</div>
+          <div class="stat-value" style="font-size: 1.25rem;">2.88 : 1</div>
+          <div><span class="chip story">Below 3:1 · Add labels</span></div>
+        </div>
+        <div class="swatch-tile">
+          <div class="swatch-box swatch-green">#00b894 on #ffffff</div>
+          <div class="stat-value" style="font-size: 1.25rem;">2.54 : 1</div>
+          <div><span class="chip story">Below 3:1 · Add labels</span></div>
+        </div>
+        <div class="swatch-tile">
+          <div class="swatch-box swatch-pair">Blue on Orange</div>
+          <div class="stat-value" style="font-size: 1.25rem;">1.43 : 1</div>
+          <div><span class="chip story">Low luminance diff</span></div>
+        </div>
+      </div>
+      <div class="source">Remedy: Never let color carry meaning alone. Pair color with direct value labels, sorted rank position, and dashed reference lines.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FINDINGS, INTERPRETATIONS & DECISION -->
+  <section class="story-section" aria-labelledby="sec5-title">
+    <div class="section-head">
+      <div class="section-num">05 · Communicating the Decision</div>
+      <h2 id="sec5-title">Hold the 2026 split, reduce Brand Display, and run an eight-week email holdout</h2>
+      <p>
+        Clear business writing keeps three things apart: a <strong>finding</strong> (what verified data show), an <strong>interpretation</strong> (what it may mean, including alternative explanations), and a <strong>recommendation</strong> (an action proportionate to the evidence). Test your eye on five statements from HarborPoint’s review below.
+      </p>
+    </div>
+
+    <!-- Interactive Classifier -->
+    <div class="figure-block">
+      <div class="figure-header">
+        <div>
+          <h3 class="chart-title">Practice Check: Finding, Interpretation, or Recommendation?</h3>
+          <div class="chart-sub" id="quiz-score-label">Classify each statement · 0 of 5 answered</div>
+        </div>
+        <button type="button" class="btn" onclick="resetClassifier()">Reset Check</button>
+      </div>
+      <div class="classifier-list" id="classifier-list"></div>
+    </div>
+
+    <!-- Final Decision Checkpoint -->
+    <div class="checkpoint-box">
+      <div class="meta-item-label">Jordan’s Memo to Claire Brennan &amp; Adaeze Okonkwo</div>
+      <p class="checkpoint-quote">
+        “Each of the deck’s six charts would mislead the meeting; I’ve sent replacements with the checks behind them. The evidence supports one change: brand display returned $1.34 per dollar on its own platform’s credit, below the $2.05 we need to cover the goods, so I’d reduce it unless it has a goal besides sales. I wouldn’t move money toward the highest ROAS yet: the platforms claimed 18 percent more orders than we received, and we don’t know how many of their orders the ads added. A ten-percent email holdout for eight weeks would give us a first answer at little cost, once someone who designs experiments has checked that the group is large enough. Adaeze’s question about profit is the right one, and right now the honest answer for most channels is that we don’t know.”
+      </p>
+      <div class="action-grid">
+        <div class="stat">
+          <div class="stat-label">01 · Reduce CMP07</div>
+          <p class="meta-item-text">Cut Brand Display ($18,670.29 spend, 1.34× ROAS, −$6,421.59 GP less spend) unless leadership assigns an explicit non-sales awareness goal.</p>
+        </div>
+        <div class="stat">
+          <div class="stat-label">02 · Hold Remaining Split</div>
+          <p class="meta-item-text">Do not shift budget toward Email (43.48×) or Retargeting (10.77×) yet—both reach shoppers already close to buying and show heavy overlap.</p>
+        </div>
+        <div class="stat">
+          <div class="stat-label">03 · 8-Week 10% Holdout</div>
+          <p class="meta-item-text">Withhold marketing email from 10% of the 3,200 tracked loyalty members (plus a platform holdout for retargeting) after checking sample power.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sources-footer">
+      <div><strong>Sources &amp; Verification:</strong> Grounded in <em>Communicating Marketing Insights</em> (Chapter 10, HarborPoint Retail Group dataset: campaigns_clean.csv, sales_export_clean.csv, orders.csv, customers.csv). Key figures cross-checked outside pandas using Python csv and Decimal.</div>
+      <div><strong>Literature Cited:</strong> Wilke (2019), <em>Fundamentals of Data Visualization</em>; Blake, Nosko &amp; Tadelis (2015), <em>Econometrica</em> (eBay paid search field experiment); Gordon et al. (2019), <em>Marketing Science</em> (Facebook observational vs. RCT estimates); W3C WCAG 2.2 Use of Color &amp; Non-text Contrast; seaborn 0.13.2 &amp; Matplotlib 3.11.2.</div>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+// === DATA DEFINITIONS (100% grounded in HarborPoint Chapter 10) ===
+const DECK_PANELS = {
+  a: {
+    drawnTag: `Denominator: impressions`,
+    drawnClaim: `"Email converts twice as well as Search"`,
+    fixedTag: `Denominator: clicks`,
+    fixedClaim: `Per click, Email (2.26%) is 1.16× Search (1.94%)`,
+    wrong: `Divided conversions by impressions, which for Email count message deliveries (~45,000 addresses/mo), not ad views.`,
+    check: `Compare the chart formula against the data dictionary definition: conversion rate = conversions ÷ clicks.`,
+    impact: `Overstates Email’s funnel efficiency relative to Search by making a 16% lead look like a 2× lead.`,
+    drawnUnit: `Conversions ÷ impressions`,
+    drawnMax: 0.20,
+    drawnBars: [
+      { label: `Email`, val: 0.183, display: `0.183`, role: `story` },
+      { label: `Search`, val: 0.090, display: `0.090`, role: `compare` },
+      { label: `Affiliate`, val: 0.025, display: `0.025`, role: `context` },
+      { label: `Social`, val: 0.009, display: `0.009`, role: `context` },
+      { label: `Display`, val: 0.003, display: `0.003`, role: `context` }
+    ],
+    fixedUnit: `Conversions ÷ clicks (%)`,
+    fixedMax: 2.6,
+    fixedBars: [
+      { label: `Email`, val: 2.26, display: `2.26%`, role: `story` },
+      { label: `Search`, val: 1.94, display: `1.94%`, role: `compare` },
+      { label: `Affiliate`, val: 1.23, display: `1.23%`, role: `context` },
+      { label: `Display`, val: 1.07, display: `1.07%`, role: `context` },
+      { label: `Social`, val: 0.76, display: `0.76%`, role: `context` }
+    ]
+  },
+  b: {
+    drawnTag: `Aggregation: mean of weekly CPAs`,
+    drawnClaim: `"Display is the most expensive channel"`,
+    fixedTag: `Pooled: summed spend ÷ conversions`,
+    fixedClaim: `Social ($41.03) is costlier than Display ($32.75)`,
+    wrong: `Averaged weekly CPAs equally, giving Brand Display’s 30 low-volume expensive weeks as much weight as Retargeting’s high-volume weeks.`,
+    check: `Recompute CPA as a ratio of sums: total channel spend ÷ total channel conversions.`,
+    impact: `Reverses the ranking of the two priciest channels and distorts Display’s blended efficiency.`,
+    drawnUnit: `Mean of weekly CPA ($)`,
+    drawnMax: 65,
+    drawnBars: [
+      { label: `Display`, val: 58.91, display: `$58.91`, role: `story` },
+      { label: `Social`, val: 42.96, display: `$42.96`, role: `compare` },
+      { label: `Affiliate`, val: 17.12, display: `$17.12`, role: `context` },
+      { label: `Search`, val: 12.67, display: `$12.67`, role: `context` },
+      { label: `Email`, val: 3.73, display: `$3.73`, role: `context` }
+    ],
+    fixedUnit: `Pooled CPA ($)`,
+    fixedMax: 65,
+    fixedBars: [
+      { label: `Social`, val: 41.03, display: `$41.03`, role: `compare` },
+      { label: `Display`, val: 32.75, display: `$32.75`, role: `story` },
+      { label: `Affiliate`, val: 16.63, display: `$16.63`, role: `context` },
+      { label: `Search`, val: 12.45, display: `$12.45`, role: `context` },
+      { label: `Email`, val: 3.10, display: `$3.10`, role: `context` }
+    ]
+  },
+  c: {
+    drawnTag: `Category omitted: Affiliate`,
+    drawnClaim: `"Search takes over a third of spend"`,
+    fixedTag: `All 5 channels included`,
+    fixedClaim: `Search is 29.4% of total spend; Affiliate is 17.6%`,
+    wrong: `Excluded Affiliate ($17,777.44), inflating every remaining channel’s share of the denominator.`,
+    check: `Compare the listed categories and total spend ($83,256) against the full channel summary ($101,034).`,
+    impact: `Makes Search, Display, and Social look disproportionately larger while hiding nearly a fifth of the budget.`,
+    drawnUnit: `% of 4 channels (Affiliate omitted)`,
+    drawnMax: 42,
+    drawnBars: [
+      { label: `Search`, val: 35.7, display: `35.7%`, role: `story` },
+      { label: `Display`, val: 31.9, display: `31.9%`, role: `context` },
+      { label: `Social`, val: 28.2, display: `28.2%`, role: `context` },
+      { label: `Email`, val: 4.2, display: `4.2%`, role: `context` }
+    ],
+    fixedUnit: `% of all 5 channels`,
+    fixedMax: 42,
+    fixedBars: [
+      { label: `Search`, val: 29.4, display: `29.4%`, role: `compare` },
+      { label: `Display`, val: 26.3, display: `26.3%`, role: `context` },
+      { label: `Social`, val: 23.3, display: `23.3%`, role: `context` },
+      { label: `Affiliate`, val: 17.6, display: `17.6%`, role: `story` },
+      { label: `Email`, val: 3.4, display: `3.4%`, role: `context` }
+    ]
+  },
+  d: {
+    drawnTag: `Confounded period & budget`,
+    drawnClaim: `"New creative lifted conversions (18.6 → 33.2/wk)"`,
+    fixedTag: `Spend +63% & baseline rose +14%`,
+    fixedClaim: `CMP09 spent $1,213/wk in Nov vs CMP03 $742/wk in spring`,
+    wrong: `Compared a spring social campaign (CMP03) with a November holiday campaign (CMP09) without controlling for season or budget.`,
+    check: `Check spend/week (+63%) and inspect Always-On Search (CMP01) in those same weeks (rose 14%: 39.54 → 45.00/wk).`,
+    impact: `Credits holiday demand and a 63% higher weekly budget to “creative performance.”`,
+    drawnUnit: `Conversions per week`,
+    drawnMax: 50,
+    drawnBars: [
+      { label: `CMP03 (Spring)`, val: 18.62, display: `18.62/wk`, role: `context` },
+      { label: `CMP09 (Nov)`, val: 33.20, display: `33.20/wk`, role: `story` }
+    ],
+    fixedUnit: `Same seasons · Always-On Search baseline`,
+    fixedMax: 50,
+    fixedBars: [
+      { label: `CMP03 ($742/wk)`, val: 18.62, display: `18.62/wk`, role: `context` },
+      { label: `CMP09 ($1,213/wk)`, val: 33.20, display: `33.20/wk`, role: `story` },
+      { label: `CMP01 Spring`, val: 39.54, display: `39.54/wk`, role: `compare` },
+      { label: `CMP01 Nov`, val: 45.00, display: `45.00/wk (+14%)`, role: `compare` }
+    ]
+  },
+  e: {
+    drawnTag: `Truncated axis at 1.90%`,
+    drawnClaim: `"Email far outperforms Search (8.4× bar height)"`,
+    fixedTag: `Zero baseline restored`,
+    fixedClaim: `Email (2.26%) is 1.16× Search (1.94%)—a 16% edge`,
+    wrong: `Value axis starts at 1.90%, turning a 0.32 percentage-point gap into bars whose visible lengths (0.36 vs 0.04) differ 8.4-fold.`,
+    check: `Read the axis baseline: bar charts encode value by length, so every bar axis must start at zero.`,
+    impact: `Visually exaggerates a modest 16% edge into an overwhelming 8.4× gap.`,
+    drawnUnit: `Click conversion rate (%) · Axis starts at 1.90%`,
+    drawnMin: 1.90,
+    drawnMax: 2.30,
+    drawnBars: [
+      { label: `Email`, val: 2.26, display: `2.26% (visible 0.36)`, role: `story` },
+      { label: `Search`, val: 1.94, display: `1.94% (visible 0.04)`, role: `compare` }
+    ],
+    fixedUnit: `Click conversion rate (%) · Axis starts at 0%`,
+    fixedMin: 0,
+    fixedMax: 2.60,
+    fixedBars: [
+      { label: `Email`, val: 2.26, display: `2.26%`, role: `story` },
+      { label: `Search`, val: 1.94, display: `1.94%`, role: `compare` }
+    ]
+  },
+  f: {
+    drawnTag: `Causal claim from before/after`,
+    drawnClaim: `"Retargeting lifted orders 13% after June 1"`,
+    fixedTag: `June–Oct +5%; Nov holiday + store opening`,
+    fixedClaim: `June–Oct was 103.3/wk (+5%); Nov holiday drove the surge`,
+    wrong: `Treats a before-and-after average (98.1 vs 110.8 orders/wk) as proof that Retargeting caused the increase.`,
+    check: `Ask what else changed after June 1: separate June–October from November holiday weeks and check store openings.`,
+    impact: `Misattributes holiday seasonality and the August Canyon Gate opening to Retargeting alone.`,
+    drawnUnit: `Online orders per week (before vs after Jun 1)`,
+    drawnMax: 130,
+    drawnBars: [
+      { label: `Before Jun 1 (21 wks)`, val: 98.1, display: `98.1/wk`, role: `context` },
+      { label: `After Jun 1 (27 wks)`, val: 110.8, display: `110.8/wk (+13%)`, role: `story` }
+    ],
+    fixedUnit: `Online orders per week (Jun–Oct separated)`,
+    fixedMax: 130,
+    fixedBars: [
+      { label: `Jan–May (21 wks)`, val: 98.1, display: `98.1/wk`, role: `context` },
+      { label: `Jun–Oct (22 wks)`, val: 103.3, display: `103.3/wk (+5%)`, role: `compare` },
+      { label: `Full Post-Jun 1`, val: 110.8, display: `110.8/wk (incl. Nov)`, role: `story` }
+    ]
+  }
+};
+
+const CHANNELS = [
+  { name: `Search`, spend: 29739.97, cpa: 12.45, roas: 10.84, revPct: 49.14, attrRev: 322313.40 },
+  { name: `Display`, spend: 26530.30, cpa: 32.75, roas: 4.13, revPct: 16.72, attrRev: 109696.09 },
+  { name: `Social`, spend: 23509.68, cpa: 41.03, roas: 3.21, revPct: 11.50, attrRev: 75417.12 },
+  { name: `Affiliate`, spend: 17777.44, cpa: 16.63, roas: 8.04, revPct: 21.80, attrRev: 142988.60 },
+  { name: `Email`, spend: 3476.17, cpa: 3.10, roas: 43.48, revPct: 23.05, attrRev: 151168.41 }
+];
+
+// Exact spend & ROAS from roas_breakeven.py output (sorted ascending by spend)
+const CAMPAIGNS = [
+  { id: `CMP06`, name: `Email - Win-Back`, spend: 607.54, roas: 19.71, peak: 9 },
+  { id: `CMP05`, name: `Email - Loyalty Monthly`, spend: 2868.63, roas: 48.52, peak: 36 },
+  { id: `CMP02`, name: `Search - Holiday Gifts`, spend: 5196.55, roas: 11.07, peak: 93 },
+  { id: `CMP09`, name: `Social - Holiday Gift Guide`, spend: 6065.74, roas: 3.53, peak: 43 },
+  { id: `CMP04`, name: `Social - Summer Living`, spend: 7793.84, roas: 2.75, peak: 19 },
+  { id: `CMP10`, name: `Display - Retargeting`, spend: 7860.01, roas: 10.77, peak: 34 },
+  { id: `CMP03`, name: `Social - Spring Refresh`, spend: 9650.10, roas: 3.38, peak: 24 },
+  { id: `CMP08`, name: `Affiliate - Partner Network`, spend: 17777.44, roas: 8.04, peak: 33 },
+  { id: `CMP07`, name: `Display - Brand Awareness`, spend: 18670.29, roas: 1.34, peak: 8 },
+  { id: `CMP01`, name: `Search - Always On`, spend: 24543.42, roas: 10.79, peak: 56 }
+];
+
+// Exact segments.py monthly output (2026-01 to 2026-11)
+const SEGMENTS_MONTHLY = [
+  { month: `2026-01`, label: `Jan`, guest: 94, newOrd: 4, ret: 289, newPct: 1.0, joined: 36, cum: 36 },
+  { month: `2026-02`, label: `Feb`, guest: 98, newOrd: 4, ret: 270, newPct: 1.1, joined: 17, cum: 53 },
+  { month: `2026-03`, label: `Mar`, guest: 100, newOrd: 6, ret: 322, newPct: 1.4, joined: 29, cum: 82 },
+  { month: `2026-04`, label: `Apr`, guest: 100, newOrd: 7, ret: 333, newPct: 1.6, joined: 27, cum: 109 },
+  { month: `2026-05`, label: `May`, guest: 123, newOrd: 14, ret: 354, newPct: 2.9, joined: 30, cum: 139 },
+  { month: `2026-06`, label: `Jun`, guest: 126, newOrd: 16, ret: 311, newPct: 3.5, joined: 40, cum: 179 },
+  { month: `2026-07`, label: `Jul`, guest: 101, newOrd: 17, ret: 353, newPct: 3.6, joined: 34, cum: 213 },
+  { month: `2026-08`, label: `Aug`, guest: 114, newOrd: 33, ret: 296, newPct: 7.4, joined: 346, cum: 559, note: `310 joined on Aug 15; 308 home store S08` },
+  { month: `2026-09`, label: `Sep`, guest: 125, newOrd: 34, ret: 275, newPct: 7.8, joined: 31, cum: 590 },
+  { month: `2026-10`, label: `Oct`, guest: 114, newOrd: 47, ret: 292, newPct: 10.4, joined: 36, cum: 626 },
+  { month: `2026-11`, label: `Nov`, guest: 150, newOrd: 64, ret: 405, newPct: 10.3, joined: 54, cum: 680 }
+];
+
+// Small multiples shape profiles grounded in exact peak tops from small_multiples.py
+const SMALL_MULTIPLES = [
+  { id: `CMP01`, channel: `Search`, top: 56, pts: [38, 40, 39, 41, 42, 40, 44, 43, 45, 52], gap: false },
+  { id: `CMP02`, channel: `Search`, top: 93, pts: [null, null, null, null, null, null, null, null, 72, 93], gap: false },
+  { id: `CMP03`, channel: `Social`, top: 24, pts: [null, 17, 19, 24, 18, null, null, null, null, null], gap: false },
+  { id: `CMP04`, channel: `Social`, top: 19, pts: [null, null, null, null, 15, 19, null, 14, null, null], gap: true },
+  { id: `CMP05`, channel: `Email`, top: 36, pts: [22, 24, 21, 26, 25, 28, 24, 30, 29, 36], gap: false },
+  { id: `CMP06`, channel: `Email`, top: 9, pts: [null, null, null, null, null, null, 5, 7, 8, 9], gap: false },
+  { id: `CMP07`, channel: `Display`, top: 8, pts: [6, 7, 5, 8, 6, 7, 5, 6, 7, 6], gap: false },
+  { id: `CMP08`, channel: `Affiliate`, top: 33, pts: [19, 21, 20, 22, 24, 23, 25, 27, 29, 33], gap: false },
+  { id: `CMP09`, channel: `Social`, top: 43, pts: [null, null, null, null, null, null, null, null, 31, 43], gap: false },
+  { id: `CMP10`, channel: `Display`, top: 34, pts: [null, null, null, null, 11, 22, 26, 28, 31, 34], gap: false }
+];
+
+// Conceptual Exercise 1 statements
+const CLASSIFIER_ITEMS = [
+  {
+    id: `q1`,
+    text: `“Email’s pooled cost per acquisition (CPA) was $3.10.”`,
+    answer: `Finding`,
+    why: `Directly verified from summed Email spend ($3,476.17) divided by Email conversions.`
+  },
+  {
+    id: `q2`,
+    text: `“Email may be reaching loyalty members who would have bought anyway.”`,
+    answer: `Interpretation`,
+    why: `Proposes an alternative explanation for Email’s high ROAS without experimental proof.`
+  },
+  {
+    id: `q3`,
+    text: `“Test email with an eight-week, 10% holdout before raising its budget.”`,
+    answer: `Recommendation`,
+    why: `Proposes a specific, proportionate action grounded in the evidence gap.`
+  },
+  {
+    id: `q4`,
+    text: `“The platforms credited 5,961 conversions against 5,053 orders placed.”`,
+    answer: `Finding`,
+    why: `An observed count from campaigns_clean.csv and orders.csv with no causal leap.`
+  },
+  {
+    id: `q5`,
+    text: `“Retargeting is probably overstated more than paid search.”`,
+    answer: `Interpretation`,
+    why: `Infers relative attribution bias based on shopper intent, which the files cannot measure directly.`
+  }
+];
+
+let currentDeckKey = `a`;
+let critShowingGuideline = false;
+let currentMargin = 48.88;
+let roasGrayscale = false;
+let currentOverlapView = `totals`;
+let currentGapMode = `break`;
+let currentScaleMode = `shared`;
+const quizAnswers = {};
+
+// === HELPERS ===
+function roleColor(role) {
+  if (role === `story`) return `var(--data-1)`;
+  if (role === `compare`) return `var(--data-2)`;
+  return `var(--data-context)`;
+}
+
+function roleTextColor(role) {
+  if (role === `story`) return `var(--tertiary)`;
+  if (role === `compare`) return `var(--secondary)`;
+  return `var(--on-surface-variant)`;
+}
+
+// === SECTION 1: DECK FORENSICS ===
+function renderHorizontalBarsSvg(bars, minVal, maxVal, unitLabel) {
+  const min = minVal || 0;
+  const span = Math.max(maxVal - min, 0.0001);
+  const labelW = 135;
+  const rightPad = 115;
+  const chartW = 240;
+  const totalW = labelW + chartW + rightPad;
+  const rowH = 30;
+  const topPad = 18;
+  const bottomPad = 24;
+  const totalH = topPad + bars.length * rowH + bottomPad;
+
+  let lines = ``;
+  // Grid ticks
+  const steps = 3;
+  for (let i = 0; i <= steps; i++) {
+    const x = labelW + (chartW * i) / steps;
+    const tickVal = min + (span * i) / steps;
+    const tickTxt = tickVal >= 10 ? tickVal.toFixed(0) : tickVal.toFixed(2);
+    lines += `<line x1="${x.toFixed(1)}" y1="${topPad - 4}" x2="${x.toFixed(1)}" y2="${totalH - bottomPad}" class="${i === 0 ? `baseline` : `gridline`}"/>`;
+    lines += `<text x="${x.toFixed(1)}" y="${totalH - 6}" text-anchor="middle" class="label-muted">${tickTxt}</text>`;
+  }
+
+  // Bars
+  bars.forEach((b, idx) => {
+    const y = topPad + idx * rowH;
+    const ratio = Math.max(0, Math.min(1, (b.val - min) / span));
+    const w = Math.max(3, ratio * chartW);
+    const barFill = roleColor(b.role);
+    const txtFill = roleTextColor(b.role);
+    lines += `<text x="${labelW - 8}" y="${y + 15}" text-anchor="end" class="label-ink">${b.label}</text>`;
+    lines += `<rect x="${labelW}" y="${y + 4}" width="${w.toFixed(1)}" height="16" fill="${barFill}"/>`;
+    lines += `<text x="${(labelW + w + 6).toFixed(1)}" y="${y + 16}" text-anchor="start" style="fill:${txtFill}; font-family:var(--font-label); font-size:11.5px; font-weight:500;">${b.display}</text>`;
+  });
+
+  lines += `<text x="${labelW}" y="11" class="label-muted">${unitLabel}</text>`;
+  return `<svg class="svg-chart" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="${unitLabel}">${lines}</svg>`;
+}
+
+function selectDeckPanel(key) {
+  currentDeckKey = key;
+  const keys = [`a`, `b`, `c`, `d`, `e`, `f`];
+  keys.forEach((k) => {
+    const btn = document.getElementById(`tab-deck-${k}`);
+    if (btn) btn.classList.toggle(`active`, k === key);
+  });
+
+  const d = DECK_PANELS[key];
+  if (!d) return;
+
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setTxt(`deck-drawn-tag`, d.drawnTag);
+  setTxt(`deck-drawn-claim`, d.drawnClaim);
+  setTxt(`deck-fixed-tag`, d.fixedTag);
+  setTxt(`deck-fixed-claim`, d.fixedClaim);
+  setTxt(`deck-meta-wrong`, d.wrong);
+  setTxt(`deck-meta-check`, d.check);
+  setTxt(`deck-meta-impact`, d.impact);
+
+  const drawnEl = document.getElementById(`svg-deck-drawn`);
+  if (drawnEl) drawnEl.innerHTML = renderHorizontalBarsSvg(d.drawnBars, d.drawnMin || 0, d.drawnMax, d.drawnUnit);
+
+  const fixedEl = document.getElementById(`svg-deck-fixed`);
+  if (fixedEl) fixedEl.innerHTML = renderHorizontalBarsSvg(d.fixedBars, d.fixedMin || 0, d.fixedMax, d.fixedUnit);
+}
+
+function toggleCritMode() {
+  critShowingGuideline = !critShowingGuideline;
+  const btn = document.getElementById(`btn-crit-toggle`);
+  const col = document.getElementById(`crit-right-col`);
+  if (btn) {
+    btn.classList.toggle(`active`, critShowingGuideline);
+    btn.textContent = critShowingGuideline ? `Hide CRIT-Guided Prompt` : `Show CRIT-Guided Prompt & Check`;
+  }
+  if (col) {
+    if (critShowingGuideline) {
+      col.innerHTML = `
+        <div class="meta-item-label">Prompt 2: Jordan’s CRIT Specification</div>
+        <p class="meta-item-text">
+          <strong>Context:</strong> Supplied the data dictionary formulas, Email delivery note, and verified channel table.
+          <strong>Role:</strong> Skeptical reviewer of business charts.
+          <strong>Interview:</strong> Ask about unclear definitions one question at a time.
+          <strong>Task:</strong> Check denominator, aggregation, missing categories, period, zero scale, and causal claims before suggesting style edits.
+        </p>
+      `;
+    } else {
+      col.innerHTML = `
+        <div class="meta-item-label">Why Verification Still Belongs to the Analyst</div>
+        <p class="meta-item-text">
+          An AI shown only an image cannot compare a bar against a number it has never seen. Treat stylistic feedback as cosmetic noise until formulas, denominators, categories, periods, zero baselines, and alternative explanations are verified against the source table.
+        </p>
+      `;
+    }
+  }
+}
+
+// === SECTION 2: SPEND & BREAK-EVEN ROAS ===
+function syncMarginFromSlider(val) {
+  const num = parseFloat(val);
+  if (Number.isNaN(num)) return;
+  currentMargin = num;
+  const inputEl = document.getElementById(`input-margin`);
+  if (inputEl) inputEl.value = num.toFixed(2);
+  renderSection2();
+}
+
+function syncMarginFromNumber(val) {
+  const num = parseFloat(val);
+  if (Number.isNaN(num)) return;
+  const clamped = Math.max(25, Math.min(80, num));
+  currentMargin = clamped;
+  const sliderEl = document.getElementById(`slider-margin`);
+  if (sliderEl) sliderEl.value = clamped;
+  renderSection2();
+}
+
+function resetMargin() {
+  currentMargin = 48.88;
+  const sliderEl = document.getElementById(`slider-margin`);
+  const inputEl = document.getElementById(`input-margin`);
+  if (sliderEl) sliderEl.value = `48.88`;
+  if (inputEl) inputEl.value = `48.88`;
+  renderSection2();
+}
+
+function toggleGrayscaleRoas() {
+  roasGrayscale = !roasGrayscale;
+  const wrap = document.getElementById(`svg-roas-chart`);
+  const btn = document.getElementById(`btn-toggle-gray-roas`);
+  if (wrap) wrap.classList.toggle(`grayscale-sim`, roasGrayscale);
+  if (btn) {
+    btn.classList.toggle(`active`, roasGrayscale);
+    btn.textContent = roasGrayscale ? `Exit Grayscale Simulation` : `Simulate Colorblind / Grayscale`;
+  }
+}
+
+function formatMoney(v) {
+  const sign = v < 0 ? `−$` : `$`;
+  return sign + Math.abs(v).toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderSection2() {
+  const marginDec = currentMargin / 100;
+  const breakeven = 1 / marginDec;
+  const belowCount = CAMPAIGNS.filter((c) => c.roas < breakeven).length;
+  // Exact verified CMP07 GP less spend at 48.88% is -6421.59
+  const cmp07ExactRev = 25058.71;
+  const cmp07GpLessSpend = cmp07ExactRev * marginDec - 18670.29;
+
+  const beEl = document.getElementById(`roas-breakeven-out`);
+  const cntEl = document.getElementById(`roas-below-count`);
+  const gpEl = document.getElementById(`cmp07-gp-out`);
+  const thGp = document.getElementById(`th-gp-col`);
+
+  if (beEl) beEl.textContent = `${breakeven.toFixed(2)}×`;
+  if (cntEl) {
+    cntEl.textContent = `${belowCount} of 10`;
+    cntEl.style.color = belowCount > 0 ? `var(--tertiary)` : `var(--positive)`;
+  }
+  if (gpEl) {
+    gpEl.textContent = formatMoney(cmp07GpLessSpend);
+    gpEl.style.color = cmp07GpLessSpend < 0 ? `var(--tertiary)` : `var(--positive)`;
+  }
+  if (thGp) thGp.textContent = `GP − Spend (at ${currentMargin.toFixed(2)}%)`;
+
+  // Render dual-panel SVG (matching Figure 10.4)
+  const labelW = 205;
+  const leftW = 220;
+  const gapW = 55;
+  const rightW = 280;
+  const rightPad = 55;
+  const totalW = labelW + leftW + gapW + rightW + rightPad;
+  const rowH = 28;
+  const topPad = 28;
+  const bottomPad = 30;
+  const totalH = topPad + CAMPAIGNS.length * rowH + bottomPad;
+
+  const maxSpendK = 28;
+  const maxRoas = 55;
+  const leftStart = labelW;
+  const rightStart = labelW + leftW + gapW;
+
+  let svg = ``;
+
+  // Panel headers & gridlines
+  [0, 10, 20].forEach((tk) => {
+    const x = leftStart + (tk / maxSpendK) * leftW;
+    svg += `<line x1="${x.toFixed(1)}" y1="${topPad}" x2="${x.toFixed(1)}" y2="${totalH - bottomPad}" class="${tk === 0 ? `baseline` : `gridline`}"/>`;
+    svg += `<text x="${x.toFixed(1)}" y="${totalH - 12}" text-anchor="middle" class="label-muted">$${tk}k</text>`;
+  });
+  [0, 15, 30, 45].forEach((tk) => {
+    const x = rightStart + (tk / maxRoas) * rightW;
+    svg += `<line x1="${x.toFixed(1)}" y1="${topPad}" x2="${x.toFixed(1)}" y2="${totalH - bottomPad}" class="${tk === 0 ? `baseline` : `gridline`}"/>`;
+    svg += `<text x="${x.toFixed(1)}" y="${totalH - 12}" text-anchor="middle" class="label-muted">${tk}×</text>`;
+  });
+
+  svg += `<text x="${leftStart}" y="14" class="label-ink">Spend ($k)</text>`;
+  svg += `<text x="${rightStart}" y="14" class="label-ink">Attributed Revenue / Spend (ROAS)</text>`;
+
+  // Bars
+  CAMPAIGNS.forEach((c, idx) => {
+    const y = topPad + idx * rowH;
+    const isBelow = c.roas < breakeven;
+    const barColor = isBelow ? `var(--data-1)` : `var(--data-2)`;
+    const txtColor = isBelow ? `var(--tertiary)` : `var(--secondary)`;
+
+    const wSpend = ((c.spend / 1000) / maxSpendK) * leftW;
+    const wRoas = (c.roas / maxRoas) * rightW;
+
+    svg += `<text x="${labelW - 10}" y="${y + 15}" text-anchor="end" style="fill:${isBelow ? `var(--tertiary)` : `var(--on-surface)`}; font-family:var(--font-label); font-size:11.5px; font-weight:${isBelow ? `600` : `400`};">${c.name}</text>`;
+
+    svg += `<rect x="${leftStart}" y="${y + 4}" width="${Math.max(2, wSpend).toFixed(1)}" height="16" fill="${barColor}"/>`;
+    svg += `<text x="${(leftStart + wSpend + 5).toFixed(1)}" y="${y + 16}" class="label-muted" style="fill:${txtColor};">${(c.spend / 1000).toFixed(1)}</text>`;
+
+    svg += `<rect x="${rightStart}" y="${y + 4}" width="${Math.max(2, wRoas).toFixed(1)}" height="16" fill="${barColor}"/>`;
+    svg += `<text x="${(rightStart + wRoas + 5).toFixed(1)}" y="${y + 16}" class="label-muted" style="fill:${txtColor}; font-weight:${isBelow ? `600` : `400`};">${c.roas.toFixed(2)}×</text>`;
+  });
+
+  // Break-even reference line
+  const beX = rightStart + (Math.min(breakeven, maxRoas) / maxRoas) * rightW;
+  svg += `<line x1="${beX.toFixed(1)}" y1="${topPad - 4}" x2="${beX.toFixed(1)}" y2="${totalH - bottomPad}" class="refline"/>`;
+  svg += `<line x1="${beX.toFixed(1)}" y1="${topPad + 75}" x2="${(beX + 26).toFixed(1)}" y2="${topPad + 75}" stroke="var(--on-surface)" stroke-width="1"/>`;
+  svg += `<text x="${(beX + 30).toFixed(1)}" y="${topPad + 72}" class="label-ink">Break-even ${breakeven.toFixed(2)}×</text>`;
+  svg += `<text x="${(beX + 30).toFixed(1)}" y="${topPad + 86}" class="label-muted">(${currentMargin.toFixed(2)}% margin)</text>`;
+
+  const roasEl = document.getElementById(`svg-roas-chart`);
+  if (roasEl) {
+    roasEl.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="Spend and ROAS by campaign with break-even reference line">${svg}</svg>`;
+  }
+
+  // Channel table
+  const tbody = document.getElementById(`channel-table-body`);
+  if (tbody) {
+    tbody.innerHTML = CHANNELS.map((ch) => {
+      const gp = ch.attrRev * marginDec - ch.spend;
+      const isRowWarn = ch.roas < breakeven;
+      return `
+        <tr class="${isRowWarn ? `highlight-row` : ``}">
+          <td>${ch.name}</td>
+          <td class="num">${formatMoney(ch.spend)}</td>
+          <td class="num">${formatMoney(ch.cpa)}</td>
+          <td class="num">${ch.roas.toFixed(2)}×</td>
+          <td class="num">${ch.revPct.toFixed(2)}%</td>
+          <td class="num">${formatMoney(gp)}</td>
+        </tr>
+      `;
+    }).join(``);
+  }
+}
+
+// === SECTION 3: OVERLAP & SEGMENTS ===
+function setOverlapView(mode) {
+  currentOverlapView = mode;
+  const bTot = document.getElementById(`btn-overlap-totals`);
+  const bWkl = document.getElementById(`btn-overlap-weekly`);
+  if (bTot) bTot.classList.toggle(`active`, mode === `totals`);
+  if (bWkl) bWkl.classList.toggle(`active`, mode === `weekly`);
+  renderOverlapChart();
+}
+
+function renderOverlapChart() {
+  const el = document.getElementById(`svg-overlap-chart`);
+  if (!el) return;
+
+  const data = currentOverlapView === `totals`
+    ? [
+        { group: `Full Year (48 wks)`, orders: 5053, conv: 5961, note: `+18% overlap` },
+        { group: `November (5 wks)`, orders: 719, conv: 1258, note: `+75% overlap` }
+      ]
+    : [
+        { group: `Jan–May (21 wks)`, orders: 98.1, conv: null, note: `Orders baseline` },
+        { group: `Jun–Oct (22 wks)`, orders: 103.3, conv: null, note: `+5% vs Jan–May` },
+        { group: `November (5 wks)`, orders: 143.8, conv: 251.6, note: `719 vs 1,258` }
+      ];
+
+  const maxVal = currentOverlapView === `totals` ? 6500 : 280;
+  const leftPad = 140;
+  const chartW = 240;
+  const rightPad = 105;
+  const totalW = leftPad + chartW + rightPad;
+  const groupH = currentOverlapView === `totals` ? 74 : 58;
+  const topPad = 24;
+  const bottomPad = 26;
+  const totalH = topPad + data.length * groupH + bottomPad;
+
+  let svg = ``;
+  const ticks = currentOverlapView === `totals` ? [0, 2000, 4000, 6000] : [0, 100, 200];
+  ticks.forEach((tk) => {
+    const x = leftPad + (tk / maxVal) * chartW;
+    svg += `<line x1="${x.toFixed(1)}" y1="${topPad}" x2="${x.toFixed(1)}" y2="${totalH - bottomPad}" class="${tk === 0 ? `baseline` : `gridline`}"/>`;
+    svg += `<text x="${x.toFixed(1)}" y="${totalH - 8}" text-anchor="middle" class="label-muted">${tk.toLocaleString()}</text>`;
+  });
+
+  data.forEach((d, idx) => {
+    const y = topPad + idx * groupH;
+    svg += `<text x="${leftPad - 10}" y="${y + 20}" text-anchor="end" class="label-ink">${d.group}</text>`;
+
+    // Orders bar (blue)
+    const wOrd = (d.orders / maxVal) * chartW;
+    svg += `<rect x="${leftPad}" y="${y + 4}" width="${wOrd.toFixed(1)}" height="15" fill="var(--data-2)"/>`;
+    const ordTxt = currentOverlapView === `totals` ? `${d.orders.toLocaleString()} orders` : `${d.orders.toFixed(1)}/wk orders`;
+    svg += `<text x="${(leftPad + wOrd + 6).toFixed(1)}" y="${y + 15}" class="label-compare">${ordTxt}</text>`;
+
+    if (d.conv !== null) {
+      const wConv = (d.conv / maxVal) * chartW;
+      svg += `<rect x="${leftPad}" y="${y + 23}" width="${wConv.toFixed(1)}" height="15" fill="var(--data-1)"/>`;
+      const convTxt = currentOverlapView === `totals` ? `${d.conv.toLocaleString()} (${d.note})` : `${d.conv.toFixed(1)}/wk credited`;
+      svg += `<text x="${(leftPad + wConv + 6).toFixed(1)}" y="${y + 34}" class="label-story">${convTxt}</text>`;
+    } else {
+      svg += `<text x="${leftPad}" y="${y + 33}" class="label-muted">${d.note}</text>`;
+    }
+  });
+
+  el.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="Platforms credited conversions compared with online orders placed">${svg}</svg>`;
+}
+
+function inspectMonth(idx) {
+  const m = SEGMENTS_MONTHLY[idx];
+  const box = document.getElementById(`month-inspector`);
+  if (!m || !box) return;
+  const totOrders = m.guest + m.newOrd + m.ret;
+  const extra = m.note ? ` · ${m.note}` : ``;
+  box.innerHTML = `
+    <span><strong>${m.month}:</strong></span>
+    <span>New share: ${m.newPct.toFixed(1)}% (${m.newOrd} of ${totOrders} orders)</span>
+    <span>Joined: ${m.joined}${extra}</span>
+    <span>Pool to date: ${m.cum}</span>
+  `;
+}
+
+function renderSegmentsChart() {
+  const el = document.getElementById(`svg-segments-chart`);
+  if (!el) return;
+
+  const leftPad = 42;
+  const rightPad = 42;
+  const chartW = 390;
+  const totalW = leftPad + chartW + rightPad;
+  const topPad = 24;
+  const chartH = 155;
+  const bottomPad = 28;
+  const totalH = topPad + chartH + bottomPad;
+
+  const maxJoined = 380;
+  const maxPct = 12;
+
+  let svg = ``;
+  // Gridlines for New %
+  [0, 4, 8, 12].forEach((pct) => {
+    const y = topPad + chartH - (pct / maxPct) * chartH;
+    svg += `<line x1="${leftPad}" y1="${y.toFixed(1)}" x2="${leftPad + chartW}" y2="${y.toFixed(1)}" class="${pct === 0 ? `baseline` : `gridline`}"/>`;
+    svg += `<text x="${leftPad - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="label-compare">${pct}%</text>`;
+  });
+
+  svg += `<text x="${leftPad}" y="12" class="label-compare">New Order Share (%)</text>`;
+  svg += `<text x="${leftPad + chartW}" y="12" text-anchor="end" class="label-story">Members Joined / Mo</text>`;
+
+  const stepW = chartW / SEGMENTS_MONTHLY.length;
+  let polyPts = [];
+
+  SEGMENTS_MONTHLY.forEach((m, i) => {
+    const cx = leftPad + stepW * (i + 0.5);
+    const barH = (m.joined / maxJoined) * chartH;
+    const barY = topPad + chartH - barH;
+    const isAug = m.month === `2026-08`;
+
+    svg += `<rect x="${(cx - 10).toFixed(1)}" y="${barY.toFixed(1)}" width="20" height="${barH.toFixed(1)}" fill="${isAug ? `var(--data-1)` : `var(--data-context)`}" opacity="${isAug ? `0.85` : `0.65`}" style="cursor:pointer;" onclick="inspectMonth(${i})"/>`;
+    if (isAug) {
+      svg += `<text x="${cx.toFixed(1)}" y="${(barY - 5).toFixed(1)}" text-anchor="middle" class="label-story">346 joined</text>`;
+    }
+
+    const py = topPad + chartH - (m.newPct / maxPct) * chartH;
+    polyPts.push(`${cx.toFixed(1)},${py.toFixed(1)}`);
+
+    svg += `<text x="${cx.toFixed(1)}" y="${totalH - 8}" text-anchor="middle" class="label-muted">${m.label}</text>`;
+  });
+
+  svg += `<polyline points="${polyPts.join(` `)}" class="series-compare" stroke-width="2.5"/>`;
+
+  SEGMENTS_MONTHLY.forEach((m, i) => {
+    const cx = leftPad + stepW * (i + 0.5);
+    const py = topPad + chartH - (m.newPct / maxPct) * chartH;
+    svg += `<circle cx="${cx.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5" style="cursor:pointer;" onclick="inspectMonth(${i})"/>`;
+  });
+
+  const last = SEGMENTS_MONTHLY[SEGMENTS_MONTHLY.length - 1];
+  const lastY = topPad + chartH - (last.newPct / maxPct) * chartH;
+  svg += `<text x="${(leftPad + stepW * 10.5 + 8).toFixed(1)}" y="${(lastY + 4).toFixed(1)}" class="label-compare">10.3%</text>`;
+
+  el.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="New customer share of orders vs monthly loyalty member signups">${svg}</svg>`;
+}
+
+// === SECTION 4: CRAFT LAB ===
+function setGapMode(mode) {
+  currentGapMode = mode;
+  const b1 = document.getElementById(`btn-gap-break`);
+  const b2 = document.getElementById(`btn-gap-bridge`);
+  if (b1) b1.classList.toggle(`active`, mode === `break`);
+  if (b2) b2.classList.toggle(`active`, mode === `bridge`);
+  renderGapChart();
+}
+
+function renderGapChart() {
+  const el = document.getElementById(`svg-gap-chart`);
+  if (!el) return;
+
+  // 14-week run of CMP04 (Jun 08 to Sep 07), weeks 5,6,7 (Jul 06, Jul 13, Jul 20) absent
+  const pts = [
+    { wk: `Jun 08`, val: 14 },
+    { wk: `Jun 15`, val: 16 },
+    { wk: `Jun 22`, val: 15 },
+    { wk: `Jun 29`, val: 18 },
+    { wk: `Jul 06`, val: null },
+    { wk: `Jul 13`, val: null },
+    { wk: `Jul 20`, val: null },
+    { wk: `Jul 27`, val: 12 },
+    { wk: `Aug 03`, val: 15 },
+    { wk: `Aug 10`, val: 19 },
+    { wk: `Aug 17`, val: 14 },
+    { wk: `Aug 24`, val: 15 },
+    { wk: `Aug 31`, val: 14 },
+    { wk: `Sep 07`, val: 13 }
+  ];
+
+  const leftPad = 36;
+  const rightPad = 24;
+  const chartW = 360;
+  const totalW = leftPad + chartW + rightPad;
+  const topPad = 22;
+  const chartH = 140;
+  const bottomPad = 28;
+  const totalH = topPad + chartH + bottomPad;
+
+  const maxY = 22;
+  let svg = ``;
+
+  [0, 10, 20].forEach((tk) => {
+    const y = topPad + chartH - (tk / maxY) * chartH;
+    svg += `<line x1="${leftPad}" y1="${y.toFixed(1)}" x2="${leftPad + chartW}" y2="${y.toFixed(1)}" class="${tk === 0 ? `baseline` : `gridline`}"/>`;
+    svg += `<text x="${leftPad - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="label-muted">${tk}</text>`;
+  });
+
+  // Shade July pause window
+  const xPauseStart = leftPad + (3.6 / 13) * chartW;
+  const xPauseEnd = leftPad + (6.4 / 13) * chartW;
+  svg += `<rect x="${xPauseStart.toFixed(1)}" y="${topPad}" width="${(xPauseEnd - xPauseStart).toFixed(1)}" height="${chartH}" fill="var(--surface-container-high)"/>`;
+  svg += `<text x="${((xPauseStart + xPauseEnd) / 2).toFixed(1)}" y="${topPad + 14}" text-anchor="middle" class="label-muted">Jul 06–20 pause</text>`;
+
+  const coords = pts.map((p, i) => ({
+    x: leftPad + (i / 13) * chartW,
+    y: p.val === null ? null : topPad + chartH - (p.val / maxY) * chartH,
+    wk: p.wk,
+    val: p.val
+  }));
+
+  if (currentGapMode === `bridge`) {
+    const valid = coords.filter((c) => c.y !== null).map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`);
+    svg += `<polyline points="${valid.join(` `)}" class="series-story"/>`;
+  } else {
+    const seg1 = coords.slice(0, 4).map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`);
+    const seg2 = coords.slice(7).map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`);
+    svg += `<polyline points="${seg1.join(` `)}" class="series-compare"/>`;
+    svg += `<polyline points="${seg2.join(` `)}" class="series-compare"/>`;
+  }
+
+  coords.forEach((c, idx) => {
+    if (c.y !== null) {
+      svg += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${currentGapMode === `bridge` ? `var(--data-1)` : `var(--data-2)`}"/>`;
+    }
+    if (idx === 0 || idx === 4 || idx === 7 || idx === 13) {
+      svg += `<text x="${c.x.toFixed(1)}" y="${totalH - 8}" text-anchor="middle" class="label-muted">${c.wk}</text>`;
+    }
+  });
+
+  el.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="CMP04 weekly conversions showing three paused weeks in July">${svg}</svg>`;
+}
+
+function setScaleMode(mode) {
+  currentScaleMode = mode;
+  const b1 = document.getElementById(`btn-scale-shared`);
+  const b2 = document.getElementById(`btn-scale-loose`);
+  if (b1) b1.classList.toggle(`active`, mode === `shared`);
+  if (b2) b2.classList.toggle(`active`, mode === `loose`);
+  renderSmallMultiples();
+}
+
+function renderSmallMultiples() {
+  const grid = document.getElementById(`small-multiples-grid`);
+  const cap = document.getElementById(`scale-caption`);
+  if (!grid) return;
+
+  grid.innerHTML = SMALL_MULTIPLES.map((m) => {
+    const yMax = currentScaleMode === `shared` ? 96.5 : m.top * 1.05;
+    const isTiny = m.id === `CMP07`;
+    const w = 120;
+    const h = 58;
+    const pad = 6;
+
+    // Build polyline segments handling nulls
+    let paths = ``;
+    let currentSeg = [];
+    m.pts.forEach((v, i) => {
+      const x = pad + (i / 9) * (w - pad * 2);
+      if (v === null) {
+        if (currentSeg.length > 1) {
+          paths += `<polyline points="${currentSeg.join(` `)}" class="${isTiny ? `series-story` : `series-compare`}" style="stroke-width:${isTiny ? `2.5` : `1.8`};"/>`;
+        }
+        currentSeg = [];
+      } else {
+        const y = h - pad - (v / yMax) * (h - pad * 2);
+        currentSeg.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+    });
+    if (currentSeg.length > 1) {
+      paths += `<polyline points="${currentSeg.join(` `)}" class="${isTiny ? `series-story` : `series-compare`}" style="stroke-width:${isTiny ? `2.5` : `1.8`};"/>`;
+    }
+
+    const topLabel = currentScaleMode === `shared` ? `96.5` : `${m.top}`;
+    return `
+      <div class="facet-card ${isTiny ? `focal` : ``}">
+        <div class="facet-title">
+          <strong>${m.id}</strong>
+          <span>top ${topLabel}</span>
+        </div>
+        <svg class="svg-chart" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+          <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" class="baseline"/>
+          ${paths}
+        </svg>
+      </div>
+    `;
+  }).join(``);
+
+  if (cap) {
+    cap.textContent = currentScaleMode === `shared`
+      ? `On a shared axis (top 96.5), CMP02 Holiday Search (exact peak 93) towers over CMP07 Brand Display (exact peak 8). Schematic profiles scaled to each campaign’s verified peak.`
+      : `With sharey=False, each panel fills its own frame—making CMP07 Brand Display (exact peak 8) look just as big as CMP02 (exact peak 93)!`;
+  }
+}
+
+// === SECTION 5: CLASSIFIER QUIZ ===
+function answerClassifier(id, chosen) {
+  quizAnswers[id] = chosen;
+  renderClassifier();
+}
+
+function resetClassifier() {
+  Object.keys(quizAnswers).forEach((k) => delete quizAnswers[k]);
+  renderClassifier();
+}
+
+function renderClassifier() {
+  const list = document.getElementById(`classifier-list`);
+  const scoreEl = document.getElementById(`quiz-score-label`);
+  if (!list) return;
+
+  let answeredCount = 0;
+  let correctCount = 0;
+
+  list.innerHTML = CLASSIFIER_ITEMS.map((item) => {
+    const pick = quizAnswers[item.id];
+    const isAnswered = Boolean(pick);
+    const isRight = pick === item.answer;
+    if (isAnswered) {
+      answeredCount++;
+      if (isRight) correctCount++;
+    }
+
+    const btns = [`Finding`, `Interpretation`, `Recommendation`].map((opt) => {
+      const cls = pick === opt ? `btn active` : `btn`;
+      return `<button type="button" class="${cls}" onclick="answerClassifier('${item.id}', '${opt}')">${opt}</button>`;
+    }).join(``);
+
+    const fbClass = isAnswered ? `classifier-feedback visible ${isRight ? `correct` : `incorrect`}` : `classifier-feedback`;
+    const fbText = isAnswered ? `${isRight ? `Correct` : `Actually ${item.answer}`}: ${item.why}` : ``;
+
+    return `
+      <div class="classifier-item">
+        <p class="classifier-quote">${item.text}</p>
+        <div class="control-bar">${btns}</div>
+        <div class="${fbClass}">${fbText}</div>
+      </div>
+    `;
+  }).join(``);
+
+  if (scoreEl) {
+    scoreEl.textContent = `Classify each statement · ${answeredCount} of ${CLASSIFIER_ITEMS.length} answered (${correctCount} correct)`;
+  }
+}
+
+// === BOOTSTRAP ===
+function initApp() {
+  selectDeckPanel(`a`);
+  renderSection2();
+  renderOverlapChart();
+  renderSegmentsChart();
+  renderGapChart();
+  renderSmallMultiples();
+  renderClassifier();
+}
+
+if (document.readyState === `loading`) {
+  document.addEventListener(`DOMContentLoaded`, initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>

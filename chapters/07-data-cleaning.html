@@ -143,7 +143,11 @@ div.csl-indent {
 <link rel="stylesheet" href="../web/web.css">
 <meta property="og:title" content="7&nbsp; Data Cleaning and Data Quality – Python for Business in the Age of AI">
 <meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:image" content="https://markumreed.github.io/python-for-business/images/infographics/07-data-cleaning.jpg">
 <meta property="og:site_name" content="Python for Business in the Age of AI">
+<meta property="og:image:alt" content="Infographic titled Data Quality and Cleaning. Left: quality means fitness for a purpose, findings fall into five kinds (confirmed errors, potential errors, legitimate unusual values, missing information, unresolved definitions), and dropping repeated customer IDs would erase over 93 percent of sales. Right: 41,401 rows retained and 75 excluded (23 duplicates and 52 voids), 26 category labels reduced to 5, and a warning about filling gaps with zero. A table reconciles 41,476 raw rows to 41,401, net sales of $3,069,912.80 to $3,071,897.30, and Bedding and Bath from $680,164.70 to $706,180.50.">
+<meta property="og:image:height" content="1530">
+<meta property="og:image:width" content="2720">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -719,6 +723,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/07-data-cleaning.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>On Tuesday, December 15, 2026, Wen Zhao, the data platform manager at HarborPoint Retail Group (a fictional home-goods retailer), answered the three questions Jordan Ellis had sent about the year’s sales export. First, the 49 lines without a price came from Mesa Vista (<code class="nobreak">S07</code>). Its price feed to the export failed from March 2 to 4, while the registers went on charging list price. Second, the lines with quantity 0 were voided register lines. Finally, the single line of 120 units was a mystery to Wen, who suggested asking the store. Wen also added a warning: “The export is not checked against the dictionary. If you found three things, look for more before anyone builds a review on it.”</p>
 <p>Ravi Mehta, vice president of merchandising, had the same concern in business terms. The January merchandising review would compare categories and stores across the whole year, and Chapter 6 had labeled every whole-year figure provisional. Therefore, on Wednesday, December 16, Ravi asked Jordan for a yes or no, with reasons.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -2118,6 +2138,17 @@ Table&nbsp;7.7: Symptoms of cleaning mistakes and where to look first
 <li>Decide what a duplicate is from the unit of observation rather than from a repeated value.</li>
 <li>Reconcile: raw rows equal retained plus excluded, and predictions match results.</li>
 </ul>
+<p><a href="#fig-ch07-infographic" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch07-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled Data Quality and Cleaning. Left: quality means fitness for a purpose, findings fall into five kinds (confirmed errors, potential errors, legitimate unusual values, missing information, unresolved definitions), and dropping repeated customer IDs would erase over 93 percent of sales. Right: 41,401 rows retained and 75 excluded (23 duplicates and 52 voids), 26 category labels reduced to 5, and a warning about filling gaps with zero. A table reconciles 41,476 raw rows to 41,401, net sales of $3,069,912.80 to $3,071,897.30, and Bedding and Bath from $680,164.70 to $706,180.50.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch07-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/07-data-cleaning.jpg" class="img-fluid figure-img" alt="Infographic titled Data Quality and Cleaning. Left: quality means fitness for a purpose, findings fall into five kinds (confirmed errors, potential errors, legitimate unusual values, missing information, unresolved definitions), and dropping repeated customer IDs would erase over 93 percent of sales. Right: 41,401 rows retained and 75 excluded (23 duplicates and 52 voids), 26 category labels reduced to 5, and a warning about filling gaps with zero. A table reconciles 41,476 raw rows to 41,401, net sales of $3,069,912.80 to $3,071,897.30, and Bedding and Bath from $680,164.70 to $706,180.50.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch07-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Chapter 7 on one page: judging, classifying, and reconciling data quality. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="sec-ch07-terms" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch07-terms">Key Terms</h2>

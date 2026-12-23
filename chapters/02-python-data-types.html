@@ -146,7 +146,11 @@ div.csl-indent {
 <link rel="stylesheet" href="../web/web.css">
 <meta property="og:title" content="2&nbsp; Representing Business Information with Python – Python for Business in the Age of AI">
 <meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:image" content="https://markumreed.github.io/python-for-business/images/infographics/02-python-data-types.jpg">
 <meta property="og:site_name" content="Python for Business in the Age of AI">
+<meta property="og:image:alt" content="Infographic titled Precision and Structure: Representing Business Data in Python. Left: 0.1 + 0.2 gives 0.30000000000000004 in floats, Decimal built from strings adds exactly, text must be converted before adding, and a table recommends float for ratios, Decimal or integer cents for auditing, and int for counts. Right: dictionaries name their values where lists rely on position, sets keep distinct identifiers, and copy makes an independent record where assignment makes an alias.">
+<meta property="og:image:height" content="1530">
+<meta property="og:image:width" content="2720">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -714,6 +718,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/02-python-data-types.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>Every month, the finance team at HarborPoint Retail Group (a fictional home-goods retailer) audits a handful of register receipts by hand. First, an analyst pulls a few transactions from the sales records. The analyst then recalculates each one with a calculator and confirms that the records agree with the receipts to the cent. In early March 2026, Adaeze Okonkwo, the chief financial officer, asked Jordan Ellis whether the audit could be done in Python instead, so that it could be rerun, extended, and checked by someone else:</p>
 <blockquote class="blockquote">
 <p>Take the first five Riverside transactions of March and tell me what they were worth, what they cost us, and what we kept. If Python gets a different answer from the calculator, I need to know why before we rely on it.</p>
@@ -1796,6 +1816,18 @@ Table&nbsp;2.5: Errors that representation mistakes produce
 <li>A list assigned to a second name is the same list. Therefore, use <code class="nobreak">copy</code> when you need a new one.</li>
 <li>Test an explanation with an input whose result would differ if the explanation were wrong.</li>
 </ul>
+<p><a href="#fig-ch02-infographic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch02-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled Precision and Structure: Representing Business Data in Python. Left: 0.1 + 0.2 gives 0.30000000000000004 in floats, Decimal built from strings adds exactly, text must be converted before adding, and a table recommends float for ratios, Decimal or integer cents for auditing, and int for counts. Right: dictionaries name their values where lists rely on position, sets keep distinct identifiers, and copy makes an independent record where assignment makes an alias.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch02-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/02-python-data-types.jpg" class="img-fluid figure-img" alt="Infographic titled Precision and Structure: Representing Business Data in Python. Left: 0.1 + 0.2 gives 0.30000000000000004 in floats, Decimal built from strings adds exactly, text must be converted before adding, and a table recommends float for ratios, Decimal or integer cents for auditing, and int for counts. Right: dictionaries name their values where lists rely on position, sets keep distinct identifiers, and copy makes an independent record where assignment makes an alias.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch02-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Chapter 2 on one page: numeric types and record structures. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
+<p>The infographic needs one correction. Adding the text values <code class="nobreak">"100"</code> and <code class="nobreak">"50"</code> joins them into <code class="nobreak">"10050"</code> without an error, so the label “Type Error: String Repetition” is wrong on both counts. Repetition is what multiplying text by an integer does, and a <code class="nobreak">TypeError</code> is what adding text to a number raises.</p>
 </section>
 <section id="sec-ch02-terms" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch02-terms">Key Terms</h2>

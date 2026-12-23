@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="figure">
+<title>Can HarborPoint Trust Its 2026 Sales Export? — Data Cleaning &amp; Quality</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces */
+  --background: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ececec;
+
+  /* Ink */
+  --on-surface: #121212;
+  --on-surface-variant: #5f5f5f;
+
+  /* Rules */
+  --outline: #8a8a8a;
+  --outline-variant: #e3e3e3;
+
+  /* Accents */
+  --primary: #121212;
+  --on-primary: #ffffff;
+  --primary-container: #e8e8e8;
+  --on-primary-container: #121212;
+  --secondary: #1f5fa8;
+  --tertiary: #b43c0b;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #e8590c;
+  --data-2: #2f6db5;
+  --data-3: #1b8a6b;
+  --data-4: #8e5bb5;
+  --data-context: #c4c4c4;
+
+  /* Fonts */
+  --font-headline: 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Newsreader', serif;
+  --font-label: 'Roboto Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0;
+  --rounded-full: 0.25rem;
+
+  /* Style effects */
+  --ink-rule: 1px solid var(--on-surface);
+  --ink-rule-heavy: 2px solid var(--on-surface);
+  --hairline: 1px solid var(--outline-variant);
+  --outline-border: 1px solid var(--outline);
+  --grid-dash: 2 3;
+  --story-stroke: 3px;
+  --compare-stroke: 2px;
+  --context-stroke: 1.4px;
+  --bar-height: 6px;
+  --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+  --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+  --highlight-error: linear-gradient(transparent 60%, color-mix(in srgb, var(--error) 12%, var(--background)) 60%);
+
+  /* Semantic tokens */
+  --positive: #146c53;
+  --positive-tint: color-mix(in srgb, var(--positive) 10%, var(--background));
+  --warning: #9a4d00;
+  --warning-tint: color-mix(in srgb, var(--warning) 10%, var(--background));
+  --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+  --secondary-tint: color-mix(in srgb, var(--secondary) 10%, var(--background));
+  --tertiary-tint: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+
+  /* Focus ring */
+  --focus: var(--primary);
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem);
+  --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Flush-left reading column vs. breakout figures */
+.essay-col {
+  max-width: 65ch;
+}
+
+.figure-breakout {
+  width: 100%;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* Typography */
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+h1.display-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+  max-width: 22ch;
+}
+
+.deck {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+  line-height: 1.48;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 60ch;
+}
+
+.byline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+h2.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: var(--space-2xl) 0 var(--space-md) 0;
+  padding-top: var(--space-lg);
+  border-top: var(--ink-rule);
+  max-width: 34ch;
+}
+
+h3.sub-heading {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+}
+
+p {
+  margin: 0 0 var(--space-md) 0;
+}
+
+.hl-1 {
+  background: var(--highlight-1);
+  color: var(--tertiary);
+  font-weight: 500;
+  padding: 0 0.1em;
+}
+.hl-2 {
+  background: var(--highlight-2);
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 0 0.1em;
+}
+.hl-err {
+  background: var(--highlight-error);
+  color: var(--error);
+  font-weight: 500;
+  padding: 0 0.1em;
+}
+
+code.inline-code {
+  font-family: var(--font-label);
+  font-size: 0.88em;
+  background: var(--surface-container);
+  padding: 0.1em 0.35em;
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+}
+
+/* Ink-ruled Stat Grid */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0 var(--space-md) 0;
+}
+
+.stat {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  border-radius: var(--rounded-lg);
+}
+
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.figure-value {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+
+.stat-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  margin-top: var(--space-xs);
+  color: var(--on-surface-variant);
+}
+.stat-delta.story { color: var(--tertiary); }
+.stat-delta.compare { color: var(--secondary); }
+.stat-delta.positive { color: var(--positive); }
+.stat-delta.error { color: var(--error); }
+
+.stat-bar {
+  height: var(--bar-height);
+  background: var(--surface-container-high);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.stat-bar.compare > span { background: var(--data-2); }
+.stat-bar.error > span { background: var(--error); }
+.stat-bar.ink > span { background: var(--on-surface); }
+
+/* Newsroom Chart Furniture */
+.chart-block {
+  padding: var(--space-md) 0;
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.2;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.chart-sub, .source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.source {
+  margin-top: var(--space-sm);
+}
+
+.gridline {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: var(--grid-dash);
+}
+.baseline {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+.axis-tick {
+  font-family: var(--font-label);
+  font-size: 11px;
+  fill: var(--on-surface-variant);
+}
+.bar-label {
+  font-family: var(--font-label);
+  font-size: 12px;
+  fill: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.label-story {
+  fill: var(--tertiary);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+.label-compare {
+  fill: var(--secondary);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+/* Interactive Control Panels & Buttons */
+.control-panel {
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--ink-rule);
+  margin-bottom: var(--space-md);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+button.btn {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: var(--outline-border);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+button.btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--on-surface);
+}
+button.btn:active:not(:disabled) {
+  background: var(--primary-container);
+}
+button.btn.active, button.btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+button.btn.active:hover:not(:disabled), button.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 86%, var(--background));
+}
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Chips / Tags */
+.chip {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.chip.story { background: var(--tertiary-tint); color: var(--tertiary); }
+.chip.compare { background: var(--secondary-tint); color: var(--secondary); }
+.chip.positive { background: var(--positive-tint); color: var(--positive); }
+.chip.warning { background: var(--warning-tint); color: var(--warning); }
+.chip.error { background: var(--error-tint); color: var(--error); }
+
+/* Container-adaptive two-column interactive workbench */
+.lab-wrapper {
+  container-type: inline-size;
+}
+.lab-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+@container (min-width: 760px) {
+  .lab-grid.split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+  .lab-grid.even {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@container (max-width: 759px) {
+  .lab-grid.split,
+  .lab-grid.even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Finding Selector List */
+.finding-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--ink-rule);
+}
+
+button.finding-item {
+  width: 100%;
+  text-align: left;
+  background: var(--background);
+  border: none;
+  border-bottom: var(--hairline);
+  padding: var(--space-sm) var(--space-sm);
+  min-height: 44px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+button.finding-item:hover {
+  background: var(--surface-container-low);
+}
+button.finding-item.selected {
+  background: var(--surface-container);
+  box-shadow: inset 3px 0 0 var(--data-1);
+}
+button.finding-item:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.finding-count {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-variant);
+}
+
+.finding-detail {
+  background: var(--surface-container-low);
+  border-top: var(--ink-rule);
+  padding: var(--space-lg);
+}
+
+.classify-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+
+.verdict-box {
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* Pipeline Stepper */
+.step-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+button.step-btn {
+  text-align: left;
+  padding: var(--space-sm);
+  min-height: 44px;
+  background: var(--background);
+  border: var(--hairline);
+  border-top: 2px solid var(--outline-variant);
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+button.step-btn:hover {
+  background: var(--surface-container-low);
+}
+button.step-btn.active {
+  background: var(--surface-container);
+  border-top-color: var(--data-1);
+  color: var(--on-surface);
+}
+button.step-btn.done {
+  border-top-color: var(--on-surface);
+  color: var(--on-surface);
+}
+button.step-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.step-num {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* Reconciliation Bar */
+.reconcile-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--ink-rule);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.data-table th {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--ink-rule);
+  white-space: nowrap;
+}
+table.data-table td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+table.data-table th.num,
+table.data-table td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.data-table td.mono {
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+}
+table.data-table tr.row-highlight {
+  background: var(--tertiary-tint);
+}
+table.data-table tr.row-error {
+  background: var(--error-tint);
+}
+
+/* Code Preview Block */
+pre.code-block {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  padding: var(--space-md);
+  margin: var(--space-sm) 0;
+  overflow-x: auto;
+  border-left: 3px solid var(--on-surface);
+}
+
+/* Pull Quote & Callouts */
+blockquote.memo-quote {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--data-1);
+  background: var(--surface-container-low);
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+}
+blockquote.memo-quote footer {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-sm);
+}
+
+/* Inline Collapsible Details */
+details.method-note {
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  padding: var(--space-sm) 0;
+  margin: var(--space-md) 0;
+}
+details.method-note summary {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--secondary);
+}
+
+/* Footer */
+.page-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--ink-rule);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+
+/* SVG chart sizing */
+.chart-svg-wrap {
+  width: 100%;
+  min-height: 220px;
+}
+.chart-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive rules */
+@media (max-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .step-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .control-panel {
+    padding: var(--space-md);
+  }
+  .finding-detail {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- OPENING HERO & VERDICT -->
+  <header class="essay-col">
+    <p class="kicker">HarborPoint Retail Group · 2026 Sales Export Audit</p>
+    <h1 class="display-title">Can HarborPoint Trust Its 2026 Sales Export?</h1>
+    <p class="deck">
+      Overall net sales moved by less than a tenth of a percent after cleaning. Yet one category was understated by $26,015.80, a failed price feed hid $3,590.50 at a single store, and a naive AI cleaning plan wiped out 93.2% of the year’s revenue without raising a single Python error.
+    </p>
+    <div class="byline-strip">
+      <span>CASE: HARBORPOINT RETAIL GROUP (JAN 1 – DEC 10, 2026)</span>
+      <span>STAKEHOLDERS: RAVI MEHTA · WEN ZHAO · GRACE PEMBERTON · JORDAN ELLIS</span>
+    </div>
+  </header>
+
+  <section class="figure-breakout" aria-label="Headline audit figures">
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">Raw vs. Clean Lines</div>
+        <div class="figure-value">41,401</div>
+        <div class="stat-delta">of 41,476 raw rows (75 excluded)</div>
+        <div class="stat-bar ink"><span style="width: 99.8%;"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Reconciled Net Sales</div>
+        <div class="figure-value">$3,071,897.30</div>
+        <div class="stat-delta story">+$1,984.50 vs. provisional ($3,069,912.80)</div>
+        <div class="stat-bar"><span style="width: 100%;"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Stranded Category Sales</div>
+        <div class="figure-value">$36,640.95</div>
+        <div class="stat-delta compare">21 rogue labels → +$26,015.80 Bedding &amp; Bath</div>
+        <div class="stat-bar compare"><span style="width: 14%;"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Naive AI Plan Wipeout</div>
+        <div class="figure-value">-93.2%</div>
+        <div class="stat-delta error">Drops to $207,235.15 (2,976 rows left)</div>
+        <div class="stat-bar error"><span style="width: 6.8%;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <article class="essay-col">
+    <p>
+      On December 16, 2026, Ravi Mehta, vice president of merchandising at HarborPoint Retail Group, asked analyst Jordan Ellis a binary question: could the year’s point-of-sale and web export carry the January merchandising review, or not? Every whole-year figure from earlier inspection had been marked provisional.
+    </p>
+    <p>
+      Data platform manager Wen Zhao had already answered Jordan’s first three questions—explaining that 49 missing prices came from a March outage at Mesa Vista (<code class="inline-code">S07</code>), that 52 zero-quantity rows were voided register scans, and that a mystery 120-unit order needed confirmation from Harbor Square (<code class="inline-code">S01</code>). Wen also sent a warning: <em>“The export is not checked against the dictionary. If you found three things, look for more before anyone builds a review on it.”</em>
+    </p>
+    <p>
+      In data work, quality is not a binary property of a file—clean or dirty, right or wrong. Following Richard Wang and Diane Strong’s foundational definition, data quality is <strong>fitness for a stated purpose</strong>. HarborPoint’s raw export was already fit for counting transactions by store (23,581 receipts). As delivered, however, it was unfit for comparing product categories because five categories were spelled 26 different ways, and it will never be fit for computing gross margin on the Modular Cube Shelf (<code class="inline-code">P058</code>) until a standard cost exists.
+    </p>
+  </article>
+
+  <!-- SECTION 1: CLASSIFY BEFORE CODING -->
+  <section aria-labelledby="sec-classify">
+    <div class="essay-col">
+      <h2 id="sec-classify" class="section-heading">1. Before Writing Code, Classify Every Finding</h2>
+      <p>
+        A program can spot an unusual value or a blank cell, but it cannot tell you whether a 120-unit purchase is a cashier’s typo or a real corporate holiday order. Before changing a single cell in the <code class="inline-code">raw/</code> export—which stays untouched to preserve provenance—Jordan profiled every rule in the data dictionary across six dimensions (completeness, uniqueness, consistency, timeliness, validity, and accuracy) and sorted each finding into five distinct categories.
+      </p>
+      <p>
+        Click any of the eight items uncovered in the export profile below. Try classifying it before revealing who settled it and how Jordan’s script treated it.
+      </p>
+    </div>
+
+    <div class="figure-breakout lab-wrapper">
+      <div class="reconcile-banner">
+        <span>PROFILE AUDIT: <code class="inline-code">sales_export_raw.csv</code> (41,476 ROWS)</span>
+        <span id="audit-progress">0 of 8 items inspected</span>
+      </div>
+      <div class="lab-grid split" style="margin-top: var(--space-md);">
+        <div>
+          <div class="finding-list" id="finding-list" role="listbox" aria-label="Data quality findings from export profile"></div>
+        </div>
+        <div class="finding-detail" id="finding-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE PIPELINE & CATEGORY IMPACT -->
+  <section aria-labelledby="sec-pipeline">
+    <div class="essay-col">
+      <h2 id="sec-pipeline" class="section-heading">2. Step Through the Cleaning Pipeline—and Watch Where Dollars Move</h2>
+      <p>
+        Before writing <code class="inline-code">clean_export.py</code>, Jordan predicted what each step should do to row counts and net sales. Removing duplicates lowers both rows and dollars. Excluding voided lines lowers rows, not dollars. Standardizing labels changes neither total rows nor total dollars—it only repairs how dollars divide across categories. Recovering missing prices raises dollars without changing row counts.
+      </p>
+      <p>
+        Step through all six stages below. Notice the central illusion of the audit: while <span class="hl-1">cleaned net sales ($3,071,897.30)</span> sit just $1,984.50 above <span class="hl-2">provisional raw net sales ($3,069,912.80)</span>, looking only at the grand total hides massive shifts beneath the surface.
+      </p>
+    </div>
+
+    <div class="figure-breakout lab-wrapper">
+      <div class="control-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="control-label" style="margin:0;">Pipeline Execution Order (Click Any Stage)</span>
+          <div class="control-row">
+            <button type="button" class="btn" id="btn-prev-step" onclick="stepPipeline(-1)">Previous step</button>
+            <button type="button" class="btn primary" id="btn-next-step" onclick="stepPipeline(1)">Next step</button>
+          </div>
+        </div>
+        <div class="step-strip" id="step-strip"></div>
+        <div id="step-summary" aria-live="polite"></div>
+      </div>
+
+      <div class="reconcile-banner" id="reconcile-banner"></div>
+
+      <!-- Figure 1: Category & Store Comparison -->
+      <div class="chart-block" style="margin-top: var(--space-lg);">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="fig1-title">Category Net Sales: Provisional Raw vs. Reconciled Clean</h3>
+            <p class="chart-sub" id="fig1-sub">USD net sales across 23,581 kept transactions · Raw 26 labels vs. Clean 5 dictionary categories</p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn active" id="btn-view-cat" onclick="setImpactView('category')">By category</button>
+            <button type="button" class="btn" id="btn-view-store" onclick="setImpactView('store')">By affected store</button>
+          </div>
+        </div>
+
+        <div class="chart-svg-wrap" id="impact-chart-wrap" style="min-height: 280px;"></div>
+
+        <div class="stat-grid" id="impact-mini-stats" style="margin-top: var(--space-md);"></div>
+        <p class="source">Source: HarborPoint 2026 sales export (41,476 raw rows; 41,401 clean rows). Verified independently via Python csv + Decimal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MISSING IS NOT ZERO -->
+  <section aria-labelledby="sec-missing">
+    <div class="essay-col">
+      <h2 id="sec-missing" class="section-heading">3. Missing Is Not Zero: Two Storm Blanks and 49 Lost Prices</h2>
+      <p>
+        In pandas, blanks appear as <code class="inline-code">NaN</code>, and reductions such as <code class="inline-code">.sum()</code> and <code class="inline-code">.mean()</code> skip missing values unless <code class="inline-code">skipna=False</code> is passed. Worse, a careless <code class="inline-code">.fillna(0)</code> collapses two completely different realities into one false number.
+      </p>
+      <p>
+        During a 14-day window around the September storm, HarborPoint’s daily revenue extract showed six identical blank days across three stores. Only by aligning the store calendar did Jordan separate <strong>true zeros</strong> (Bayview and Palm Court were closed for the storm) from <strong>unknowns</strong> (Mesa Vista was open, but its POS upload failed on Sept 26 and Oct 1).
+      </p>
+    </div>
+
+    <div class="figure-breakout lab-wrapper">
+      <div class="lab-grid even">
+        <!-- Panel A: September Storm Daily Revenue -->
+        <div class="chart-block" style="border-top: var(--ink-rule); padding-top: var(--space-md);">
+          <span class="control-label">Experiment A · September Storm Daily Revenue (14 Days)</span>
+          <h3 class="chart-title">How Three Treatments Change Store Daily Averages</h3>
+          <p class="chart-sub" id="storm-sub">USD per day · Compare AI fillna(0) against calendar-aware accounting</p>
+          <div class="control-row" style="margin: var(--space-sm) 0 var(--space-md) 0;">
+            <button type="button" class="btn active" id="storm-btn-calendar" onclick="setStormMode('calendar')">Calendar-aware (Jordan)</button>
+            <button type="button" class="btn" id="storm-btn-ai" onclick="setStormMode('ai_zero')">AI fillna(0)</button>
+            <button type="button" class="btn" id="storm-btn-compare" onclick="setStormMode('compare')">Compare both</button>
+          </div>
+          <div class="chart-svg-wrap" id="storm-chart-wrap" style="min-height: 220px;"></div>
+          <div id="storm-callout" style="margin-top: var(--space-sm);"></div>
+          <details class="method-note">
+            <summary>Inspect the 6 blank store-days &amp; calendar notes</summary>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Date</th><th>Store</th><th>Raw File</th><th>Calendar Status</th><th>Jordan’s Rule</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight"><td class="mono">2026-09-26</td><td class="mono">S07</td><td class="mono">NaN</td><td>open · POS upload failed</td><td class="mono">NaN (unknown)</td></tr>
+                  <tr><td class="mono">2026-09-29</td><td class="mono">S05</td><td class="mono">NaN</td><td>closed (storm)</td><td class="mono">0.0 (true zero)</td></tr>
+                  <tr><td class="mono">2026-09-29</td><td class="mono">S06</td><td class="mono">NaN</td><td>closed (storm)</td><td class="mono">0.0 (true zero)</td></tr>
+                  <tr><td class="mono">2026-09-30</td><td class="mono">S05</td><td class="mono">NaN</td><td>closed (storm)</td><td class="mono">0.0 (true zero)</td></tr>
+                  <tr><td class="mono">2026-09-30</td><td class="mono">S06</td><td class="mono">NaN</td><td>closed (storm)</td><td class="mono">0.0 (true zero)</td></tr>
+                  <tr class="row-highlight"><td class="mono">2026-10-01</td><td class="mono">S07</td><td class="mono">NaN</td><td>open · POS upload failed</td><td class="mono">NaN (unknown)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- Panel B: Missing Unit Prices at Mesa Vista -->
+        <div class="chart-block" style="border-top: var(--ink-rule); padding-top: var(--space-md);">
+          <span class="control-label">Experiment B · 49 Missing Unit Prices (S07, Mar 2–4)</span>
+          <h3 class="chart-title">Why Setting Missing Prices to Zero Creates Negative Sales</h3>
+          <p class="chart-sub">29 transactions affected · Every product had 1 constant 2026 list price</p>
+          <div class="control-row" style="margin: var(--space-sm) 0 var(--space-md) 0;">
+            <button type="button" class="btn" id="price-btn-drop" onclick="setPriceMode('drop')">Drop / skipna</button>
+            <button type="button" class="btn" id="price-btn-zero" onclick="setPriceMode('zero')">price = 0 (AI)</button>
+            <button type="button" class="btn active" id="price-btn-recover" onclick="setPriceMode('recover')">Recover list price</button>
+          </div>
+          <div id="price-readout" aria-live="polite"></div>
+          <p class="source" style="margin-top: var(--space-md);">Note: List prices did not change in 2026 (<code class="inline-code">prices_per_product.max() == 1</code>). Each recovered line receives <code class="inline-code">price_recovered = True</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: UNIT OF OBSERVATION & SILENT BUGS -->
+  <section aria-labelledby="sec-traps">
+    <div class="essay-col">
+      <h2 id="sec-traps" class="section-heading">4. Silent Cleaning Mistakes—and Why Customer Deduplication Destroys 93.2% of Sales</h2>
+      <p>
+        The most dangerous bugs in data cleaning never raise an exception. They run cleanly, print a neat summary, and silently delete the business. In HarborPoint’s export, one row represents a <strong>transaction line</strong> (<code class="inline-code">line_id</code>). Both <code class="inline-code">transaction_id</code> (17,895 repeats) and <code class="inline-code">customer_id</code> (21,713 repeats) are <em>legitimate repeats</em>—customers buy multiple items per trip and shop multiple times a year.
+      </p>
+      <p>
+        Select each silent mistake below to inspect the exact Python snippet, how many of the 41,476 rows survive, and whose shopping activity gets erased.
+      </p>
+    </div>
+
+    <div class="figure-breakout lab-wrapper">
+      <div class="control-panel">
+        <span class="control-label">Select a Silent Cleaning Mistake (From <code class="inline-code">wrong_ways.py</code> &amp; <code class="inline-code">ai_cleaning_plan.py</code>)</span>
+        <div class="control-row" id="trap-buttons">
+          <button type="button" class="btn active" data-trap="ai_plan" onclick="setTrap('ai_plan')">AI naive cleaning plan</button>
+          <button type="button" class="btn" data-trap="cust_dedup" onclick="setTrap('cust_dedup')">drop_duplicates(subset='customer_id')</button>
+          <button type="button" class="btn" data-trap="dropna" onclick="setTrap('dropna')">raw.dropna()</button>
+          <button type="button" class="btn" data-trap="keep_false" onclick="setTrap('keep_false')">drop_duplicates(keep=False)</button>
+          <button type="button" class="btn" data-trap="title_nan" onclick="setTrap('title_nan')">str.title() &amp; == NaN</button>
+        </div>
+      </div>
+
+      <div class="chart-block" id="trap-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <blockquote class="memo-quote essay-col">
+      “When we clean a file, we decide whose activity counts. In this file, the most common missing value belongs to shoppers who chose not to join the loyalty program. One careless <code class="inline-code">dropna()</code> would remove 16,901 lines—16,788 of them non-members’ lines—and the review would then describe members’ shopping as if it were everyone’s.”
+      <footer>Ethics Check · HarborPoint Cleaning Assessment</footer>
+    </blockquote>
+  </section>
+
+  <!-- SECTION 5: LOG, VERIFICATION & CRIT -->
+  <section aria-labelledby="sec-verify">
+    <div class="essay-col">
+      <h2 id="sec-verify" class="section-heading">5. Reconcile Every Row, Recompute Without pandas, and Use CRIT With AI</h2>
+      <p>
+        Because <code class="inline-code">clean_export.py</code> writes the cleaning log and the <code class="inline-code">sales_export_excluded.csv</code> file automatically as it runs, the documentation cannot drift from what the program actually did. Every raw row is accounted for: <code class="inline-code">41,476 raw = 41,401 clean + 75 excluded</code>.
+      </p>
+      <p>
+        To confirm there were no subtle pandas mistakes, Jordan wrote an independent check (<code class="inline-code">verify_clean.py</code>) using only Python’s built-in <code class="inline-code">csv</code> module and exact <code class="inline-code">Decimal</code> arithmetic. Both programs produced <strong>$3,071,897.30</strong> to the cent.
+      </p>
+    </div>
+
+    <div class="figure-breakout lab-wrapper">
+      <div class="control-row" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn active" id="btn-tab-log" onclick="setVerifyTab('log')">Reconciled cleaning log (Table 7.4)</button>
+        <button type="button" class="btn" id="btn-tab-dual" onclick="setVerifyTab('dual')">Independent Decimal check</button>
+        <button type="button" class="btn" id="btn-tab-crit" onclick="setVerifyTab('crit')">AI interaction log &amp; CRIT</button>
+      </div>
+
+      <div id="verify-panel" class="table-scroll" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: THE BUSINESS DECISION -->
+  <section aria-labelledby="sec-decision" class="essay-col">
+    <h2 id="sec-decision" class="section-heading">6. Verdict for Ravi Mehta: Yes, With Three Required Labels</h2>
+    <p>
+      The question <em>“Is the data clean?”</em> has no useful answer. The useful questions are what was removed and who confirmed it, what was filled in and by which rule, and which conclusion would change if an assumption turned out to be wrong.
+    </p>
+    <blockquote class="memo-quote">
+      “Yes, the cleaned file can carry the review. The raw export double-counted 23 lines at Lakeshore, held 52 voided register lines, spelled the five categories 26 ways, and lost 49 prices at Mesa Vista in March. Each is fixed by a documented, repeatable step; the raw file is unchanged, and every removed line is kept with its reason. The year’s net sales are $3,071,897.30, close to the provisional figure, but category totals moved by up to $26,015.80 (Bedding &amp; Bath). Only Lakeshore’s and Mesa Vista’s totals changed; Riverside’s March figures stand. Please label margins ‘excluding the Modular Cube Shelf, which has no cost yet’ and December ‘to December 10.’ The 120-unit order at Harbor Square is real and confirmed; I will show store comparisons with and without it.”
+      <footer>Jordan Ellis · Decision Checkpoint to Ravi Mehta, VP of Merchandising</footer>
+    </blockquote>
+
+    <div class="stat-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+      <div class="stat">
+        <div class="stat-label">Label 1 · Margin Scope</div>
+        <div class="stat-delta" style="color: var(--on-surface); font-family: var(--font-body);">Exclude <code class="inline-code">P058</code> (144 lines with no standard cost yet).</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Label 2 · Timeliness</div>
+        <div class="stat-delta" style="color: var(--on-surface); font-family: var(--font-body);">Mark December “through December 10” (partial month).</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Label 3 · Outlier Context</div>
+        <div class="stat-delta" style="color: var(--on-surface); font-family: var(--font-body);">Show <code class="inline-code">S01</code> store rankings with and without the 120-unit order ($2,304).</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer essay-col">
+    <div>
+      <strong>Sources &amp; Grounding:</strong> Built from <em>Chapter 7: Data Cleaning and Data Quality — Python for Business in the Age of AI</em> (HarborPoint Retail Group case study: <code class="inline-code">profile_export.py</code>, <code class="inline-code">clean_export.py</code>, <code class="inline-code">cleaning_impact.py</code>, <code class="inline-code">missing_vs_zero.py</code>, <code class="inline-code">legitimate_repeats.py</code>, <code class="inline-code">verify_clean.py</code>, <code class="inline-code">wrong_ways.py</code>). Frameworks cited: Wang &amp; Strong (1996) fitness-for-use framework, UK Government Data Quality Hub / DAMA UK six dimensions (2020), Wickham (2014), Kandel et al. (2012), D’Ignazio &amp; Klein (2020), and pandas 3.1.2 documentation.
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// ===========================
+// GROUNDED DATA DEFINITIONS
+// ===========================
+const FINDINGS = [
+  {
+    id: `dupes`,
+    title: `Exact duplicate rows (S03, June 14–15)`,
+    countLabel: `23 rows`,
+    dimension: `Uniqueness`,
+    kind: `Confirmed error`,
+    owner: `Wen Zhao (Data platform manager)`,
+    evidence: `Every column—including line_id—repeats an immediately preceding row across 14 transactions (15 rows June 14, 8 rows June 15). Wen confirmed S03’s June 15 upload timed out and retried.`,
+    implication: `Double-counts $1,606.00 of Lakeshore net sales.`,
+    treatment: `Remove duplicates (keep first copy); write the 23 excluded lines to sales_export_excluded.csv.`
+  },
+  {
+    id: `voids`,
+    title: `Voided register lines (quantity = 0)`,
+    countLabel: `52 rows`,
+    dimension: `Validity`,
+    kind: `Confirmed error`,
+    owner: `Wen Zhao & POS convention`,
+    evidence: `All 52 have line_id ending in 'V', $0.00 gross sales, $0.00 discounts, and sit inside receipts (like T0000088) that also have a sold line.`,
+    implication: `Valid as register logs, invalid as sales; inflates line counts and lowers average revenue per line.`,
+    treatment: `Exclude from cleaned sales file; preserve in exclusions file with reason.`
+  },
+  {
+    id: `case_space`,
+    title: `Category spelling, case & whitespace variants`,
+    countLabel: `218 rows`,
+    dimension: `Consistency`,
+    kind: `Confirmed error`,
+    owner: `Data dictionary`,
+    evidence: `Leading/trailing spaces (' Kitchen', 'Storage ') and capitalization ('KITCHEN', 'kitchen') split five canonical categories into 25 variants (26 total including 'Bed & Bath').`,
+    implication: `Strands thousands of dollars under rogue labels in groupby() tables.`,
+    treatment: `Standardize via .str.strip().str.title() after confirming no semantic difference.`
+  },
+  {
+    id: `bed_bath`,
+    title: `Legacy category label 'Bed & Bath'`,
+    countLabel: `310 rows`,
+    dimension: `Consistency`,
+    kind: `Unresolved definition`,
+    owner: `Data team notes (Note 3)`,
+    evidence: `Appears only at Bayview (S05: 165 lines) and Palm Court (S06: 145 lines), only Jan 1 – Feb 28, 2026. The 2026 rename to 'Bedding & Bath' reached those registers late.`,
+    implication: `Understates Bedding & Bath by roughly $26,015.80 when combined with case/space fixes.`,
+    treatment: `Map 'Bed & Bath' to 'Bedding & Bath' after confirming definition in team notes.`
+  },
+  {
+    id: `missing_price`,
+    title: `Missing unit_price at Mesa Vista (Mar 2–4)`,
+    countLabel: `49 rows`,
+    dimension: `Completeness`,
+    kind: `Missing information`,
+    owner: `Wen Zhao & Data dictionary`,
+    evidence: `29 transactions at S07 (Mar 2: 18, Mar 3: 16, Mar 4: 15). Price feed failed while registers still charged constant 2026 list prices (max 1 distinct price per product).`,
+    implication: `Understates S07 March sales by $3,590.50; fillna(0) creates negative net sales (-$4.50).`,
+    treatment: `Recover each product’s single 2026 list price and set price_recovered = True.`
+  },
+  {
+    id: `bulk_120`,
+    title: `Single line of 120 Ceramic Mug Sets (S01, Nov 18)`,
+    countLabel: `1 row`,
+    dimension: `Accuracy`,
+    kind: `Legitimate unusual observation`,
+    owner: `Grace Pemberton (S01 store manager)`,
+    evidence: `Line L0037318: 30x larger than the next-highest quantity (4). Grace confirmed a local company bought 120 mug sets as holiday gifts with a 20% discount ($576.00) and no loyalty ID ($2,304.00 net).`,
+    implication: `Deleting as an 'outlier' erases $2,304.00 of real sales; keeping it unflagged distorts S01 comparisons.`,
+    treatment: `Keep in clean file and set flag_bulk_order = True.`
+  },
+  {
+    id: `no_cost`,
+    title: `Missing unit_cost for Modular Cube Shelf (P058)`,
+    countLabel: `144 rows`,
+    dimension: `Completeness`,
+    kind: `Missing information`,
+    owner: `Data dictionary`,
+    evidence: `New product P058 has no standard cost entered in the accounting table yet.`,
+    implication: `Sales and units are valid, but gross profit margins cannot be computed for P058.`,
+    treatment: `Keep in clean file; set flag_cost_missing = True and exclude from profit measures only.`
+  },
+  {
+    id: `non_member`,
+    title: `Blank customer_id & repeated transaction_id`,
+    countLabel: `16,788 blanks`,
+    dimension: `Uniqueness`,
+    kind: `Expected by unit of observation`,
+    owner: `Data dictionary`,
+    evidence: `Blank customer_id marks non-member checkouts. transaction_id (17,895 repeats) and customer_id (21,713 repeats) repeat because one row is a receipt line.`,
+    implication: `Careless dropna() or deduplicating on customer_id destroys up to 93.2% of revenue.`,
+    treatment: `Leave blanks as missing; never deduplicate transaction lines by customer_id.`
+  }
+];
+
+const PIPELINE_STEPS = [
+  {
+    step: `0`,
+    short: `Raw Export`,
+    title: `Stage 0 · Unmodified Raw Export (Provisional)`,
+    rowsBefore: 41476,
+    rowsAfter: 41476,
+    excludedTotal: 0,
+    netSales: 3069912.80,
+    deltaLabel: `Baseline provisional figure`,
+    verification: `41,476 lines · 23,581 receipts · 26 category labels`,
+    code: `raw = pd.read_csv("data/raw/sales_export_raw.csv")\nsales = raw.copy()  # raw/ stays untouched`,
+    note: `The raw file enters with 23 duplicate lines, 52 voided register scans, 21 rogue category spellings, and 49 missing prices.`
+  },
+  {
+    step: `1`,
+    short: `Deduplicate`,
+    title: `Step 1 · Remove 23 Exact Duplicate Rows (S03)`,
+    rowsBefore: 41476,
+    rowsAfter: 41453,
+    excludedTotal: 23,
+    netSales: 3068306.80,
+    deltaLabel: `-$1,606.00 (Lakeshore S03 upload retry removed)`,
+    verification: `line_id unique afterward: True`,
+    code: `is_copy = sales.duplicated()\nexcluded.append(sales[is_copy].assign(reason="exact duplicate"))\nsales = sales[~is_copy]`,
+    note: `Predicted effect met: removing duplicated sales lowers both row count (-23) and net sales (-$1,606.00 at S03).`
+  },
+  {
+    step: `2`,
+    short: `Exclude Voids`,
+    title: `Step 2 · Exclude 52 Voided Register Lines`,
+    rowsBefore: 41453,
+    rowsAfter: 41401,
+    excludedTotal: 75,
+    netSales: 3068306.80,
+    deltaLabel: `$0.00 net sales change (-52 zero-quantity lines)`,
+    verification: `lowest quantity afterward: 1`,
+    code: `is_void = sales["quantity"] == 0\nexcluded.append(sales[is_void].assign(reason="voided register line"))\nsales = sales[~is_void]`,
+    note: `Predicted effect met: excluding voided lines lowers the line count (-52) without moving net sales ($0.00), protecting per-line averages.`
+  },
+  {
+    step: `3`,
+    short: `Standardize`,
+    title: `Step 3 · Standardize 528 Category Labels`,
+    rowsBefore: 41401,
+    rowsAfter: 41401,
+    excludedTotal: 75,
+    netSales: 3068306.80,
+    deltaLabel: `$0.00 total change ($36,640.95 reallocated from 21 unlisted labels)`,
+    verification: `labels afterward: 5, all in dictionary: True`,
+    code: `sales["category"] = (\n  sales["category"].str.strip().str.title().replace({"Bed & Bath": "Bedding & Bath"})\n)`,
+    note: `Predicted effect met: total rows and total net sales stay unchanged, while $36,640.95 in unlisted strings moves into the 5 canonical categories.`
+  },
+  {
+    step: `4`,
+    short: `Recover Prices`,
+    title: `Step 4 · Recover 49 Missing Unit Prices (S07)`,
+    rowsBefore: 41401,
+    rowsAfter: 41401,
+    excludedTotal: 75,
+    netSales: 3071897.30,
+    deltaLabel: `+$3,590.50 (Mesa Vista S07 Mar 2–4 list prices restored)`,
+    verification: `missing prices afterward: 0`,
+    code: `missing = sales["unit_price"].isna()\nlist_price = sales.groupby("product_id")["unit_price"].max()\nsales["price_recovered"] = missing\nsales.loc[missing, "unit_price"] = sales.loc[missing, "product_id"].map(list_price)`,
+    note: `Predicted effect met: every product had exactly 1 constant 2026 list price, restoring $3,590.50 to S07 with price_recovered = True.`
+  },
+  {
+    step: `5`,
+    short: `Flag & Reconcile`,
+    title: `Step 5 · Flag Bulk Order (1) & Missing Cost (144)`,
+    rowsBefore: 41401,
+    rowsAfter: 41401,
+    excludedTotal: 75,
+    netSales: 3071897.30,
+    deltaLabel: `$0.00 change · Reconciliation 41,476 = 41,401 + 75 holds`,
+    verification: `Raw 41,476 = clean 41,401 + excluded 75: True`,
+    code: `sales["flag_bulk_order"] = sales["quantity"] >= 50\nsales["flag_cost_missing"] = sales["unit_cost"].isna()`,
+    note: `Flags preserve full auditability: analysts can show S01 with/without the 120-unit corporate order and exclude P058 from profit margins only.`
+  }
+];
+
+const CATEGORY_IMPACT = [
+  { name: `Small Appliances`, prov: 1044633.75, clean: 1050222.15, delta: 5588.40 },
+  { name: `Bedding & Bath`, prov: 680164.70, clean: 706180.50, delta: 26015.80, highlight: true },
+  { name: `Kitchen`, prov: 539849.90, clean: 542351.45, delta: 2501.55 },
+  { name: `Home Decor`, prov: 465960.60, clean: 468049.30, delta: 2088.70 },
+  { name: `Storage`, prov: 302662.90, clean: 305093.90, delta: 2431.00 },
+  { name: `21 Unlisted Labels`, prov: 36640.95, clean: 0.00, delta: -36640.95, unlisted: true }
+];
+
+const STORE_IMPACT = [
+  { name: `S07 · Mesa Vista`, prov: 412130.70, clean: 415721.20, delta: 3590.50, note: `+49 recovered Mar prices` },
+  { name: `S03 · Lakeshore`, prov: 291152.85, clean: 289546.85, delta: -1606.00, note: `-23 duplicate Jun lines` },
+  { name: `All 7 Other Stores (S01, S02, S04–S06, S08, WEB)`, prov: 2366629.25, clean: 2366629.25, delta: 0.00, note: `Unchanged total (labels cleaned)` }
+];
+
+const STORM_DATA = [
+  { store: `S05 · Bayview`, closed: 2, unknown: 0, reported: 12, total: 9989.30, calMean: 832.44, aiMean: 713.52 },
+  { store: `S06 · Palm Court`, closed: 2, unknown: 0, reported: 12, total: 11177.30, calMean: 931.44, aiMean: 798.38 },
+  { store: `S07 · Mesa Vista`, closed: 0, unknown: 2, reported: 12, total: 17343.00, calMean: 1445.25, aiMean: 1238.79, highlight: true }
+];
+
+const PRICE_MODES = {
+  drop: {
+    label: `Drop lines / default skipna`,
+    lines: `41,427`,
+    s07March: `$31,405.80`,
+    wholeFile: `$3,069,912.80`,
+    lowestLine: `$0.00+`,
+    chipClass: `warning`,
+    verdict: `Understates S07 March by $3,590.50`,
+    explanation: `Dropping the 49 lines (or leaving them NaN in pandas .sum()) silently treats 29 real transactions as if they never happened.`
+  },
+  zero: {
+    label: `AI fillna(0)`,
+    lines: `41,476`,
+    s07March: `$31,401.30`,
+    wholeFile: `$3,069,908.30`,
+    lowestLine: `-$4.50`,
+    chipClass: `error`,
+    verdict: `Corrupts math: -$4.50 negative line sales`,
+    explanation: `Setting unit_price = 0 leaves the line’s discount_amount intact while zeroing gross price, producing -$4.50 in net sales on a real sale.`
+  },
+  recover: {
+    label: `Recover 2026 list price + flag`,
+    lines: `41,476`,
+    s07March: `$34,996.30`,
+    wholeFile: `$3,073,503.30 (pre-dedupe)`,
+    lowestLine: `>= $0.00`,
+    chipClass: `positive`,
+    verdict: `Matches register charges; flagged price_recovered`,
+    explanation: `Verified in data: no product changed price in 2026 (max distinct price = 1). Recovering list price restores $3,590.50 and marks each line with price_recovered = True.`
+  }
+};
+
+const SILENT_TRAPS = {
+  ai_plan: {
+    title: `AI Naive Cleaning Plan (Columns-Only Prompt)`,
+    code: `df = df.drop_duplicates(subset="customer_id")  # each customer once\ndf["unit_price"] = df["unit_price"].fillna(0)  # missing = zero\ndf = df[df["quantity"] < 100]                  # remove outliers\ndf["category"] = df["category"].str.strip().str.title()`,
+    rowsLeft: 2976,
+    pctRows: 7.2,
+    netSales: `$207,235.15`,
+    pctSales: 6.7,
+    categoriesLeft: `6 (missed 'Bed & Bath')`,
+    why: `Every line sounds like textbook cleaning, and the script exits with code 0. Yet deduplicating by customer_id keeps only the first purchase of 2,975 loyalty members plus 1 single row representing all 16,788 non-member purchases, wiping out 93.2% of revenue while fillna(0) corrupts missing prices and title() misses the rename.`
+  },
+  cust_dedup: {
+    title: `Deduplicating Transaction Lines by customer_id`,
+    code: `one_per_member = raw.drop_duplicates(subset="customer_id")`,
+    rowsLeft: 2976,
+    pctRows: 7.2,
+    netSales: `$207,239.65`,
+    pctSales: 6.8,
+    categoriesLeft: `26`,
+    why: `In a customer master table, a repeated customer_id is an error. In a sales-line export, customers repeat because loyalty members return to shop! Worse, drop_duplicates treats all 16,788 NaN non-member rows as equal to each other and collapses them into a single row.`
+  },
+  dropna: {
+    title: `Blanket raw.dropna() Without Subset`,
+    code: `clean = raw.dropna()  # removes any row with any blank cell`,
+    rowsLeft: 24575,
+    pctRows: 59.3,
+    netSales: `Members-only distortion`,
+    pctSales: 59.3,
+    categoriesLeft: `26`,
+    why: `Removes 16,901 rows (40.7% of the dataset)—almost all of them valid sales by non-loyalty shoppers whose customer_id is intentionally blank. An analysis built on this file would present loyalty members’ habits as HarborPoint’s entire customer base.`
+  },
+  keep_false: {
+    title: `Over-Deleting With keep=False`,
+    code: `clean = raw.drop_duplicates(keep=False)  # drops originals + copies`,
+    rowsLeft: 41430,
+    pctRows: 99.9,
+    netSales: `-$3,212.00 (46 rows dropped)`,
+    pctSales: 99.9,
+    categoriesLeft: `26`,
+    why: `Removes 46 rows instead of 23. With keep=False, pandas discards both the duplicate retry and the original valid transaction at Lakeshore (S03), erasing 14 real transactions from June 14–15.`
+  },
+  title_nan: {
+    title: `Missing .str.strip() & Testing NaN With ==`,
+    code: `raw["category"].str.title().nunique()   # -> 16 labels, not 6\n(raw["unit_price"] == float("nan")).sum() # -> 0 blanks, not 49`,
+    rowsLeft: 41476,
+    pctRows: 100,
+    netSales: `$3,069,912.80 (uncleaned)`,
+    pctSales: 100,
+    categoriesLeft: `16 (stray spaces remain)`,
+    why: `Title-casing without stripping spaces leaves ' Kitchen' distinct from 'Kitchen' (16 labels instead of 6). Meanwhile, NaN is never equal to anything—not even itself—so == float('nan') returns 0 instead of 49.`
+  }
+};
+
+// ===========================
+// STATE
+// ===========================
+let selectedFindingId = `dupes`;
+let auditedFindings = {};
+let userGuesses = {};
+let currentPipelineStep = 5;
+let impactView = `category`;
+let stormMode = `calendar`;
+let priceMode = `recover`;
+let trapMode = `ai_plan`;
+let verifyTab = `log`;
+
+// ===========================
+// HELPERS
+// ===========================
+function fmtMoney(n) {
+  return `$` + n.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtInt(n) {
+  return n.toLocaleString(`en-US`);
+}
+
+// ===========================
+// SECTION 1: FINDINGS TRIAGE
+// ===========================
+function renderFindingsList() {
+  const list = document.getElementById(`finding-list`);
+  if (!list) return;
+  let html = ``;
+  for (let i = 0; i < FINDINGS.length; i++) {
+    const f = FINDINGS[i];
+    const isSel = f.id === selectedFindingId;
+    const isAudited = Boolean(auditedFindings[f.id]);
+    html += `<button type="button" class="finding-item ${isSel ? `selected` : ``}" onclick="selectFinding('${f.id}')" role="option" aria-selected="${isSel}">
+      <span>${f.title}</span>
+      <span class="finding-count">${isAudited ? `Audited · ` : ``}${f.countLabel}</span>
+    </button>`;
+  }
+  list.innerHTML = html;
+
+  const prog = document.getElementById(`audit-progress`);
+  if (prog) {
+    const done = Object.keys(auditedFindings).length;
+    prog.textContent = `${done} of ${FINDINGS.length} items inspected`;
+  }
+}
+
+function renderFindingDetail() {
+  const box = document.getElementById(`finding-detail`);
+  if (!box) return;
+  const f = FINDINGS.find(function (item) { return item.id === selectedFindingId; });
+  if (!f) return;
+
+  const kinds = [
+    `Confirmed error`,
+    `Potential error`,
+    `Legitimate unusual observation`,
+    `Missing information`,
+    `Unresolved definition`,
+    `Expected by unit of observation`
+  ];
+  const guess = userGuesses[f.id] || ``;
+  const revealed = Boolean(auditedFindings[f.id]);
+
+  let buttonsHtml = ``;
+  for (let i = 0; i < kinds.length; i++) {
+    const k = kinds[i];
+    const active = guess === k ? `active` : ``;
+    buttonsHtml += `<button type="button" class="btn ${active}" onclick="guessFinding('${f.id}', '${k}')">${k}</button>`;
+  }
+
+  let feedbackHtml = ``;
+  if (guess && !revealed) {
+    const match = guess === f.kind;
+    feedbackHtml = `<p style="margin-top:var(--space-sm); font-family:var(--font-label); font-size:var(--label-size); color:${match ? `var(--positive)` : `var(--warning)`};">
+      ${match ? `Classification matches Jordan’s assessment.` : `Note: Before acting, check who owns this answer—Jordan classified this as: ${f.kind}.`}
+    </p>`;
+  }
+
+  let verdictHtml = ``;
+  if (revealed) {
+    verdictHtml = `<div class="verdict-box">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
+        <span class="chip story">${f.kind}</span>
+        <span class="chip compare">Dimension: ${f.dimension}</span>
+        <span class="chip">Settled by: ${f.owner}</span>
+      </div>
+      <p style="margin-bottom:var(--space-xs);"><strong>Evidence:</strong> ${f.evidence}</p>
+      <p style="margin-bottom:var(--space-xs);"><strong>Business implication:</strong> ${f.implication}</p>
+      <p style="margin-bottom:0;"><strong>Treatment:</strong> ${f.treatment}</p>
+    </div>`;
+  } else {
+    verdictHtml = `<div class="verdict-box">
+      <button type="button" class="btn primary" onclick="revealFinding('${f.id}')">Reveal business owner verdict &amp; treatment</button>
+    </div>`;
+  }
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+      <span class="control-label" style="margin:0;">Selected Finding · ${f.countLabel}</span>
+      <span class="chip">${f.dimension}</span>
+    </div>
+    <h3 class="sub-heading" style="margin-top:var(--space-xs);">${f.title}</h3>
+    <span class="control-label" style="margin-top:var(--space-md);">Step A · Classify before acting</span>
+    <div class="classify-grid">${buttonsHtml}</div>
+    ${feedbackHtml}
+    ${verdictHtml}
+  `;
+}
+
+function selectFinding(id) {
+  selectedFindingId = id;
+  renderFindingsList();
+  renderFindingDetail();
+}
+
+function guessFinding(id, kind) {
+  userGuesses[id] = kind;
+  auditedFindings[id] = true;
+  renderFindingsList();
+  renderFindingDetail();
+}
+
+function revealFinding(id) {
+  auditedFindings[id] = true;
+  renderFindingsList();
+  renderFindingDetail();
+}
+
+// ===========================
+// SECTION 2: PIPELINE & IMPACT
+// ===========================
+function renderPipeline() {
+  const strip = document.getElementById(`step-strip`);
+  const summary = document.getElementById(`step-summary`);
+  const banner = document.getElementById(`reconcile-banner`);
+  const prevBtn = document.getElementById(`btn-prev-step`);
+  const nextBtn = document.getElementById(`btn-next-step`);
+  if (!strip || !summary || !banner) return;
+
+  let stripHtml = ``;
+  for (let i = 0; i < PIPELINE_STEPS.length; i++) {
+    const s = PIPELINE_STEPS[i];
+    const cls = i === currentPipelineStep ? `active` : (i < currentPipelineStep ? `done` : ``);
+    stripHtml += `<button type="button" class="step-btn ${cls}" onclick="setPipelineStep(${i})">
+      <span class="step-num">0${s.step}</span>
+      <span>${s.short}</span>
+    </button>`;
+  }
+  strip.innerHTML = stripHtml;
+
+  const cur = PIPELINE_STEPS[currentPipelineStep];
+  if (prevBtn) prevBtn.disabled = currentPipelineStep === 0;
+  if (nextBtn) nextBtn.disabled = currentPipelineStep === PIPELINE_STEPS.length - 1;
+
+  summary.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+      <h3 class="sub-heading" style="margin:0;">${cur.title}</h3>
+      <span class="chip ${currentPipelineStep === 5 ? `positive` : `story`}">${cur.verification}</span>
+    </div>
+    <p style="margin:var(--space-sm) 0 var(--space-xs) 0;">${cur.note}</p>
+    <pre class="code-block">${cur.code}</pre>
+  `;
+
+  const recOk = (cur.rowsAfter + cur.excludedTotal) === 41476;
+  banner.innerHTML = `
+    <span>RECONCILIATION: <strong>41,476</strong> raw = <strong>${fmtInt(cur.rowsAfter)}</strong> retained + <strong>${fmtInt(cur.excludedTotal)}</strong> excluded (${recOk ? `Closed` : `Open`})</span>
+    <span>NET SALES: <strong>${fmtMoney(cur.netSales)}</strong> <span style="color:var(--tertiary);">(${cur.deltaLabel})</span></span>
+  `;
+}
+
+function setPipelineStep(idx) {
+  if (idx < 0 || idx >= PIPELINE_STEPS.length) return;
+  currentPipelineStep = idx;
+  renderPipeline();
+}
+
+function stepPipeline(dir) {
+  setPipelineStep(currentPipelineStep + dir);
+}
+
+function renderImpactChart() {
+  const wrap = document.getElementById(`impact-chart-wrap`);
+  const stats = document.getElementById(`impact-mini-stats`);
+  const titleEl = document.getElementById(`fig1-title`);
+  const subEl = document.getElementById(`fig1-sub`);
+  const btnCat = document.getElementById(`btn-view-cat`);
+  const btnStore = document.getElementById(`btn-view-store`);
+  if (!wrap || !stats) return;
+
+  if (btnCat) btnCat.classList.toggle(`active`, impactView === `category`);
+  if (btnStore) btnStore.classList.toggle(`active`, impactView === `store`);
+
+  if (impactView === `category`) {
+    if (titleEl) titleEl.textContent = `Category Net Sales: Provisional Raw vs. Reconciled Clean`;
+    if (subEl) subEl.textContent = `USD net sales across 23,581 kept transactions · Raw 26 labels vs. Clean 5 dictionary categories`;
+
+    const maxVal = 1100000;
+    const w = 860;
+    const leftPad = 175;
+    const rightPad = 175;
+    const plotW = w - leftPad - rightPad;
+    const rowH = 54;
+    const topPad = 26;
+    const h = topPad + CATEGORY_IMPACT.length * rowH + 24;
+
+    let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Horizontal bar chart comparing provisional raw and clean reconciled category net sales">`;
+    const ticks = [0, 250000, 500000, 750000, 1000000];
+    for (let t = 0; t < ticks.length; t++) {
+      const x = leftPad + (ticks[t] / maxVal) * plotW;
+      svg += `<line x1="${x}" y1="${topPad - 8}" x2="${x}" y2="${h - 20}" class="${ticks[t] === 0 ? `baseline` : `gridline`}" />`;
+      svg += `<text x="${x}" y="${topPad - 12}" text-anchor="middle" class="axis-tick">${ticks[t] === 0 ? `$0` : `$` + (ticks[t] / 1000) + `k`}</text>`;
+    }
+
+    for (let i = 0; i < CATEGORY_IMPACT.length; i++) {
+      const c = CATEGORY_IMPACT[i];
+      const y = topPad + i * rowH + 8;
+      const provW = Math.max(0, (c.prov / maxVal) * plotW);
+      const cleanW = Math.max(0, (c.clean / maxVal) * plotW);
+      const deltaSign = c.delta >= 0 ? `+` : `-`;
+      const deltaAbs = fmtMoney(Math.abs(c.delta));
+      const cleanColor = c.highlight ? `var(--data-1)` : (c.unlisted ? `var(--error)` : `var(--data-2)`);
+      const labelClass = c.highlight ? `label-story` : `label-compare`;
+
+      svg += `<text x="${leftPad - 10}" y="${y + 18}" text-anchor="end" class="bar-label" style="font-weight:${c.highlight || c.unlisted ? `600` : `400`};">${c.name}</text>`;
+      svg += `<rect x="${leftPad}" y="${y + 2}" width="${provW}" height="10" fill="var(--data-context)" />`;
+      if (cleanW > 0) {
+        svg += `<rect x="${leftPad}" y="${y + 14}" width="${cleanW}" height="12" fill="${cleanColor}" />`;
+      }
+      const endX = leftPad + Math.max(provW, cleanW) + 8;
+      const summaryTxt = c.unlisted
+        ? `${fmtMoney(c.prov)} → $0.00 (-$36,640.95)`
+        : `${fmtMoney(c.clean)} (${deltaSign}${deltaAbs})`;
+      svg += `<text x="${endX}" y="${y + 22}" class="${c.unlisted ? `bar-label` : labelClass}">${summaryTxt}</text>`;
+    }
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    stats.innerHTML = `
+      <div class="stat">
+        <div class="stat-label">Provisional (Gray Bar)</div>
+        <div class="figure-value">$3,069,912.80</div>
+        <div class="stat-delta">Split across 26 category strings</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Clean Reconciled (Color)</div>
+        <div class="figure-value">$3,071,897.30</div>
+        <div class="stat-delta story">5 dictionary categories · 0 unlisted</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Largest Category Shift</div>
+        <div class="figure-value">+$26,015.80</div>
+        <div class="stat-delta story">Bedding &amp; Bath (mostly 'Bed &amp; Bath' at S05/S06)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Stranded in Raw</div>
+        <div class="figure-value">$36,640.95</div>
+        <div class="stat-delta compare">Recovered from 21 unlisted spellings</div>
+      </div>
+    `;
+  } else {
+    if (titleEl) titleEl.textContent = `Store Net Sales Impact: Only Lakeshore (S03) & Mesa Vista (S07) Moved`;
+    if (subEl) subEl.textContent = `Net sales delta between raw export and cleaned file · Riverside & 6 other stores unchanged`;
+
+    const maxVal = 450000;
+    const w = 860;
+    const leftPad = 165;
+    const rightPad = 210;
+    const plotW = w - leftPad - rightPad;
+    const rowH = 66;
+    const topPad = 28;
+    const onlyStores = [
+      { name: `S07 · Mesa Vista`, prov: 412130.70, clean: 415721.20, delta: 3590.50, note: `+$3,590.50 (49 recovered prices)` },
+      { name: `S03 · Lakeshore`, prov: 291152.85, clean: 289546.85, delta: -1606.00, note: `-$1,606.00 (23 duplicates removed)` }
+    ];
+    const h = topPad + onlyStores.length * rowH + 24;
+
+    let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Store net sales changes at Mesa Vista and Lakeshore">`;
+    const ticks = [0, 100000, 200000, 300000, 400000];
+    for (let t = 0; t < ticks.length; t++) {
+      const x = leftPad + (ticks[t] / maxVal) * plotW;
+      svg += `<line x1="${x}" y1="${topPad - 8}" x2="${x}" y2="${h - 18}" class="${ticks[t] === 0 ? `baseline` : `gridline`}" />`;
+      svg += `<text x="${x}" y="${topPad - 12}" text-anchor="middle" class="axis-tick">${ticks[t] === 0 ? `$0` : `$` + (ticks[t] / 1000) + `k`}</text>`;
+    }
+
+    for (let i = 0; i < onlyStores.length; i++) {
+      const s = onlyStores[i];
+      const y = topPad + i * rowH + 10;
+      const provW = (s.prov / maxVal) * plotW;
+      const cleanW = (s.clean / maxVal) * plotW;
+      const color = s.delta > 0 ? `var(--data-1)` : `var(--data-2)`;
+      const lClass = s.delta > 0 ? `label-story` : `label-compare`;
+
+      svg += `<text x="${leftPad - 10}" y="${y + 20}" text-anchor="end" class="bar-label" style="font-weight:600;">${s.name}</text>`;
+      svg += `<rect x="${leftPad}" y="${y + 2}" width="${provW}" height="12" fill="var(--data-context)" />`;
+      svg += `<rect x="${leftPad}" y="${y + 16}" width="${cleanW}" height="14" fill="${color}" />`;
+      svg += `<text x="${leftPad + Math.max(provW, cleanW) + 8}" y="${y + 27}" class="${lClass}">${fmtMoney(s.clean)} (${s.note})</text>`;
+    }
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    stats.innerHTML = `
+      <div class="stat">
+        <div class="stat-label">S07 · Mesa Vista</div>
+        <div class="figure-value">$415,721.20</div>
+        <div class="stat-delta story">+$3,590.50 vs. raw ($412,130.70)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">S03 · Lakeshore</div>
+        <div class="figure-value">$289,546.85</div>
+        <div class="stat-delta compare">-$1,606.00 vs. raw ($291,152.85)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Other 7 Locations</div>
+        <div class="figure-value">$2,366,629.25</div>
+        <div class="stat-delta">$0.00 change · Riverside stands</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Kept Transactions</div>
+        <div class="figure-value">23,581</div>
+        <div class="stat-delta">0 receipts lost (removed lines sat on valid receipts)</div>
+      </div>
+    `;
+  }
+}
+
+function setImpactView(view) {
+  impactView = view;
+  renderImpactChart();
+}
+
+// ===========================
+// SECTION 3: MISSING VS ZERO
+// ===========================
+function renderStormChart() {
+  const wrap = document.getElementById(`storm-chart-wrap`);
+  const callout = document.getElementById(`storm-callout`);
+  const bCal = document.getElementById(`storm-btn-calendar`);
+  const bAi = document.getElementById(`storm-btn-ai`);
+  const bComp = document.getElementById(`storm-btn-compare`);
+  if (!wrap || !callout) return;
+
+  if (bCal) bCal.classList.toggle(`active`, stormMode === `calendar`);
+  if (bAi) bAi.classList.toggle(`active`, stormMode === `ai_zero`);
+  if (bComp) bComp.classList.toggle(`active`, stormMode === `compare`);
+
+  const maxV = 1600;
+  const w = 520;
+  const leftPad = 128;
+  const rightPad = 115;
+  const plotW = w - leftPad - rightPad;
+  const rowH = 56;
+  const topPad = 24;
+  const h = topPad + STORM_DATA.length * rowH + 16;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Average daily sales comparison for S05, S06, and S07">`;
+  const ticks = [0, 500, 1000, 1500];
+  for (let t = 0; t < ticks.length; t++) {
+    const x = leftPad + (ticks[t] / maxV) * plotW;
+    svg += `<line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${h - 12}" class="${ticks[t] === 0 ? `baseline` : `gridline`}" />`;
+    svg += `<text x="${x}" y="${topPad - 10}" text-anchor="middle" class="axis-tick">$${ticks[t]}</text>`;
+  }
+
+  for (let i = 0; i < STORM_DATA.length; i++) {
+    const d = STORM_DATA[i];
+    const y = topPad + i * rowH + 8;
+    const calW = (d.calMean / maxV) * plotW;
+    const aiW = (d.aiMean / maxV) * plotW;
+
+    svg += `<text x="${leftPad - 8}" y="${y + 20}" text-anchor="end" class="bar-label" style="font-weight:${d.highlight ? `600` : `400`};">${d.store}</text>`;
+
+    if (stormMode === `calendar`) {
+      svg += `<rect x="${leftPad}" y="${y + 8}" width="${calW}" height="14" fill="${d.highlight ? `var(--data-1)` : `var(--data-2)`}" />`;
+      svg += `<text x="${leftPad + calW + 6}" y="${y + 19}" class="${d.highlight ? `label-story` : `label-compare`}">${fmtMoney(d.calMean)} / day (${d.reported}d)</text>`;
+    } else if (stormMode === `ai_zero`) {
+      svg += `<rect x="${leftPad}" y="${y + 8}" width="${aiW}" height="14" fill="${d.highlight ? `var(--error)` : `var(--data-context)`}" />`;
+      svg += `<text x="${leftPad + aiW + 6}" y="${y + 19}" class="bar-label" style="fill:${d.highlight ? `var(--error)` : `var(--on-surface-variant)`};">${fmtMoney(d.aiMean)} / day (14d)</text>`;
+    } else {
+      svg += `<rect x="${leftPad}" y="${y + 3}" width="${aiW}" height="10" fill="var(--data-context)" />`;
+      svg += `<rect x="${leftPad}" y="${y + 15}" width="${calW}" height="12" fill="${d.highlight ? `var(--data-1)` : `var(--data-2)`}" />`;
+      const gapTxt = d.highlight ? `-$206.46/day AI error` : `closed 2d`;
+      svg += `<text x="${leftPad + calW + 6}" y="${y + 24}" class="${d.highlight ? `label-story` : `bar-label`}">${fmtMoney(d.calMean)} vs ${fmtMoney(d.aiMean)} (${gapTxt})</text>`;
+    }
+  }
+  svg += `</svg>`;
+  wrap.innerHTML = svg;
+
+  if (stormMode === `ai_zero`) {
+    callout.innerHTML = `<span class="chip error">False zero on S07</span> <span style="font-size:0.92rem;">AI’s <code class="inline-code">fillna(0)</code> reports Mesa Vista as $1,238.79/day—understating open-day sales by <strong>$206.46/day</strong> and pretending 2 failed-upload days had zero customers.</span>`;
+  } else if (stormMode === `calendar`) {
+    callout.innerHTML = `<span class="chip positive">Honest reporting</span> <span style="font-size:0.92rem;">S05 &amp; S06 storm closures become true 0.0; S07 stays <code class="inline-code">NaN</code> and is labeled: <em>“Mesa Vista: $17,343.00 over 12 of 14 days; 2 days not received.”</em></span>`;
+  } else {
+    callout.innerHTML = `<span class="chip story">Definition matters</span> <span style="font-size:0.92rem;">For S05 ($713.52 vs $832.44), 14 calendar days vs. 12 open days are both valid for different questions. For S07, filling failed uploads with zero is simply false.</span>`;
+  }
+}
+
+function setStormMode(mode) {
+  stormMode = mode;
+  renderStormChart();
+}
+
+function renderPriceMode() {
+  const out = document.getElementById(`price-readout`);
+  const bDrop = document.getElementById(`price-btn-drop`);
+  const bZero = document.getElementById(`price-btn-zero`);
+  const bRec = document.getElementById(`price-btn-recover`);
+  if (!out) return;
+
+  if (bDrop) bDrop.classList.toggle(`active`, priceMode === `drop`);
+  if (bZero) bZero.classList.toggle(`active`, priceMode === `zero`);
+  if (bRec) bRec.classList.toggle(`active`, priceMode === `recover`);
+
+  const m = PRICE_MODES[priceMode];
+  out.innerHTML = `
+    <div style="margin-bottom:var(--space-sm);">
+      <span class="chip ${m.chipClass}">${m.verdict}</span>
+    </div>
+    <div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top:var(--space-sm);">
+      <div class="stat">
+        <div class="stat-label">S07 March Net Sales</div>
+        <div class="figure-value" style="font-size:1.45rem;">${m.s07March}</div>
+        <div class="stat-delta">${m.lines} raw lines evaluated</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Lowest Line Net Sales</div>
+        <div class="figure-value" style="font-size:1.45rem; color:${priceMode === `zero` ? `var(--error)` : `var(--on-surface)`};">${m.lowestLine}</div>
+        <div class="stat-delta">Whole file: ${m.wholeFile}</div>
+      </div>
+    </div>
+    <p style="margin-top:var(--space-sm); margin-bottom:0; font-size:0.96rem;">${m.explanation}</p>
+  `;
+}
+
+function setPriceMode(mode) {
+  priceMode = mode;
+  renderPriceMode();
+}
+
+// ===========================
+// SECTION 4: SILENT TRAPS
+// ===========================
+function renderTrapPanel() {
+  const panel = document.getElementById(`trap-panel`);
+  const btns = document.querySelectorAll(`#trap-buttons button`);
+  if (!panel) return;
+
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle(`active`, btns[i].dataset.trap === trapMode);
+  }
+
+  const t = SILENT_TRAPS[trapMode];
+  if (!t) return;
+
+  panel.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+      <h3 class="chart-title" style="margin:0;">${t.title}</h3>
+      <span class="chip error">Python raises 0 errors</span>
+    </div>
+    <pre class="code-block">${t.code}</pre>
+    <div class="stat-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:var(--space-md);">
+      <div class="stat">
+        <div class="stat-label">Rows Surviving (vs. 41,476)</div>
+        <div class="figure-value">${fmtInt(t.rowsLeft)}</div>
+        <div class="stat-delta error">${t.pctRows}% of raw rows</div>
+        <div class="stat-bar error"><span style="width:${t.pctRows}%;"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Net Sales Surviving</div>
+        <div class="figure-value">${t.netSales}</div>
+        <div class="stat-delta error">${t.pctSales}% of baseline</div>
+        <div class="stat-bar error"><span style="width:${t.pctSales}%;"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Categories Observed</div>
+        <div class="figure-value" style="font-size:1.35rem;">${t.categoriesLeft}</div>
+        <div class="stat-delta">Dictionary requires 5</div>
+      </div>
+    </div>
+    <p style="margin-top:var(--space-sm); margin-bottom:0;"><strong>Why it failed silently:</strong> ${t.why}</p>
+  `;
+}
+
+function setTrap(mode) {
+  trapMode = mode;
+  renderTrapPanel();
+}
+
+// ===========================
+// SECTION 5: VERIFY & CRIT
+// ===========================
+function renderVerifyPanel() {
+  const panel = document.getElementById(`verify-panel`);
+  const bLog = document.getElementById(`btn-tab-log`);
+  const bDual = document.getElementById(`btn-tab-dual`);
+  const bCrit = document.getElementById(`btn-tab-crit`);
+  if (!panel) return;
+
+  if (bLog) bLog.classList.toggle(`active`, verifyTab === `log`);
+  if (bDual) bDual.classList.toggle(`active`, verifyTab === `dual`);
+  if (bCrit) bCrit.classList.toggle(`active`, verifyTab === `crit`);
+
+  if (verifyTab === `log`) {
+    panel.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Cleaning Decision</th>
+            <th>Reason</th>
+            <th class="num">Records</th>
+            <th class="num">Before</th>
+            <th class="num">After</th>
+            <th>Programmatic Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Remove exact duplicate rows</strong></td>
+            <td>Upload retry repeated lines; each <code class="inline-code">line_id</code> is one sale</td>
+            <td class="num">23</td>
+            <td class="num">41,476</td>
+            <td class="num">41,453</td>
+            <td class="mono">line_id unique afterward: True</td>
+          </tr>
+          <tr>
+            <td><strong>Exclude voided lines</strong></td>
+            <td>POS records a voided line with quantity 0</td>
+            <td class="num">52</td>
+            <td class="num">41,453</td>
+            <td class="num">41,401</td>
+            <td class="mono">lowest quantity afterward: 1</td>
+          </tr>
+          <tr>
+            <td><strong>Standardize category labels</strong></td>
+            <td>Case/spacing variants; 2025 name mapped</td>
+            <td class="num">528</td>
+            <td class="num">41,401</td>
+            <td class="num">41,401</td>
+            <td class="mono">5 labels, all in dictionary: True</td>
+          </tr>
+          <tr>
+            <td><strong>Recover missing unit prices</strong></td>
+            <td>Feed outage at S07; constant 2026 list price</td>
+            <td class="num">49</td>
+            <td class="num">41,401</td>
+            <td class="num">41,401</td>
+            <td class="mono">missing prices afterward: 0</td>
+          </tr>
+          <tr>
+            <td><strong>Flag bulk lines (qty &ge; 50)</strong></td>
+            <td>Confirmed corporate order at S01; keep</td>
+            <td class="num">1</td>
+            <td class="num">41,401</td>
+            <td class="num">41,401</td>
+            <td class="mono">kept and flagged</td>
+          </tr>
+          <tr>
+            <td><strong>Flag lines with no unit cost</strong></td>
+            <td>New product P058; exclude from profit only</td>
+            <td class="num">144</td>
+            <td class="num">41,401</td>
+            <td class="num">41,401</td>
+            <td class="mono">kept and flagged</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  } else if (verifyTab === `dual`) {
+    panel.innerHTML = `
+      <p style="margin-bottom:var(--space-sm);">Independent row-by-row recomputation with Python’s standard <code class="inline-code">csv</code> module and exact <code class="inline-code">Decimal</code> arithmetic (<code class="inline-code">verify_clean.py</code>)—sharing zero code with pandas:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Metric / Category</th>
+            <th class="num">pandas (<code class="inline-code">clean_export.py</code>)</th>
+            <th class="num">csv + Decimal (<code class="inline-code">verify_clean.py</code>)</th>
+            <th class="num">Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Duplicates excluded</td><td class="num">23</td><td class="num">23</td><td class="num">0</td></tr>
+          <tr><td>Voided lines excluded</td><td class="num">52</td><td class="num">52</td><td class="num">0</td></tr>
+          <tr><td>Retained clean lines</td><td class="num">41,401</td><td class="num">41,401</td><td class="num">0</td></tr>
+          <tr><td>Recovered S07 prices</td><td class="num">49</td><td class="num">49</td><td class="num">0</td></tr>
+          <tr><td>Kept transactions</td><td class="num">23,581</td><td class="num">23,581</td><td class="num">0</td></tr>
+          <tr><td>Small Appliances</td><td class="num">$1,050,222.15</td><td class="num">$1,050,222.15</td><td class="num">$0.00</td></tr>
+          <tr><td>Bedding &amp; Bath</td><td class="num">$706,180.50</td><td class="num">$706,180.50</td><td class="num">$0.00</td></tr>
+          <tr><td>Kitchen</td><td class="num">$542,351.45</td><td class="num">$542,351.45</td><td class="num">$0.00</td></tr>
+          <tr><td>Home Decor</td><td class="num">$468,049.30</td><td class="num">$468,049.30</td><td class="num">$0.00</td></tr>
+          <tr><td>Storage</td><td class="num">$305,093.90</td><td class="num">$305,093.90</td><td class="num">$0.00</td></tr>
+          <tr class="row-highlight"><td><strong>Total Year Net Sales</strong></td><td class="num"><strong>$3,071,897.30</strong></td><td class="num"><strong>$3,071,897.30</strong></td><td class="num"><strong>$0.00</strong></td></tr>
+        </tbody>
+      </table>
+    `;
+  } else {
+    panel.innerHTML = `
+      <p style="margin-bottom:var(--space-sm);">When Jordan switched from a generic prompt to <strong>CRIT</strong> (<em>Context · Role · Interview · Task</em>), asking the assistant to act as a reviewer and ask questions for Wen or Grace to answer, AI suggestions became auditable instead of destructive:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>AI Suggestion</th>
+            <th>Decision</th>
+            <th>Supporting Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daily revenue blanks</td>
+            <td>Fill blanks with zero</td>
+            <td><span class="chip warning">Modified</span></td>
+            <td>Store calendar: 2 blanks were open days with failed uploads (S07).</td>
+          </tr>
+          <tr>
+            <td>Cleaning plan</td>
+            <td>One row per <code class="inline-code">customer_id</code></td>
+            <td><span class="chip error">Rejected</span></td>
+            <td>Unit of observation is line item; removes 93.2% of net sales.</td>
+          </tr>
+          <tr>
+            <td>Cleaning plan</td>
+            <td>Set missing prices to 0</td>
+            <td><span class="chip error">Rejected</span></td>
+            <td>Constant 2026 list prices confirmed; recovered &amp; flagged instead.</td>
+          </tr>
+          <tr>
+            <td>Review with CRIT</td>
+            <td>Ask whether quantity 120 is confirmed</td>
+            <td><span class="chip positive">Accepted</span></td>
+            <td>Grace Pemberton (S01) confirmed corporate holiday gift order.</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+function setVerifyTab(tab) {
+  verifyTab = tab;
+  renderVerifyPanel();
+}
+
+// ===========================
+// INIT
+// ===========================
+document.addEventListener(`DOMContentLoaded`, function () {
+  renderFindingsList();
+  renderFindingDetail();
+  renderPipeline();
+  renderImpactChart();
+  renderStormChart();
+  renderPriceMode();
+  renderTrapPanel();
+  renderVerifyPanel();
+});
+</script>
+</body>
+</html>

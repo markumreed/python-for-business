@@ -726,6 +726,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/11-joining-business-data.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>On Monday, December 28, 2026, Tomás Herrera, director of fulfillment operations at HarborPoint Retail Group (a fictional home-goods retailer), asked Jordan Ellis for a fact sheet on each of the eight suppliers that ship the website’s orders. The annual supplier reviews begin in January, and Tomás wanted three numbers for each supplier: how many shipments it sent, what HarborPoint paid to ship them, and how much the products in them sold for online. The loyalty team had added a second request. Since it is weighing Priority shipping as a member benefit, it wanted to know how many online orders came from each loyalty tier.</p>
 <p>However, no single file holds those numbers. Shipments are in one table, the products each supplier makes are in another, the sales lines are in a third, and the suppliers’ names are in a fourth. Tomás’s note ended with a condition. “Wen says the tables share IDs, so it should be a matter of putting them together. But I’ll be showing each supplier its own numbers, so I need to know the combined data can be trusted before anyone sees them.”</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -2202,6 +2218,17 @@ Table&nbsp;11.5: The supplier fact sheet, January 1 to December 10, 2026.
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch11-summary">Summary</h2>
 <p>Business data live in separate tables, one per kind of thing, and keys are the glue that binds them. A primary key identifies each row and is never missing, a foreign key refers to a primary key in another table, and a compound key uses more than one column. The cardinality of a relationship (one-to-one, one-to-many, or many-to-many) determines how many rows a join returns, and we can measure it before the join.</p>
 <p>Inner, left, right, and full outer joins differ in what they keep when a key finds no partner. We found three ways that a join can go wrong without an error. A duplicate key in a lookup table multiplies rows and inflates totals, an inner join drops unmatched rows silently, and pandas matches null keys to each other, unlike SQL. We use <code class="nobreak">validate</code> to declare the expected cardinality and <code class="nobreak">indicator</code> to label matched and unmatched rows. We then compare rows, distinct keys, and money before and after in a join reconciliation record, against predictions made first. Self-joins relate rows of the same table, <code class="nobreak">join</code> matches indexes, and <code class="nobreak">concat</code> stacks tables by column name. Even after a correct join, we must still aggregate at the level where each column belongs.</p>
+<p><a href="#fig-ch11-infographic" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch11-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled Mastering Business Data Joins. Left, safeguards in pandas: validate the join's cardinality, use the merge indicator to audit matches, and compare rows, distinct keys, and dollar totals before and after. Right, pitfalls: a duplicate product key, P017, added 651 rows and $51,163.50 of net sales; the misspelled key SUP-6 left out 70 shipments costing $684.75; and missing keys matched a placeholder, assigning 1,305 guest orders to a member tier. A table repeats each issue with its repair.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/11-joining-business-data.jpg" class="img-fluid figure-img" alt="Infographic titled Mastering Business Data Joins. Left, safeguards in pandas: validate the join's cardinality, use the merge indicator to audit matches, and compare rows, distinct keys, and dollar totals before and after. Right, pitfalls: a duplicate product key, P017, added 651 rows and $51,163.50 of net sales; the misspelled key SUP-6 left out 70 shipments costing $684.75; and missing keys matched a placeholder, assigning 1,305 guest orders to a member tier. A table repeats each issue with its repair.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.2: Chapter 11 on one page: safeguards and pitfalls when joining tables. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
 <p>The fact sheet tells us what each supplier shipped and what it cost. However, it does not tell us how well the supplier delivered. In Chapter 12 we add that measure, and we show how a ranking in which every number is right can still point the wrong way.</p>
 </section>
 <section id="sec-ch11-terms" class="level2 unnumbered">

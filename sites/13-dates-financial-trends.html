@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>How a Misleading AI Report Turned 7.5% Growth Into a 17.6% Crisis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #126e54;
+      --warning: #9a5400;
+      --focus: #1f5fa8;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --highlight-3: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-3) 16%, var(--background)) 58%);
+      --tint-error: color-mix(in srgb, var(--error) 7%, var(--background));
+      --tint-positive: color-mix(in srgb, var(--positive) 8%, var(--background));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.06rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Flush-left prose column */
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    .wide-block {
+      width: 100%;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 30ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    /* Color-keyed text highlights (matches plotted series) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--ink-rule);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .opening-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Segmented mode buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .btn.is-active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background-color: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Ink-ruled stat row */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+
+    .stat-delta.is-story { color: var(--tertiary); }
+    .stat-delta.is-compare { color: var(--secondary); }
+    .stat-delta.is-positive { color: var(--positive); }
+    .stat-delta.is-error { color: var(--error); }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background-color: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    /* Draft claim inspector */
+    .draft-excerpt {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+
+    .draft-excerpt-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .claim-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .claim-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .claim-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .claim-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .claim-detail {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .claim-col-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .code-snippet {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: inline-block;
+      margin-top: var(--space-xs);
+      word-break: break-word;
+    }
+
+    /* Interactive Audit Simulator */
+    .simulator-shell {
+      container-type: inline-size;
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    @container (min-width: 720px) {
+      .simulator-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .repair-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .repair-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .repair-item:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .repair-item.is-checked {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .repair-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .repair-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .repair-desc {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .simulator-output {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-status-banner {
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-left: 3px solid var(--error);
+      background-color: var(--tint-error);
+      color: var(--on-surface);
+    }
+
+    .sim-status-banner.is-clean {
+      border-left-color: var(--positive);
+      background-color: var(--tint-positive);
+    }
+
+    /* Chart furniture */
+    .chart-figure {
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 2px 0 0 0;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 310px;
+      position: relative;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-readout {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* SVG classes per Figure style */
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .series-third {
+      stroke: var(--data-3);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .label-third {
+      fill: var(--positive);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .svg-hit {
+      cursor: pointer;
+    }
+
+    /* Draw-in animation for primary story line */
+    .animate-draw {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: draw-line var(--dur-long) var(--ease-out) forwards;
+    }
+
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tbody td.num,
+    tbody td.mono-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 2px var(--space-xs);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded-full);
+    }
+
+    .tag-chip.is-fav {
+      background-color: var(--tint-positive);
+      color: var(--positive);
+    }
+
+    .tag-chip.is-unfav {
+      background-color: var(--tint-error);
+      color: var(--error);
+    }
+
+    /* Two-column split for equivalent days & denominator lab */
+    .split-panel {
+      container-type: inline-size;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    @container (min-width: 680px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .aside-box {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--ink-rule);
+    }
+
+    /* Calculator inputs */
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-group input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+
+    .field-group input:focus {
+      border-color: var(--on-surface);
+    }
+
+    .calc-error {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.25em;
+    }
+
+    /* Collapsible details */
+    details.method-drawer {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+
+    details.method-drawer summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    details.method-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.method-drawer summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      color: var(--on-surface-variant);
+    }
+
+    details.method-drawer[open] summary::after {
+      content: "−";
+    }
+
+    .drawer-body {
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .chart-wrap {
+        min-height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header class="opening-header">
+      <p class="kicker">Case Investigation · HarborPoint Retail Group · Jan 4, 2027</p>
+      <h1>How a Misleading AI Report Turned 7.5% Growth Into a 17.6% Crisis</h1>
+      <p class="deck">
+        Before HarborPoint’s February board pack went out, CFO Adaeze Okonkwo asked why an AI-drafted summary showed collapsing sales while store managers claimed they were ahead. An audit of the timestamps uncovered seven silent period errors.
+      </p>
+      <div class="byline-row">
+        <span>FISCAL CALENDAR: FEB 1 – JAN 31</span>
+        <span>REPORT COVERAGE: FY2025 (12 MO) &amp; FY2026 (10 MO, TO NOV 2026)</span>
+        <span>TRANSACTIONS CUTOFF: DEC 10, 2026</span>
+      </div>
+    </header>
+
+    <!-- HOOK: DRAFT VS REALITY SWITCHER -->
+    <section class="wide-block" aria-labelledby="hook-heading">
+      <div class="control-bar">
+        <div>
+          <h2 id="hook-heading" style="margin:0; font-size: var(--subhead-size);">The Board-Pack Dilemma: AI Draft vs. Equivalent-Period Audit</h2>
+          <p class="chart-sub">Toggle between the unverified AI summary and the audited February–November comparison.</p>
+        </div>
+        <div class="btn-group" role="group" aria-label="Board pack comparison view">
+          <button type="button" class="btn is-active" id="btn-view-draft" onclick="setHeroMode('draft')">AI Draft (Jan 4)</button>
+          <button type="button" class="btn" id="btn-view-audit" onclick="setHeroMode('audit')">Audited Reality</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" style="margin-top: var(--space-md);">
+        <div class="stat">
+          <div class="stat-label" id="hero-lbl-1">FY2026 Revenue Change</div>
+          <div class="stat-value" id="hero-val-1">−17.6%</div>
+          <div class="stat-delta is-error" id="hero-del-1">$2,662.3K vs $3,129.9K (10 vs 12 mo)</div>
+          <div class="stat-bar"><span id="hero-bar-1" style="width: 82%; background-color: var(--error);"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="hero-lbl-2">Stores Revenue Change</div>
+          <div class="stat-value" id="hero-val-2">−15.0%</div>
+          <div class="stat-delta is-error" id="hero-del-2">$2,117.2K vs $2,434.2K (wrong denom.)</div>
+          <div class="stat-bar"><span id="hero-bar-2" style="width: 85%; background-color: var(--error);"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="hero-lbl-3">E-commerce Oct 2026</div>
+          <div class="stat-value" id="hero-val-3">$0.0K</div>
+          <div class="stat-delta is-error" id="hero-del-3">“Possible site outage” (filled NaN)</div>
+          <div class="stat-bar"><span id="hero-bar-3" style="width: 2%; background-color: var(--error);"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="hero-lbl-4">December Pace vs. Nov</div>
+          <div class="stat-value" id="hero-val-4">−59.2%</div>
+          <div class="stat-delta is-error" id="hero-del-4">10 days of Dec vs 30 days of Nov</div>
+          <div class="stat-bar"><span id="hero-bar-4" style="width: 41%; background-color: var(--error);"></span></div>
+        </div>
+      </div>
+
+      <div class="draft-excerpt" style="margin-top: var(--space-lg);">
+        <div class="draft-excerpt-label">Inspect each sentence from the AI-drafted board page</div>
+        <div class="claim-chips" role="tablist" aria-label="Draft statements">
+          <button type="button" class="claim-btn is-selected" data-claim="0" onclick="selectClaim(0)">1. Total −17.6%</button>
+          <button type="button" class="claim-btn" data-claim="1" onclick="selectClaim(1)">2. Stores −15.0%</button>
+          <button type="button" class="claim-btn" data-claim="2" onclick="selectClaim(2)">3. E-com −27.6%</button>
+          <button type="button" class="claim-btn" data-claim="3" onclick="selectClaim(3)">4. Oct $0 Outage</button>
+          <button type="button" class="claim-btn" data-claim="4" onclick="selectClaim(4)">5. Weakest Q4</button>
+          <button type="button" class="claim-btn" data-claim="5" onclick="selectClaim(5)">6. Dec −59.2%</button>
+          <button type="button" class="claim-btn" data-claim="6" onclick="selectClaim(6)">7. FY27 $2,194.7K</button>
+        </div>
+
+        <div class="claim-detail" id="claim-detail-box">
+          <div>
+            <div class="claim-col-title">What the AI Draft Stated</div>
+            <p id="claim-draft-text" style="margin-bottom: var(--space-xs);"></p>
+            <div class="code-snippet" id="claim-bug-code"></div>
+          </div>
+          <div>
+            <div class="claim-col-title">Audited Reality &amp; Evidence</div>
+            <p id="claim-truth-text" style="margin-bottom: var(--space-xs);"></p>
+            <div class="mono" style="font-size: var(--label-size); color: var(--secondary);" id="claim-evidence-tag"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE ERROR-INJECTION SIMULATOR -->
+    <section class="narrative-section" aria-labelledby="sec1-heading">
+      <div class="prose-col">
+        <p class="kicker">01 · Reproducing the Failure</p>
+        <h2 id="sec1-heading">The code ran without a single error—yet inverted the year</h2>
+        <p>
+          Jordan Ellis found that the finance team’s AI script executed cleanly in pandas with zero exceptions or warnings. Every distortion came from silent data-handling defaults: coercing mixed date strings into missing timestamps, dropping the Marketplace unit, filling an unrecorded month with zero, comparing ten months against twelve, and dividing by the wrong denominator.
+        </p>
+        <p>
+          Toggle each of the five audit repairs below to trace how repairing the raw ledger step by step transforms a fabricated <span class="hl-1">FY2026 decline</span> against <span class="hl-2">FY2025</span> into verified growth across Stores, E-commerce, and <span class="hl-3">Marketplace</span>.
+        </p>
+      </div>
+
+      <div class="simulator-shell wide-block">
+        <div class="control-bar" style="border-bottom: none; padding-bottom: 0;">
+          <div>
+            <h3 style="margin:0;">Interactive Pipeline Audit: Toggle Repairs on <span class="mono">finance_raw.csv</span></h3>
+            <p class="chart-sub">All calculations use exact HarborPoint ledger figures (USD thousands).</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" onclick="setAllRepairs(false)">Reset to AI Draft</button>
+            <button type="button" class="btn btn-primary" onclick="setAllRepairs(true)">Apply All 5 Repairs</button>
+          </div>
+        </div>
+
+        <div class="simulator-layout">
+          <div class="repair-list" id="repair-controls">
+            <label class="repair-item" for="rep-marketplace">
+              <input type="checkbox" id="rep-marketplace" onchange="updateSimulator()">
+              <span>
+                <span class="repair-title">1. Parse <span class="mono">%b-%Y</span> &amp; scale Marketplace ÷ 1,000</span>
+                <span class="repair-desc">Recovers 5 Marketplace rows ($225.0K) silently dropped by <span class="mono">errors="coerce"</span> + <span class="mono">dropna()</span>.</span>
+              </span>
+            </label>
+
+            <label class="repair-item" for="rep-october">
+              <input type="checkbox" id="rep-october" onchange="updateSimulator()">
+              <span>
+                <span class="repair-title">2. Patch missing Oct 2026 E-commerce ($54.0K)</span>
+                <span class="repair-desc">Replaces the fabricated <span class="mono">fillna(0)</span> outage with Finance’s correction file.</span>
+              </span>
+            </label>
+
+            <label class="repair-item" for="rep-equivalent">
+              <input type="checkbox" id="rep-equivalent" onchange="updateSimulator()">
+              <span>
+                <span class="repair-title">3. Compare equivalent months (Feb–Nov vs Feb–Nov)</span>
+                <span class="repair-desc">Removes FY2025 Dec &amp; Jan ($465.2K Stores, $140.2K E-com) so 10 months face 10 months.</span>
+              </span>
+            </label>
+
+            <label class="repair-item" for="rep-denom">
+              <input type="checkbox" id="rep-denom" onchange="updateSimulator()">
+              <span>
+                <span class="repair-title">4. Divide by prior period <span class="mono">(new − old) ÷ old</span></span>
+                <span class="repair-desc">Fixes the inverted denominator <span class="mono">(new − old) ÷ new</span> that magnified every drop.</span>
+              </span>
+            </label>
+
+            <label class="repair-item" for="rep-noforecast">
+              <input type="checkbox" id="rep-noforecast" onchange="updateSimulator()">
+              <span>
+                <span class="repair-title">5. Remove unmodeled FY2027 extrapolation</span>
+                <span class="repair-desc">Separates observed financial description from forecasts lacking assumptions or a model.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="simulator-output">
+            <div class="sim-status-banner" id="sim-banner">
+              0 of 5 repairs active — matching the flawed AI board-pack draft.
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="stat-label" id="sim-period-label">FY2025 vs FY2026 Total</div>
+                <div class="stat-value" id="sim-total-pct">−17.6%</div>
+                <div class="stat-delta" id="sim-total-dollars">$2,662.3K vs $3,129.9K</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Stores Change</div>
+                <div class="stat-value" id="sim-stores-pct">−15.0%</div>
+                <div class="stat-delta" id="sim-stores-dollars">$2,117.2K vs $2,434.2K</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">E-commerce Change</div>
+                <div class="stat-value" id="sim-ecom-pct">−27.6%</div>
+                <div class="stat-delta" id="sim-ecom-dollars">$545.1K vs $695.7K</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">FY2027 Outlook</div>
+                <div class="stat-value" id="sim-forecast-val">$2,194.7K</div>
+                <div class="stat-delta" id="sim-forecast-note">Extrapolated trend</div>
+              </div>
+            </div>
+
+            <!-- Live comparison SVG bars -->
+            <div id="sim-bars-wrap" style="min-height: 150px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SEASONALITY & EQUIVALENT FISCAL MONTHS -->
+    <section class="narrative-section" aria-labelledby="sec2-heading">
+      <div class="prose-col">
+        <p class="kicker">02 · Equivalent Periods &amp; Seasonality</p>
+        <h2 id="sec2-heading">Stores outperformed last year in all ten reported months</h2>
+        <p>
+          HarborPoint’s fiscal year begins on February 1 so holiday shopping and January returns land in the same accounting year. In FY2025, December and January alone generated $465.2 thousand in store sales—nearly a fifth of the year. Comparing <span class="hl-1">ten months of FY2026</span> against all twelve of <span class="hl-2">FY2025</span> threw away the holiday peak on one side only.
+        </p>
+        <p>
+          When the two years are aligned by fiscal month, the store managers’ claim holds up completely: <span class="hl-1">FY2026 store revenue</span> beat <span class="hl-2">FY2025</span> in every single month from February through November, rising between 5.6% and 10.5% with nearly identical seasonal spread ($40.3K vs $39.3K standard deviation).
+        </p>
+      </div>
+
+      <figure class="chart-figure wide-block">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Stores Revenue by Fiscal Month: Equivalent Comparison</h3>
+            <p class="chart-sub">USD thousands · Fiscal year starts February 1 · Dec &amp; Jan not yet closed for FY2026</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Month ordering mode">
+            <button type="button" class="btn is-active" id="btn-order-chrono" onclick="setSeasonOrder('chrono')">Chronological (Feb–Jan)</button>
+            <button type="button" class="btn" id="btn-order-alpha" onclick="setSeasonOrder('alpha')">Alphabetical Trap (Apr–Sep)</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="season-chart-wrap" style="min-height: 330px;"></div>
+
+        <div class="chart-readout" id="season-readout">
+          <span>Hover or select any month point to compare FY2025 vs FY2026.</span>
+          <span class="mono">10 of 10 reported months higher (+7.5% YTD)</span>
+        </div>
+        <figcaption class="source">
+          Source: HarborPoint repaired finance ledger (<span class="mono">finance_clean.csv</span>). Note: pandas <span class="mono">QE-JAN</span> labels Feb 2026 as <span class="mono">2027Q1</span> because it names fiscal years by their ending year.
+        </figcaption>
+      </figure>
+
+      <div class="stat-grid wide-block">
+        <div class="stat">
+          <div class="stat-label">FY2025 (Feb–Nov, 10 mo)</div>
+          <div class="stat-value">$1,969.0K</div>
+          <div class="stat-delta is-compare">Mean $196.9K/mo · SD $39.3K</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">FY2026 (Feb–Nov, 10 mo)</div>
+          <div class="stat-value">$2,117.2K</div>
+          <div class="stat-delta is-story">+7.5% YoY · Mean $211.7K/mo · SD $40.3K</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Omitted FY2025 Dec + Jan</div>
+          <div class="stat-value">$465.2K</div>
+          <div class="stat-delta">19.1% of FY2025’s $2,434.2K total</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MISSING VS ZERO & PARTIAL DECEMBER -->
+    <section class="narrative-section split-panel" aria-labelledby="sec3-heading">
+      <div class="prose-col">
+        <p class="kicker">03 · Missing vs. Zero &amp; Incomplete Periods</p>
+        <h2 id="sec3-heading">A missing month is not zero, and ten days are not thirty</h2>
+        <p>
+          Two different calendar traps created the illusion of an autumn collapse. First, the raw ledger had no October row for E-commerce. Filling a missing period with zero invented a 100% revenue crash and prompted a fictional “site outage.” Leaving a gap is honest when data is absent; patching with Finance’s correction file restores the actual $54.0 thousand—verified to within $0.05 thousand against daily checkout transactions.
+        </p>
+        <p>
+          Second, the transaction extract ran on December 11, capturing only ten days of December. Setting <span class="hl-1">December 1–10 ($161.2K)</span> beside all thirty days of <span class="hl-2">November ($395.5K)</span> produced the alarming −59.2% headline. Comparing the first ten days of both months reveals a 20.6% increase.
+        </p>
+      </div>
+
+      <div class="split-grid wide-block">
+        <!-- Left: Missing October 3-way + patched -->
+        <figure class="chart-figure">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">How October’s Missing Row Distorts E-commerce</h3>
+              <p class="chart-sub">Sep–Nov 2026 E-commerce revenue (USD thousands)</p>
+            </div>
+          </div>
+          <div class="btn-group" style="margin: var(--space-xs) 0;" role="group" aria-label="Missing data handling">
+            <button type="button" class="btn" id="btn-miss-skip" onclick="setMissingMode('skip')">Skipped</button>
+            <button type="button" class="btn" id="btn-miss-gap" onclick="setMissingMode('gap')">Honest Gap</button>
+            <button type="button" class="btn is-active" id="btn-miss-zero" onclick="setMissingMode('zero')">Filled 0</button>
+            <button type="button" class="btn" id="btn-miss-patch" onclick="setMissingMode('patch')">Patched ($54.0K)</button>
+          </div>
+          <div class="chart-wrap" id="missing-chart-wrap" style="min-height: 270px;"></div>
+          <div class="chart-readout" id="missing-readout">
+            <span>Filled with 0: invents a −100% collapse in October.</span>
+          </div>
+          <figcaption class="source">Source: <span class="mono">finance_raw.csv</span> vs <span class="mono">finance_correction_2026-10.csv</span>.</figcaption>
+        </figure>
+
+        <!-- Right: Incomplete December 1-10 vs Nov 1-10 & Weekday trap -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <figure class="chart-figure">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Incomplete Month: Ten Days vs. Thirty</h3>
+                <p class="chart-sub">Net sales from <span class="mono">sales_export_clean.csv</span> (USD)</p>
+              </div>
+            </div>
+            <div class="btn-group" style="margin: var(--space-xs) 0;" role="group" aria-label="December comparison base">
+              <button type="button" class="btn is-active" id="btn-dec-full" onclick="setDecBase('full')">vs. Full Nov (30 days)</button>
+              <button type="button" class="btn" id="btn-dec-eq" onclick="setDecBase('equiv')">vs. Nov 1–10 (10 days)</button>
+            </div>
+            <div class="chart-wrap" id="dec-chart-wrap" style="min-height: 240px;"></div>
+            <div class="chart-readout" id="dec-readout">
+              <span>Misleading comparison: −59.2% (unequal spans).</span>
+            </div>
+          </figure>
+
+          <div class="aside-box">
+            <div class="claim-col-title">Same Trap on Weekdays (Jan 1 – Dec 10, 2026)</div>
+            <p style="font-size: 0.95rem; margin-bottom: var(--space-sm);">
+              Totals over unequal counts mislead at any scale. The 344-day extract held <strong>50 Thursdays</strong> and <strong>49</strong> of every other weekday—making Thursday look ahead of Tuesday in total sales ($393,729 vs $385,570) while their daily averages were virtually identical (<span class="mono">$7,875</span> vs <span class="mono">$7,869/day</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROFIT DIVERGENCE & BUDGET VARIANCE -->
+    <section class="narrative-section" aria-labelledby="sec4-heading">
+      <div class="prose-col">
+        <p class="kicker">04 · What the Board Actually Needs to See</p>
+        <h2 id="sec4-heading">Revenue grew everywhere—but only Stores made money</h2>
+        <p>
+          Clearing away the AI draft’s date errors reveals the true operational tension Adaeze must take to the board. While <span class="hl-2">Stores</span> delivered $234.8 thousand in profit with zero loss months, <span class="hl-1">E-commerce</span> grew revenue 7.8% yet swung from a $16.3 thousand profit to a $17.6 thousand loss as expenses ran 10.5% over budget.
+        </p>
+        <p>
+          Meanwhile, the new <span class="hl-3">Marketplace</span> channel (launched July 2026) lost $70.0 thousand over five months on revenue 35.7% below budget—yet narrowed its monthly loss by exactly $4.0 thousand every single month, improving its margin from −81.5% to −9.5%.
+        </p>
+      </div>
+
+      <figure class="chart-figure wide-block">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="profit-chart-title">Monthly Profit by Business Unit (June–November 2026)</h3>
+            <p class="chart-sub" id="profit-chart-sub">USD thousands · Solid black baseline marks $0 break-even</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Spotlight business unit">
+            <button type="button" class="btn is-active" id="btn-unit-all" onclick="setFocusUnit('all')">All Units</button>
+            <button type="button" class="btn" id="btn-unit-stores" onclick="setFocusUnit('Stores')">Stores</button>
+            <button type="button" class="btn" id="btn-unit-ecom" onclick="setFocusUnit('E-commerce')">E-commerce</button>
+            <button type="button" class="btn" id="btn-unit-mkt" onclick="setFocusUnit('Marketplace')">Marketplace</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="profit-chart-wrap" style="min-height: 320px;"></div>
+
+        <div class="chart-readout" id="profit-readout">
+          <span>Select a business unit above or click any point on the chart to inspect monthly figures.</span>
+          <span class="mono">E-com: 7 loss months in FY2026</span>
+        </div>
+        <figcaption class="source">Source: <span class="mono">finance_clean.csv</span> (<span class="mono">profit_trends.py</span>). Marketplace launched July 2026.</figcaption>
+      </figure>
+
+      <!-- Budget Variance Scorecard Table -->
+      <div class="wide-block">
+        <h3>FY2026 Year-to-Date Performance &amp; Budget Variance (February–November 2026)</h3>
+        <p class="chart-sub" style="margin-bottom: var(--space-sm);">
+          Variance = Actual − Budget. Positive revenue variance helps profit (favorable); positive expense variance hurts profit (unfavorable).
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Business Unit</th>
+                <th class="num">Months</th>
+                <th class="num">Revenue ($K)</th>
+                <th class="num">Rev. Variance</th>
+                <th class="num">Expenses ($K)</th>
+                <th class="num">Exp. Variance</th>
+                <th class="num">Profit ($K)</th>
+                <th>Direction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stores</strong></td>
+                <td class="num">10</td>
+                <td class="num">2,117.2</td>
+                <td class="num">−9.3 (−0.4%)</td>
+                <td class="num">1,882.4</td>
+                <td class="num">−52.8 (−2.7%)</td>
+                <td class="num" style="color: var(--positive); font-weight: 500;">+234.8</td>
+                <td><span class="tag-chip is-fav">Rev slightly below · Exp favorable</span></td>
+              </tr>
+              <tr>
+                <td><strong>E-commerce</strong></td>
+                <td class="num">10</td>
+                <td class="num">599.1</td>
+                <td class="num">−1.0 (−0.2%)</td>
+                <td class="num">616.7</td>
+                <td class="num">+58.7 (+10.5%)</td>
+                <td class="num" style="color: var(--error); font-weight: 500;">−17.6</td>
+                <td><span class="tag-chip is-unfav">Rev on plan · Exp unfavorable</span></td>
+              </tr>
+              <tr>
+                <td><strong>Marketplace</strong></td>
+                <td class="num">5</td>
+                <td class="num">225.0</td>
+                <td class="num">−125.0 (−35.7%)</td>
+                <td class="num">295.0</td>
+                <td class="num">−72.5 (−19.7%)</td>
+                <td class="num" style="color: var(--error); font-weight: 500;">−70.0</td>
+                <td><span class="tag-chip is-unfav">Rev shortfall · Loss narrowing</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DENOMINATOR LAB, TIME ZONES & PERIOD CHECK TABLE -->
+    <section class="narrative-section" aria-labelledby="sec5-heading">
+      <div class="prose-col">
+        <p class="kicker">05 · Verification Playbook</p>
+        <h2 id="sec5-heading">Test the math, guard the clock, and log every period check</h2>
+        <p>
+          Two numerical mistakes routinely slip into financial prose: dividing percentage change by the current value instead of the prior value, and expressing a change in a rate (such as profit margin) as a relative percentage rather than in percentage points. Test both rules below with figures from HarborPoint’s ledger.
+        </p>
+      </div>
+
+      <!-- Interactive Denominator & Margin Lab -->
+      <div class="aside-box wide-block">
+        <div class="control-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="margin:0;">Denominator &amp; Margin Rate Checker</h3>
+            <p class="chart-sub">Load a chapter scenario or enter any prior and current values.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" onclick="loadCalcPreset(228.8, 305.1)">Nov vs Oct Stores ($K)</button>
+            <button type="button" class="btn" onclick="loadCalcPreset(180, 162)">Mar vs Apr Store ($K)</button>
+            <button type="button" class="btn" onclick="loadCalcPreset(2.3, -2.9)">E-com Margin (%)</button>
+          </div>
+        </div>
+
+        <div class="calc-inputs">
+          <div class="field-group">
+            <label for="calc-prior">Prior Value</label>
+            <input type="number" id="calc-prior" step="0.1" value="228.8" oninput="computeCalc()">
+          </div>
+          <div class="field-group">
+            <label for="calc-current">Current Value</label>
+            <input type="number" id="calc-current" step="0.1" value="305.1" oninput="computeCalc()">
+          </div>
+          <div class="stat" style="border-top-color: var(--positive);">
+            <div class="stat-label">Correct % Change (÷ Prior)</div>
+            <div class="stat-value" id="calc-right" style="font-size: 1.5rem; color: var(--positive);">+33.3%</div>
+            <div class="stat-delta" id="calc-right-formula">(305.1 − 228.8) ÷ 228.8</div>
+          </div>
+          <div class="stat" style="border-top-color: var(--error);">
+            <div class="stat-label">Wrong Denominator (÷ Current)</div>
+            <div class="stat-value" id="calc-wrong" style="font-size: 1.5rem; color: var(--error);">+25.0%</div>
+            <div class="stat-delta" id="calc-pp-note">Difference: +76.3 units / pts</div>
+          </div>
+        </div>
+        <div class="calc-error" id="calc-error-msg" aria-live="polite"></div>
+      </div>
+
+      <!-- Period Check Table (Table 13.2) -->
+      <div class="wide-block">
+        <h3>The Nine-Point Period Check Table (Verified Before Reporting)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>How It Was Done</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dates parsed, not coerced</strong></td>
+                <td>Each format (<span class="mono">%Y-%m</span>, <span class="mono">%b-%Y</span>) parsed explicitly; unknowns raise errors</td>
+                <td>5 Marketplace rows parsed cleanly</td>
+              </tr>
+              <tr>
+                <td><strong>One unit throughout</strong></td>
+                <td>Median of each money column by business unit</td>
+                <td>Marketplace in dollars; divided by 1,000</td>
+              </tr>
+              <tr>
+                <td><strong>Every month present</strong></td>
+                <td>Expected <span class="mono">period_range</span> from each unit’s first month</td>
+                <td>E-commerce 2026-10 missing; patched ($54.0K)</td>
+              </tr>
+              <tr>
+                <td><strong>No month repeated</strong></td>
+                <td>Check duplicated <span class="mono">[business_unit, period]</span></td>
+                <td>0 duplicates across 49 rows</td>
+              </tr>
+              <tr>
+                <td><strong>Chronological order</strong></td>
+                <td><span class="mono">is_monotonic_increasing</span> after sorting by parsed date</td>
+                <td>Verified in time order</td>
+              </tr>
+              <tr>
+                <td><strong>Fiscal labels verified</strong></td>
+                <td>Fiscal year and quarter derived from month date</td>
+                <td>All 49 rows match Feb 1 convention</td>
+              </tr>
+              <tr>
+                <td><strong>Complete periods only</strong></td>
+                <td>Count months per fiscal year; days per month</td>
+                <td>FY2026 = 10 mo; Dec 2026 = 10 days (excluded)</td>
+              </tr>
+              <tr>
+                <td><strong>Equivalent periods</strong></td>
+                <td>Match identical fiscal months across years</td>
+                <td>February–November compared in both years</td>
+              </tr>
+              <tr>
+                <td><strong>Independent recount</strong></td>
+                <td>Recomputed from raw CSVs with Python <span class="mono">csv</span> &amp; <span class="mono">Decimal</span></td>
+                <td>All totals agree to within $0.005K</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Secondary Technical Notes: Time Zones, Pandas 3.1.2 & CRIT Prompt -->
+      <div class="wide-block">
+        <details class="method-drawer">
+          <summary>Technical Safeguards: Time Zones, Daylight Saving Time &amp; pandas 3.1.2</summary>
+          <div class="drawer-body">
+            <p>
+              <strong>Aware vs. naive timestamps:</strong> HarborPoint’s extracts store dates only, but transaction systems with times of day create boundary shifts. An order placed at <span class="mono">2026-11-30 23:40 PST</span> in Los Angeles is already <span class="mono">2026-12-01 07:40 UTC</span>—moving November revenue into December if UTC is grouped without localization. Python raises a <span class="mono">TypeError</span> when comparing naive and aware datetimes.
+            </p>
+            <p>
+              <strong>Daylight saving time days are unequal:</strong> In New York (<span class="mono">America/New_York</span>), March 8, 2026 lasted <strong>23 hours</strong> and November 1, 2026 lasted <strong>25 hours</strong> (with 1:30 a.m. occurring twice, disambiguated by <span class="mono">fold</span>). Hourly sales comparisons on DST transition days are not like-for-like.
+            </p>
+            <p>
+              <strong>pandas 3.1.2 breaking changes:</strong> Older AI suggestions frequently emit <span class="mono">resample("M")</span>, which raises a <span class="mono">ValueError</span> in pandas 3.1.2—use <span class="mono">"ME"</span> (month end) or <span class="mono">"MS"</span> (month start). Likewise, <span class="mono">pct_change()</span> no longer forward-fills missing periods by default, leaving <span class="mono">NaN</span> gaps visible.
+            </p>
+          </div>
+        </details>
+
+        <details class="method-drawer">
+          <summary>CRIT Prompt Pattern: Constraining AI Before It Computes Totals</summary>
+          <div class="drawer-body">
+            <p>
+              <strong>Context:</strong> Monthly finance report in thousands of dollars; fiscal year starts Feb 1; FY2026 ends Nov 2026 (Dec not closed); Marketplace (<span class="mono">Jul-2026</span>, dollars) repaired and Oct correction merged.<br>
+              <strong>Role:</strong> Reviewer of period comparisons in a financial summary.<br>
+              <strong>Interview:</strong> Ask one question at a time about which periods each comparison uses and how many months or days each covers before writing code.<br>
+              <strong>Task:</strong> Compare Feb–Nov FY2026 vs Feb–Nov FY2025 by unit, printing month counts, verifying chronological order, using the prior value as denominator, and prohibiting filled zeros or future forecasts.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <div class="stat-label" style="margin:0;">Sources &amp; Grounding</div>
+      <p class="source" style="margin:0;">
+        Adapted from Chapter 13, “Dates, Trends, and Financial Performance,” in <em>Python for Business in the Age of AI</em> (HarborPoint Retail Group case study: <span class="mono">finance_raw.csv</span>, <span class="mono">finance_correction_2026-10.csv</span>, and <span class="mono">sales_export_clean.csv</span>; verified on Python 3.12 and pandas 3.1.2).
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // --- DATA (100% grounded in Chapter 13 source) ---
+    const CLAIMS = [
+      {
+        draft: `“Revenue for FY2026 was $2,662.3 thousand, 17.6% below FY2025 ($3,129.9 thousand).”`,
+        bug: `errors="coerce" + dropna() dropped Marketplace; 10 mo compared to 12 mo; divided by new value`,
+        truth: `On equivalent February–November periods, total revenue rose +16.5% ($2,524.5K → $2,941.3K) with Marketplace, or +7.6% ($2,524.5K → $2,716.3K) for Stores & E-commerce.`,
+        evidence: `VERIFIED: ai_errors_measured.py & verify_finance.py`
+      },
+      {
+        draft: `“Stores revenue fell 15.0%.”`,
+        bug: `Compared 10 mo ($2,117.2K) to 12 mo ($2,434.2K) and used (2117.2 - 2434.2) / 2117.2 = -15.0%`,
+        truth: `Stores revenue rose +7.5% ($1,969.0K → $2,117.2K) on equivalent Feb–Nov months, and beat FY2025 in all 10 reported months.`,
+        evidence: `VERIFIED: fiscal_year_totals.py & seasonality.py`
+      },
+      {
+        draft: `“E-commerce revenue fell 27.6%.”`,
+        bug: `Omitted October ($54.0K → $0), compared 10 mo ($545.1K) to 12 mo ($695.7K), divided by $545.1K`,
+        truth: `E-commerce revenue actually rose +7.8% ($555.5K → $599.1K) on Feb–Nov—while profit swung from +$16.3K to −$17.6K.`,
+        evidence: `VERIFIED: cumulative.py & budget_variance.py`
+      },
+      {
+        draft: `“E-commerce revenue fell to zero in October before recovering in November.”`,
+        bug: `monthly.asfreq("MS").fillna(0) replaced a missing ledger row with 0.0`,
+        truth: `October was missing from the initial extract, not zero. Finance’s correction file and daily checkout records both confirm $54.0K.`,
+        evidence: `VERIFIED: clean_finance.py & finance_vs_transactions.py`
+      },
+      {
+        draft: `“The fourth quarter of 2026 was the weakest of the year ($624.3 thousand).”`,
+        bug: `resample("QE") built calendar quarters; Q4 held only Oct & Nov (with E-com Oct = 0)`,
+        truth: `HarborPoint uses fiscal quarters (starting Feb 1). The latest complete fiscal quarter, Q3 (Aug–Oct), was FY2026’s strongest at $973.3K.`,
+        evidence: `VERIFIED: fiscal_periods.py`
+      },
+      {
+        draft: `“December sales are running 59.2% below November’s.”`,
+        bug: `Compared 10 days of December ($161,235.60) against all 30 days of November ($395,500.35)`,
+        truth: `Against equivalent days (Nov 1–10: $133,699.60), December 1–10 is +20.6% ahead ($16,123.56/day vs $13,369.96/day).`,
+        evidence: `VERIFIED: december_partial.py`
+      },
+      {
+        draft: `“If the trend continues, FY2027 revenue will be about $2,194.7 thousand.”`,
+        bug: `Multiplied flawed $2,662.3K by flawed −17.6% rate without a forecasting model`,
+        truth: `Removed from the board pack. Extending an artifact of unequal periods into next year is an unsupported forecast, not financial description.`,
+        evidence: `VERIFIED: Section 13.2.6 & Table 13.4`
+      }
+    ];
+
+    const STORES_SEASON = [
+      { m: `Feb`, fy25: 142.3, fy26: 153.0, chg: `+7.5%` },
+      { m: `Mar`, fy25: 172.6, fy26: 190.7, chg: `+10.5%` },
+      { m: `Apr`, fy25: 183.8, fy26: 197.2, chg: `+7.3%` },
+      { m: `May`, fy25: 205.7, fy26: 219.5, chg: `+6.7%` },
+      { m: `Jun`, fy25: 177.5, fy26: 187.5, chg: `+5.6%` },
+      { m: `Jul`, fy25: 173.2, fy26: 190.7, chg: `+10.1%` },
+      { m: `Aug`, fy25: 218.4, fy26: 232.6, chg: `+6.5%` },
+      { m: `Sep`, fy25: 194.9, fy26: 212.1, chg: `+8.8%` },
+      { m: `Oct`, fy25: 211.7, fy26: 228.8, chg: `+8.1%` },
+      { m: `Nov`, fy25: 288.9, fy26: 305.1, chg: `+5.6%` },
+      { m: `Dec`, fy25: 315.7, fy26: null, chg: `Pending` },
+      { m: `Jan`, fy25: 149.5, fy26: null, chg: `Pending` }
+    ];
+
+    const PROFIT_SERIES = [
+      { m: `2026-06`, label: `Jun`, stores: 23.3, ecom: -5.4, mkt: null },
+      { m: `2026-07`, label: `Jul`, stores: 22.3, ecom: -1.3, mkt: -22.0 },
+      { m: `2026-08`, label: `Aug`, stores: 25.7, ecom: -5.7, mkt: -18.0 },
+      { m: `2026-09`, label: `Sep`, stores: 24.6, ecom: 0.1, mkt: -14.0 },
+      { m: `2026-10`, label: `Oct`, stores: 28.1, ecom: -1.0, mkt: -10.0 },
+      { m: `2026-11`, label: `Nov`, stores: 22.7, ecom: -5.4, mkt: -6.0 }
+    ];
+
+    let currentSeasonOrder = `chrono`;
+    let currentMissingMode = `zero`;
+    let currentDecBase = `full`;
+    let currentFocusUnit = `all`;
+
+    // --- 1. HERO DRAFT VS AUDIT TOGGLE ---
+    function setHeroMode(mode) {
+      const btnDraft = document.getElementById(`btn-view-draft`);
+      const btnAudit = document.getElementById(`btn-view-audit`);
+      const v1 = document.getElementById(`hero-val-1`);
+      const d1 = document.getElementById(`hero-del-1`);
+      const b1 = document.getElementById(`hero-bar-1`);
+      const v2 = document.getElementById(`hero-val-2`);
+      const d2 = document.getElementById(`hero-del-2`);
+      const b2 = document.getElementById(`hero-bar-2`);
+      const v3 = document.getElementById(`hero-val-3`);
+      const d3 = document.getElementById(`hero-del-3`);
+      const b3 = document.getElementById(`hero-bar-3`);
+      const v4 = document.getElementById(`hero-val-4`);
+      const d4 = document.getElementById(`hero-del-4`);
+      const b4 = document.getElementById(`hero-bar-4`);
+
+      if (!btnDraft || !btnAudit || !v1 || !v2 || !v3 || !v4) return;
+
+      if (mode === `draft`) {
+        btnDraft.classList.add(`is-active`);
+        btnAudit.classList.remove(`is-active`);
+        v1.textContent = `−17.6%`;
+        d1.textContent = `$2,662.3K vs $3,129.9K (10 vs 12 mo)`;
+        d1.className = `stat-delta is-error`;
+        b1.style.width = `82%`;
+        b1.style.backgroundColor = `var(--error)`;
+
+        v2.textContent = `−15.0%`;
+        d2.textContent = `$2,117.2K vs $2,434.2K (wrong denom.)`;
+        d2.className = `stat-delta is-error`;
+        b2.style.width = `85%`;
+        b2.style.backgroundColor = `var(--error)`;
+
+        v3.textContent = `$0.0K`;
+        d3.textContent = `“Possible site outage” (filled NaN)`;
+        d3.className = `stat-delta is-error`;
+        b3.style.width = `2%`;
+        b3.style.backgroundColor = `var(--error)`;
+
+        v4.textContent = `−59.2%`;
+        d4.textContent = `10 days of Dec vs 30 days of Nov`;
+        d4.className = `stat-delta is-error`;
+        b4.style.width = `41%`;
+        b4.style.backgroundColor = `var(--error)`;
+      } else {
+        btnAudit.classList.add(`is-active`);
+        btnDraft.classList.remove(`is-active`);
+        v1.textContent = `+16.5%`;
+        d1.textContent = `$2,941.3K vs $2,524.5K (+7.6% excl. Mkt)`;
+        d1.className = `stat-delta is-positive`;
+        b1.style.width = `100%`;
+        b1.style.backgroundColor = `var(--positive)`;
+
+        v2.textContent = `+7.5%`;
+        d2.textContent = `$2,117.2K vs $1,969.0K (Feb–Nov both yrs)`;
+        d2.className = `stat-delta is-story`;
+        b2.style.width = `92%`;
+        b2.style.backgroundColor = `var(--data-1)`;
+
+        v3.textContent = `$54.0K`;
+        d3.textContent = `Finance correction file (matches sales)`;
+        d3.className = `stat-delta is-positive`;
+        b3.style.width = `60%`;
+        b3.style.backgroundColor = `var(--positive)`;
+
+        v4.textContent = `+20.6%`;
+        d4.textContent = `Dec 1–10 ($161.2K) vs Nov 1–10 ($133.7K)`;
+        d4.className = `stat-delta is-story`;
+        b4.style.width = `100%`;
+        b4.style.backgroundColor = `var(--data-1)`;
+      }
+    }
+
+    function selectClaim(idx) {
+      const claim = CLAIMS[idx];
+      if (!claim) return;
+      const buttons = document.querySelectorAll(`.claim-btn`);
+      buttons.forEach(function (b, i) {
+        if (i === idx) b.classList.add(`is-selected`);
+        else b.classList.remove(`is-selected`);
+      });
+      const dEl = document.getElementById(`claim-draft-text`);
+      const bEl = document.getElementById(`claim-bug-code`);
+      const tEl = document.getElementById(`claim-truth-text`);
+      const eEl = document.getElementById(`claim-evidence-tag`);
+      if (dEl) dEl.textContent = claim.draft;
+      if (bEl) bEl.textContent = claim.bug;
+      if (tEl) tEl.textContent = claim.truth;
+      if (eEl) eEl.textContent = claim.evidence;
+    }
+
+    // --- 2. AUDIT SIMULATOR ---
+    function setAllRepairs(state) {
+      const ids = [`rep-marketplace`, `rep-october`, `rep-equivalent`, `rep-denom`, `rep-noforecast`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.checked = state;
+      });
+      updateSimulator();
+    }
+
+    function fmtPct(val) {
+      const sign = val >= 0 ? `+` : `−`;
+      return `${sign}${Math.abs(val).toFixed(1)}%`;
+    }
+
+    function updateSimulator() {
+      const rMkt = Boolean(document.getElementById(`rep-marketplace`)?.checked);
+      const rOct = Boolean(document.getElementById(`rep-october`)?.checked);
+      const rEq = Boolean(document.getElementById(`rep-equivalent`)?.checked);
+      const rDen = Boolean(document.getElementById(`rep-denom`)?.checked);
+      const rNoF = Boolean(document.getElementById(`rep-noforecast`)?.checked);
+
+      // Update label highlight classes
+      const pairs = [
+        [`rep-marketplace`, rMkt],
+        [`rep-october`, rOct],
+        [`rep-equivalent`, rEq],
+        [`rep-denom`, rDen],
+        [`rep-noforecast`, rNoF]
+      ];
+      pairs.forEach(function (p) {
+        const inp = document.getElementById(p[0]);
+        if (inp && inp.parentElement) {
+          if (p[1]) inp.parentElement.classList.add(`is-checked`);
+          else inp.parentElement.classList.remove(`is-checked`);
+        }
+      });
+
+      const count = [rMkt, rOct, rEq, rDen, rNoF].filter(Boolean).length;
+
+      // Exact numbers based on chapter logic
+      const fy25Stores = rEq ? 1969.0 : 2434.2;
+      const fy26Stores = 2117.2;
+
+      const fy25Ecom = rEq ? 555.5 : 695.7;
+      const fy26Ecom = rOct ? 599.1 : 545.1;
+
+      const fy25Mkt = 0.0;
+      const fy26Mkt = rMkt ? 225.0 : 0.0;
+
+      const fy25Tot = fy25Stores + fy25Ecom + fy25Mkt;
+      const fy26Tot = fy26Stores + fy26Ecom + fy26Mkt;
+
+      function calcRate(newVal, oldVal) {
+        return rDen ? ((newVal - oldVal) / oldVal) * 100 : ((newVal - oldVal) / newVal) * 100;
+      }
+
+      const totPct = calcRate(fy26Tot, fy25Tot);
+      const storesPct = calcRate(fy26Stores, fy25Stores);
+      const ecomPct = calcRate(fy26Ecom, fy25Ecom);
+
+      const banner = document.getElementById(`sim-banner`);
+      if (banner) {
+        if (count === 5) {
+          banner.classList.add(`is-clean`);
+          banner.textContent = `5 of 5 repairs active — audited equivalent-period description (+16.5% total growth).`;
+        } else if (count === 0) {
+          banner.classList.remove(`is-clean`);
+          banner.textContent = `0 of 5 repairs active — matching the flawed AI board-pack draft.`;
+        } else {
+          banner.classList.remove(`is-clean`);
+          banner.textContent = `${count} of 5 repairs active — partial fix (${rEq ? `10 vs 10 mo` : `10 vs 12 mo`}, ${rDen ? `prior denom` : `wrong denom`}).`;
+        }
+      }
+
+      const pLbl = document.getElementById(`sim-period-label`);
+      if (pLbl) pLbl.textContent = rEq ? `Feb–Nov FY26 vs FY25` : `FY26 (10m) vs FY25 (12m)`;
+
+      const elTotP = document.getElementById(`sim-total-pct`);
+      const elTotD = document.getElementById(`sim-total-dollars`);
+      const elStP = document.getElementById(`sim-stores-pct`);
+      const elStD = document.getElementById(`sim-stores-dollars`);
+      const elEcP = document.getElementById(`sim-ecom-pct`);
+      const elEcD = document.getElementById(`sim-ecom-dollars`);
+      const elFcV = document.getElementById(`sim-forecast-val`);
+      const elFcN = document.getElementById(`sim-forecast-note`);
+
+      if (elTotP) {
+        elTotP.textContent = fmtPct(totPct);
+        elTotP.style.color = totPct >= 0 ? `var(--positive)` : `var(--error)`;
+      }
+      if (elTotD) elTotD.textContent = `$${fy26Tot.toFixed(1)}K vs $${fy25Tot.toFixed(1)}K`;
+
+      if (elStP) {
+        elStP.textContent = fmtPct(storesPct);
+        elStP.style.color = storesPct >= 0 ? `var(--tertiary)` : `var(--error)`;
+      }
+      if (elStD) elStD.textContent = `$${fy26Stores.toFixed(1)}K vs $${fy25Stores.toFixed(1)}K`;
+
+      if (elEcP) {
+        elEcP.textContent = fmtPct(ecomPct);
+        elEcP.style.color = ecomPct >= 0 ? `var(--positive)` : `var(--error)`;
+      }
+      if (elEcD) elEcD.textContent = `$${fy26Ecom.toFixed(1)}K vs $${fy25Ecom.toFixed(1)}K`;
+
+      if (elFcV && elFcN) {
+        if (rNoF) {
+          elFcV.textContent = `Omitted`;
+          elFcV.style.color = `var(--on-surface)`;
+          elFcN.textContent = `No forecast model reviewed`;
+        } else {
+          const outlook = fy26Tot * (1 + totPct / 100);
+          elFcV.textContent = `$${outlook.toFixed(1)}K`;
+          elFcV.style.color = `var(--error)`;
+          elFcN.textContent = `Unmodeled trend extrapolation`;
+        }
+      }
+
+      // Render comparison horizontal bar SVG
+      const wrap = document.getElementById(`sim-bars-wrap`);
+      if (!wrap) return;
+      const maxVal = 3300;
+      const w = 520;
+      const h = 148;
+      const padL = 115;
+      const padR = 72;
+      const barArea = w - padL - padR;
+
+      function xLen(v) {
+        return Math.max(0, (v / maxVal) * barArea);
+      }
+
+      const fy25MktW = xLen(fy25Mkt);
+      const fy26MktW = xLen(fy26Mkt);
+      const fy25EcomX = padL + xLen(fy25Stores);
+      const fy26EcomX = padL + xLen(fy26Stores);
+      const fy26MktX = fy26EcomX + xLen(fy26Ecom);
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="FY2025 vs FY2026 revenue composition bars">
+          <line x1="${padL}" y1="18" x2="${padL}" y2="118" class="baseline"></line>
+          <text x="${padL - 8}" y="46" text-anchor="end" class="axis-tick">${rEq ? `FY2025 (10 mo)` : `FY2025 (12 mo)`}</text>
+          <rect x="${padL}" y="28" width="${xLen(fy25Stores)}" height="24" fill="var(--data-2)"></rect>
+          <rect x="${fy25EcomX}" y="28" width="${xLen(fy25Ecom)}" height="24" fill="var(--data-context)"></rect>
+          <rect x="${fy25EcomX + xLen(fy25Ecom)}" y="28" width="${fy25MktW}" height="24" fill="var(--data-3)"></rect>
+          <text x="${padL + xLen(fy25Tot) + 6}" y="45" class="label-compare">$${fy25Tot.toFixed(1)}K</text>
+
+          <text x="${padL - 8}" y="94" text-anchor="end" class="axis-tick">FY2026 (10 mo)</text>
+          <rect x="${padL}" y="76" width="${xLen(fy26Stores)}" height="24" fill="var(--data-1)"></rect>
+          <rect x="${fy26EcomX}" y="76" width="${xLen(fy26Ecom)}" height="24" fill="var(--on-surface-variant)"></rect>
+          <rect x="${fy26MktX}" y="76" width="${fy26MktW}" height="24" fill="var(--data-3)"></rect>
+          <text x="${padL + xLen(fy26Tot) + 6}" y="93" class="label-story">$${fy26Tot.toFixed(1)}K</text>
+
+          <text x="${padL}" y="136" class="axis-tick">Segments: Stores · E-commerce${rMkt ? ` · Marketplace` : ` (Marketplace dropped)`}</text>
+        </svg>
+      `;
+    }
+
+    // --- 3. SEASONALITY CHART ---
+    function setSeasonOrder(order) {
+      currentSeasonOrder = order;
+      const bC = document.getElementById(`btn-order-chrono`);
+      const bA = document.getElementById(`btn-order-alpha`);
+      if (bC && bA) {
+        if (order === `chrono`) {
+          bC.classList.add(`is-active`);
+          bA.classList.remove(`is-active`);
+        } else {
+          bA.classList.add(`is-active`);
+          bC.classList.remove(`is-active`);
+        }
+      }
+      renderSeasonChart();
+    }
+
+    function inspectSeasonMonth(idx) {
+      const data = currentSeasonOrder === `chrono`
+        ? STORES_SEASON
+        : [...STORES_SEASON].sort(function (a, b) { return a.m.localeCompare(b.m); });
+      const d = data[idx];
+      const out = document.getElementById(`season-readout`);
+      if (!d || !out) return;
+      const fy26Str = d.fy26 === null ? `Not yet reported` : `$${d.fy26.toFixed(1)}K`;
+      out.innerHTML = `<span><strong>${d.m}:</strong> FY2025 $${d.fy25.toFixed(1)}K · FY2026 ${fy26Str}</span><span class="mono" style="color:${d.fy26 !== null ? `var(--tertiary)` : `var(--on-surface-variant)`};">YoY: ${d.chg}</span>`;
+    }
+
+    function renderSeasonChart() {
+      const wrap = document.getElementById(`season-chart-wrap`);
+      if (!wrap) return;
+
+      const data = currentSeasonOrder === `chrono`
+        ? STORES_SEASON
+        : [...STORES_SEASON].sort(function (a, b) { return a.m.localeCompare(b.m); });
+
+      const w = 780;
+      const h = 320;
+      const padL = 52;
+      const padR = 78;
+      const padT = 26;
+      const padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const yMax = 340;
+
+      function xPos(i) {
+        return padL + (i / (data.length - 1)) * plotW;
+      }
+      function yPos(v) {
+        return padT + plotH - (v / yMax) * plotH;
+      }
+
+      const gridTicks = [0, 100, 200, 300];
+      let gridHtml = ``;
+      gridTicks.forEach(function (t) {
+        const y = yPos(t);
+        gridHtml += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" class="${t === 0 ? `baseline` : `gridline`}"></line>`;
+        gridHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis-tick">$${t}K</text>`;
+      });
+
+      // Shaded pending zone in chrono mode
+      let pendingZone = ``;
+      if (currentSeasonOrder === `chrono`) {
+        const x95 = padL + (9.5 / 11) * plotW;
+        const x11 = xPos(11);
+        pendingZone = `
+          <rect x="${x95}" y="${padT}" width="${x11 - x95 + 12}" height="${plotH}" fill="var(--surface-container-low)"></rect>
+          <text x="${(x95 + x11) / 2}" y="${padT + 22}" text-anchor="middle" class="label-context">Pending</text>
+          <text x="${(x95 + x11) / 2}" y="${padT + 36}" text-anchor="middle" class="label-context">FY2026</text>
+        `;
+      }
+
+      // Build FY2025 path
+      const pts25 = data.map(function (d, i) { return `${xPos(i).toFixed(1)},${yPos(d.fy25).toFixed(1)}`; }).join(` `);
+
+      // Build FY2026 segments (handle gaps in alpha mode when Dec/Jan sit in the middle!)
+      let path26 = ``;
+      let inSeg = false;
+      data.forEach(function (d, i) {
+        if (d.fy26 !== null) {
+          path26 += `${inSeg ? `L` : `M`}${xPos(i).toFixed(1)},${yPos(d.fy26).toFixed(1)} `;
+          inSeg = true;
+        } else {
+          inSeg = false;
+        }
+      });
+
+      // Points & hit targets
+      let markers = ``;
+      let xLabels = ``;
+      let last26 = null;
+      data.forEach(function (d, i) {
+        const x = xPos(i);
+        xLabels += `<text x="${x}" y="${h - 10}" text-anchor="middle" class="axis-tick">${d.m}</text>`;
+        markers += `<circle cx="${x}" cy="${yPos(d.fy25)}" r="3.5" fill="var(--data-2)"></circle>`;
+        if (d.fy26 !== null) {
+          markers += `<circle cx="${x}" cy="${yPos(d.fy26)}" r="4.5" fill="var(--data-1)"></circle>`;
+          last26 = { x: x, y: yPos(d.fy26), val: d.fy26 };
+        }
+        markers += `<rect x="${x - 20}" y="${padT}" width="40" height="${plotH + 15}" fill="transparent" class="svg-hit" tabindex="0" role="button" aria-label="${d.m}: FY2025 ${d.fy25}, FY2026 ${d.fy26 ?? `Pending`}" onmouseenter="inspectSeasonMonth(${i})" onfocus="inspectSeasonMonth(${i})" onclick="inspectSeasonMonth(${i})"></rect>`;
+      });
+
+      const last25Y = yPos(data[data.length - 1].fy25);
+      const endLabels = `
+        <text x="${xPos(data.length - 1) + 8}" y="${last25Y + 4}" class="label-compare">FY2025</text>
+        ${last26 ? `<text x="${last26.x + 8}" y="${last26.y - 8}" class="label-story">FY2026</text>` : ``}
+      `;
+
+      const readout = document.getElementById(`season-readout`);
+      if (readout) {
+        readout.innerHTML = currentSeasonOrder === `chrono`
+          ? `<span>Chronological order preserves holiday seasonality. Hover any month to inspect.</span><span class="mono">10 of 10 reported months higher (+7.5% YTD)</span>`
+          : `<span style="color: var(--error);">Alphabetical trap: grouping by strftime("%b") scrambles the year and splits FY2026 around Dec &amp; Jan.</span><span class="mono">is_monotonic_increasing: False</span>`;
+      }
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Stores monthly revenue FY2025 vs FY2026">
+          ${pendingZone}
+          ${gridHtml}
+          ${xLabels}
+          <polyline points="${pts25}" class="series-compare"></polyline>
+          <path d="${path26}" class="series-story animate-draw"></path>
+          ${endLabels}
+          ${markers}
+        </svg>
+      `;
+    }
+
+    // --- 4. MISSING OCTOBER & PARTIAL DECEMBER ---
+    function setMissingMode(mode) {
+      currentMissingMode = mode;
+      [`skip`, `gap`, `zero`, `patch`].forEach(function (m) {
+        const el = document.getElementById(`btn-miss-${m}`);
+        if (el) {
+          if (m === mode) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      });
+      renderMissingChart();
+    }
+
+    function renderMissingChart() {
+      const wrap = document.getElementById(`missing-chart-wrap`);
+      const out = document.getElementById(`missing-readout`);
+      if (!wrap || !out) return;
+
+      const w = 440;
+      const h = 250;
+      const padL = 46;
+      const padR = 32;
+      const padT = 22;
+      const padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const yMax = 100;
+
+      function xP(i) { return padL + (i / 2) * plotW; }
+      function yP(v) { return padT + plotH - (v / yMax) * plotH; }
+
+      let grid = ``;
+      [0, 50, 100].forEach(function (t) {
+        const y = yP(t);
+        grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" class="${t === 0 ? `baseline` : `gridline`}"></line>`;
+        grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" class="axis-tick">$${t}K</text>`;
+      });
+
+      const sepY = yP(57.9);
+      const novY = yP(90.4);
+      let lineHtml = ``;
+      let ptsHtml = ``;
+
+      if (currentMissingMode === `skip`) {
+        lineHtml = `<line x1="${xP(0)}" y1="${sepY}" x2="${xP(2)}" y2="${novY}" class="series-story"></line>`;
+        ptsHtml = `
+          <circle cx="${xP(0)}" cy="${sepY}" r="4.5" fill="var(--data-1)"></circle>
+          <circle cx="${xP(2)}" cy="${novY}" r="4.5" fill="var(--data-1)"></circle>
+          <text x="${xP(1)}" y="${yP(78)}" text-anchor="middle" class="label-context">Oct invisible</text>
+        `;
+        out.innerHTML = `<span>Skipped row: line jumps Sep → Nov; reader never sees Oct is missing.</span>`;
+      } else if (currentMissingMode === `gap`) {
+        ptsHtml = `
+          <circle cx="${xP(0)}" cy="${sepY}" r="4.5" fill="var(--data-1)"></circle>
+          <rect x="${xP(1) - 18}" y="${padT}" width="36" height="${plotH}" fill="var(--surface-container-low)"></rect>
+          <text x="${xP(1)}" y="${yP(50)}" text-anchor="middle" class="label-context">NaN gap</text>
+          <circle cx="${xP(2)}" cy="${novY}" r="4.5" fill="var(--data-1)"></circle>
+        `;
+        out.innerHTML = `<span style="color: var(--secondary);">Honest gap: missing is shown as unknown, preventing a fake drop.</span>`;
+      } else if (currentMissingMode === `zero`) {
+        const octY = yP(0);
+        lineHtml = `<polyline points="${xP(0)},${sepY} ${xP(1)},${octY} ${xP(2)},${novY}" class="series-story"></polyline>`;
+        ptsHtml = `
+          <circle cx="${xP(0)}" cy="${sepY}" r="4.5" fill="var(--data-1)"></circle>
+          <circle cx="${xP(1)}" cy="${octY}" r="5" fill="var(--error)"></circle>
+          <text x="${xP(1) + 8}" y="${octY - 8}" class="label-story" style="fill: var(--error);">$0.0K (−100%)</text>
+          <circle cx="${xP(2)}" cy="${novY}" r="4.5" fill="var(--data-1)"></circle>
+        `;
+        out.innerHTML = `<span style="color: var(--error);">Filled 0: fabricates a −100% collapse and fake “site outage.”</span>`;
+      } else {
+        const octY = yP(54.0);
+        lineHtml = `<polyline points="${xP(0)},${sepY} ${xP(1)},${octY} ${xP(2)},${novY}" class="series-third"></polyline>`;
+        ptsHtml = `
+          <circle cx="${xP(0)}" cy="${sepY}" r="4.5" fill="var(--data-3)"></circle>
+          <circle cx="${xP(1)}" cy="${octY}" r="5" fill="var(--data-3)"></circle>
+          <text x="${xP(1)}" y="${octY - 10}" text-anchor="middle" class="label-third">$54.0K (patched)</text>
+          <circle cx="${xP(2)}" cy="${novY}" r="4.5" fill="var(--data-3)"></circle>
+        `;
+        out.innerHTML = `<span style="color: var(--positive);">Patched: Finance correction ($54.0K) matches checkout sales lines.</span>`;
+      }
+
+      const xAxis = `
+        <text x="${xP(0)}" y="${h - 10}" text-anchor="middle" class="axis-tick">Sep 2026 ($57.9K)</text>
+        <text x="${xP(1)}" y="${h - 10}" text-anchor="middle" class="axis-tick">Oct 2026</text>
+        <text x="${xP(2)}" y="${h - 10}" text-anchor="middle" class="axis-tick">Nov 2026 ($90.4K)</text>
+      `;
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="E-commerce September to November 2026 missing month comparison">
+          ${grid}
+          ${xAxis}
+          ${lineHtml}
+          ${ptsHtml}
+        </svg>
+      `;
+    }
+
+    function setDecBase(base) {
+      currentDecBase = base;
+      const bF = document.getElementById(`btn-dec-full`);
+      const bE = document.getElementById(`btn-dec-eq`);
+      if (bF && bE) {
+        if (base === `full`) {
+          bF.classList.add(`is-active`);
+          bE.classList.remove(`is-active`);
+        } else {
+          bE.classList.add(`is-active`);
+          bF.classList.remove(`is-active`);
+        }
+      }
+      renderDecChart();
+    }
+
+    function renderDecChart() {
+      const wrap = document.getElementById(`dec-chart-wrap`);
+      const out = document.getElementById(`dec-readout`);
+      if (!wrap || !out) return;
+
+      const w = 440;
+      const h = 210;
+      const padL = 132;
+      const padR = 76;
+      const maxVal = 420;
+      const barW = w - padL - padR;
+
+      const baseVal = currentDecBase === `full` ? 395.5 : 133.7;
+      const baseLabel = currentDecBase === `full` ? `Nov 1–30 (30 days)` : `Nov 1–10 (10 days)`;
+      const baseRate = currentDecBase === `full` ? `$13,183/day` : `$13,370/day`;
+      const decVal = 161.2;
+
+      const bw1 = (baseVal / maxVal) * barW;
+      const bw2 = (decVal / maxVal) * barW;
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="December 1 to 10 vs November sales comparison">
+          <line x1="${padL}" y1="20" x2="${padL}" y2="155" class="baseline"></line>
+          <text x="${padL - 8}" y="54" text-anchor="end" class="axis-tick">${baseLabel}</text>
+          <rect x="${padL}" y="34" width="${bw1}" height="28" fill="var(--data-2)"></rect>
+          <text x="${padL + bw1 + 6}" y="52" class="label-compare">$${baseVal.toFixed(1)}K</text>
+          <text x="${padL}" y="76" class="axis-tick">${baseRate}</text>
+
+          <text x="${padL - 8}" y="122" text-anchor="end" class="axis-tick">Dec 1–10 (10 days)</text>
+          <rect x="${padL}" y="102" width="${bw2}" height="28" fill="var(--data-1)"></rect>
+          <text x="${padL + bw2 + 6}" y="120" class="label-story">$${decVal.toFixed(1)}K</text>
+          <text x="${padL}" y="144" class="axis-tick">$16,124/day</text>
+        </svg>
+      `;
+
+      out.innerHTML = currentDecBase === `full`
+        ? `<span style="color: var(--error);">Misleading: −59.2% (compares 10 days to 30 days).</span>`
+        : `<span style="color: var(--positive);">Equivalent days: +20.6% ahead of Nov 1–10 ($16.1K vs $13.4K/day).</span>`;
+    }
+
+    // --- 5. PROFIT TRENDS CHART ---
+    function setFocusUnit(unit) {
+      currentFocusUnit = unit;
+      const map = {
+        all: `btn-unit-all`,
+        Stores: `btn-unit-stores`,
+        'E-commerce': `btn-unit-ecom`,
+        Marketplace: `btn-unit-mkt`
+      };
+      Object.keys(map).forEach(function (k) {
+        const el = document.getElementById(map[k]);
+        if (el) {
+          if (k === unit) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      });
+      renderProfitChart();
+    }
+
+    function inspectProfitMonth(idx) {
+      const d = PROFIT_SERIES[idx];
+      const out = document.getElementById(`profit-readout`);
+      if (!d || !out) return;
+      const mktStr = d.mkt === null ? `Not launched` : `$${d.mkt.toFixed(1)}K`;
+      out.innerHTML = `<span><strong>${d.label} 2026 Profit:</strong> Stores $${d.stores.toFixed(1)}K · E-com $${d.ecom.toFixed(1)}K · Marketplace ${mktStr}</span><span class="mono">Stores 0 loss mo</span>`;
+    }
+
+    function renderProfitChart() {
+      const wrap = document.getElementById(`profit-chart-wrap`);
+      const out = document.getElementById(`profit-readout`);
+      if (!wrap || !out) return;
+
+      const w = 780;
+      const h = 315;
+      const padL = 56;
+      const padR = 104;
+      const padT = 24;
+      const padB = 36;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const yMin = -25;
+      const yMax = 32;
+
+      function xP(i) { return padL + (i / (PROFIT_SERIES.length - 1)) * plotW; }
+      function yP(v) { return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+
+      let grid = ``;
+      [-20, -10, 0, 10, 20, 30].forEach(function (t) {
+        const y = yP(t);
+        grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" class="${t === 0 ? `baseline` : `gridline`}"></line>`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis-tick">${t < 0 ? `−$${Math.abs(t)}K` : `$${t}K`}</text>`;
+      });
+
+      function buildPath(key) {
+        let p = ``;
+        let started = false;
+        PROFIT_SERIES.forEach(function (d, i) {
+          if (d[key] !== null) {
+            p += `${started ? `L` : `M`}${xP(i).toFixed(1)},${yP(d[key]).toFixed(1)} `;
+            started = true;
+          }
+        });
+        return p;
+      }
+
+      const u = currentFocusUnit;
+      const clsStores = (u === `all` || u === `Stores`) ? `series-compare` : `series-context`;
+      const clsEcom = (u === `all` || u === `E-commerce`) ? `series-story` : `series-context`;
+      const clsMkt = (u === `all` || u === `Marketplace`) ? `series-third` : `series-context`;
+
+      const lblStores = (u === `all` || u === `Stores`) ? `label-compare` : `label-context`;
+      const lblEcom = (u === `all` || u === `E-commerce`) ? `label-story` : `label-context`;
+      const lblMkt = (u === `all` || u === `Marketplace`) ? `label-third` : `label-context`;
+
+      let dots = ``;
+      let xLabels = ``;
+      PROFIT_SERIES.forEach(function (d, i) {
+        const x = xP(i);
+        xLabels += `<text x="${x}" y="${h - 10}" text-anchor="middle" class="axis-tick">${d.label} 2026</text>`;
+        dots += `<circle cx="${x}" cy="${yP(d.stores)}" r="${u === `Stores` ? 5 : 3.5}" fill="${(u === `all` || u === `Stores`) ? `var(--data-2)` : `var(--data-context)`}"></circle>`;
+        dots += `<circle cx="${x}" cy="${yP(d.ecom)}" r="${u === `E-commerce` ? 5.5 : 4}" fill="${(u === `all` || u === `E-commerce`) ? `var(--data-1)` : `var(--data-context)`}"></circle>`;
+        if (d.mkt !== null) {
+          dots += `<circle cx="${x}" cy="${yP(d.mkt)}" r="${u === `Marketplace` ? 5 : 3.5}" fill="${(u === `all` || u === `Marketplace`) ? `var(--data-3)` : `var(--data-context)`}"></circle>`;
+        }
+        dots += `<rect x="${x - 36}" y="${padT}" width="72" height="${plotH + 12}" fill="transparent" class="svg-hit" tabindex="0" role="button" aria-label="${d.label} 2026 profit: Stores ${d.stores}, E-commerce ${d.ecom}, Marketplace ${d.mkt ?? `not launched`}" onmouseenter="inspectProfitMonth(${i})" onfocus="inspectProfitMonth(${i})" onclick="inspectProfitMonth(${i})"></rect>`;
+      });
+
+      const last = PROFIT_SERIES[PROFIT_SERIES.length - 1];
+      const endX = xP(PROFIT_SERIES.length - 1) + 8;
+
+      if (u === `Stores`) {
+        out.innerHTML = `<span><strong>Stores:</strong> Profitable every month ($234.8K YTD); lowest month was Feb 2025 (+$14.3K).</span><span class="mono" style="color:var(--secondary);">0 loss months</span>`;
+      } else if (u === `E-commerce`) {
+        out.innerHTML = `<span><strong>E-commerce:</strong> Lost money in 7 of 10 FY2026 months (−$17.6K YTD; lowest Aug 2026 at −$5.7K).</span><span class="mono" style="color:var(--tertiary);">Margin −5.2 pts</span>`;
+      } else if (u === `Marketplace`) {
+        out.innerHTML = `<span><strong>Marketplace:</strong> Lost $70.0K across 5 months, but narrowed loss by +$4.0K every single month.</span><span class="mono" style="color:var(--positive);">−81.5% → −9.5% margin</span>`;
+      } else {
+        out.innerHTML = `<span>Hover or tap any month to inspect figures; use the buttons above to spotlight one unit.</span><span class="mono">$0 line = break-even</span>`;
+      }
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly profit by business unit June to November 2026">
+          ${grid}
+          ${xLabels}
+          <text x="${padL + 6}" y="${yP(0) - 6}" class="axis-tick">Break-even ($0)</text>
+          <path d="${buildPath(`stores`)}" class="${clsStores}"></path>
+          <path d="${buildPath(`ecom`)}" class="${clsEcom}"></path>
+          <path d="${buildPath(`mkt`)}" class="${clsMkt}"></path>
+          <text x="${endX}" y="${yP(last.stores) + 4}" class="${lblStores}">Stores (+$22.7K)</text>
+          <text x="${endX}" y="${yP(last.ecom) - 4}" class="${lblEcom}">E-com (−$5.4K)</text>
+          <text x="${endX}" y="${yP(last.mkt) + 14}" class="${lblMkt}">Marketplace (−$6.0K)</text>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    // --- 6. DENOMINATOR & MARGIN CHECKER ---
+    function loadCalcPreset(prior, current) {
+      const pEl = document.getElementById(`calc-prior`);
+      const cEl = document.getElementById(`calc-current`);
+      if (!pEl || !cEl) return;
+      pEl.value = prior;
+      cEl.value = current;
+      computeCalc();
+    }
+
+    function computeCalc() {
+      const pEl = document.getElementById(`calc-prior`);
+      const cEl = document.getElementById(`calc-current`);
+      const rEl = document.getElementById(`calc-right`);
+      const rfEl = document.getElementById(`calc-right-formula`);
+      const wEl = document.getElementById(`calc-wrong`);
+      const ppEl = document.getElementById(`calc-pp-note`);
+      const errEl = document.getElementById(`calc-error-msg`);
+      if (!pEl || !cEl || !rEl || !rfEl || !wEl || !ppEl || !errEl) return;
+
+      const prior = parseFloat(pEl.value);
+      const curr = parseFloat(cEl.value);
+
+      if (Number.isNaN(prior) || Number.isNaN(curr)) {
+        errEl.textContent = `Enter numeric values for both Prior and Current.`;
+        return;
+      }
+      if (prior === 0 || curr === 0) {
+        errEl.textContent = `Percentage change is undefined when a denominator is 0; report the raw unit difference instead.`;
+        rEl.textContent = `—`;
+        wEl.textContent = `—`;
+        return;
+      }
+      errEl.textContent = ``;
+
+      const rightPct = ((curr - prior) / prior) * 100;
+      const wrongPct = ((curr - prior) / curr) * 100;
+      const diff = curr - prior;
+
+      rEl.textContent = fmtPct(rightPct);
+      rfEl.textContent = `(${curr} − ${prior}) ÷ ${prior}`;
+      wEl.textContent = fmtPct(wrongPct);
+      ppEl.textContent = `Raw diff: ${diff >= 0 ? `+` : `−`}${Math.abs(diff).toFixed(1)} units / pts`;
+    }
+
+    // Initialize interactive sections on load
+    document.addEventListener(`DOMContentLoaded`, function () {
+      setHeroMode(`draft`);
+      selectClaim(0);
+      updateSimulator();
+      renderSeasonChart();
+      renderMissingChart();
+      renderDecChart();
+      renderProfitChart();
+      computeCalc();
+    });
+  </script>
+</body>
+</html>

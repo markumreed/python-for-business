@@ -734,6 +734,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/13-dates-financial-trends.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>On Monday, January 4, 2027, Adaeze Okonkwo, chief financial officer of HarborPoint Retail Group (a fictional home-goods retailer), forwarded Jordan Ellis a page drafted for the February board pack. A member of the finance team had given an AI assistant the monthly finance extract and the sales export and asked for “the financial highlights of the year so far.” The page read as follows:</p>
 <blockquote class="blockquote">
 <p><strong>FY2026 highlights.</strong> Revenue for FY2026 was $2,662.3 thousand, 17.6% below FY2025 ($3,129.9 thousand). Stores revenue fell 15.0% and E-commerce revenue 27.6%. E-commerce revenue fell to zero in October before recovering in November. The fourth quarter of 2026 was the weakest of the year ($624.3 thousand). December sales are running 59.2% below November’s. If the trend continues, FY2027 revenue will be about $2,194.7 thousand.</p>
@@ -2472,6 +2488,17 @@ Table&nbsp;13.4: The draft’s statements and the corrected description.
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch13-summary">Summary</h2>
 <p>Business records carry event dates, reporting periods, and the date they were produced. Text is not a date until we parse it with an explicit format, and until then it sorts as text, which puts month names in alphabetical order. Python’s <code class="nobreak">datetime</code> module allows us to build, parse, and subtract dates. However, time zones and daylight saving time make timestamps ambiguous unless they are aware. In pandas we parse with <code class="nobreak">to_datetime</code>, reach date parts through <code class="nobreak">.dt</code>, and summarize with <code class="nobreak">resample</code>, whose aliases label each period by its end and change between versions.</p>
 <p>Fair comparisons over time use equivalent periods. An incomplete period almost always looks like a decline, and a missing period is not zero. Percentage change divides by the prior value, changes in rates are stated in percentage points, and budget variances carry a word for their direction. We use line charts to show trends and seasonality, we check them against their tables, and we leave a gap where a value is missing. Extending a trend into the future is forecasting, which needs a model, and in this chapter we only describe.</p>
+<p><a href="#fig-ch13-infographic" class="quarto-xref">Figure&nbsp;<span>13.5</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch13-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled Flawed AI Insights vs. Like-for-Like Financial Analysis. Left, the draft's claims: revenue down 17.6 percent from comparing ten months with twelve, December down 59.2 percent from comparing 10 days with 30, and $225 thousand of Marketplace revenue dropped. Right, verified results: Stores revenue up 7.5 percent for February to November, December 1 to 10 up 20.6 percent on November 1 to 10, E-commerce at a loss of $17.6 thousand with expenses 10.5 percent over budget, and Marketplace losses narrowing by $4.0 thousand a month. A table sets total revenue at down 17.6 percent against up 16.5 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/13-dates-financial-trends.jpg" class="img-fluid figure-img" alt="Infographic titled Flawed AI Insights vs. Like-for-Like Financial Analysis. Left, the draft's claims: revenue down 17.6 percent from comparing ten months with twelve, December down 59.2 percent from comparing 10 days with 30, and $225 thousand of Marketplace revenue dropped. Right, verified results: Stores revenue up 7.5 percent for February to November, December 1 to 10 up 20.6 percent on November 1 to 10, E-commerce at a loss of $17.6 thousand with expenses 10.5 percent over budget, and Marketplace losses narrowing by $4.0 thousand a month. A table sets total revenue at down 17.6 percent against up 16.5 percent.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.5: Chapter 13 on one page: equivalent periods and the claims they overturn. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
 <p>The description tells us where profit rose and where it fell. It does not tell us what caused the change or what the company should do. In Chapter 14 we take the same figures, and an assistant’s account of what is behind them, to a decision.</p>
 </section>
 <section id="sec-ch13-terms" class="level2 unnumbered">

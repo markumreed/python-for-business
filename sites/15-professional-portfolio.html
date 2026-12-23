@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>What Makes an Analytics Portfolio Trustworthy? — HarborPoint Case Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Semantic */
+      --positive: #1b6b52;
+      --warning: #9a5b00;
+      --focus: #121212;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Flush-left reading column vs. breakout figure width */
+    .prose-col {
+      max-width: 65ch;
+      width: 100%;
+    }
+
+    .figure-breakout {
+      width: 100%;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+
+    h1.article-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1875rem, 1.06rem + 0.45vw, 1.375rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .byline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-xl);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-block h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      max-width: 34ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .section-block h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Color-keyed inline prose highlights (strictly mapped to plotted series) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Mono figures & labels */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .chart .source {
+      margin-top: var(--space-xs);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .stat-num {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.15;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span {
+      background: var(--data-2);
+    }
+
+    /* Controls / Buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn[aria-pressed="true"], .btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* SVG Charts */
+    .chart-wrap {
+      width: 100%;
+      min-height: 240px;
+      margin-top: var(--space-sm);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .tick-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+    .axis-label-strong {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--on-surface);
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .bar-anim {
+      transition: width var(--dur-long) var(--ease-out), x var(--dur-long) var(--ease-out), y var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Aside / methodology panel */
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .aside-panel .aside-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Revision Loop Interactive Stepper */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .loop-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .loop-step-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .loop-step-btn[aria-selected="true"] {
+      border-top: 2px solid var(--data-1);
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .loop-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .loop-step-btn[aria-selected="true"] .loop-step-num {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .loop-step-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .loop-detail {
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Monthly lead strip */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: end;
+      min-height: 220px;
+      padding-top: var(--space-md);
+      border-bottom: var(--ink-rule);
+    }
+    .month-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      width: 100%;
+    }
+    .month-bar-track {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .month-bar {
+      width: 78%;
+      background: var(--data-context);
+      transition: background-color var(--dur-micro) var(--ease-out), height var(--dur-long) var(--ease-out);
+    }
+    .month-col.peak .month-bar {
+      background: var(--data-1);
+    }
+    .month-col.incomplete .month-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--data-context),
+        var(--data-context) 3px,
+        var(--surface-container-low) 3px,
+        var(--surface-container-low) 6px
+      );
+      border: 1px solid var(--outline);
+    }
+    .month-col[aria-pressed="true"] .month-bar {
+      background: var(--data-2);
+    }
+    .month-col.peak[aria-pressed="true"] .month-bar {
+      background: var(--data-1);
+    }
+    .month-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .month-col[aria-pressed="true"] .month-val {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .month-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+    .month-col[aria-pressed="true"] .month-lbl {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+    }
+    table.data-table th.num, table.data-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.data-table tr.row-highlight td {
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+
+    /* Interactive README & AI Traceability Forensic Audit */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .doc-viewer {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .doc-filename {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .doc-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .doc-badge.pass {
+      color: var(--positive);
+      background: color-mix(in srgb, var(--positive) 10%, var(--background));
+    }
+    .doc-badge.fail {
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+    }
+    .doc-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .doc-body h4 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    .doc-body h4:first-child {
+      margin-top: 0;
+    }
+    .doc-body ul {
+      margin: 0 0 var(--space-sm) 0;
+      padding-left: var(--space-lg);
+    }
+    .doc-body li {
+      margin-bottom: var(--space-xs);
+    }
+    .trace-token {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      font-weight: 500;
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .trace-token.traced {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .trace-token.coincidence {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: color-mix(in srgb, var(--data-1) 10%, var(--background));
+    }
+    .trace-token.nosource {
+      border-color: var(--error);
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+    }
+    .trace-token.active-token {
+      outline: 2px solid var(--on-surface);
+      outline-offset: 1px;
+    }
+    .trace-inspector {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+    .json-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+      overflow-x: auto;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* Repository Anatomy Explorer */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+    .repo-tree {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--ink-rule);
+    }
+    .repo-item-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: var(--hairline);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .repo-item-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .repo-item-btn[aria-selected="true"] {
+      background: var(--surface-container);
+      font-weight: 500;
+      border-left: 3px solid var(--data-1);
+    }
+    .repo-role-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .repo-detail-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+
+    /* 10-Minute Checklist & 5 Interview Questions */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--ink-rule);
+    }
+    .check-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: var(--hairline);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xs);
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .check-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .check-btn[aria-selected="true"] {
+      color: var(--tertiary);
+    }
+    .check-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    /* Collapsible secondary details */
+    details.inline-details {
+      margin-top: var(--space-md);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    details.inline-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.inline-details summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      color: var(--on-surface-variant);
+    }
+    details.inline-details[open] summary::after {
+      content: "−";
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .loop-detail,
+      .audit-grid,
+      .repo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .month-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .byline-strip {
+        gap: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header>
+      <div class="kicker">Portfolio Verification Case Study · HarborPoint Retail Group</div>
+      <h1 class="article-title">What Makes an Analytics Portfolio Trustworthy?</h1>
+      <p class="deck">When every job candidate can generate polished charts and fluent summaries with AI, a ten-minute hiring review has to test something harder: whether the numbers can be traced, the comparisons are fair, and the analyst found errors in their own work.</p>
+      <div class="byline-strip">
+        <span>Case: December 2026 Merchandising Review Audit</span>
+        <span>Reviewed: January 18, 2027</span>
+        <span>28 Results Independently Recounted · 15 README Figures Traced</span>
+      </div>
+    </header>
+
+    <!-- INTRODUCTION & REVISION LOOP -->
+    <section class="section-block" aria-labelledby="sec-loop-heading">
+      <div class="prose-col">
+        <div class="kicker">01 · The Problem &amp; The Workflow</div>
+        <h2 id="sec-loop-heading">A finished assignment shows work was submitted; a portfolio proves the numbers hold up</h2>
+        <p>On January 18, 2027, HarborPoint CEO Paula Monteiro asked analyst Jordan Ellis to design a hiring standard for a second analyst role. The panel—Paula, CFO Adaeze Okonkwo, and Merchandising lead Ravi Mehta—could spend roughly ten minutes per candidate portfolio. Two mistakes were equally costly: hiring someone whose polished figures hid unchecked errors, or passing over a careful analyst whose repository looked plain.</p>
+        <p>Before judging anyone else, Jordan re-examined HarborPoint’s own December merchandising analysis as a stranger would. Even though the report had already been presented and checked once, Ravi’s meeting questions and six chapters of stricter analytical method exposed flaws that turned a confident takeaway upside down. Professional work does not end at <em>Publish</em>; it runs in a continuous loop.</p>
+      </div>
+
+      <div class="figure-breakout">
+        <div class="chart-title">The six-stage revision loop applied to HarborPoint’s work sample</div>
+        <div class="chart-sub">Select a stage to inspect how feedback moved Jordan’s December analysis from an unchecked claim to a reproducible portfolio piece.</div>
+        <div class="loop-grid">
+          <div class="loop-steps" role="tablist" aria-label="Revision loop stages">
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="true" onclick="selectLoopStep(0)" id="loop-btn-0">
+              <span class="loop-step-num">01 / FEEDBACK</span>
+              <span class="loop-step-name">Investigate claims</span>
+            </button>
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" onclick="selectLoopStep(1)" id="loop-btn-1">
+              <span class="loop-step-num">02 / DIAGNOSE</span>
+              <span class="loop-step-name">Classify the flaw</span>
+            </button>
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" onclick="selectLoopStep(2)" id="loop-btn-2">
+              <span class="loop-step-num">03 / REVISE</span>
+              <span class="loop-step-name">Fix code &amp; charts</span>
+            </button>
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" onclick="selectLoopStep(3)" id="loop-btn-3">
+              <span class="loop-step-num">04 / VERIFY AGAIN</span>
+              <span class="loop-step-name">Recount from scratch</span>
+            </button>
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" onclick="selectLoopStep(4)" id="loop-btn-4">
+              <span class="loop-step-num">05 / DOCUMENT</span>
+              <span class="loop-step-name">Log every change</span>
+            </button>
+            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" onclick="selectLoopStep(5)" id="loop-btn-5">
+              <span class="loop-step-num">06 / PUBLISH</span>
+              <span class="loop-step-name">Pin &amp; permalink</span>
+            </button>
+          </div>
+          <div class="loop-detail" id="loop-detail-panel" aria-live="polite">
+            <div>
+              <div class="kicker" id="loop-detail-kicker">01 · FEEDBACK</div>
+              <h3 id="loop-detail-title">Treat stakeholder feedback as a hypothesis to test</h3>
+              <p id="loop-detail-body">Ravi Mehta and the regional manager raised three questions after the December meeting: whether the other stores’ per-day averages included slow January months before Canyon Gate opened, why the category chart sorted by net sales instead of gross profit, and whether Bedding &amp; Bath actually led every month.</p>
+            </div>
+            <div class="aside-panel">
+              <div class="aside-kicker">HarborPoint Evidence</div>
+              <p class="mono" id="loop-detail-evidence" style="font-size: var(--label-size); margin: 0;">Before touching code, Jordan predicted what the data would show if the concern were real (e.g., higher per-day sales for comparison stores over Canyon Gate’s autumn dates).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CANYON GATE STORE COMPARISON -->
+    <section class="section-block" aria-labelledby="sec-canyon-heading">
+      <div class="prose-col">
+        <div class="kicker">02 · Equal-Period Verification</div>
+        <h2 id="sec-canyon-heading">Over identical dates, Canyon Gate trailed comparable stores by 17.5% to 24.3% — not 5.6% to 12.1%</h2>
+        <p>The December note had concluded that <span class="hl-1">Canyon Gate (S08)</span>, selling $797 per day with sales, was “close to the standard stores.” Yet Canyon Gate opened on August 15, 2026 (<span class="mono">116</span> trading days through December 10), while the <span class="hl-2">four established standard stores</span> (<span class="mono">S02</span>, <span class="mono">S03</span>, <span class="mono">S05</span>, <span class="mono">S06</span>) were averaged across <span class="mono">338–343</span> days starting January 1—diluting their averages with quieter winter and spring months.</p>
+        <p>When Jordan restricted every store in <span class="mono">compare_stores.py</span> to the exact same period (<span class="mono">2026-08-15</span> onward, capturing the busy November–December run-up), the benchmark shifted sharply upward. The original numbers in the December table were arithmetically correct, yet the unequal comparison reversed the conclusion.</p>
+      </div>
+
+      <div class="figure-breakout chart">
+        <div class="chart-title">Standard store net sales per day with sales: own trading days vs. equal dates</div>
+        <div class="chart-sub">USD per day with sales; Canyon Gate (S08) opened Aug 15, 2026; data runs through Dec 10, 2026</div>
+
+        <div class="control-bar" role="group" aria-label="Comparison period selector">
+          <span class="control-label">Comparison window:</span>
+          <button type="button" class="btn" id="btn-period-own" aria-pressed="false" onclick="setStorePeriod('own')">Original: Own trading days (Jan 1 – Dec 10)</button>
+          <button type="button" class="btn" id="btn-period-same" aria-pressed="true" onclick="setStorePeriod('same')">Revised: Same dates (Aug 15 – Dec 10)</button>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="store-chart-svg" class="chart-svg" viewBox="0 0 760 285" role="img" aria-labelledby="store-chart-aria">
+            <title id="store-chart-aria">Horizontal bar chart comparing Canyon Gate per-day sales ($797) against standard stores S02, S03, S05, and S06.</title>
+          </svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Canyon Gate (S08)</div>
+            <div class="stat-num" id="stat-canyon-val">$797 / day</div>
+            <div class="stat-delta neutral" id="stat-canyon-days">116 days with sales (unchanged in both views)</div>
+            <div class="stat-bar"><span id="stat-canyon-bar" style="width: 75.8%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Other standard stores range</div>
+            <div class="stat-num" id="stat-others-val">$966–$1,052</div>
+            <div class="stat-delta compare" id="stat-others-days">115–117 days (Aug 15 – Dec 10)</div>
+            <div class="stat-bar compare"><span id="stat-others-bar" style="width: 100%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Canyon Gate gap vs. peers</div>
+            <div class="stat-num" id="stat-gap-val">-17.5% to -24.3%</div>
+            <div class="stat-delta" id="stat-gap-verdict">Conclusion reversed: not “close to” peers</div>
+          </div>
+        </div>
+        <div class="source">Source: HarborPoint work-sample/compare_stores.py &amp; results/stores.json; independently recounted via csv + Decimal in verify.py.</div>
+      </div>
+
+      <div class="prose-col">
+        <div class="aside-panel">
+          <div class="aside-kicker">Stated Limitation · Description Is Not a Verdict</div>
+          <p>Why does Canyon Gate sell less per day? Transaction records cannot say. A new store’s ramp-up months, local foot traffic, or staffing could all contribute, and none of those variables exist in <span class="mono">sales_export_clean.csv</span>. A trustworthy portfolio names that boundary instead of guessing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CATEGORIES & MONTHLY DOMINANCE -->
+    <section class="section-block" aria-labelledby="sec-cat-heading">
+      <div class="prose-col">
+        <div class="kicker">03 · Decision-Aligned Ranking &amp; Extended Inquiry</div>
+        <h2 id="sec-cat-heading">Bedding &amp; Bath led gross profit in all 12 months, even though Small Appliances drove the most net sales</h2>
+        <p>The December chart ranked product categories by <span class="hl-2">net sales</span>—putting Small Appliances ($1,050.2k) at the top—even though Ravi’s merchandising meeting makes decisions on <span class="hl-1">gross profit</span>. Re-sorting the chart by gross profit moves Bedding &amp; Bath ($451.1k, 63.9% margin) to the top and pairs color with the decision measure so the eye goes straight to what matters.</p>
+        <p>To verify that the bars match the underlying numbers after every edit, <span class="mono">categories.py</span> reads back every plotted bar width using <span class="mono">math.isclose(..., abs_tol=1e-9)</span>—catching floating-point rounding boundaries (such as Bedding &amp; Bath’s $706.1805k net sales) before the image is saved.</p>
+      </div>
+
+      <div class="figure-breakout chart">
+        <div class="chart-title">Category totals: gross profit vs. net sales (Jan 1 – Dec 10, 2026)</div>
+        <div class="chart-sub">Thousands of USD; gross profit and margin exclude product P058 (no unit cost recorded)</div>
+
+        <div class="control-bar" role="group" aria-label="Category sort selector">
+          <span class="control-label">Sort order:</span>
+          <button type="button" class="btn" id="btn-sort-gp" aria-pressed="true" onclick="setCategorySort('gp')">Revised: Sort by Gross Profit (Decision Measure)</button>
+          <button type="button" class="btn" id="btn-sort-sales" aria-pressed="false" onclick="setCategorySort('sales')">Original: Sort by Net Sales</button>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="cat-chart-svg" class="chart-svg" viewBox="0 0 760 305" role="img" aria-labelledby="cat-chart-aria">
+            <title id="cat-chart-aria">Paired horizontal bar chart comparing Gross Profit and Net Sales across five product categories.</title>
+          </svg>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table" id="cat-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="num">Gross Profit ($k)</th>
+                <th class="num">Net Sales ($k)</th>
+                <th class="num">Margin (%)</th>
+                <th>Portfolio Takeaway</th>
+              </tr>
+            </thead>
+            <tbody id="cat-table-body"></tbody>
+          </table>
+        </div>
+        <div class="source">Programmatic read-back check: 10 bars drawn | every bar equals table: True | Top bar: <span id="cat-top-bar-readout">Bedding &amp; Bath</span>.</div>
+      </div>
+
+      <div class="figure-breakout chart" style="margin-top: var(--space-xl);">
+        <div class="chart-title">Answering Ravi’s follow-up: Bedding &amp; Bath’s monthly gross profit lead over #2</div>
+        <div class="chart-sub">USD margin over the second-place category each month; select any month to inspect the runner-up</div>
+
+        <div class="month-grid" id="month-grid" role="group" aria-label="Monthly gross profit lead from January to December 2026"></div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Selected month</div>
+            <div class="stat-num" id="month-detail-name">2026-09 (Sep)</div>
+            <div class="stat-delta" id="month-detail-note">Largest closed-month lead of the year</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">#1 vs. #2 Category</div>
+            <div class="stat-num" id="month-detail-pair">Bedding &amp; Bath vs. Kitchen</div>
+            <div class="stat-delta neutral" id="month-detail-lead-sub">Lead: +$14,426 gross profit</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Full-year consistency</div>
+            <div class="stat-num">12 of 12 months</div>
+            <div class="stat-delta neutral">Closed-month low: $6,902 (Nov) · Dec 1–10: $162</div>
+          </div>
+        </div>
+        <div class="source">Note: December 2026 covers Dec 1–10 only ($162 lead over Small Appliances)—a trigger to re-verify once December closes, not a final monthly finding.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRACEABILITY & AI DECISION RECORD -->
+    <section class="section-block" aria-labelledby="sec-ai-heading">
+      <div class="prose-col">
+        <div class="kicker">04 · Traceability &amp; Human-in-the-Loop Judgment</div>
+        <h2 id="sec-ai-heading">Why matching numbers is not enough: auditing an AI-rewritten README</h2>
+        <p>When Jordan asked an AI assistant to review the work sample as a hiring manager—explicitly instructing it <em>not</em> to add new findings—the assistant offered two useful structural tips (put findings first; state how figures were verified) and one risky suggestion (hide the account of the revision error). It also attached a complete rewrite.</p>
+        <p>Jordan ran <span class="mono">readme_check.py</span> against both files. Every figure in Jordan’s README traced to a named key in <span class="mono">results/*.json</span>. In the AI draft, three figures had no source—and one (<span class="mono">12%</span>) matched two unrelated variables by pure coincidence, proving that automated value-matching cannot replace reading the claim.</p>
+      </div>
+
+      <div class="figure-breakout">
+        <div class="control-bar" role="group" aria-label="Document audit toggle">
+          <span class="control-label">Inspect document:</span>
+          <button type="button" class="btn" id="btn-doc-verified" aria-pressed="false" onclick="selectAuditDoc('verified')">Jordan’s Verified README.md (15 figures)</button>
+          <button type="button" class="btn" id="btn-doc-ai" aria-pressed="true" onclick="selectAuditDoc('ai')">Rejected ai/readme-draft.md (7 figures)</button>
+        </div>
+
+        <div class="audit-grid">
+          <div class="doc-viewer">
+            <div class="doc-header">
+              <span class="doc-filename" id="audit-doc-filename">ai/readme-draft.md</span>
+              <span class="doc-badge fail" id="audit-doc-badge">3 NO SOURCE · 1 COINCIDENTAL MATCH</span>
+            </div>
+            <div class="doc-body" id="audit-doc-body"></div>
+          </div>
+
+          <div class="trace-inspector">
+            <div class="kicker">Forensic Trace Output (<span class="mono">readme_check.py</span>)</div>
+            <h3 id="trace-panel-title">Click any highlighted figure on the left</h3>
+            <p id="trace-panel-desc">Select a dollar or percentage token to inspect whether <span class="mono">readme_check.py</span> traced it to <span class="mono">results/stores.json</span> or <span class="mono">results/categories.json</span>, and whether the surrounding claim matches the metric’s meaning.</p>
+            <div class="json-readout" id="trace-json-readout">ai/readme-draft.md: 7 figures audited
+  12%      &lt;- months_bedding_bath_led, gap_own_largest_pct  [COINCIDENTAL MATCH]
+  $250,000 &lt;- NO SOURCE                                      [INVENTED IMPACT]
+  80%      &lt;- NO SOURCE                                      [INVENTED IMPACT]
+  64%      &lt;- bedding_bath_margin_pct                        [MISUSED RANKING]
+  $1.05    &lt;- NO SOURCE (written in millions vs $1,050.2k)   [UNIT MISMATCH]
+  25.5%    &lt;- small_appliances_margin_pct                    [TRACED]
+  18%      &lt;- gap_same_smallest_pct                          [UNSUPPORTED JUDGMENT]</div>
+
+            <div class="aside-panel" style="margin-top: var(--space-md);">
+              <div class="aside-kicker">AI Decision Record Summary</div>
+              <p style="font-size: 0.9375rem; margin: 0;"><strong>Accepted (2):</strong> Findings first; explain how figures were checked. <strong>Modified (1):</strong> Replaced “Business impact” with “What changed in the revision.” <strong>Rejected (2):</strong> Removing the error account (kept as proof of self-checking) and the entire rewritten draft.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WORK SAMPLE ANATOMY & REVISION LOG -->
+    <section class="section-block" aria-labelledby="sec-repo-heading">
+      <div class="prose-col">
+        <div class="kicker">05 · Reproducible Repository Architecture</div>
+        <h2 id="sec-repo-heading">Organized so a stranger can regenerate all 28 results from a fresh start</h2>
+        <p>A portfolio fails if it runs only in one session on its author’s laptop. Absolute paths cause <span class="mono">FileNotFoundError</span>, unpinned packages break across pandas updates, and branch links drift after new commits. Jordan packaged <span class="mono">examples/ch15/work-sample/</span> with relative paths, pinned versions, saved JSON intermediates, and an independent recount in <span class="mono">verify.py</span> that avoids pandas completely.</p>
+      </div>
+
+      <div class="figure-breakout">
+        <div class="repo-grid">
+          <div>
+            <div class="chart-title" style="margin-bottom: var(--space-sm);">work-sample/ directory</div>
+            <ul class="repo-tree" id="repo-tree" role="listbox" aria-label="Work sample repository files"></ul>
+          </div>
+          <div class="repo-detail-card" id="repo-detail-card" aria-live="polite">
+            <div class="kicker" id="repo-detail-role">DOCUMENTATION</div>
+            <h3 id="repo-detail-name">README.md</h3>
+            <p id="repo-detail-desc">The executive front door: states the business question, findings first, what changed in the revision, reproduction steps, pinned environment versions, and data limitations.</p>
+            <div class="json-readout" id="repo-detail-snippet">Pinned environment (checked Dec 2026):
+pandas 3.1.2 · NumPy 2.5.5 · Matplotlib 3.11.2
+All 15 figures traced automatically to results/*.json via readme_check.py</div>
+          </div>
+        </div>
+
+        <details class="inline-details">
+          <summary>Inspect the full 5-entry Revision Log (<span class="mono" style="font-weight:400;">revision-log.md</span>)</summary>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Original Issue</th>
+                  <th>Revision</th>
+                  <th>Reason</th>
+                  <th>Verification Evidence</th>
+                  <th>Commit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>Canyon Gate per-day sales compared against whole-year store averages and called “close”</td>
+                  <td>Compared all five standard stores over identical dates (Aug 15 – Dec 10)</td>
+                  <td>Unequal periods included slow pre-opening months for peers</td>
+                  <td>Both comparisons printed; 9 store figures recounted with <span class="mono">Decimal</span></td>
+                  <td class="mono">Compare standard stores over the same dates</td>
+                </tr>
+                <tr>
+                  <td>Category chart sorted by net sales; title named measures, not findings</td>
+                  <td>Sorted by gross profit; gross profit in color; finding stated in title</td>
+                  <td>The merchandising meeting ranks categories by gross profit</td>
+                  <td>10 drawn bars programmatically equal table (<span class="mono">math.isclose</span>)</td>
+                  <td class="mono">Sort the category chart by gross profit</td>
+                </tr>
+                <tr>
+                  <td>README figures typed without links to code outputs</td>
+                  <td>Programs write named values to <span class="mono">results/*.json</span>; README figures traced</td>
+                  <td>A reader could not verify where written numbers came from</td>
+                  <td>15 of 15 README figures matched to named JSON sources</td>
+                  <td class="mono">Write results to JSON and trace README figures</td>
+                </tr>
+                <tr>
+                  <td>Ravi’s question: does Bedding &amp; Bath lead every month?</td>
+                  <td>Added monthly leader and lead margin calculation</td>
+                  <td>Yearly totals can conceal a month won by another category</td>
+                  <td>All 12 monthly leads recounted directly from CSV</td>
+                  <td class="mono">Answer the monthly ranking question</td>
+                </tr>
+                <tr>
+                  <td>AI README rewrite added unverified business results</td>
+                  <td>Kept ordering and verification advice; rejected the rewrite</td>
+                  <td>3 figures had no source; 1 matched only by coincidence</td>
+                  <td><span class="mono">readme_check.py</span> forensic output logged</td>
+                  <td class="mono">Restructure README after AI review</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 6: THE 10-MINUTE HIRING TEST & INTERVIEW -->
+    <section class="section-block" aria-labelledby="sec-hiring-heading">
+      <div class="prose-col">
+        <div class="kicker">06 · The Hiring Panel Standard</div>
+        <h2 id="sec-hiring-heading">Six checks in ten minutes—and five interview questions without AI</h2>
+        <p>Jordan’s recommendation to Paula Monteiro rejected automated keyword filters and AI candidate scoring. Instead, panel members inspect six concrete artifacts in ten minutes, then use the live interview—where the AI assistant is absent—to verify that the candidate owns every analytical decision.</p>
+      </div>
+
+      <div class="figure-breakout">
+        <div class="two-col-split">
+          <div>
+            <div class="chart-title">Ten-Minute Portfolio Audit</div>
+            <div class="chart-sub" style="margin-bottom: var(--space-sm);">Select a check to see how a reviewer tests it and what failure means.</div>
+            <div class="check-list" id="ten-min-list"></div>
+            <div class="aside-panel" id="ten-min-detail" aria-live="polite">
+              <div class="aside-kicker" id="ten-min-how-label">HOW TO TEST</div>
+              <p id="ten-min-how" style="margin-bottom: var(--space-sm);"></p>
+              <div class="aside-kicker">WHAT A FAILURE EXPOSES</div>
+              <p id="ten-min-fail" style="margin: 0;"></p>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-title">Five Interview Questions (No AI)</div>
+            <div class="chart-sub" style="margin-bottom: var(--space-sm);">Select a question to compare what it tests against Jordan’s model answer.</div>
+            <div class="check-list" id="interview-list"></div>
+            <div class="aside-panel" id="interview-detail" aria-live="polite">
+              <div class="aside-kicker">WHAT A STRONG ANSWER SHOWS</div>
+              <p id="interview-shows" style="margin-bottom: var(--space-sm);"></p>
+              <div class="aside-kicker">JORDAN’S ANSWER ON THIS WORK SAMPLE</div>
+              <p id="interview-jordan" style="margin: 0;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <strong>Source &amp; Grounding Note:</strong> Grounded in Chapter 15, “Building a Professional Analytics Portfolio” (<em>Python for Business in the Age of AI</em>), including the HarborPoint Retail Group work sample (<span class="mono">compare_stores.py</span>, <span class="mono">categories.py</span>, <span class="mono">readme_check.py</span>, <span class="mono">verify.py</span>, <span class="mono">revision-log.md</span>, and <span class="mono">ai-decision-record.md</span>). Methodology and theoretical citations referenced in the chapter: Sandve et al. (2013) on reproducible computational research; Wilson et al. (2017) on good enough practices; Schön (1983) on reflective practice; Facione (1990) on critical thinking self-regulation; Shneiderman (2020) on human-centered AI; Leidig &amp; Salmela (2022) on the IS2020 competency model; IEEE Code of Ethics (2020); Brown et al. (2003), Whiston et al. (2017), and Rudolph et al. (2017) on career decision-making and adaptability.
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA (100% grounded in HarborPoint Chapter 15 work-sample outputs)
+    // =========================================================================
+
+    const LOOP_STEPS = [
+      {
+        kicker: `01 · FEEDBACK`,
+        title: `Treat stakeholder feedback as a hypothesis to test`,
+        body: `Ravi Mehta and the regional manager raised three questions after the December meeting: whether the other stores’ per-day averages included slow January months before Canyon Gate opened, why the category chart sorted by net sales instead of gross profit, and whether Bedding & Bath actually led every month.`,
+        evidence: `Before touching code, Jordan predicted what the data would show if the concern were real (e.g., higher per-day sales for comparison stores over Canyon Gate’s autumn dates).`
+      },
+      {
+        kicker: `02 · DIAGNOSE`,
+        title: `Separate coding bugs from analytical framing errors`,
+        body: `Diagnosis revealed three distinct kinds of flaws: an unequal-period comparison in the store table, a chart measure mismatch against the meeting’s decision rule, and written README figures that could not be traced back to any program output.`,
+        evidence: `Crucially, the original store numbers ($844 to $907 per day) were arithmetically right—the flaw was comparing whole-year averages against a store open only since August 15.`
+      },
+      {
+        kicker: `03 · REVISE`,
+        title: `Rebuild the code, chart hierarchy, and missing answers`,
+        body: `Jordan updated compare_stores.py to compute both own-day and same-day rates, re-sorted categories.py by gross profit with finding-first titles, and added a 12-month pivot table to test Bedding & Bath’s monthly consistency.`,
+        evidence: `Every program was refactored to emit named values into results/stores.json (9 figures) and results/categories.json (19 figures).`
+      },
+      {
+        kicker: `04 · VERIFY AGAIN`,
+        title: `Re-verify the entire pipeline without sharing code`,
+        body: `A check that passed before an edit proves nothing about the revised code. Jordan wrote verify.py using Python’s standard csv module and exact Decimal arithmetic—sharing zero pandas logic with the analysis scripts.`,
+        evidence: `Result: 28 of 28 stored figures agreed within 0.0001 tolerance; all 10 chart bars matched the table via math.isclose; 15 of 15 README figures traced to JSON.`
+      },
+      {
+        kicker: `05 · DOCUMENT`,
+        title: `Record mistakes openly in a revision log and AI record`,
+        body: `Correcting a conclusion you already presented feels uncomfortable, yet employers treat documented self-correction as proof that an analyst checks accepted work. Jordan logged all five changes and preserved the rejected AI rewrite.`,
+        evidence: `ai-decision-record.md records two accepted suggestions, one modification, and two rejections—including why the AI’s 12% growth figure was exposed as a coincidence.`
+      },
+      {
+        kicker: `06 · PUBLISH`,
+        title: `Pin versions, use relative paths, and link with permalinks`,
+        body: `A stranger cloning the folder needs zero guesswork: requirements.txt pins pandas 3.1.2, NumPy 2.5.5, and Matplotlib 3.11.2, and GitHub permalinks (pressing y) lock evidence links to exact commit hashes so future edits never break cited records.`,
+        evidence: `Final pre-submission check: clone into a fresh folder, reproduce all outputs from scratch, and trace three README figures to their code.`
+      }
+    ];
+
+    const STORE_DATA = [
+      { id: `S05`, name: `Store S05`, ownDays: 339, ownPerDay: 860, sameDays: 115, samePerDay: 1052, isCanyon: false },
+      { id: `S06`, name: `Store S06`, ownDays: 338, ownPerDay: 860, sameDays: 115, samePerDay: 1046, isCanyon: false },
+      { id: `S03`, name: `Store S03`, ownDays: 343, ownPerDay: 844, sameDays: 117, samePerDay: 976, isCanyon: false },
+      { id: `S02`, name: `Store S02`, ownDays: 342, ownPerDay: 907, sameDays: 117, samePerDay: 966, isCanyon: false },
+      { id: `S08`, name: `Canyon Gate (S08)`, ownDays: 116, ownPerDay: 797, sameDays: 116, samePerDay: 797, isCanyon: true }
+    ];
+
+    const CATEGORY_DATA = [
+      { name: `Bedding & Bath`, netSales: 706.2, grossProfit: 451.1, margin: 63.9, note: `Highest gross profit; led all 12 months` },
+      { name: `Kitchen`, netSales: 542.4, grossProfit: 329.7, margin: 60.8, note: `#2 category in 8 of 12 months` },
+      { name: `Home Decor`, netSales: 468.0, grossProfit: 304.0, margin: 64.9, note: `Highest margin (64.9%) across categories` },
+      { name: `Small Appliances`, netSales: 1050.2, grossProfit: 267.6, margin: 25.5, note: `Highest net sales, lowest margin (25.5%)` },
+      { name: `Storage`, netSales: 305.1, grossProfit: 142.8, margin: 49.2, note: `Smallest total net sales and gross profit` }
+    ];
+
+    const MONTHLY_LEADS = [
+      { code: `2026-01`, short: `Jan`, second: `Kitchen`, lead: 7629, note: `Closed month` },
+      { code: `2026-02`, short: `Feb`, second: `Home Decor`, lead: 10135, note: `Closed month` },
+      { code: `2026-03`, short: `Mar`, second: `Kitchen`, lead: 10631, note: `Closed month` },
+      { code: `2026-04`, short: `Apr`, second: `Home Decor`, lead: 7618, note: `Closed month` },
+      { code: `2026-05`, short: `May`, second: `Home Decor`, lead: 10530, note: `Closed month` },
+      { code: `2026-06`, short: `Jun`, second: `Kitchen`, lead: 12209, note: `Closed month` },
+      { code: `2026-07`, short: `Jul`, second: `Kitchen`, lead: 10494, note: `Closed month` },
+      { code: `2026-08`, short: `Aug`, second: `Kitchen`, lead: 12502, note: `Closed month` },
+      { code: `2026-09`, short: `Sep`, second: `Kitchen`, lead: 14426, note: `Largest closed-month lead` },
+      { code: `2026-10`, short: `Oct`, second: `Kitchen`, lead: 12006, note: `Closed month` },
+      { code: `2026-11`, short: `Nov`, second: `Kitchen`, lead: 6902, note: `Smallest closed-month lead` },
+      { code: `2026-12`, short: `Dec*`, second: `Small Appliances`, lead: 162, note: `Partial month (Dec 1–10 only) — re-verify at close` }
+    ];
+
+    const AUDIT_TRACES = {
+      ai_12pct: {
+        token: `12%`,
+        status: `COINCIDENTAL MATCH`,
+        source: `months_bedding_bath_led (12), gap_own_largest_pct (-12.1%)`,
+        explanation: `readme_check.py matched 12% because two unrelated metrics round to 12: Bedding & Bath led 12 months, and Canyon Gate’s old own-day gap was -12.1%. Neither measures “next-quarter gross profit growth”—an invented claim. Reading variable names is what caught the illusion.`
+      },
+      ai_250k: {
+        token: `$250,000`,
+        status: `NO SOURCE`,
+        source: `NO SOURCE in results/*.json`,
+        explanation: `No program in the repository computed $250,000 in annual profit from rebalancing category mix. The AI invented an impressive-sounding portfolio outcome because training examples often include dollar impact bullets.`
+      },
+      ai_80pct: {
+        token: `80%`,
+        status: `NO SOURCE`,
+        source: `NO SOURCE in results/*.json`,
+        explanation: `No one timed the analysis before or after automation. Reporting an 80% time savings misrepresents work never measured.`
+      },
+      ai_64pct: {
+        token: `64%`,
+        status: `TRACED · MISUSED CLAIM`,
+        source: `bedding_bath_margin_pct (63.87% -> 64%)`,
+        explanation: `While 64% matches Bedding & Bath’s margin rounded to zero decimals, calling it “the most profitable category, with a 64% margin” conflates gross profit dollars ($451.1k) with margin percentage—Home Decor actually leads on margin at 64.9%.`
+      },
+      ai_105m: {
+        token: `$1.05`,
+        status: `NO SOURCE (UNIT MISMATCH)`,
+        source: `NO SOURCE (actual key: small_appliances_net_sales = 1050.2 in $k)`,
+        explanation: `An untraced figure is a question to investigate, not automatic proof of falsehood: $1.05 million is Small Appliances’ $1,050.2k net sales rewritten in millions, which the JSON results do not store in that unit.`
+      },
+      ai_255pct: {
+        token: `25.5%`,
+        status: `TRACED`,
+        source: `small_appliances_margin_pct (25.5%)`,
+        explanation: `Accurately traced to results/categories.json and correctly paired with Small Appliances’ margin.`
+      },
+      ai_18pct: {
+        token: `18%`,
+        status: `TRACED · UNSUPPORTED JUDGMENT`,
+        source: `gap_same_smallest_pct (-17.5158% -> 18%)`,
+        explanation: `The underlying gap (-17.5%, rounded to 18%) is real, yet the AI attached it to an unsupported verdict (“management should be reviewed”). Transaction data contain no staffing or management variables.`
+      },
+      ver_451: {
+        token: `$451.1`,
+        status: `TRACED`,
+        source: `bedding_bath_gross_profit = 451.1 ($k)`,
+        explanation: `Directly traced to results/categories.json and verified by independent Decimal recount in verify.py.`
+      },
+      ver_639: {
+        token: `63.9%`,
+        status: `TRACED`,
+        source: `bedding_bath_margin_pct = 63.9%`,
+        explanation: `Directly traced to results/categories.json (gross profit divided by costed net sales, excluding P058).`
+      },
+      ver_1050: {
+        token: `$1,050.2`,
+        status: `TRACED`,
+        source: `small_appliances_net_sales = 1050.2 ($k)`,
+        explanation: `Directly traced to results/categories.json in matching thousands-of-USD units.`
+      },
+      ver_255: {
+        token: `25.5%`,
+        status: `TRACED`,
+        source: `small_appliances_margin_pct = 25.5%`,
+        explanation: `Directly traced to results/categories.json.`
+      },
+      ver_6902: {
+        token: `$6,902`,
+        status: `TRACED`,
+        source: `smallest_closed_month_lead = 6902.0`,
+        explanation: `Traced to results/categories.json (November 2026 lead over Kitchen), recounted directly from CSV.`
+      },
+      ver_14426: {
+        token: `$14,426`,
+        status: `TRACED`,
+        source: `largest_closed_month_lead = 14426.0`,
+        explanation: `Traced to results/categories.json (September 2026 lead over Kitchen).`
+      },
+      ver_162: {
+        token: `$162`,
+        status: `TRACED`,
+        source: `december_1_to_10_lead = 162.0`,
+        explanation: `Traced to results/categories.json and explicitly qualified as an incomplete 10-day window.`
+      },
+      ver_797: {
+        token: `$797`,
+        status: `TRACED`,
+        source: `canyon_gate_per_day = 796.6013`,
+        explanation: `Traced to results/stores.json (rounded to whole dollars).`
+      },
+      ver_966: {
+        token: `$966`,
+        status: `TRACED`,
+        source: `others_per_day_same_low = 965.762`,
+        explanation: `Traced to results/stores.json (Store S02 over Aug 15 – Dec 10).`
+      },
+      ver_1052: {
+        token: `$1,052`,
+        status: `TRACED`,
+        source: `others_per_day_same_high = 1051.7757`,
+        explanation: `Traced to results/stores.json (Store S05 over Aug 15 – Dec 10).`
+      },
+      ver_175: {
+        token: `17.5%`,
+        status: `TRACED`,
+        source: `gap_same_smallest_pct = -17.5158`,
+        explanation: `Traced to results/stores.json.`
+      },
+      ver_243: {
+        token: `24.3%`,
+        status: `TRACED`,
+        source: `gap_same_largest_pct = -24.2613`,
+        explanation: `Traced to results/stores.json.`
+      },
+      ver_844: {
+        token: `$844`,
+        status: `TRACED`,
+        source: `others_per_day_own_low = 844.1599`,
+        explanation: `Traced to results/stores.json (preserved so readers see why the original conclusion changed).`
+      },
+      ver_907: {
+        token: `$907`,
+        status: `TRACED`,
+        source: `others_per_day_own_high = 906.7342`,
+        explanation: `Traced to results/stores.json.`
+      }
+    };
+
+    const REPO_FILES = [
+      {
+        name: `README.md`,
+        role: `FRONT DOOR`,
+        desc: `States the business question, findings first, what changed in the revision, reproduction steps, pinned package versions, and known data limitations.`,
+        snippet: `15 inline figures -> 15 traced sources in results/*.json\nReplaces vague “verified” claims with exact commands to rerun from a fresh folder.`
+      },
+      {
+        name: `requirements.txt`,
+        role: `REPRODUCIBILITY`,
+        desc: `Pins the exact external library versions used when generating the verified outputs (checked December 2026), preventing silent breaks such as pandas 3 removing the "M" frequency alias.`,
+        snippet: `pandas==3.1.2\nnumpy==2.5.5\nmatplotlib==3.11.2`
+      },
+      {
+        name: `sales_lines.py`,
+        role: `SHARED MEASURES`,
+        desc: `Line-level sales and gross profit rules carried forward unchanged from Chapter 8, ensuring net sales, returns, and uncosted item P058 exclusions stay consistent.`,
+        snippet: `Excludes P058 (missing unit_cost) from gross profit and costed_net_sales denominator.`
+      },
+      {
+        name: `compare_stores.py`,
+        role: `ANALYSIS · STORES`,
+        desc: `Computes both the original own-days store average ($844–$907) and the fair same-dates average ($966–$1,052 since Aug 15) so a reviewer can verify why the Canyon Gate conclusion reversed.`,
+        snippet: `Writes 9 named figures to results/stores.json:\ncanyon_gate_per_day: 796.6013 | gap_same_smallest_pct: -17.5158 | gap_same_largest_pct: -24.2613`
+      },
+      {
+        name: `categories.py`,
+        role: `ANALYSIS · CATEGORIES`,
+        desc: `Ranks categories by gross profit, computes all 12 monthly leaders, draws the horizontal bar chart, and asserts every drawn bar width equals the table.`,
+        snippet: `Writes 19 named figures to results/categories.json\nRead-back check: len(drawn) == len(expected) and math.isclose(..., abs_tol=1e-9)`
+      },
+      {
+        name: `readme_check.py`,
+        role: `TRACEABILITY`,
+        desc: `Scans Markdown files for words starting with "$" or ending with "%" and reports which JSON keys match when rounded to the written decimal places. Guards main execution with if __name__ == "__main__".`,
+        snippet: `README.md: 15 figures -> 0 NO SOURCE\nai/readme-draft.md: 7 figures -> 3 NO SOURCE, 1 coincidental match (12%)`
+      },
+      {
+        name: `verify.py`,
+        role: `INDEPENDENT RECOUNT`,
+        desc: `Reads data/clean/sales_export_clean.csv directly with Python’s csv.DictReader and Decimal arithmetic—sharing zero code with pandas—to recount all 28 JSON figures and trace the README.`,
+        snippet: `Figures in results/: 28 | recounted: 28 | agree: 28\nDisagree: []\nREADME figures: 15 | with no source in results/: []`
+      },
+      {
+        name: `revision-log.md`,
+        role: `AUDIT TRAIL`,
+        desc: `Records all five revisions in a fixed table: Original issue, Revision, Reason, Verification evidence, and Commit link/permalink.`,
+        snippet: `Permalinks (created by pressing "y" in GitHub) ensure cited evidence stays frozen at its exact commit.`
+      },
+      {
+        name: `ai-decision-record.md`,
+        role: `ACCOUNTABILITY`,
+        desc: `A 200–300 word record detailing tool, date, prompt, accepted/modified/rejected suggestions, verification checks, and check limitations.`,
+        snippet: `Accepted: 2 · Modified: 1 · Rejected: 2 (including the entire AI README rewrite).`
+      },
+      {
+        name: `ai/readme-draft.md`,
+        role: `REJECTED RECORD`,
+        desc: `Preserves the AI assistant’s unedited rewrite inside the repository as verifiable evidence of why its invented outcomes were rejected.`,
+        snippet: `Contains invented $250,000 profit and 80% time-saving claims plus an unsupported management judgment.`
+      },
+      {
+        name: `results/ & figures/`,
+        role: `ARTIFACTS`,
+        desc: `Stores machine-readable intermediate results (stores.json, categories.json) and the saved category chart (categories_by_gross_profit.png).`,
+        snippet: `9 store metrics + 19 category/monthly metrics = 28 audited values.`
+      }
+    ];
+
+    const TEN_MIN_CHECKS = [
+      {
+        title: `1. It reproduces`,
+        status: `FRESH RUN`,
+        how: `Clone the repository into a fresh folder or runtime and execute the README’s exact steps from start to finish.`,
+        fail: `Hidden notebook cell state, a missing data file, or an absolute local path (such as a personal Drive folder) causing FileNotFoundError.`
+      },
+      {
+        title: `2. Figures trace`,
+        status: `3-FIGURE TEST`,
+        how: `Pick three numbers from the README and trace each one directly to a printed output or JSON file produced by a program.`,
+        fail: `Figures typed by hand from memory, stale numbers left behind after a code edit, or invented claims.`
+      },
+      {
+        title: `3. Checks can fail`,
+        status: `FALSIFIABILITY`,
+        how: `Read one verification step and ask what concrete error or mismatch would actually make that check fail.`,
+        fail: `Circular checks that merely restate the main pandas code instead of recounting independently (e.g., csv + Decimal).`
+      },
+      {
+        title: `4. Revisions are honest`,
+        status: `COMMIT DIFF`,
+        how: `Read the revision log alongside the repository’s commit history or compare view.`,
+        fail: `Silent edits that reversed or softened conclusions without documenting why or re-verifying.`
+      },
+      {
+        title: `5. AI use is accounted for`,
+        status: `REJECTIONS`,
+        how: `Inspect the AI decision record—looking specifically for suggestions the author rejected and why.`,
+        fail: `Unexamined copy-pasting of AI prose, undisclosed assistance, or unverified claims left in the README.`
+      },
+      {
+        title: `6. Limits are stated`,
+        status: `BOUNDARIES`,
+        how: `Locate where the author states what the dataset cannot show or which time windows are incomplete.`,
+        fail: `Overstated conclusions—such as blaming Canyon Gate’s management when transaction rows lack staffing or local market context.`
+      }
+    ];
+
+    const INTERVIEW_QS = [
+      {
+        q: `Why per day with sales, and why these dates?`,
+        shows: `The chosen measure and time window match the business decision rather than convenience.`,
+        jordan: `Standard stores traded different numbers of days (116 vs. 338–343); comparing identical dates from August 15 onward removes seasonal bias.`
+      },
+      {
+        q: `How do you know the chart matches the table?`,
+        shows: `Verification that can genuinely fail, run after the final chart edit.`,
+        jordan: `categories.py reads every bar patch width off the Matplotlib axes and compares all 10 bars to the sorted table with math.isclose.`
+      },
+      {
+        q: `What did the AI do?`,
+        shows: `Honest, specific attribution—and human accountability for everything kept.`,
+        jordan: `Reviewed the README as a hiring manager: two structural suggestions kept, one modified, and two rejected (including a rewrite with invented figures).`
+      },
+      {
+        q: `What would change your conclusion?`,
+        shows: `Awareness of missing data, incomplete periods, and alternative explanations.`,
+        jordan: `Closing December’s full month (since Dec 1–10 showed only a $162 lead) and adding context on Canyon Gate’s opening months, location, and staffing.`
+      },
+      {
+        q: `What error did you find in your own work?`,
+        shows: `Active self-correction and intellectual honesty after work has already been accepted.`,
+        jordan: `The December unequal-period comparison of Canyon Gate—which made a 17.5% to 24.3% deficit look “close to” peer stores.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERERS
+    // =========================================================================
+
+    let currentStorePeriod = `same`;
+    let currentCatSort = `gp`;
+    let currentMonthIndex = 8; // Sep 2026 (largest lead)
+    let currentAuditDoc = `ai`;
+
+    function selectLoopStep(idx) {
+      const step = LOOP_STEPS[idx];
+      if (!step) return;
+      for (let i = 0; i < LOOP_STEPS.length; i++) {
+        const btn = document.getElementById(`loop-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+      const k = document.getElementById(`loop-detail-kicker`);
+      const t = document.getElementById(`loop-detail-title`);
+      const b = document.getElementById(`loop-detail-body`);
+      const e = document.getElementById(`loop-detail-evidence`);
+      if (k) k.textContent = step.kicker;
+      if (t) t.textContent = step.title;
+      if (b) b.textContent = step.body;
+      if (e) e.textContent = step.evidence;
+    }
+
+    function setStorePeriod(period) {
+      currentStorePeriod = period;
+      const btnOwn = document.getElementById(`btn-period-own`);
+      const btnSame = document.getElementById(`btn-period-same`);
+      if (btnOwn) btnOwn.setAttribute(`aria-pressed`, period === `own` ? `true` : `false`);
+      if (btnSame) btnSame.setAttribute(`aria-pressed`, period === `same` ? `true` : `false`);
+      renderStoreChart();
+    }
+
+    function renderStoreChart() {
+      const svg = document.getElementById(`store-chart-svg`);
+      if (!svg) return;
+
+      const isSame = currentStorePeriod === `same`;
+      const maxVal = 1200;
+      const leftMargin = 148;
+      const rightMargin = 132;
+      const plotWidth = 760 - leftMargin - rightMargin;
+      const topPad = 24;
+      const rowHeight = 42;
+
+      const ordered = [...STORE_DATA].sort((a, b) => {
+        const va = isSame ? a.samePerDay : a.ownPerDay;
+        const vb = isSame ? b.samePerDay : b.ownPerDay;
+        return vb - va;
+      });
+
+      const ticks = [0, 250, 500, 750, 1000];
+      let html = ``;
+
+      // Gridlines & tick labels
+      ticks.forEach((tick) => {
+        const x = leftMargin + (tick / maxVal) * plotWidth;
+        const yBottom = topPad + ordered.length * rowHeight;
+        html += `<line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${yBottom}" class="${tick === 0 ? `baseline` : `gridline`}" />`;
+        html += `<text x="${x}" y="${yBottom + 18}" text-anchor="middle" class="tick-label">$${tick.toLocaleString()}</text>`;
+      });
+
+      // Bars
+      ordered.forEach((s, idx) => {
+        const val = isSame ? s.samePerDay : s.ownPerDay;
+        const days = isSame ? s.sameDays : s.ownDays;
+        const y = topPad + idx * rowHeight + 6;
+        const barW = (val / maxVal) * plotWidth;
+        const barH = 22;
+
+        // Ghost marker for original own-day rate when viewing same-day
+        const ownW = (s.ownPerDay / maxVal) * plotWidth;
+
+        const barColor = s.isCanyon
+          ? `var(--data-1)`
+          : (isSame ? `var(--data-2)` : `var(--data-context)`);
+
+        const labelClass = s.isCanyon
+          ? `label-story`
+          : (isSame ? `label-compare` : `axis-label-strong`);
+
+        html += `<text x="${leftMargin - 10}" y="${y + 15}" text-anchor="end" class="${s.isCanyon ? `label-story` : `axis-label-strong`}">${s.name}</text>`;
+
+        if (isSame && !s.isCanyon) {
+          html += `<rect x="${leftMargin}" y="${y + 4}" width="${ownW}" height="${barH - 8}" fill="var(--surface-container-high)" />`;
+          html += `<line x1="${leftMargin + ownW}" y1="${y}" x2="${leftMargin + ownW}" y2="${y + barH}" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="2 2" />`;
+        }
+
+        html += `<rect x="${leftMargin}" y="${y}" width="${barW}" height="${barH}" fill="${barColor}" class="bar-anim" />`;
+        html += `<text x="${leftMargin + barW + 8}" y="${y + 15}" class="${labelClass}">$${val.toLocaleString()} · ${days}d</text>`;
+      });
+
+      // Direct annotation on chart
+      const bottomY = topPad + ordered.length * rowHeight + 36;
+      if (isSame) {
+        html += `<text x="${leftMargin}" y="${bottomY}" class="tick-label">Dashed markers show each peer store’s lower whole-year average ($844–$907).</text>`;
+      } else {
+        html += `<text x="${leftMargin}" y="${bottomY}" class="tick-label">Peer averages include Jan 1–Aug 14 slow months; Canyon Gate opened Aug 15.</text>`;
+      }
+
+      svg.innerHTML = html;
+
+      // Update stat blocks
+      const othersVal = document.getElementById(`stat-others-val`);
+      const othersDays = document.getElementById(`stat-others-days`);
+      const othersBar = document.getElementById(`stat-others-bar`);
+      const gapVal = document.getElementById(`stat-gap-val`);
+      const gapVerdict = document.getElementById(`stat-gap-verdict`);
+
+      if (isSame) {
+        if (othersVal) othersVal.textContent = `$966–$1,052`;
+        if (othersDays) othersDays.textContent = `115–117 days (Aug 15 – Dec 10)`;
+        if (othersBar) othersBar.style.width = `100%`;
+        if (gapVal) gapVal.textContent = `-17.5% to -24.3%`;
+        if (gapVerdict) gapVerdict.textContent = `Conclusion reversed: not “close to” peers`;
+      } else {
+        if (othersVal) othersVal.textContent = `$844–$907`;
+        if (othersDays) othersDays.textContent = `338–343 days (full year Jan 1 – Dec 10)`;
+        if (othersBar) othersBar.style.width = `86.2%`;
+        if (gapVal) gapVal.textContent = `-5.6% to -12.1%`;
+        if (gapVerdict) gapVerdict.textContent = `Apparent small gap (flawed unequal dates)`;
+      }
+    }
+
+    function setCategorySort(mode) {
+      currentCatSort = mode;
+      const btnGp = document.getElementById(`btn-sort-gp`);
+      const btnSales = document.getElementById(`btn-sort-sales`);
+      if (btnGp) btnGp.setAttribute(`aria-pressed`, mode === `gp` ? `true` : `false`);
+      if (btnSales) btnSales.setAttribute(`aria-pressed`, mode === `sales` ? `true` : `false`);
+      renderCategoryChartAndTable();
+    }
+
+    function renderCategoryChartAndTable() {
+      const svg = document.getElementById(`cat-chart-svg`);
+      const tbody = document.getElementById(`cat-table-body`);
+      const topReadout = document.getElementById(`cat-top-bar-readout`);
+
+      const sorted = [...CATEGORY_DATA].sort((a, b) => {
+        return currentCatSort === `gp` ? b.grossProfit - a.grossProfit : b.netSales - a.netSales;
+      });
+
+      if (topReadout && sorted[0]) {
+        topReadout.textContent = sorted[0].name;
+      }
+
+      if (svg) {
+        const maxVal = 1150;
+        const leftMargin = 148;
+        const rightMargin = 84;
+        const plotWidth = 760 - leftMargin - rightMargin;
+        const topPad = 24;
+        const rowHeight = 46;
+        const ticks = [0, 250, 500, 750, 1000];
+        let html = ``;
+
+        ticks.forEach((tick) => {
+          const x = leftMargin + (tick / maxVal) * plotWidth;
+          const yBot = topPad + sorted.length * rowHeight;
+          html += `<line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${yBot}" class="${tick === 0 ? `baseline` : `gridline`}" />`;
+          html += `<text x="${x}" y="${yBot + 18}" text-anchor="middle" class="tick-label">$${tick.toLocaleString()}k</text>`;
+        });
+
+        sorted.forEach((c, idx) => {
+          const y = topPad + idx * rowHeight + 4;
+          const gpW = (c.grossProfit / maxVal) * plotWidth;
+          const nsW = (c.netSales / maxVal) * plotWidth;
+          const isLeader = c.name === `Bedding & Bath`;
+
+          html += `<text x="${leftMargin - 10}" y="${y + 20}" text-anchor="end" class="${isLeader && currentCatSort === `gp` ? `label-story` : `axis-label-strong`}">${c.name}</text>`;
+
+          // Gross profit bar (Story orange)
+          html += `<rect x="${leftMargin}" y="${y}" width="${gpW}" height="14" fill="var(--data-1)" class="bar-anim" />`;
+          html += `<text x="${leftMargin + gpW + 6}" y="${y + 11}" class="label-story">$${c.grossProfit.toFixed(1)}k GP</text>`;
+
+          // Net sales bar (Gray context)
+          html += `<rect x="${leftMargin}" y="${y + 17}" width="${nsW}" height="12" fill="var(--data-context)" class="bar-anim" />`;
+          html += `<text x="${leftMargin + nsW + 6}" y="${y + 27}" class="tick-label">$${c.netSales.toFixed(1)}k sales</text>`;
+        });
+
+        // Direct legend note inside chart footer area
+        const noteY = topPad + sorted.length * rowHeight + 36;
+        html += `<rect x="${leftMargin}" y="${noteY - 9}" width="12" height="10" fill="var(--data-1)" />`;
+        html += `<text x="${leftMargin + 17}" y="${noteY}" class="label-story">Gross profit (decision measure)</text>`;
+        html += `<rect x="${leftMargin + 250}" y="${noteY - 9}" width="12" height="10" fill="var(--data-context)" />`;
+        html += `<text x="${leftMargin + 267}" y="${noteY}" class="tick-label">Net sales (context)</text>`;
+
+        svg.innerHTML = html;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = sorted.map((c) => {
+          const highlight = c.name === `Bedding & Bath` ? ` class="row-highlight"` : ``;
+          return `<tr${highlight}>
+            <td>${c.name}</td>
+            <td class="num">$${c.grossProfit.toFixed(1)}k</td>
+            <td class="num">$${c.netSales.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}k</td>
+            <td class="num">${c.margin.toFixed(1)}%</td>
+            <td>${c.note}</td>
+          </tr>`;
+        }).join(``);
+      }
+    }
+
+    function renderMonthStrip() {
+      const grid = document.getElementById(`month-grid`);
+      if (!grid) return;
+
+      const maxLead = 14426;
+      grid.innerHTML = MONTHLY_LEADS.map((m, idx) => {
+        const pct = Math.max(6, Math.round((m.lead / maxLead) * 100));
+        const isPeak = m.lead === 14426;
+        const isInc = m.code === `2026-12`;
+        const classes = [`month-col`];
+        if (isPeak) classes.push(`peak`);
+        if (isInc) classes.push(`incomplete`);
+        const pressed = idx === currentMonthIndex ? `true` : `false`;
+
+        return `<button type="button" class="${classes.join(` `)}" aria-pressed="${pressed}" onclick="selectMonth(${idx})" id="month-btn-${idx}">
+          <span class="month-val">$${(m.lead / 1000).toFixed(1)}k</span>
+          <span class="month-bar-track"><span class="month-bar" style="height: ${pct}%;"></span></span>
+          <span class="month-lbl">${m.short}</span>
+        </button>`;
+      }).join(``);
+
+      updateMonthDetails();
+    }
+
+    function selectMonth(idx) {
+      currentMonthIndex = idx;
+      for (let i = 0; i < MONTHLY_LEADS.length; i++) {
+        const btn = document.getElementById(`month-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      updateMonthDetails();
+    }
+
+    function updateMonthDetails() {
+      const m = MONTHLY_LEADS[currentMonthIndex];
+      if (!m) return;
+      const nameEl = document.getElementById(`month-detail-name`);
+      const noteEl = document.getElementById(`month-detail-note`);
+      const pairEl = document.getElementById(`month-detail-pair`);
+      const leadSubEl = document.getElementById(`month-detail-lead-sub`);
+      if (nameEl) nameEl.textContent = `${m.code} (${m.short.replace(`*`, ``)})`;
+      if (noteEl) noteEl.textContent = m.note;
+      if (pairEl) pairEl.textContent = `Bedding & Bath vs. ${m.second}`;
+      if (leadSubEl) leadSubEl.textContent = `Lead: +$${m.lead.toLocaleString()} gross profit`;
+    }
+
+    function selectAuditDoc(docKey) {
+      currentAuditDoc = docKey;
+      const btnVer = document.getElementById(`btn-doc-verified`);
+      const btnAi = document.getElementById(`btn-doc-ai`);
+      if (btnVer) btnVer.setAttribute(`aria-pressed`, docKey === `verified` ? `true` : `false`);
+      if (btnAi) btnAi.setAttribute(`aria-pressed`, docKey === `ai` ? `true` : `false`);
+
+      const fname = document.getElementById(`audit-doc-filename`);
+      const badge = document.getElementById(`audit-doc-badge`);
+      const body = document.getElementById(`audit-doc-body`);
+
+      if (docKey === `ai`) {
+        if (fname) fname.textContent = `ai/readme-draft.md (Rejected AI Rewrite)`;
+        if (badge) {
+          badge.textContent = `3 NO SOURCE · 1 COINCIDENTAL MATCH`;
+          badge.className = `doc-badge fail`;
+        }
+        if (body) {
+          body.innerHTML = `
+            <h4>HarborPoint Merchandising Analytics</h4>
+            <p><em>A production-ready Python analytics pipeline that transformed HarborPoint’s merchandising decisions.</em></p>
+            <h4>Business impact</h4>
+            <ul>
+              <li>Refocusing the merchandising review on gross profit increased HarborPoint’s gross profit by <button type="button" class="trace-token coincidence" onclick="inspectToken('ai_12pct', this)">12%</button> in the following quarter.</li>
+              <li>Identified <button type="button" class="trace-token nosource" onclick="inspectToken('ai_250k', this)">$250,000</button> in additional annual profit from rebalancing the category mix.</li>
+              <li>Automated reporting cut the time needed for analysis by <button type="button" class="trace-token nosource" onclick="inspectToken('ai_80pct', this)">80%</button>.</li>
+            </ul>
+            <h4>Key findings</h4>
+            <ul>
+              <li>Bedding &amp; Bath is the most profitable category, with a <button type="button" class="trace-token coincidence" onclick="inspectToken('ai_64pct', this)">64%</button> margin.</li>
+              <li>Small Appliances drives <button type="button" class="trace-token nosource" onclick="inspectToken('ai_105m', this)">$1.05</button> million in sales but earns only a <button type="button" class="trace-token traced" onclick="inspectToken('ai_255pct', this)">25.5%</button> margin.</li>
+              <li>Canyon Gate underperforms comparable stores by <button type="button" class="trace-token coincidence" onclick="inspectToken('ai_18pct', this)">18%</button> per day, and its management should be reviewed.</li>
+            </ul>
+          `;
+        }
+        inspectToken(`ai_12pct`, null);
+      } else {
+        if (fname) fname.textContent = `README.md (Jordan’s Verified Work Sample)`;
+        if (badge) {
+          badge.textContent = `15 / 15 FIGURES TRACED`;
+          badge.className = `doc-badge pass`;
+        }
+        if (body) {
+          body.innerHTML = `
+            <h4>Key Findings (Jan 1 – Dec 10, 2026)</h4>
+            <ul>
+              <li>Bedding &amp; Bath earned <button type="button" class="trace-token traced" onclick="inspectToken('ver_451', this)">$451.1</button> thousand in gross profit (<button type="button" class="trace-token traced" onclick="inspectToken('ver_639', this)">63.9%</button> margin), leading all 12 months.</li>
+              <li>Small Appliances led net sales at <button type="button" class="trace-token traced" onclick="inspectToken('ver_1050', this)">$1,050.2</button> thousand, with a <button type="button" class="trace-token traced" onclick="inspectToken('ver_255', this)">25.5%</button> margin.</li>
+              <li>Closed-month leads ranged from <button type="button" class="trace-token traced" onclick="inspectToken('ver_6902', this)">$6,902</button> (Nov) to <button type="button" class="trace-token traced" onclick="inspectToken('ver_14426', this)">$14,426</button> (Sep); Dec 1–10 led by <button type="button" class="trace-token traced" onclick="inspectToken('ver_162', this)">$162</button>.</li>
+            </ul>
+            <h4>What Changed in the Revision</h4>
+            <ul>
+              <li>Over identical dates (Aug 15 – Dec 10), Canyon Gate sold <button type="button" class="trace-token traced" onclick="inspectToken('ver_797', this)">$797</button> per day vs. <button type="button" class="trace-token traced" onclick="inspectToken('ver_966', this)">$966</button> to <button type="button" class="trace-token traced" onclick="inspectToken('ver_1052', this)">$1,052</button> at peers (<button type="button" class="trace-token traced" onclick="inspectToken('ver_175', this)">17.5%</button> to <button type="button" class="trace-token traced" onclick="inspectToken('ver_243', this)">24.3%</button> lower).</li>
+              <li>The original December note compared Canyon Gate’s <button type="button" class="trace-token traced" onclick="inspectToken('ver_797', this)">$797</button> against whole-year peer averages of <button type="button" class="trace-token traced" onclick="inspectToken('ver_844', this)">$844</button> to <button type="button" class="trace-token traced" onclick="inspectToken('ver_907', this)">$907</button>.</li>
+            </ul>
+          `;
+        }
+        inspectToken(`ver_451`, null);
+      }
+    }
+
+    function inspectToken(key, btnEl) {
+      const data = AUDIT_TRACES[key];
+      if (!data) return;
+
+      const allBtns = document.querySelectorAll(`.trace-token`);
+      allBtns.forEach((b) => b.classList.remove(`active-token`));
+      if (btnEl) btnEl.classList.add(`active-token`);
+
+      const title = document.getElementById(`trace-panel-title`);
+      const desc = document.getElementById(`trace-panel-desc`);
+      const readout = document.getElementById(`trace-json-readout`);
+
+      if (title) title.textContent = `${data.token} — ${data.status}`;
+      if (desc) desc.textContent = data.explanation;
+      if (readout) {
+        readout.textContent = `Token inspected : ${data.token}\nAudit status    : ${data.status}\nMatched JSON key: ${data.source}`;
+      }
+    }
+
+    function renderRepoTree() {
+      const tree = document.getElementById(`repo-tree`);
+      if (!tree) return;
+      tree.innerHTML = REPO_FILES.map((f, idx) => {
+        return `<li>
+          <button type="button" class="repo-item-btn" role="option" aria-selected="${idx === 0 ? `true` : `false`}" onclick="selectRepoFile(${idx})" id="repo-btn-${idx}">
+            <span>${f.name}</span>
+            <span class="repo-role-tag">${f.role}</span>
+          </button>
+        </li>`;
+      }).join(``);
+      selectRepoFile(0);
+    }
+
+    function selectRepoFile(idx) {
+      const f = REPO_FILES[idx];
+      if (!f) return;
+      for (let i = 0; i < REPO_FILES.length; i++) {
+        const btn = document.getElementById(`repo-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+      const role = document.getElementById(`repo-detail-role`);
+      const name = document.getElementById(`repo-detail-name`);
+      const desc = document.getElementById(`repo-detail-desc`);
+      const snip = document.getElementById(`repo-detail-snippet`);
+      if (role) role.textContent = f.role;
+      if (name) name.textContent = f.name;
+      if (desc) desc.textContent = f.desc;
+      if (snip) snip.textContent = f.snippet;
+    }
+
+    function renderTenMinChecks() {
+      const list = document.getElementById(`ten-min-list`);
+      if (!list) return;
+      list.innerHTML = TEN_MIN_CHECKS.map((c, idx) => {
+        return `<button type="button" class="check-btn" aria-selected="${idx === 0 ? `true` : `false`}" onclick="selectTenMin(${idx})" id="ten-btn-${idx}">
+          <span>${c.title}</span>
+          <span class="check-status">${c.status}</span>
+        </button>`;
+      }).join(``);
+      selectTenMin(0);
+    }
+
+    function selectTenMin(idx) {
+      const c = TEN_MIN_CHECKS[idx];
+      if (!c) return;
+      for (let i = 0; i < TEN_MIN_CHECKS.length; i++) {
+        const btn = document.getElementById(`ten-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+      const how = document.getElementById(`ten-min-how`);
+      const fail = document.getElementById(`ten-min-fail`);
+      if (how) how.textContent = c.how;
+      if (fail) fail.textContent = c.fail;
+    }
+
+    function renderInterviewQs() {
+      const list = document.getElementById(`interview-list`);
+      if (!list) return;
+      list.innerHTML = INTERVIEW_QS.map((item, idx) => {
+        return `<button type="button" class="check-btn" aria-selected="${idx === 0 ? `true` : `false`}" onclick="selectInterview(${idx})" id="int-btn-${idx}">
+          <span>Q${idx + 1}: ${item.q}</span>
+        </button>`;
+      }).join(``);
+      selectInterview(0);
+    }
+
+    function selectInterview(idx) {
+      const item = INTERVIEW_QS[idx];
+      if (!item) return;
+      for (let i = 0; i < INTERVIEW_QS.length; i++) {
+        const btn = document.getElementById(`int-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+      const shows = document.getElementById(`interview-shows`);
+      const jordan = document.getElementById(`interview-jordan`);
+      if (shows) shows.textContent = item.shows;
+      if (jordan) jordan.textContent = item.jordan;
+    }
+
+    // Initialize interactive sections on DOM ready
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderStoreChart();
+      renderCategoryChartAndTable();
+      renderMonthStrip();
+      selectAuditDoc(`ai`);
+      renderRepoTree();
+      renderTenMinChecks();
+      renderInterviewQs();
+    });
+  </script>
+</body>
+</html>

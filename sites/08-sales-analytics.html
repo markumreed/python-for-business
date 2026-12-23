@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Auditing the January Review — HarborPoint Descriptive Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Figure style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* 3. Shared tokens */
+      --positive: #1b6e53;
+      --warning: #9a5b00;
+      --focus: #1f5fa8;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography roles */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(var(--body-size) * 1.12);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--ink-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md);
+      max-width: 28ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs);
+    }
+
+    p {
+      max-width: 64ch;
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Color-keyed prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 2px;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 2px;
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section framing */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .stat-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-num {
+      font-family: var(--font-label);
+      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .stat-delta.story { color: var(--tertiary); }
+    .stat-delta.compare { color: var(--secondary); }
+    .stat-delta.positive { color: var(--positive); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span { background: var(--data-2); }
+
+    /* Three-claim audit strip */
+    .claims-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .claim-item {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-sm);
+    }
+    .claim-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .claim-tag.revised {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .claim-quote {
+      font-family: var(--font-body);
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      font-size: 0.98em;
+    }
+    .claim-verdict {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Figure / Chart containers */
+    .figure-wrap {
+      margin: var(--space-xl) 0;
+      padding: var(--space-lg) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Controls and buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .btn.active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover,
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 85%, var(--background));
+    }
+
+    /* SVG chart rules */
+    .chart-svg-box {
+      width: 100%;
+      min-height: 260px;
+      overflow: hidden;
+    }
+    .chart-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .bar-label-cat {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+    .bar-val {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--on-surface);
+    }
+    .bar-val.story { fill: var(--tertiary); }
+    .bar-val.compare { fill: var(--secondary); }
+    .bar-story { fill: var(--data-1); }
+    .bar-compare { fill: var(--data-2); }
+    .bar-context { fill: var(--data-context); }
+    .bar-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .bar-interactive:hover { opacity: 0.82; }
+
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-story-end { fill: var(--data-1); }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-weight: 500; font-size: 11px; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-weight: 500; font-size: 11px; }
+
+    /* Container-queried split layout inside interactive panels */
+    .panel-container { container-type: inline-size; }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .split-panel { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Aside / Methods box */
+    .methods-box {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .methods-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.data-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    table.data-table thead th.num,
+    table.data-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.data-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    table.data-table tbody tr.row-highlight {
+      background: color-mix(in srgb, var(--data-1) 8%, var(--background));
+    }
+    table.data-table tbody tr.row-compare {
+      background: color-mix(in srgb, var(--data-2) 8%, var(--background));
+    }
+    table.data-table tfoot td {
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--ink-rule);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+    }
+    table.data-table tfoot td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+    }
+    .tag.story {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+    }
+    .tag.compare {
+      background: color-mix(in srgb, var(--data-2) 14%, var(--background));
+      color: var(--secondary);
+    }
+
+    /* Interactive inputs & sliders */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--data-1);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--on-surface);
+    }
+
+    /* Diagnostic tabs/cards */
+    .bug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .bug-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--ink-rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .bug-btn:hover { background: var(--surface-container-low); }
+    .bug-btn.active {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      box-shadow: inset 0 2px 0 var(--data-1);
+    }
+    .bug-btn-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .bug-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .code-snippet {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      overflow-x: auto;
+      border-left: 3px solid var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Collapsible details */
+    details.appendix {
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+      margin-top: var(--space-lg);
+    }
+    details.appendix summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.appendix summary::-webkit-details-marker { display: none; }
+    details.appendix summary::after {
+      content: '+ Expand';
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    details.appendix[open] summary::after {
+      content: '− Collapse';
+    }
+
+    /* Decision Callout */
+    .decision-band {
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--ink-rule-heavy);
+      padding: var(--space-xl) 0;
+      margin-top: var(--space-xl);
+    }
+
+    .animate-in {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .animate-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .stat-row, .stat-row-3, .claims-grid, .controls-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slider-pair { grid-template-columns: minmax(0, 1fr) 88px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .animate-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header>
+      <p class="kicker">Descriptive Analytics Audit · HarborPoint Retail Group</p>
+      <h1>Three Claims, Checked: Why Sales Totals Mislead Merchandising Decisions</h1>
+      <p class="deck">
+        Before the January merchandising review, a draft agenda named Small Appliances the strongest category, called $74.20 the average sale, and ranked Canyon Gate last among stores. Auditing all 41,401 cleaned sales lines from 2026 overturns each headline—showing how denominators, margins, and trading days decide what the numbers actually mean.
+      </p>
+      <div class="meta-strip">
+        <span>Period: Jan 1 – Dec 10, 2026 (Partial Dec)</span>
+        <span>Records: 41,401 lines · 23,581 receipts</span>
+        <span>Scope: Observed 2026 sales only (margin excludes P058)</span>
+      </div>
+
+      <!-- Ink-ruled baseline summary figures -->
+      <div class="stat-row" aria-label="Verified 2026 HarborPoint baseline metrics">
+        <div class="stat">
+          <div class="stat-label">Net Sales (2026)</div>
+          <div class="stat-num">$3,071,897</div>
+          <div class="stat-delta">39,803 kept · 1,598 returned ($0)</div>
+          <div class="stat-bar compare"><span style="width: 100%"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Gross Profit (Costed)</div>
+          <div class="stat-num">$1,495,155</div>
+          <div class="stat-delta story">48.9% ratio of sums (excludes P058)</div>
+          <div class="stat-bar"><span style="width: 48.9%"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Avg Transaction Value</div>
+          <div class="stat-num">$130.27</div>
+          <div class="stat-delta compare">+$56.07 over $74.20 per-line mean</div>
+          <div class="stat-bar compare"><span style="width: 75.5%"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Units Sold (Kept)</div>
+          <div class="stat-num">50,979</div>
+          <div class="stat-delta">1.7557 lines per receipt</div>
+          <div class="stat-bar"><span style="width: 57%"></span></div>
+        </div>
+      </div>
+
+      <!-- Three Claims Audit Summary -->
+      <div class="claims-grid" aria-label="Audit verdict on the three draft agenda claims">
+        <article class="claim-item">
+          <span class="claim-tag revised">Claim 01 · Reversed on Profit</span>
+          <p class="claim-quote">“Small Appliances is our strongest category: over $1M, a third of sales.”</p>
+          <p class="claim-verdict">
+            True for revenue ($1.05M, 34.2%), but <span class="hl-1">4th of 5 in gross profit</span> ($267.6K, 25.5% margin). Bedding &amp; Bath leads profit at $451.1K.
+          </p>
+        </article>
+        <article class="claim-item">
+          <span class="claim-tag revised">Claim 02 · Wrong Denominator</span>
+          <p class="claim-quote">“The average sale was $74.20; the review should set a goal to raise it.”</p>
+          <p class="claim-verdict">
+            $74.20 is net sales per line (41,401 lines). <span class="hl-2">True ATV is $130.27</span> across 23,581 receipts—and a median line is just $49.00.
+          </p>
+        </article>
+        <article class="claim-item">
+          <span class="claim-tag revised">Claim 03 · Missing Trading Time</span>
+          <p class="claim-quote">“Ranking stores by net sales puts Canyon Gate last.”</p>
+          <p class="claim-verdict">
+            Canyon Gate (S08) opened Aug 15 (116 trading days). At <span class="hl-1">$797/day and $141.94 ATV</span>, it beats Pinecrest Outlet ($744/day) and tops company ATV.
+          </p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 1: REVENUE VS PROFIT & MARGIN WEIGHTING -->
+    <section class="section-block animate-in" id="sec-categories">
+      <div class="section-header">
+        <span class="section-num">01 · Category Performance &amp; Margin Weighting</span>
+        <h2>Small Appliances Captures 34% of Sales—Yet Keeps Only 18% of Gross Profit</h2>
+      </div>
+
+      <p>
+        On December 17, 2026, merchandising lead Ravi Mehta opened the draft agenda by crowning Small Appliances HarborPoint’s strongest category. Chief Financial Officer Adaeze Okonkwo immediately pushed back: merchandising space and buying budgets move <em>gross profit</em>, not top-line sales.
+      </p>
+      <p>
+        When analyst Jordan Ellis grouped all 41,401 lines by category, the two measures inverted the top of the table. <span class="hl-2">Small Appliances</span> generated <span class="mono-inline">$1,050,222.15</span> in net sales, beating second-place Bedding &amp; Bath by <span class="mono-inline">$344,041.65</span>. Yet because Small Appliances runs a <span class="mono-inline">25.5%</span> gross margin while <span class="hl-1">Bedding &amp; Bath</span> retains <span class="mono-inline">63.9%</span> of every dollar, Bedding &amp; Bath delivered <span class="mono-inline">$451,143.70</span> in gross profit—<span class="mono-inline">$183,583.55</span> more than Small Appliances.
+      </p>
+
+      <!-- Interactive Category Chart & Inspector -->
+      <div class="figure-wrap panel-container">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title" id="cat-chart-title">Net sales vs. gross profit by category, Jan 1 – Dec 10, 2026</h3>
+            <p class="chart-sub">Thousands of USD · Axis starts at zero · Gross profit excludes P058 ($14.7K uncosted Storage)</p>
+          </div>
+          <div class="control-bar" role="group" aria-label="Rank categories by metric">
+            <button type="button" class="btn active" id="btn-cat-both" onclick="setCatView('both')">Compare Both</button>
+            <button type="button" class="btn" id="btn-cat-sales" onclick="setCatView('net_sales')">Sort: Net Sales</button>
+            <button type="button" class="btn" id="btn-cat-profit" onclick="setCatView('gross_profit')">Sort: Gross Profit</button>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div>
+            <div class="chart-svg-box" id="cat-chart-box" style="min-height: 290px;"></div>
+            <p class="source">Source: HarborPoint cleaned sales export (41,401 lines). Click any category row to inspect details.</p>
+          </div>
+
+          <aside class="methods-box" aria-live="polite">
+            <h4 id="cat-detail-kicker">Category Audit · Click a bar or select below</h4>
+            <div class="field-group" style="margin-bottom: var(--space-md);">
+              <label class="field-label" for="cat-select">Inspect Category</label>
+              <select id="cat-select" onchange="selectCategory(this.value)">
+                <option value="Small Appliances">Small Appliances (#1 Sales / #4 Profit)</option>
+                <option value="Bedding & Bath" selected>Bedding &amp; Bath (#2 Sales / #1 Profit)</option>
+                <option value="Kitchen">Kitchen (#3 Sales / #2 Profit)</option>
+                <option value="Home Decor">Home Decor (#4 Sales / #3 Profit)</option>
+                <option value="Storage">Storage (#5 Sales / #5 Profit)</option>
+              </select>
+            </div>
+            <div id="cat-inspector-body"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Ratio of Sums vs Unweighted Average Explainer -->
+      <div class="figure-wrap">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title">Why the company’s gross margin is 48.91%, not 53.47%</h3>
+            <p class="chart-sub">Ratio of sums (weighted by net sales) vs. unweighted mean across 59 costed products</p>
+          </div>
+          <div class="control-bar" role="group" aria-label="Toggle margin calculation method">
+            <button type="button" class="btn active" id="btn-margin-weighted" onclick="setMarginMode('weighted')">Ratio of Sums (48.91%)</button>
+            <button type="button" class="btn" id="btn-margin-unweighted" onclick="setMarginMode('unweighted')">Unweighted Mean (53.47%)</button>
+          </div>
+        </div>
+
+        <div id="margin-explainer-panel"></div>
+
+        <div class="stat-row-3">
+          <div class="stat">
+            <div class="stat-label">Lowest-Margin Sellers</div>
+            <div class="stat-num">22.3% – 24.0%</div>
+            <div class="stat-delta story">Espresso Machine · Vacuum · Stand Mixer</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Highest-Margin Products</div>
+            <div class="stat-num">68.4% – 71.4%</div>
+            <div class="stat-delta compare">Frame Set · Pillow Covers · Scented Candles</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Profit Concentration</div>
+            <div class="stat-num">20 of 59 = 50%</div>
+            <div class="stat-delta">Top 5 (4 Bedding &amp; Bath) = 17.9% · 39 = 80%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PER LINE VS TRANSACTION & SKEW -->
+    <section class="section-block animate-in" id="sec-averages">
+      <div class="section-header">
+        <span class="section-num">02 · Denominators &amp; Distribution Shape</span>
+        <h2>$74.20 Is the Average Line, While a Typical Receipt Runs $130.27</h2>
+      </div>
+
+      <p>
+        The draft agenda’s second claim—that HarborPoint’s “average sale” was <span class="mono-inline">$74.20</span>—came from taking the mean of <span class="mono-inline">net_sales</span> across all <span class="mono-inline">41,401</span> lines, including <span class="mono-inline">1,598</span> returned lines recorded at zero. That measures revenue <em>per line item</em>, not per customer checkout.
+      </p>
+      <p>
+        Because <span class="mono-inline">53.1%</span> of HarborPoint’s <span class="mono-inline">23,581</span> receipts contain two to five lines (averaging <span class="mono-inline">1.7557</span> lines per receipt), <span class="hl-2">Average Transaction Value (ATV)</span> is <span class="mono-inline">$130.27</span>—linked by an exact identity: <span class="mono-inline">$74.20 × 1.7557 = $130.27</span>. Even within kept lines, a long right tail pulls the kept-line mean (<span class="mono-inline">$77.18</span>) <span class="mono-inline">$28.18</span> above the <span class="hl-1">median line ($49.00)</span>. Only <span class="mono-inline">32.4%</span> of sold lines reach the mean, and a single confirmed 120-unit gift order (<span class="mono-inline">$2,304.00</span>) sets the upper range.
+      </p>
+
+      <!-- Distribution & Basket Size SVG Visual -->
+      <div class="figure-wrap panel-container">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title">Kept-line quantiles vs. basket depth per transaction</h3>
+            <p class="chart-sub">Left: 39,803 kept lines (USD) · Right: 23,581 receipts by number of lines</p>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div>
+            <div class="chart-svg-box" id="dist-chart-box" style="min-height: 240px;"></div>
+            <p class="source">Kept lines (n = 39,803): Min $12.60 · Q1 $32.00 · Median $49.00 · Mean $77.18 · Q3 $89.00 · P90 $149.00 · Max $2,304.00 (IQR = $57.00; SD = $86.18).</p>
+          </div>
+          <div>
+            <div class="chart-svg-box" id="basket-chart-box" style="min-height: 240px;"></div>
+            <p class="source">Receipts (n = 23,581): Median receipt $90.00 · Mean ATV $130.27 · 12,519 multi-line baskets (53.1%).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Goal Ambiguity Simulator -->
+      <div class="figure-wrap">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title">Test the draft’s goal: Why “raise the average sale” needs a denominator</h3>
+            <p class="chart-sub">Adjust per-line revenue and lines per receipt to see how ATV ($130.27 baseline) moves independently</p>
+          </div>
+          <button type="button" class="btn" onclick="resetAtvSim()">Reset to 2026 Baseline</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field-group">
+            <label class="field-label" for="slider-per-line">Net Sales per Line (USD · Baseline $74.20)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-per-line" min="50" max="110" step="0.1" value="74.20" oninput="syncAtvFromLineSlider(this.value)">
+              <input type="number" id="input-per-line" min="50" max="110" step="0.1" value="74.20" oninput="syncAtvFromLineNumber(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="slider-basket">Lines per Transaction (Baseline 1.7557)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-basket" min="1.1" max="2.5" step="0.01" value="1.7557" oninput="syncAtvFromBasketSlider(this.value)">
+              <input type="number" id="input-basket" min="1.1" max="2.5" step="0.01" value="1.7557" oninput="syncAtvFromBasketNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-row-3" aria-live="polite">
+          <div class="stat">
+            <div class="stat-label">Resulting ATV (Line × Basket)</div>
+            <div class="stat-num" id="sim-atv">$130.27</div>
+            <div class="stat-delta compare" id="sim-atv-delta">+$0.00 vs. 2026 baseline</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Simulated Total Lines</div>
+            <div class="stat-num" id="sim-lines">41,401</div>
+            <div class="stat-delta" id="sim-lines-delta">Across 23,581 receipts</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Implied Annual Net Sales</div>
+            <div class="stat-num" id="sim-revenue">$3,071,897</div>
+            <div class="stat-delta story" id="sim-rev-delta">Baseline observed revenue</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STORES, TRADING TIME & REGIONAL MASKING -->
+    <section class="section-block animate-in" id="sec-stores">
+      <div class="section-header">
+        <span class="section-num">03 · Fair Store Comparisons &amp; Missing Combinations</span>
+        <h2>Total Sales Rank Canyon Gate’s Opening Date, Not Its Store Performance</h2>
+      </div>
+
+      <p>
+        The agenda’s third claim ranked every location by cumulative net sales, putting Canyon Gate (<span class="mono-inline">S08</span>) ninth out of nine at <span class="mono-inline">$92,406</span>. Yet Canyon Gate did not open until <span class="mono-inline">August 15, 2026</span>, trading on <span class="mono-inline">116</span> days while the other eight locations traded on <span class="mono-inline">338–344</span> days.
+      </p>
+      <p>
+        Normalizing by days with sales flips the bottom of the table: <span class="hl-1">Canyon Gate earned $797 per trading day</span>, ahead of Pinecrest Outlet (<span class="mono-inline">S04</span>, <span class="mono-inline">$744/day</span>) and close to Lakeshore (<span class="mono-inline">$844/day</span>), while posting HarborPoint’s <span class="hl-2">highest ATV ($141.94)</span>. Similarly, Pinecrest Outlet’s <span class="mono-inline">30.4%</span> margin reflects its discount outlet model—yet when grouped into the North region (just two stores), Pinecrest pulls the entire region down to <span class="mono-inline">41.2%</span> even though Lakeshore (<span class="mono-inline">50.6%</span>) matches its standard peers.
+      </p>
+
+      <!-- Interactive Store Ranking Table & Lollipop Chart -->
+      <div class="figure-wrap">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title" id="store-chart-title">Store ranking across nine locations, Jan 1 – Dec 10, 2026</h3>
+            <p class="chart-sub">Switch the ranking measure to separate trading time and store format from daily performance</p>
+          </div>
+          <div class="control-bar" role="group" aria-label="Sort store scorecard">
+            <button type="button" class="btn active" id="btn-store-net" onclick="setStoreSort('net_sales')">Draft: Total Sales</button>
+            <button type="button" class="btn" id="btn-store-day" onclick="setStoreSort('net_per_day')">Fair: Sales / Day</button>
+            <button type="button" class="btn" id="btn-store-atv" onclick="setStoreSort('atv')">Basket: ATV</button>
+            <button type="button" class="btn" id="btn-store-margin" onclick="setStoreSort('margin')">Margin (%)</button>
+          </div>
+        </div>
+
+        <div class="chart-svg-box" id="store-chart-box" style="min-height: 280px; margin-bottom: var(--space-lg);"></div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Store</th>
+                <th>Format</th>
+                <th class="num">Days</th>
+                <th class="num">Net Sales</th>
+                <th class="num">Sales / Day</th>
+                <th class="num">ATV</th>
+                <th class="num">Margin</th>
+              </tr>
+            </thead>
+            <tbody id="store-table-body"></tbody>
+          </table>
+        </div>
+        <p class="source">Note: Canyon Gate (S08) opened 2026-08-15. Pinecrest Outlet (S04) carries deeper planned discounts. Standard stores cluster tightly between $844–$907/day and 50.5%–51.4% margin.</p>
+      </div>
+
+      <!-- Two Sub-Audits: Missing Combinations & Regional Masking -->
+      <div class="figure-wrap panel-container">
+        <div class="split-panel">
+          <!-- West Missing Combinations -->
+          <div>
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title">Missing combinations: NaN is not zero</h3>
+                <p class="chart-sub">West region monthly net sales (USD): Mesa Vista (S07) vs. Canyon Gate (S08)</p>
+              </div>
+              <div class="control-bar" role="group" aria-label="Handle missing pre-opening months">
+                <button type="button" class="btn active" id="btn-nan-omit" onclick="setWestNanMode('omit')">Omit Pre-Opening NaNs</button>
+                <button type="button" class="btn" id="btn-nan-zero" onclick="setWestNanMode('zero')">Treat NaNs as $0</button>
+              </div>
+            </div>
+            <div class="chart-svg-box" id="west-chart-box" style="min-height: 230px;"></div>
+            <div class="stat-row-3" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="stat">
+                <div class="stat-label">Mesa Vista (S07 · 12 mos)</div>
+                <div class="stat-num">$34,643<span style="font-size: 0.6em">/mo</span></div>
+                <div class="stat-delta">Dec partial ($19,313 to Dec 10)</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label" id="west-s08-label">Canyon Gate (S08 · 5 active mos)</div>
+                <div class="stat-num" id="west-s08-avg">$18,481<span style="font-size: 0.6em">/mo</span></div>
+                <div class="stat-delta story" id="west-s08-note">Excludes Jan–Jul before Aug 15 opening</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- North Regional Mask + Channel Shares -->
+          <div class="methods-box">
+            <h4>Two-Store Region Mask &amp; Channel Mix</h4>
+            <p style="font-size: 0.95rem;">
+              Reporting “North underperforms” at <span class="mono-inline">41.2%</span> margin misdescribes Lakeshore (<span class="mono-inline">S03</span>), whose margin matches standard peers.
+            </p>
+            <div class="control-bar" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn active" id="btn-north-agg" onclick="setNorthView('region')">Region Total (41.2%)</button>
+              <button type="button" class="btn" id="btn-north-split" onclick="setNorthView('stores')">Split S03 vs. S04</button>
+            </div>
+            <div id="north-panel"></div>
+
+            <div style="border-top: var(--hairline); margin-top: var(--space-md); padding-top: var(--space-md);">
+              <h4>Conditional Shares by Channel</h4>
+              <p style="font-size: 0.9rem; margin-bottom: var(--space-xs);">
+                <strong>Online ($678.0K):</strong> <span class="mono-inline">75.2%</span> loyalty members · <span class="mono-inline">8.0%</span> discounted lines.
+              </p>
+              <p style="font-size: 0.9rem; margin-bottom: 0;">
+                <strong>Store ($2,393.9K):</strong> <span class="mono-inline">55.1%</span> loyalty members · <span class="mono-inline">18.0%</span> discounted lines. Harbor Square (<span class="mono-inline">S01</span>) Nov totaled <span class="mono-inline">$55,886.15</span>, including the <span class="mono-inline">$2,304.00</span> flagged bulk order.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: AI PITFALLS, SILENT BUGS & VERIFICATION -->
+    <section class="section-block animate-in" id="sec-verify">
+      <div class="section-header">
+        <span class="section-num">04 · AI Audit, Silent Bugs &amp; Verification</span>
+        <h2>Plausible Numbers Fail Quietly Until You Check the Formula</h2>
+      </div>
+
+      <p>
+        When a colleague asked an AI assistant for “gross margin and ATV by category,” the script ran with zero errors and produced clean tables. Yet every figure used the wrong definition: it averaged line margins instead of taking a ratio of sums (quietly dropping <span class="mono-inline">1,736</span> lines with undefined margins), called per-line mean “ATV,” and never filtered <span class="mono-inline">returned</span>—counting <span class="mono-inline">$163,279.75</span> of returned merchandise as sales.
+      </p>
+
+      <!-- AI vs Dictionary Comparison Table -->
+      <div class="figure-wrap">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title">AI Assistant’s Unstructured Output vs. Verified Dictionary Definitions</h3>
+            <p class="chart-sub">Select a column focus to inspect why eyeballing plausible numbers fails</p>
+          </div>
+          <div class="control-bar" role="group" aria-label="Compare AI output against verified figures">
+            <button type="button" class="btn active" id="btn-ai-atv" onclick="setAiAuditMode('atv')">ATV vs. Per-Line + Returns</button>
+            <button type="button" class="btn" id="btn-ai-margin" onclick="setAiAuditMode('margin')">Gross Margin vs. Line Mean</button>
+          </div>
+        </div>
+        <div id="ai-audit-note" class="methods-box" style="margin-bottom: var(--space-md);"></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead id="ai-table-head"></thead>
+            <tbody id="ai-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Four Silent pandas Bugs Interactive Diagnostic -->
+      <div class="figure-wrap">
+        <h3 class="chart-title" style="margin-bottom: var(--space-xs);">Four silent summary traps in pandas (and how to spot them)</h3>
+        <p class="chart-sub" style="margin-bottom: var(--space-md);">Each expression runs without raising an error. Select a trap to see the wrong output vs. the reconciled truth.</p>
+
+        <div class="bug-grid" role="tablist" aria-label="Silent summary traps">
+          <button type="button" class="bug-btn active" id="bug-tab-0" onclick="selectBug(0)">
+            <span class="bug-btn-code">Trap 01 · Distinct Counts</span>
+            <span class="bug-btn-title">36,899 vs. 23,581 receipts</span>
+          </button>
+          <button type="button" class="bug-btn" id="bug-tab-1" onclick="selectBug(1)">
+            <span class="bug-btn-code">Trap 02 · Pivot Default</span>
+            <span class="bug-btn-title">$77.35 vs. $760,414.95 East</span>
+          </button>
+          <button type="button" class="bug-btn" id="bug-tab-2" onclick="selectBug(2)">
+            <span class="bug-btn-code">Trap 03 · NA Group Keys</span>
+            <span class="bug-btn-title">$1.83M vs. $3.07M total</span>
+          </button>
+          <button type="button" class="bug-btn" id="bug-tab-3" onclick="selectBug(3)">
+            <span class="bug-btn-code">Trap 04 · Mixed Mask</span>
+            <span class="bug-btn-title">48.67% vs. 48.91% margin</span>
+          </button>
+        </div>
+
+        <div class="methods-box" id="bug-detail-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- Hand-Check Workbench & Reconciliation -->
+      <div class="figure-wrap panel-container">
+        <div class="split-panel">
+          <div>
+            <h3 class="chart-title">Line-level verification by hand</h3>
+            <p class="chart-sub" style="margin-bottom: var(--space-md);">Three records chosen to exercise every rule: discounted, returned, and uncosted (P058).</p>
+            <div class="control-bar" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn active" id="btn-line-0" onclick="selectLineCheck(0)">L0027492 (Discounted)</button>
+              <button type="button" class="btn" id="btn-line-1" onclick="selectLineCheck(1)">L0030189 (Returned)</button>
+              <button type="button" class="btn" id="btn-line-2" onclick="selectLineCheck(2)">L0032341 (No Cost P058)</button>
+            </div>
+            <div id="line-check-panel" class="methods-box" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <h3 class="chart-title">External &amp; Decimal reconciliation</h3>
+            <p class="chart-sub" style="margin-bottom: var(--space-md);">Independent checks outside pandas confirm zero discrepancy.</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Measure</th>
+                    <th class="num">Python</th>
+                    <th class="num">Independent</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Net sales, year</td>
+                    <td class="num">$3,071,897.30</td>
+                    <td class="num">Decimal</td>
+                    <td><span class="tag story">Agrees ($0.00)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Gross profit, year</td>
+                    <td class="num">$1,495,154.90</td>
+                    <td class="num">Decimal</td>
+                    <td><span class="tag story">Agrees ($0.00)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Average transaction value</td>
+                    <td class="num">$130.27</td>
+                    <td class="num">Decimal</td>
+                    <td><span class="tag story">Agrees ($0.00)</span></td>
+                  </tr>
+                  <tr>
+                    <td>S08 Storage, Sep (33 lines)</td>
+                    <td class="num">$1,422.90</td>
+                    <td class="num">Spreadsheet SUM</td>
+                    <td><span class="tag story">Agrees ($0.00)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Category &amp; pivot totals</td>
+                    <td class="num">$3,071,897.30</td>
+                    <td class="num">All/All margin</td>
+                    <td><span class="tag compare">Reconciles</span></td>
+                  </tr>
+                  <tr>
+                    <td>Chart bar readback</td>
+                    <td class="num">10 bars</td>
+                    <td class="num">Table match</td>
+                    <td><span class="tag compare">10 / 10 exact</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Business Measure Record & Ethics -->
+      <details class="appendix">
+        <summary>Business Measure Record &amp; Analytical Limitations (Reference Table 8.1)</summary>
+        <div style="padding-top: var(--space-md);">
+          <div class="table-scroll" style="margin-bottom: var(--space-lg);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Measure</th>
+                  <th>Definition and Formula</th>
+                  <th>Units</th>
+                  <th>Denominator</th>
+                  <th>Limitations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Net sales</strong></td>
+                  <td class="mono-inline">Σ (quantity × unit price − discount), kept lines</td>
+                  <td class="mono-inline">USD</td>
+                  <td class="mono-inline">—</td>
+                  <td>Excludes tax, shipping</td>
+                </tr>
+                <tr>
+                  <td><strong>Gross profit</strong></td>
+                  <td class="mono-inline">net sales − Σ (quantity × unit cost), costed lines</td>
+                  <td class="mono-inline">USD</td>
+                  <td class="mono-inline">—</td>
+                  <td>Excludes P058 &amp; operating costs</td>
+                </tr>
+                <tr>
+                  <td><strong>Gross margin</strong></td>
+                  <td class="mono-inline">Σ gross profit ÷ Σ costed net sales</td>
+                  <td class="mono-inline">%</td>
+                  <td>Costed net sales</td>
+                  <td>Ratio of sums, not mean of margins</td>
+                </tr>
+                <tr>
+                  <td><strong>Average transaction value</strong></td>
+                  <td class="mono-inline">net sales ÷ distinct transactions</td>
+                  <td class="mono-inline">USD</td>
+                  <td>All 23,581 receipts</td>
+                  <td>Includes zero-net returned receipts</td>
+                </tr>
+                <tr>
+                  <td><strong>Net sales per line</strong></td>
+                  <td class="mono-inline">net sales ÷ total lines</td>
+                  <td class="mono-inline">USD</td>
+                  <td>All 41,401 lines</td>
+                  <td>Not the average customer sale</td>
+                </tr>
+                <tr>
+                  <td><strong>Category contribution</strong></td>
+                  <td class="mono-inline">category total ÷ company total</td>
+                  <td class="mono-inline">%</td>
+                  <td>Company total</td>
+                  <td>Must specify net sales vs. gross profit</td>
+                </tr>
+                <tr>
+                  <td><strong>Net sales per day</strong></td>
+                  <td class="mono-inline">store net sales ÷ distinct dates with a sale</td>
+                  <td class="mono-inline">USD</td>
+                  <td>Trading days</td>
+                  <td>Partial Dec; August launch window</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: 0;">
+            <strong>Scope &amp; Ethics Note:</strong> Descriptive measures summarize observed 2026 records (Jan 1 – Dec 10) only; they do not establish customer motives, price elasticity, or 2027 forecasts. Store rankings affect managers directly and must pair store format and trading days beside every metric. All analysis stays strictly aggregated without exposing member-level spending lists.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- DECISION CHECKPOINT -->
+    <section class="decision-band animate-in" id="sec-decision">
+      <p class="kicker">January Merchandising Review · Decision Checkpoint</p>
+      <h2>How the January Agenda Should Order Categories and Rank Stores</h2>
+      <p>
+        Based on verified 2026 records, the review should open with <strong>Bedding &amp; Bath</strong> ($451,144 gross profit, 63.9% margin) rather than Small Appliances ($267,560 gross profit despite $1.05M net sales), showing net sales and gross margin side by side for every category. Any basket target must explicitly name <strong>Average Transaction Value ($130.27)</strong> rather than per-line average ($74.20). Finally, store scorecards should evaluate <strong>net sales per trading day</strong> and <strong>ATV</strong> alongside store format and opening date—giving Canyon Gate credit for its $797/day run rate and company-leading $141.94 basket rather than penalizing its August launch.
+      </p>
+      <p class="source" style="margin-top: var(--space-md);">
+        Source: Excerpts from Chapter 8, “Descriptive Analytics and Sales Performance,” Python for Business in the Age of AI (HarborPoint Retail Group cleaned 2026 export, Jan 1 – Dec 10, 2026). All figures verified against Decimal, hand-checked lines, and spreadsheet extracts.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       VERIFIED DATASET (strictly from source material)
+       ============================================================ */
+    const CATEGORY_DATA = [
+      {
+        name: `Small Appliances`,
+        lines: 7343,
+        transactions: 6679,
+        net_sales: 1050222.15,
+        gross_profit: 267560.15,
+        margin: 0.255,
+        share_net: 0.342,
+        share_profit: 0.179,
+        rank_net: 1,
+        rank_profit: 4,
+        ai_margin: 0.257,
+        ai_atv: 156.215,
+        mean_line_margin: 0.257,
+        mean_per_line: 143.024,
+        true_atv: 157.242,
+        note: `Top revenue driver at $1.05M (34.2% share), but low product margins (22.3%–29.8%) leave it 4th in gross profit.`
+      },
+      {
+        name: `Bedding & Bath`,
+        lines: 9630,
+        transactions: 8456,
+        net_sales: 706180.50,
+        gross_profit: 451143.70,
+        margin: 0.639,
+        share_net: 0.230,
+        share_profit: 0.302,
+        rank_net: 2,
+        rank_profit: 1,
+        ai_margin: 0.642,
+        ai_atv: 76.789,
+        mean_line_margin: 0.641,
+        mean_per_line: 73.331,
+        true_atv: 83.512,
+        note: `HarborPoint's #1 profit engine: earns $183,583.55 more gross profit than Small Appliances on $344,041.65 less revenue.`
+      },
+      {
+        name: `Kitchen`,
+        lines: 11535,
+        transactions: 9897,
+        net_sales: 542351.45,
+        gross_profit: 329734.75,
+        margin: 0.608,
+        share_net: 0.177,
+        share_profit: 0.221,
+        rank_net: 3,
+        rank_profit: 2,
+        ai_margin: 0.616,
+        ai_atv: 48.165,
+        mean_line_margin: 0.616,
+        mean_per_line: 47.018,
+        true_atv: 54.800,
+        note: `Highest line and transaction volume (11,535 lines); rises from #3 in sales to #2 in gross profit (22.1% share).`
+      },
+      {
+        name: `Home Decor`,
+        lines: 6806,
+        transactions: 6243,
+        net_sales: 468049.30,
+        gross_profit: 303962.20,
+        margin: 0.649,
+        share_net: 0.152,
+        share_profit: 0.203,
+        rank_net: 4,
+        rank_profit: 3,
+        ai_margin: 0.664,
+        ai_atv: 70.402,
+        mean_line_margin: 0.664,
+        mean_per_line: 68.770,
+        true_atv: 74.972,
+        note: `Highest category gross margin (64.9%), driven by Scented Candle Trio (71.4%) and Throw Pillow Covers (69.8%).`
+      },
+      {
+        name: `Storage`,
+        lines: 6087,
+        transactions: 5624,
+        net_sales: 305093.90,
+        gross_profit: 142754.10,
+        margin: 0.492,
+        share_net: 0.099,
+        share_profit: 0.095,
+        rank_net: 5,
+        rank_profit: 5,
+        ai_margin: 0.497,
+        ai_atv: 51.566,
+        mean_line_margin: 0.497,
+        mean_per_line: 50.122,
+        true_atv: 54.249,
+        note: `Includes P058 Modular Cube Shelf ($14,738.40 net sales with missing cost), which is excluded from gross margin.`
+      }
+    ];
+
+    const STORE_DATA = [
+      { id: `WEB`, name: `Online`, type: `Online`, net_sales: 677984, days: 344, net_per_day: 1971, atv: 134.47, margin: 0.489, opened: `All 2026` },
+      { id: `S01`, name: `Harbor Square`, type: `Flagship`, net_sales: 450312, days: 343, net_per_day: 1313, atv: 134.02, margin: 0.515, opened: `All 2026` },
+      { id: `S07`, name: `Mesa Vista`, type: `Flagship`, net_sales: 415721, days: 343, net_per_day: 1212, atv: 133.33, margin: 0.516, opened: `All 2026` },
+      { id: `S02`, name: `Riverside`, type: `Standard`, net_sales: 310103, days: 342, net_per_day: 907, atv: 136.13, margin: 0.513, opened: `All 2026` },
+      { id: `S05`, name: `Store S05`, type: `Standard`, net_sales: 291601, days: 339, net_per_day: 860, atv: 133.82, margin: 0.514, opened: `All 2026` },
+      { id: `S06`, name: `Store S06`, type: `Standard`, net_sales: 290569, days: 338, net_per_day: 860, atv: 134.15, margin: 0.505, opened: `All 2026` },
+      { id: `S03`, name: `Lakeshore`, type: `Standard`, net_sales: 289547, days: 343, net_per_day: 844, atv: 134.67, margin: 0.506, opened: `All 2026` },
+      { id: `S04`, name: `Pinecrest Outlet`, type: `Outlet`, net_sales: 253655, days: 341, net_per_day: 744, atv: 96.19, margin: 0.304, opened: `All 2026` },
+      { id: `S08`, name: `Canyon Gate`, type: `Standard`, net_sales: 92406, days: 116, net_per_day: 797, atv: 141.94, margin: 0.492, opened: `2026-08-15` }
+    ];
+
+    const WEST_MONTHLY = [
+      { m: `Jan`, s07: 28608, s08: null },
+      { m: `Feb`, s07: 23988, s08: null },
+      { m: `Mar`, s07: 34996, s08: null },
+      { m: `Apr`, s07: 35137, s08: null },
+      { m: `May`, s07: 40135, s08: null },
+      { m: `Jun`, s07: 35122, s08: null },
+      { m: `Jul`, s07: 35147, s08: null },
+      { m: `Aug`, s07: 37686, s08: 10534 },
+      { m: `Sep`, s07: 37377, s08: 17828 },
+      { m: `Oct`, s07: 38447, s08: 23104 },
+      { m: `Nov`, s07: 49766, s08: 30221 },
+      { m: `Dec`, s07: 19313, s08: 10719 }
+    ];
+
+    const SILENT_BUGS = [
+      {
+        title: `Summing distinct counts across categories`,
+        code: `lines.groupby("category")["transaction_id"].nunique().sum()`,
+        wrong: `36,899 transactions`,
+        right: `23,581 unique transactions`,
+        why: `A receipt with a mug and a towel counts once in Kitchen and once in Bedding & Bath. Distinct counts do not add across overlapping groups (unlike stores, where each receipt belongs to one store and sums to 23,581).`
+      },
+      {
+        title: `Leaving pivot_table aggfunc at default`,
+        code: `pd.pivot_table(lines, values="net_sales", index="store_region")`,
+        wrong: `East cell = $77.35`,
+        right: `East net sales = $760,414.95`,
+        why: `pandas pivot_table defaults to aggfunc="mean", returning net sales per line ($77.35) instead of total net sales ($760,414.95). The numbers look plausible between $40 and $152 while answering the wrong question.`
+      },
+      {
+        title: `Grouping by a column with missing keys`,
+        code: `lines.groupby("customer_id")["net_sales"].sum().sum()`,
+        wrong: `$1,829,354.60 total sales`,
+        right: `$3,071,897.30 total sales`,
+        why: `groupby drops rows where the grouping key is NaN unless dropna=False is set. Every non-member checkout has a missing customer_id, silently omitting $1,242,542.70 of store and online revenue.`
+      },
+      {
+        title: `Numerator and denominator over different rows`,
+        code: `lines["gross_profit"].sum() / lines["net_sales"].sum()`,
+        wrong: `48.67% gross margin`,
+        right: `48.91% gross margin`,
+        why: `Product P058 (Modular Cube Shelf) has $14,738.40 in net sales but no unit cost. Putting all net_sales in the denominator while gross_profit skips NaN shrinks the margin by 0.24 percentage points. Use costed_net_sales instead.`
+      }
+    ];
+
+    const LINE_CHECKS = [
+      {
+        id: `L0027492`,
+        rule: `Discounted kept line`,
+        qty: 1,
+        unit_price: `$39.00`,
+        discount: `$3.90`,
+        unit_cost: `$19.40`,
+        returned: `False`,
+        net_sales: `$35.10`,
+        cogs: `$19.40`,
+        gross_profit: `$15.70`,
+        formula: `1 × $39.00 − $3.90 = $35.10 net sales; 1 × $19.40 = $19.40 COGS; $35.10 − $19.40 = $15.70 gross profit.`
+      },
+      {
+        id: `L0030189`,
+        rule: `Returned line`,
+        qty: 3,
+        unit_price: `$24.00`,
+        discount: `$0.00`,
+        unit_cost: `$10.90`,
+        returned: `True`,
+        net_sales: `$0.00`,
+        cogs: `$0.00`,
+        gross_profit: `$0.00`,
+        formula: `Returned lines stay in the table (so the transaction still counts in ATV) with net_sales = $0.00 and COGS = $0.00.`
+      },
+      {
+        id: `L0032341`,
+        rule: `Uncosted kept line (P058)`,
+        qty: 4,
+        unit_price: `$89.00`,
+        discount: `$0.00`,
+        unit_cost: `NaN (missing)`,
+        returned: `False`,
+        net_sales: `$356.00`,
+        cogs: `NaN`,
+        gross_profit: `NaN`,
+        formula: `4 × $89.00 = $356.00 net sales, but unit_cost is missing so COGS and gross_profit remain NaN (excluded from gross margin denominator).`
+      }
+    ];
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    let currentCatView = `both`;
+    let currentCatSelected = `Bedding & Bath`;
+    let currentMarginMode = `weighted`;
+    let currentStoreSort = `net_sales`;
+    let currentWestNanMode = `omit`;
+    let currentNorthView = `region`;
+    let currentAiMode = `atv`;
+    let currentBugIdx = 0;
+    let currentLineIdx = 0;
+
+    /* ============================================================
+       FORMATTERS
+       ============================================================ */
+    function fmtUSD(val, decimals) {
+      const d = typeof decimals === `number` ? decimals : 0;
+      return `$` + Number(val).toLocaleString(`en-US`, { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function fmtPct(val, decimals) {
+      const d = typeof decimals === `number` ? decimals : 1;
+      return (val * 100).toFixed(d) + `%`;
+    }
+
+    /* ============================================================
+       SECTION 1: CATEGORY CHART & MARGIN MODE
+       ============================================================ */
+    function setCatView(mode) {
+      currentCatView = mode;
+      [`both`, `net_sales`, `gross_profit`].forEach((m) => {
+        const btn = document.getElementById(m === `both` ? `btn-cat-both` : (m === `net_sales` ? `btn-cat-sales` : `btn-cat-profit`));
+        if (btn) btn.classList.toggle(`active`, m === mode);
+      });
+      renderCategoryChart();
+    }
+
+    function selectCategory(name) {
+      currentCatSelected = name;
+      const sel = document.getElementById(`cat-select`);
+      if (sel && sel.value !== name) sel.value = name;
+      renderCategoryInspector();
+      renderCategoryChart();
+    }
+
+    function renderCategoryChart() {
+      const box = document.getElementById(`cat-chart-box`);
+      if (!box) return;
+
+      const sorted = [...CATEGORY_DATA].sort((a, b) => {
+        if (currentCatView === `gross_profit`) return b.gross_profit - a.gross_profit;
+        return b.net_sales - a.net_sales;
+      });
+
+      const W = 600;
+      const H = 290;
+      const padL = 132;
+      const padR = 72;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 1100; // $1,100K
+
+      const ticks = [0, 250, 500, 750, 1000];
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Category net sales and gross profit bar chart">`;
+
+      // Vertical gridlines & x-axis ticks
+      ticks.forEach((t) => {
+        const x = padL + (t / maxVal) * plotW;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" class="${t === 0 ? `baseline` : `gridline`}"></line>`;
+        svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" class="axis-tick">$${t}K</text>`;
+      });
+
+      // Direct inline legend at top right of plot
+      if (currentCatView === `both`) {
+        svg += `<rect x="${padL}" y="4" width="10" height="10" class="bar-compare"></rect>`;
+        svg += `<text x="${padL + 15}" y="13" class="label-compare">Net Sales</text>`;
+        svg += `<rect x="${padL + 95}" y="4" width="10" height="10" class="bar-story"></rect>`;
+        svg += `<text x="${padL + 110}" y="13" class="label-story">Gross Profit</text>`;
+      }
+
+      const rowH = plotH / sorted.length;
+      sorted.forEach((c, idx) => {
+        const cy = padT + idx * rowH;
+        const isSel = c.name === currentCatSelected;
+        const salesK = c.net_sales / 1000;
+        const profitK = c.gross_profit / 1000;
+        const wSales = (salesK / maxVal) * plotW;
+        const wProfit = (profitK / maxVal) * plotW;
+
+        if (isSel) {
+          svg += `<rect x="0" y="${cy + 2}" width="${W}" height="${rowH - 4}" fill="var(--surface-container-low)"></rect>`;
+        }
+
+        svg += `<g class="bar-interactive" onclick="selectCategory('${c.name.replace(/'/g, `\\'`)}')">`;
+        svg += `<text x="${padL - 10}" y="${cy + rowH / 2 + 4}" text-anchor="end" class="bar-label-cat">${c.name}</text>`;
+
+        if (currentCatView === `both`) {
+          const bh = 14;
+          const y1 = cy + rowH / 2 - bh - 1;
+          const y2 = cy + rowH / 2 + 2;
+          svg += `<rect x="${padL}" y="${y1}" width="${wSales}" height="${bh}" class="bar-compare"></rect>`;
+          svg += `<text x="${padL + wSales + 6}" y="${y1 + 11}" class="bar-val compare">$${salesK.toFixed(1)}K</text>`;
+          svg += `<rect x="${padL}" y="${y2}" width="${wProfit}" height="${bh}" class="bar-story"></rect>`;
+          svg += `<text x="${padL + wProfit + 6}" y="${y2 + 11}" class="bar-val story">$${profitK.toFixed(1)}K</text>`;
+        } else if (currentCatView === `net_sales`) {
+          const bh = 22;
+          const y1 = cy + (rowH - bh) / 2;
+          const cls = c.rank_net === 1 ? `bar-compare` : `bar-context`;
+          svg += `<rect x="${padL}" y="${y1}" width="${wSales}" height="${bh}" class="${cls}"></rect>`;
+          svg += `<text x="${padL + wSales + 6}" y="${y1 + 15}" class="bar-val ${c.rank_net === 1 ? `compare` : ``}">$${salesK.toFixed(1)}K (#${c.rank_net})</text>`;
+        } else {
+          const bh = 22;
+          const y1 = cy + (rowH - bh) / 2;
+          const cls = c.rank_profit === 1 ? `bar-story` : `bar-context`;
+          svg += `<rect x="${padL}" y="${y1}" width="${wProfit}" height="${bh}" class="${cls}"></rect>`;
+          svg += `<text x="${padL + wProfit + 6}" y="${y1 + 15}" class="bar-val ${c.rank_profit === 1 ? `story` : ``}">$${profitK.toFixed(1)}K (#${c.rank_profit})</text>`;
+        }
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      box.innerHTML = svg;
+    }
+
+    function renderCategoryInspector() {
+      const target = document.getElementById(`cat-inspector-body`);
+      const kicker = document.getElementById(`cat-detail-kicker`);
+      if (!target || !kicker) return;
+
+      const c = CATEGORY_DATA.find((d) => d.name === currentCatSelected) || CATEGORY_DATA[0];
+      kicker.textContent = `${c.name} · Sales #${c.rank_net} vs. Profit #${c.rank_profit}`;
+      target.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div class="stat">
+            <div class="stat-label">Net Sales (${fmtPct(c.share_net)} share)</div>
+            <div class="stat-num" style="font-size: 1.25rem;">${fmtUSD(c.net_sales, 2)}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Gross Profit (${fmtPct(c.share_profit)} share)</div>
+            <div class="stat-num" style="font-size: 1.25rem; color: var(--tertiary);">${fmtUSD(c.gross_profit, 2)}</div>
+          </div>
+        </div>
+        <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+          Margin: <strong>${fmtPct(c.margin)}</strong> · Lines: ${c.lines.toLocaleString()} · Distinct receipts: ${c.transactions.toLocaleString()}
+        </p>
+        <p style="font-size: 0.95rem; margin-bottom: 0;">${c.note}</p>
+      `;
+    }
+
+    function setMarginMode(mode) {
+      currentMarginMode = mode;
+      const b1 = document.getElementById(`btn-margin-weighted`);
+      const b2 = document.getElementById(`btn-margin-unweighted`);
+      if (b1) b1.classList.toggle(`active`, mode === `weighted`);
+      if (b2) b2.classList.toggle(`active`, mode === `unweighted`);
+      renderMarginExplainer();
+    }
+
+    function renderMarginExplainer() {
+      const panel = document.getElementById(`margin-explainer-panel`);
+      if (!panel) return;
+      if (currentMarginMode === `weighted`) {
+        panel.innerHTML = `
+          <div class="methods-box" style="border-left: 3px solid var(--data-1);">
+            <h4>Company Gross Margin = Ratio of Sums ($1,495,154.90 ÷ $3,057,158.90 = 48.91%)</h4>
+            <p style="margin-bottom: var(--space-xs);">
+              Weighting each of the 59 costed products by its share of net sales returns <strong>48.91%</strong> exactly. High-volume Small Appliances (Espresso Machine at 22.3%, Cordless Vacuum at 23.6%, Stand Mixer at 24.0%) account for over a third of revenue, pulling the company margin down.
+            </p>
+            <p class="source" style="margin-bottom: 0;">Formula: Σ gross_profit ÷ Σ costed_net_sales = (margin × sales_weight).sum()</p>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="methods-box" style="border-left: 3px solid var(--data-2);">
+            <h4>Unweighted Product Mean = 53.47% (+4.56 percentage points higher)</h4>
+            <p style="margin-bottom: var(--space-xs);">
+              Taking <span class="mono-inline">products["margin"].mean()</span> gives all 59 products an equal 1/59 vote—treating a Scented Candle Trio (71.4% margin) identically to a top-selling Espresso Machine (22.3% margin). That answers “what is a typical product's margin?”, not “how much of each sales dollar did HarborPoint keep?”
+            </p>
+            <p class="source" style="margin-bottom: 0;">Formula: (Σ product_margin) ÷ 59 costed products = 53.47%</p>
+          </div>
+        `;
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: DISTRIBUTION & ATV SIMULATOR
+       ============================================================ */
+    function renderDistributionCharts() {
+      const distBox = document.getElementById(`dist-chart-box`);
+      const basketBox = document.getElementById(`basket-chart-box`);
+
+      if (distBox) {
+        const W = 500;
+        const H = 220;
+        const padL = 24;
+        const padR = 24;
+        const plotW = W - padL - padR;
+        // Focus scale $0 to $200 so Q1/Median/Mean/Q3/P90 are clearly readable, with break indicator to $2,304 max
+        const scaleMax = 200;
+        const xOf = (v) => padL + (Math.min(v, scaleMax) / scaleMax) * plotW;
+        const yMid = 105;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kept line net sales distribution showing median $49 vs mean $77.18">`;
+        svg += `<text x="${padL}" y="20" class="chart-sub">Kept-line quantiles ($0–$200 scale; Max $2,304 off-scale right)</text>`;
+
+        // Axis baseline
+        [0, 50, 100, 150, 200].forEach((t) => {
+          const tx = xOf(t);
+          svg += `<line x1="${tx}" y1="44" x2="${tx}" y2="164" class="gridline"></line>`;
+          svg += `<text x="${tx}" y="182" text-anchor="middle" class="axis-tick">$${t}</text>`;
+        });
+        svg += `<line x1="${padL}" y1="164" x2="${W - padR}" y2="164" class="baseline"></line>`;
+
+        // Whisker P10 to P90 ($24 to $149)
+        svg += `<line x1="${xOf(24)}" y1="${yMid}" x2="${xOf(149)}" y2="${yMid}" stroke="var(--data-context)" stroke-width="3"></line>`;
+        svg += `<line x1="${xOf(24)}" y1="${yMid - 10}" x2="${xOf(24)}" y2="${yMid + 10}" stroke="var(--data-context)" stroke-width="2"></line>`;
+        svg += `<line x1="${xOf(149)}" y1="${yMid - 10}" x2="${xOf(149)}" y2="${yMid + 10}" stroke="var(--data-context)" stroke-width="2"></line>`;
+
+        // IQR box ($32 to $89)
+        svg += `<rect x="${xOf(32)}" y="${yMid - 20}" width="${xOf(89) - xOf(32)}" height="40" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"></rect>`;
+
+        // Median ($49)
+        svg += `<line x1="${xOf(49)}" y1="${yMid - 24}" x2="${xOf(49)}" y2="${yMid + 24}" stroke="var(--data-1)" stroke-width="3"></line>`;
+        svg += `<text x="${xOf(49)}" y="58" text-anchor="middle" class="label-story">Median $49.00</text>`;
+        svg += `<line x1="${xOf(49)}" y1="64" x2="${xOf(49)}" y2="${yMid - 24}" stroke="var(--tertiary)" stroke-width="1"></line>`;
+
+        // Mean ($77.18)
+        svg += `<circle cx="${xOf(77.18)}" cy="${yMid}" r="5.5" fill="var(--data-2)"></circle>`;
+        svg += `<text x="${xOf(77.18) + 14}" y="148" text-anchor="start" class="label-compare">Mean $77.18 (32.4% above)</text>`;
+        svg += `<line x1="${xOf(77.18)}" y1="${yMid + 6}" x2="${xOf(77.18) + 12}" y2="140" stroke="var(--secondary)" stroke-width="1"></line>`;
+
+        // Max callout arrow
+        svg += `<text x="${W - padR}" y="82" text-anchor="end" class="axis-tick">Max $2,304 →</text>`;
+        svg += `<text x="${xOf(32)}" y="146" text-anchor="end" class="axis-tick">Q1 $32</text>`;
+        svg += `<text x="${xOf(89) + 4}" y="80" text-anchor="start" class="axis-tick">Q3 $89</text>`;
+        svg += `</svg>`;
+        distBox.innerHTML = svg;
+      }
+
+      if (basketBox) {
+        const counts = [
+          { lines: `1 line`, n: 11062 },
+          { lines: `2 lines`, n: 8400 },
+          { lines: `3 lines`, n: 3126 },
+          { lines: `4 lines`, n: 804 },
+          { lines: `5 lines`, n: 189 }
+        ];
+        const W = 440;
+        const H = 220;
+        const padL = 68;
+        const padR = 70;
+        const padT = 26;
+        const padB = 28;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxN = 12000;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receipts by number of lines">`;
+        svg += `<text x="${padL}" y="16" class="chart-sub">Receipts by lines per basket (Total: 23,581)</text>`;
+        svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" class="baseline"></line>`;
+
+        const rowH = plotH / counts.length;
+        counts.forEach((d, i) => {
+          const y = padT + i * rowH;
+          const bw = (d.n / maxN) * plotW;
+          const isMulti = i > 0;
+          svg += `<text x="${padL - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" class="axis-tick">${d.lines}</text>`;
+          svg += `<rect x="${padL}" y="${y + 5}" width="${bw}" height="${rowH - 10}" class="${isMulti ? `bar-compare` : `bar-context`}"></rect>`;
+          svg += `<text x="${padL + bw + 6}" y="${y + rowH / 2 + 4}" class="bar-val ${isMulti ? `compare` : ``}">${d.n.toLocaleString()} (${((d.n / 23581) * 100).toFixed(1)}%)</text>`;
+        });
+        svg += `</svg>`;
+        basketBox.innerHTML = svg;
+      }
+    }
+
+    function syncAtvFromLineSlider(val) {
+      const inp = document.getElementById(`input-per-line`);
+      if (inp) inp.value = Number(val).toFixed(2);
+      updateAtvSim();
+    }
+    function syncAtvFromLineNumber(val) {
+      const sld = document.getElementById(`slider-per-line`);
+      const num = Math.max(50, Math.min(110, parseFloat(val) || 74.20));
+      if (sld) sld.value = num;
+      updateAtvSim();
+    }
+    function syncAtvFromBasketSlider(val) {
+      const inp = document.getElementById(`input-basket`);
+      if (inp) inp.value = Number(val).toFixed(4);
+      updateAtvSim();
+    }
+    function syncAtvFromBasketNumber(val) {
+      const sld = document.getElementById(`slider-basket`);
+      const num = Math.max(1.1, Math.min(2.5, parseFloat(val) || 1.7557));
+      if (sld) sld.value = num;
+      updateAtvSim();
+    }
+    function resetAtvSim() {
+      const s1 = document.getElementById(`slider-per-line`);
+      const i1 = document.getElementById(`input-per-line`);
+      const s2 = document.getElementById(`slider-basket`);
+      const i2 = document.getElementById(`input-basket`);
+      if (s1) s1.value = 74.20;
+      if (i1) i1.value = `74.20`;
+      if (s2) s2.value = 1.7557;
+      if (i2) i2.value = `1.7557`;
+      updateAtvSim();
+    }
+    function updateAtvSim() {
+      const lineEl = document.getElementById(`input-per-line`);
+      const baskEl = document.getElementById(`input-basket`);
+      const atvEl = document.getElementById(`sim-atv`);
+      const atvDeltaEl = document.getElementById(`sim-atv-delta`);
+      const linesEl = document.getElementById(`sim-lines`);
+      const revEl = document.getElementById(`sim-revenue`);
+      const revDeltaEl = document.getElementById(`sim-rev-delta`);
+      if (!lineEl || !baskEl || !atvEl || !atvDeltaEl || !linesEl || !revEl || !revDeltaEl) return;
+
+      const perLine = parseFloat(lineEl.value) || 74.20;
+      const basket = parseFloat(baskEl.value) || 1.7557;
+      const atv = perLine * basket;
+      const txCount = 23581;
+      const totalLines = Math.round(txCount * basket);
+      const totalRev = atv * txCount;
+      const diffAtv = atv - 130.27;
+      const diffRev = totalRev - 3071897.30;
+
+      atvEl.textContent = fmtUSD(atv, 2);
+      atvDeltaEl.textContent = `${diffAtv >= 0 ? `+` : `−`}${fmtUSD(Math.abs(diffAtv), 2)} vs. $130.27 baseline`;
+      linesEl.textContent = totalLines.toLocaleString();
+      revEl.textContent = fmtUSD(totalRev, 0);
+      revDeltaEl.textContent = `${diffRev >= 0 ? `+` : `−`}${fmtUSD(Math.abs(diffRev), 0)} vs. $3.07M baseline`;
+    }
+
+    /* ============================================================
+       SECTION 3: STORES, WEST NAN & NORTH REGION
+       ============================================================ */
+    function setStoreSort(key) {
+      currentStoreSort = key;
+      const map = {
+        net_sales: `btn-store-net`,
+        net_per_day: `btn-store-day`,
+        atv: `btn-store-atv`,
+        margin: `btn-store-margin`
+      };
+      Object.keys(map).forEach((k) => {
+        const b = document.getElementById(map[k]);
+        if (b) b.classList.toggle(`active`, k === key);
+      });
+      renderStoreSection();
+    }
+
+    function renderStoreSection() {
+      const box = document.getElementById(`store-chart-box`);
+      const tbody = document.getElementById(`store-table-body`);
+      if (!box || !tbody) return;
+
+      const sorted = [...STORE_DATA].sort((a, b) => b[currentStoreSort] - a[currentStoreSort]);
+
+      const meta = {
+        net_sales: { label: `Net Sales (USD)`, max: 720000, fmt: (v) => `$` + Math.round(v / 1000) + `K` },
+        net_per_day: { label: `Net Sales per Trading Day (USD)`, max: 2100, fmt: (v) => `$` + Math.round(v).toLocaleString() },
+        atv: { label: `Average Transaction Value (USD)`, max: 160, fmt: (v) => `$` + v.toFixed(2) },
+        margin: { label: `Gross Margin (%)`, max: 0.60, fmt: (v) => (v * 100).toFixed(1) + `%` }
+      }[currentStoreSort];
+
+      const W = 760;
+      const H = 285;
+      const padL = 148;
+      const padR = 84;
+      const padT = 18;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Store ranking by ${meta.label}">`;
+      for (let i = 0; i <= 4; i++) {
+        const v = (meta.max / 4) * i;
+        const x = padL + (i / 4) * plotW;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" class="${i === 0 ? `baseline` : `gridline`}"></line>`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="axis-tick">${meta.fmt(v)}</text>`;
+      }
+
+      const rowH = plotH / sorted.length;
+      sorted.forEach((s, i) => {
+        const cy = padT + i * rowH + rowH / 2;
+        const val = s[currentStoreSort];
+        const w = (val / meta.max) * plotW;
+        const isCanyon = s.id === `S08`;
+        const isOutlet = s.id === `S04`;
+        const barCls = isCanyon ? `bar-story` : (isOutlet ? `bar-compare` : `bar-context`);
+        const lblCls = isCanyon ? `story` : (isOutlet ? `compare` : ``);
+
+        svg += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" class="bar-label-cat" style="font-size: 12px;">${s.id} · ${s.name}</text>`;
+        svg += `<rect x="${padL}" y="${cy - 8}" width="${w}" height="16" class="${barCls}"></rect>`;
+        svg += `<text x="${padL + w + 6}" y="${cy + 4}" class="bar-val ${lblCls}">${meta.fmt(val)}${isCanyon ? ` (116d)` : ``}</text>`;
+      });
+      svg += `</svg>`;
+      box.innerHTML = svg;
+
+      tbody.innerHTML = sorted.map((s, idx) => {
+        const rowCls = s.id === `S08` ? `row-highlight` : (s.id === `S04` ? `row-compare` : ``);
+        const typeTag = s.id === `S08` ? `<span class="tag story">${s.type} · Aug 15</span>` : (s.id === `S04` ? `<span class="tag compare">${s.type}</span>` : `<span class="tag">${s.type}</span>`);
+        return `
+          <tr class="${rowCls}">
+            <td class="mono-inline">#${idx + 1}</td>
+            <td><strong>${s.name}</strong> <span class="mono-inline" style="color: var(--on-surface-variant);">(${s.id})</span></td>
+            <td>${typeTag}</td>
+            <td class="num">${s.days}</td>
+            <td class="num">${fmtUSD(s.net_sales, 0)}</td>
+            <td class="num">${fmtUSD(s.net_per_day, 0)}</td>
+            <td class="num">${fmtUSD(s.atv, 2)}</td>
+            <td class="num">${fmtPct(s.margin)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function setWestNanMode(mode) {
+      currentWestNanMode = mode;
+      const b1 = document.getElementById(`btn-nan-omit`);
+      const b2 = document.getElementById(`btn-nan-zero`);
+      if (b1) b1.classList.toggle(`active`, mode === `omit`);
+      if (b2) b2.classList.toggle(`active`, mode === `zero`);
+      renderWestChart();
+    }
+
+    function renderWestChart() {
+      const box = document.getElementById(`west-chart-box`);
+      const lbl = document.getElementById(`west-s08-label`);
+      const avg = document.getElementById(`west-s08-avg`);
+      const note = document.getElementById(`west-s08-note`);
+      if (!box || !lbl || !avg || !note) return;
+
+      const W = 500;
+      const H = 225;
+      const padL = 44;
+      const padR = 16;
+      const padT = 18;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 55000;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="West region monthly sales for S07 and S08">`;
+      [0, 20000, 40000].forEach((t) => {
+        const y = padT + plotH - (t / maxVal) * plotH;
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${t === 0 ? `baseline` : `gridline`}"></line>`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" class="axis-tick">$${t / 1000}K</text>`;
+      });
+
+      const xStep = plotW / (WEST_MONTHLY.length - 1);
+      const ptsS07 = WEST_MONTHLY.map((d, i) => `${padL + i * xStep},${padT + plotH - (d.s07 / maxVal) * plotH}`).join(` `);
+      svg += `<polyline points="${ptsS07}" class="series-context" stroke-width="2"></polyline>`;
+      svg += `<text x="${W - padR}" y="${padT + plotH - (19313 / maxVal) * plotH - 8}" text-anchor="end" class="axis-tick">S07 Mesa Vista</text>`;
+
+      // S08 points
+      const s08Pts = [];
+      WEST_MONTHLY.forEach((d, i) => {
+        const x = padL + i * xStep;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="axis-tick">${d.m}</text>`;
+        const val = d.s08 !== null ? d.s08 : (currentWestNanMode === `zero` ? 0 : null);
+        if (val !== null) {
+          const y = padT + plotH - (val / maxVal) * plotH;
+          s08Pts.push(`${x},${y}`);
+        }
+      });
+
+      if (s08Pts.length > 0) {
+        svg += `<polyline points="${s08Pts.join(` `)}" class="series-story"></polyline>`;
+        WEST_MONTHLY.forEach((d, i) => {
+          const val = d.s08 !== null ? d.s08 : (currentWestNanMode === `zero` ? 0 : null);
+          if (val !== null) {
+            const x = padL + i * xStep;
+            const y = padT + plotH - (val / maxVal) * plotH;
+            svg += `<circle cx="${x}" cy="${y}" r="3.5" class="series-story-end"></circle>`;
+          }
+        });
+      }
+
+      // Average reference line for S08
+      const s08AvgVal = currentWestNanMode === `omit` ? 18481 : 7700;
+      const yAvg = padT + plotH - (s08AvgVal / maxVal) * plotH;
+      svg += `<line x1="${padL}" y1="${yAvg}" x2="${W - padR}" y2="${yAvg}" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></line>`;
+      svg += `<text x="${padL + 4}" y="${yAvg - 6}" class="label-story">S08 mean: $${s08AvgVal.toLocaleString()}/mo</text>`;
+
+      svg += `</svg>`;
+      box.innerHTML = svg;
+
+      if (currentWestNanMode === `omit`) {
+        lbl.textContent = `Canyon Gate (S08 · 5 active mos)`;
+        avg.innerHTML = `$18,481<span style="font-size: 0.6em">/mo</span>`;
+        note.textContent = `Blanks omitted (NaN ≠ 0); Aug & Dec are partial`;
+      } else {
+        lbl.textContent = `Canyon Gate (S08 · 12 mos w/ zeros)`;
+        avg.innerHTML = `$7,700<span style="font-size: 0.6em">/mo</span>`;
+        note.textContent = `Distorts mean as if S08 were open & empty Jan–Jul`;
+      }
+    }
+
+    function setNorthView(mode) {
+      currentNorthView = mode;
+      const b1 = document.getElementById(`btn-north-agg`);
+      const b2 = document.getElementById(`btn-north-split`);
+      if (b1) b1.classList.toggle(`active`, mode === `region`);
+      if (b2) b2.classList.toggle(`active`, mode === `stores`);
+      renderNorthPanel();
+    }
+
+    function renderNorthPanel() {
+      const p = document.getElementById(`north-panel`);
+      if (!p) return;
+      if (currentNorthView === `region`) {
+        p.innerHTML = `
+          <div class="stat">
+            <div class="stat-label">North Region Aggregate (2 Stores · $543.2K sales)</div>
+            <div class="stat-num" style="color: var(--tertiary);">41.2% Margin</div>
+            <div class="stat-delta">7.7–10.2 pts below East (51.4%), West (51.2%), South (50.9%)</div>
+            <div class="stat-bar"><span style="width: 41.2%"></span></div>
+          </div>
+        `;
+      } else {
+        p.innerHTML = `
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="stat">
+              <div class="stat-label">S03 Lakeshore (Standard · $289.5K)</div>
+              <div class="stat-num">50.6% Margin</div>
+              <div class="stat-delta positive">In line with every other standard store</div>
+              <div class="stat-bar compare"><span style="width: 50.6%"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">S04 Pinecrest Outlet (Outlet · $253.7K)</div>
+              <div class="stat-num" style="color: var(--tertiary);">30.4% Margin</div>
+              <div class="stat-delta story">Planned outlet discounting drives the regional gap</div>
+              <div class="stat-bar"><span style="width: 30.4%"></span></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* ============================================================
+       SECTION 4: AI AUDIT, SILENT BUGS & LINE VERIFICATION
+       ============================================================ */
+    function setAiAuditMode(mode) {
+      currentAiMode = mode;
+      const b1 = document.getElementById(`btn-ai-atv`);
+      const b2 = document.getElementById(`btn-ai-margin`);
+      if (b1) b1.classList.toggle(`active`, mode === `atv`);
+      if (b2) b2.classList.toggle(`active`, mode === `margin`);
+      renderAiTable();
+    }
+
+    function renderAiTable() {
+      const head = document.getElementById(`ai-table-head`);
+      const body = document.getElementById(`ai-table-body`);
+      const note = document.getElementById(`ai-audit-note`);
+      if (!head || !body || !note) return;
+
+      if (currentAiMode === `atv`) {
+        note.innerHTML = `
+          <h4>Why Eyeballing Fails: AI “ATV” vs. True Dictionary ATV</h4>
+          <p style="margin-bottom: 0;">The AI averaged line-level revenue while ignoring the <span class="mono-inline">returned</span> column—accidentally counting <strong>$163,279.75</strong> of returned goods. For Small Appliances, its $156.22 landed deceptively close to true ATV ($157.24), while missing Bedding &amp; Bath by $6.72 per receipt ($76.79 vs. $83.51).</p>
+        `;
+        head.innerHTML = `
+          <tr>
+            <th>Category</th>
+            <th class="num">AI “ATV” (Wrong)</th>
+            <th class="num">True Mean / Line</th>
+            <th class="num">Verified ATV</th>
+            <th class="num">Gap vs. Verified</th>
+          </tr>
+        `;
+        body.innerHTML = CATEGORY_DATA.map((c) => {
+          const gap = c.ai_atv - c.true_atv;
+          return `
+            <tr>
+              <td><strong>${c.name}</strong></td>
+              <td class="num" style="color: var(--tertiary);">${fmtUSD(c.ai_atv, 2)}</td>
+              <td class="num">${fmtUSD(c.mean_per_line, 2)}</td>
+              <td class="num" style="color: var(--secondary);"><strong>${fmtUSD(c.true_atv, 2)}</strong></td>
+              <td class="num">${gap >= 0 ? `+` : `−`}${fmtUSD(Math.abs(gap), 2)}</td>
+            </tr>
+          `;
+        }).join(``);
+      } else {
+        note.innerHTML = `
+          <h4>Why Eyeballing Fails: Line-Margin Mean vs. Ratio of Sums</h4>
+          <p style="margin-bottom: 0;">The AI computed <span class="mono-inline">mean_line_margin</span> instead of <span class="mono-inline">Σ gross_profit ÷ Σ costed_net_sales</span>. Even on cleaned net sales, averaging line margins silently drops <strong>1,736 lines</strong> where margin is undefined (<span class="mono-inline">0/0</span> on 1,598 returned lines + 138 uncosted P058 lines).</p>
+        `;
+        head.innerHTML = `
+          <tr>
+            <th>Category</th>
+            <th class="num">AI Line Mean (Wrong)</th>
+            <th class="num">Verified Ratio of Sums</th>
+            <th class="num">Gap (pts)</th>
+          </tr>
+        `;
+        body.innerHTML = CATEGORY_DATA.map((c) => {
+          const gap = (c.ai_margin - c.margin) * 100;
+          return `
+            <tr>
+              <td><strong>${c.name}</strong></td>
+              <td class="num" style="color: var(--tertiary);">${fmtPct(c.ai_margin)}</td>
+              <td class="num" style="color: var(--secondary);"><strong>${fmtPct(c.margin)}</strong></td>
+              <td class="num">+${gap.toFixed(1)} pts</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function selectBug(idx) {
+      currentBugIdx = idx;
+      for (let i = 0; i < SILENT_BUGS.length; i++) {
+        const b = document.getElementById(`bug-tab-` + i);
+        if (b) b.classList.toggle(`active`, i === idx);
+      }
+      renderBugDetail();
+    }
+
+    function renderBugDetail() {
+      const panel = document.getElementById(`bug-detail-panel`);
+      if (!panel) return;
+      const b = SILENT_BUGS[currentBugIdx] || SILENT_BUGS[0];
+      panel.innerHTML = `
+        <h4>${b.title}</h4>
+        <div class="code-snippet">${b.code}</div>
+        <div class="stat-row-3" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-sm);">
+          <div class="stat">
+            <div class="stat-label">Silent Wrong Output</div>
+            <div class="stat-num" style="font-size: 1.2rem; color: var(--tertiary);">${b.wrong}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Verified Whole-File Truth</div>
+            <div class="stat-num" style="font-size: 1.2rem; color: var(--secondary);">${b.right}</div>
+          </div>
+        </div>
+        <p style="margin-bottom: 0; font-size: 0.96rem;">${b.why}</p>
+      `;
+    }
+
+    function selectLineCheck(idx) {
+      currentLineIdx = idx;
+      for (let i = 0; i < LINE_CHECKS.length; i++) {
+        const b = document.getElementById(`btn-line-` + i);
+        if (b) b.classList.toggle(`active`, i === idx);
+      }
+      renderLineCheck();
+    }
+
+    function renderLineCheck() {
+      const panel = document.getElementById(`line-check-panel`);
+      if (!panel) return;
+      const l = LINE_CHECKS[currentLineIdx] || LINE_CHECKS[0];
+      panel.innerHTML = `
+        <h4>Line ${l.id} · ${l.rule}</h4>
+        <p class="mono-inline" style="margin-bottom: var(--space-sm); color: var(--on-surface-variant);">
+          qty: ${l.qty} · unit_price: ${l.unit_price} · discount: ${l.discount} · unit_cost: ${l.unit_cost} · returned: ${l.returned}
+        </p>
+        <div class="stat-row-3" style="margin-bottom: var(--space-sm);">
+          <div class="stat">
+            <div class="stat-label">Net Sales</div>
+            <div class="stat-num" style="font-size: 1.15rem;">${l.net_sales}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">COGS</div>
+            <div class="stat-num" style="font-size: 1.15rem;">${l.cogs}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Gross Profit</div>
+            <div class="stat-num" style="font-size: 1.15rem; color: var(--tertiary);">${l.gross_profit}</div>
+          </div>
+        </div>
+        <p style="margin-bottom: 0; font-size: 0.95rem;">${l.formula}</p>
+      `;
+    }
+
+    /* ============================================================
+       SCROLL REVEALS & INITIAL RENDER
+       ============================================================ */
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.animate-in`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach((el) => el.classList.add(`visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => obs.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderCategoryChart();
+      renderCategoryInspector();
+      renderMarginExplainer();
+      renderDistributionCharts();
+      updateAtvSim();
+      renderStoreSection();
+      renderWestChart();
+      renderNorthPanel();
+      renderAiTable();
+      renderBugDetail();
+      renderLineCheck();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>

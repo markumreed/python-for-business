@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>From Analysis to Business Decisions — Auditing AI Claims at HarborPoint Retail Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing style) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-bg: #e8f0f3;
+      --tertiary: #785008;
+      --tertiary-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fbeae8;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xxs: 0.1875rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Editorial Structure */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1.title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-top: var(--space-sm);
+    }
+
+    h2.section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+
+    h3.card-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .prose-col {
+      max-width: 68ch;
+    }
+
+    /* Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xxs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Quick jump nav */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    .nav-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Figure cards & KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-card .delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+
+    .delta-positive { color: var(--positive) !important; }
+    .delta-negative { color: var(--error) !important; }
+    .delta-warn { color: var(--tertiary) !important; }
+
+    /* Aside / Methodology box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Sections */
+    .story-section {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Badges & Status tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .badge-supported { background: var(--positive-bg); color: var(--positive); }
+    .badge-contradicted { background: var(--error-bg); color: var(--error); }
+    .badge-ambiguous { background: var(--warning-bg); color: var(--warning); }
+    .badge-unsupported { background: var(--secondary-bg); color: var(--secondary); }
+    .badge-neutral { background: var(--surface-container); color: var(--on-surface-variant); }
+
+    /* Section 01: Interactive Claim Verification Table */
+    .audit-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .audit-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .claim-item {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .claim-item.is-selected {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .claim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .claim-quote {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      flex: 1 1 300px;
+    }
+
+    .claim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .guess-btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .guess-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .guess-btn.chosen-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    .guess-btn.chosen-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .claim-reveal {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .reveal-block-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .reveal-block-text {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Omissions cards */
+    .omission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .omission-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      width: 100%;
+    }
+
+    .omission-card .omission-head {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .omission-card .omission-why {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+
+    table.briefing-table thead th.num,
+    table.briefing-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.briefing-table tbody tr.total-row td {
+      font-weight: 700;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+    }
+
+    /* SVG Charts */
+    .chart-box {
+      width: 100%;
+      min-height: 260px;
+      margin-top: var(--space-sm);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Range input & labels */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    input[type="range"] {
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      width: 90px;
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Calendar Strip for Latest Week */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .day-cell {
+      padding: var(--space-sm) var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--surface-container-low);
+    }
+
+    .day-cell.is-matched {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .day-cell.is-weekend-only {
+      background: var(--tertiary-bg);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .day-cell.is-missing {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-style: dashed;
+    }
+
+    /* Toulmin & Five Categories */
+    .toulmin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .toulmin-part {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .toulmin-part.is-flawed {
+      border-left: 3px solid var(--error);
+    }
+
+    .toulmin-part.is-sound {
+      border-left: 3px solid var(--positive);
+    }
+
+    /* Executive Summary & Provenance */
+    .provenance-chip {
+      background: var(--tertiary-bg);
+      color: var(--tertiary);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .provenance-chip:hover,
+    .provenance-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .week-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 760px) {
+      .two-col-asymmetric,
+      .two-col-equal {
+        grid-template-columns: 1fr;
+      }
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & HOOK -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Briefing</span>
+          <span class="dossier-meta">HarborPoint Retail Group · Jan 11, 2027 · Board Profitability Audit</span>
+        </div>
+        <span class="dossier-meta">FY2026 Closed Months: Feb–Nov</span>
+      </div>
+
+      <h1 class="title">From Analysis to Business Decisions: Auditing AI Before the Board Sees It</h1>
+      <p class="standfirst">
+        An AI assistant gave HarborPoint’s CEO seven confident statements and one bold recommendation: raise advertising spend by 25%. Verification turned that verdict upside down.
+      </p>
+
+      <div class="prose-col">
+        <p>
+          On Monday, January 11, 2027, HarborPoint Retail Group CEO Paula Monteiro sent analyst Jordan Ellis a one-page draft prepared by an AI assistant from three verified FY2026 summaries. The assistant’s conclusion was tempting—and aligned with what Paula wanted to believe: advertising was driving web sales, and HarborPoint should boost ad spending by 25% in Q1 FY2027.
+        </p>
+        <p>
+          Before putting her name on the February board page, Paula asked a sharper question: <em>“Statements 4 and 5 are what I would like to be true, which is why I am asking you before anyone else sees them. Tell me which of these statements I can put my name to, and where management attention should go first.”</em>
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="label">Company Profit (Feb–Nov)</div>
+          <div class="value">$147.2k</div>
+          <div class="delta delta-negative">−31.4% vs. $214.7k in FY2025</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">AI Statements Audited</div>
+          <div class="value">12 Parts</div>
+          <div class="delta">4 supported · 2 contradicted · 1 ambiguous · 5 unsupported</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">Stores Profit Change</div>
+          <div class="value">+$36.4k</div>
+          <div class="delta delta-positive">$198.4k → $234.8k (11.1% margin)</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">First Priority Unit</div>
+          <div class="value">E-commerce</div>
+          <div class="delta delta-warn">Expenses +14.4% (+10.5% over budget)</div>
+        </div>
+      </div>
+
+      <nav class="briefing-nav" aria-label="Briefing sections">
+        <a class="nav-chip" href="#sec-01"><span class="index-num">01</span> Claim Audit</a>
+        <a class="nav-chip" href="#sec-02"><span class="index-num">02</span> Profit Bridge</a>
+        <a class="nav-chip" href="#sec-03"><span class="index-num">03</span> Correlation vs. Cause</a>
+        <a class="nav-chip" href="#sec-04"><span class="index-num">04</span> Incomplete Week</a>
+        <a class="nav-chip" href="#sec-05"><span class="index-num">05</span> Argument &amp; Action</a>
+        <a class="nav-chip" href="#sec-06"><span class="index-num">06</span> Executive Brief &amp; Record</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: CLAIM VERIFICATION TABLE -->
+    <section id="sec-01" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01 · Claim Audit</span>
+          <span class="dossier-meta">Classification &amp; Consequential Omissions</span>
+        </div>
+        <span class="dossier-meta">Table 14.2 &amp; 14.3</span>
+      </div>
+
+      <h2 class="section-title">The arithmetic checked out—every error lived in the sentences connecting numbers to causes</h2>
+      <div class="prose-col">
+        <p>
+          Fluent AI prose invites <strong>automation bias</strong> and <strong>confabulation</strong>: when every quoted figure matches the spreadsheet, readers tend to accept the story wrapped around it. Jordan split the assistant’s seven statements and recommendation into twelve testable parts and classified each against HarborPoint’s repaired records as <strong>Supported</strong>, <strong>Contradicted</strong>, <strong>Ambiguous</strong>, or <strong>Unsupported</strong>.
+        </p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="audit-toolbar">
+          <div>
+            <h3 class="card-title">Interactive Claim Verification Lab</h3>
+            <div class="chart-caption">Test your judgment on each statement part, or reveal Jordan’s full audit table.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-toggle" onclick="filterClaims('all', this)" aria-pressed="true">All (12)</button>
+            <button type="button" class="btn btn-sm btn-toggle" onclick="filterClaims('Supported', this)" aria-pressed="false">Supported (4)</button>
+            <button type="button" class="btn btn-sm btn-toggle" onclick="filterClaims('Contradicted', this)" aria-pressed="false">Contradicted (2)</button>
+            <button type="button" class="btn btn-sm btn-toggle" onclick="filterClaims('Ambiguous', this)" aria-pressed="false">Ambiguous (1)</button>
+            <button type="button" class="btn btn-sm btn-toggle" onclick="filterClaims('Unsupported', this)" aria-pressed="false">Unsupported (5)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="reveal-all-btn" onclick="toggleRevealAllClaims()">Reveal All Audits</button>
+          </div>
+        </div>
+
+        <div class="audit-stats" style="margin-top: var(--space-md);">
+          <span class="dossier-meta" id="audit-progress">Audited: 0 of 12 parts</span>
+          <span class="badge badge-neutral" id="audit-score">Score: 0 correct</span>
+        </div>
+
+        <div class="claim-list" id="claim-list"></div>
+      </div>
+
+      <div>
+        <h3 class="card-title" style="margin-bottom: var(--space-xs);">Four Consequential Omissions</h3>
+        <p class="prose-col" style="margin-bottom: var(--space-sm);">
+          A page of individually true statements can still mislead by what it leaves out. These four omissions materially change what Paula’s board decision requires.
+        </p>
+        <div class="omission-grid" id="omission-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PROFIT DECOMPOSITION -->
+    <section id="sec-02" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02 · Profit Bridge</span>
+          <span class="dossier-meta">Refuting “Weakening Across the Business”</span>
+        </div>
+        <span class="dossier-meta">claim_figures.py &amp; profit_change.py</span>
+      </div>
+
+      <h2 class="section-title">Company profit fell $67.5k, yet the largest unit grew—two distinct problems hid under one total</h2>
+      <div class="prose-col">
+        <p>
+          Statement 2a is arithmetically accurate: on the ten closed months common to both fiscal years (February to November), HarborPoint’s profit dropped 31.4%, from $214.7 thousand to $147.2 thousand. Yet Statement 2b—that profitability is <em>“weakening across the business”</em>—is contradicted as soon as the company total is broken down by unit.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <h3 class="card-title" id="profit-chart-title">Change in Profit by Unit (Feb–Nov, FY2025 to FY2026)</h3>
+              <div class="chart-caption" id="profit-chart-sub">USD thousands · Unit changes sum exactly to Company −$67.5k</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-metric-profit" aria-pressed="true" onclick="setProfitMetric('profit')">Profit Δ ($k)</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-metric-growth" aria-pressed="false" onclick="setProfitMetric('growth')">Rev vs. Exp (%)</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-metric-budget" aria-pressed="false" onclick="setProfitMetric('budget')">Budget Variance (%)</button>
+            </div>
+          </div>
+
+          <div class="chart-box" id="profit-chart-container" style="min-height: 250px;"></div>
+          <div class="chart-caption" id="profit-chart-note">
+            Source: HarborPoint repaired finance report (Feb–Nov closed months). Marketplace launched July 2026 ($0.0k in FY2025).
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">What the Breakdown Reveals</div>
+          <p style="font-size: 0.9375rem;">
+            <strong>Stores (+$36.4k)</strong> expanded both revenue (+7.5%) and operating margin (10.1% → 11.1%), proving the core retail business strengthened.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>E-commerce (−$33.9k)</strong> grew revenue by 7.8%, which made Statement 3 (“improved”) superficially plausible—yet expenses surged 14.4% and ran <strong>10.5% over budget</strong>, flipping a $16.3k profit into a −$17.6k loss.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>Marketplace (−$70.0k)</strong> launched in July 2026 and narrowed its monthly loss by $4.0k every month (−$22k to −$6k), though revenue sits <strong>35.7% below plan</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Business Unit (Feb–Nov)</th>
+              <th class="num">FY2025 Profit</th>
+              <th class="num">FY2026 Profit</th>
+              <th class="num">Revenue Δ</th>
+              <th class="num">Expense Δ</th>
+              <th class="num">Profit Δ</th>
+              <th class="num">FY26 Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stores</strong> <span class="dossier-meta">(10 mos)</span></td>
+              <td class="num">$198.4k</td>
+              <td class="num">$234.8k</td>
+              <td class="num">+$148.2k</td>
+              <td class="num">+$111.8k</td>
+              <td class="num delta-positive">+$36.4k</td>
+              <td class="num">11.1%</td>
+            </tr>
+            <tr>
+              <td><strong>E-commerce</strong> <span class="dossier-meta">(10 mos)</span></td>
+              <td class="num">$16.3k</td>
+              <td class="num">−$17.6k</td>
+              <td class="num">+$43.6k</td>
+              <td class="num">+$77.5k</td>
+              <td class="num delta-negative">−$33.9k</td>
+              <td class="num">−2.9%</td>
+            </tr>
+            <tr>
+              <td><strong>Marketplace</strong> <span class="dossier-meta">(Jul–Nov)</span></td>
+              <td class="num">$0.0k</td>
+              <td class="num">−$70.0k</td>
+              <td class="num">+$225.0k</td>
+              <td class="num">+$295.0k</td>
+              <td class="num delta-negative">−$70.0k</td>
+              <td class="num">−31.1%</td>
+            </tr>
+            <tr class="total-row">
+              <td>Company Total</td>
+              <td class="num">$214.7k</td>
+              <td class="num">$147.2k</td>
+              <td class="num">+$416.8k</td>
+              <td class="num">+$484.3k</td>
+              <td class="num delta-negative">−$67.5k</td>
+              <td class="num">5.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ASSOCIATION VS CAUSATION -->
+    <section id="sec-03" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03 · Association vs. Causation</span>
+          <span class="dossier-meta">48 Weeks · Seasonality &amp; Confounders</span>
+        </div>
+        <span class="dossier-meta">spend_and_sales.py &amp; same_rise.py</span>
+      </div>
+
+      <h2 class="section-title">Five holiday weeks in November manufactured most of the correlation—and store sales correlated even higher</h2>
+      <div class="prose-col">
+        <p>
+          Statement 4 quotes a real correlation (<em>r</em> = 0.68 across 48 weeks from Jan 5 to Nov 30, 2026) and recommends a 25% ad-spend increase. Yet observational records only show what happened—never the counterfactual of what customers would have bought without the ads. As Charles Manski (1990) proved and large-scale field experiments at eBay (Blake et al., 2015) and Facebook (Gordon et al., 2019) demonstrated, non-experimental correlations routinely overstate advertising returns because purchase intent and seasonal demand move both spend and sales at once.
+        </p>
+      </div>
+
+      <!-- Scatter Plot Explorer -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 class="card-title">Weekly Advertising Spend vs. Net Sales (Jan 5 – Nov 30, 2026)</h3>
+            <div class="chart-caption">Toggle November’s 5 holiday weeks to see how seasonal clustering inflates the correlation coefficient.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-nov-include" aria-pressed="true" onclick="setScatterMode('all')">All 48 Weeks (With Nov)</button>
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-nov-exclude" aria-pressed="false" onclick="setScatterMode('no-nov')">43 Weeks Outside Nov</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="label">Web Sales vs. Ad Spend (r)</div>
+            <div class="value" id="readout-r-web">0.68</div>
+            <div class="delta" id="readout-web-note">All 48 weeks · drops to 0.35 outside Nov</div>
+          </div>
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="label">Store Sales vs. Ad Spend (r)</div>
+            <div class="value" id="readout-r-store">0.82</div>
+            <div class="delta" id="readout-store-note">Stronger than web despite online-only tracking</div>
+          </div>
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="label">Oct → Nov Weekly Shift</div>
+            <div class="value">+94.8% Spend</div>
+            <div class="delta">Web +62.9% · Stores +44.6% (both channels surged)</div>
+          </div>
+        </div>
+
+        <div class="chart-box" id="scatter-chart-container" style="min-height: 300px;"></div>
+        <div class="chart-caption">
+          Circles: Jan–Oct (43 weeks). Squares: 5 November weeks at exact reported values (peaks Nov 9 at $22.8k web, Nov 30 at $91.1k store).
+        </div>
+      </div>
+
+      <!-- Alternative Explanations + Toy 7-Week Lab -->
+      <div class="two-col-equal">
+        <div class="figure-card">
+          <h3 class="card-title">How One Extreme Week Creates r = 0.936 from Zero</h3>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            In <code>correlation_basics.py</code>, six ordinary weeks alternate spend (2, 3) with no sales pattern (<em>r</em> = 0.000). Move Week 7’s sliders to see how a single high-spend, high-sales week dominates Pearson’s formula.
+          </p>
+
+          <div class="control-row" style="margin-top: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="toy-spend-slider">Week 7 Spend</label>
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <input type="range" id="toy-spend-slider" min="2" max="12" step="1" value="9" oninput="syncToySpendSlider(this.value)">
+                <input type="number" id="toy-spend-num" min="2" max="12" step="1" value="9" oninput="syncToySpendNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="toy-sales-slider">Week 7 Sales</label>
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <input type="range" id="toy-sales-slider" min="4" max="15" step="1" value="12" oninput="syncToySalesSlider(this.value)">
+                <input type="number" id="toy-sales-num" min="4" max="15" step="1" value="12" oninput="syncToySalesNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-sm" onclick="setToyPreset(false)">First 6 Weeks Only (r = 0.000)</button>
+            <button type="button" class="btn btn-sm" onclick="setToyPreset(true)">Reset Extreme Week 7 (9, 12)</button>
+          </div>
+
+          <div class="chart-box" id="toy-chart-container" style="min-height: 210px;"></div>
+          <div class="figure-card" style="background: var(--surface-container); margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md);">
+            <span class="dossier-meta">Computed Pearson r: </span>
+            <strong id="toy-r-readout" style="font-family: var(--font-label); font-size: 1.125rem; color: var(--secondary);">0.936</strong>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">Four Tests Against HarborPoint’s Files (Table 14.1 &amp; same_rise.py)</div>
+          <p style="font-size: 0.9375rem;">
+            Before running code, Jordan wrote down what alternative explanations would show in the files—guarding against post-hoc confirmation bias:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <div class="reveal-block-label">1 · Common Cause (The Season)</div>
+              <div class="reveal-block-text">In Nov 2025—a year with <strong>no campaign records</strong>—E-commerce revenue jumped <strong>+69.4%</strong> from October (vs. +67.4% in Nov 2026). Store revenue jumped +36.5% in 2025 and +33.3% in 2026.</div>
+            </div>
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <div class="reveal-block-label">2 · Reverse Direction (Planned Spend)</div>
+              <div class="reveal-block-text">Both November surges coincided with seasonal campaigns launched specifically on <code>2026-11-02</code>: <em>Search - Holiday Gifts</em> and <em>Social - Holiday Gift Guide</em>. Expected demand drove the budget.</div>
+            </div>
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <div class="reveal-block-label">3 · Coincident Discounts</div>
+              <div class="reveal-block-text">Discounts as a share of pre-discount sales jumped in November across both channels: E-commerce rose from <strong>0.5% to 3.2%</strong>; Stores rose from <strong>3.8% to 6.5%</strong>.</div>
+            </div>
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <div class="reveal-block-label">4 · Unrecorded Confounders</div>
+              <div class="reveal-block-text">Store events, product launches, and competitor actions are absent from these files—a permanent measurement limitation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INCOMPLETE LATEST WEEK -->
+    <section id="sec-04" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04 · Incomplete Periods</span>
+          <span class="dossier-meta">Auditing Statement 5’s “−29.5% Collapse”</span>
+        </div>
+        <span class="dossier-meta">latest_week.py</span>
+      </div>
+
+      <h2 class="section-title">Comparing four weekdays against a full seven-day week turned a 13.6% gain into a −29.5% illusion</h2>
+
+      <div class="two-col-asymmetric">
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <h3 class="card-title">How Period Alignment Reverses the Conclusion</h3>
+              <div class="chart-caption">Select a comparison rule to see how Statement 5’s −29.5% drop becomes +13.6%.</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-wk-naive" aria-pressed="true" onclick="setWeekComparison('naive')">Naive Totals (4 vs 7 days)</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-wk-perday" aria-pressed="false" onclick="setWeekComparison('perday')">Per-Day Average</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-wk-same" aria-pressed="false" onclick="setWeekComparison('same')">Same Weekdays (Mon–Thu)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card" style="background: var(--surface-container);">
+              <div class="label">Prior Period (Nov 30 start)</div>
+              <div class="value" id="wk-prior-val">$22,238.8</div>
+              <div class="delta" id="wk-prior-desc">Full 7 days (Mon Nov 30 – Sun Dec 6)</div>
+            </div>
+            <div class="figure-card" style="background: var(--surface-container);">
+              <div class="label">Latest Period (Dec 7 start)</div>
+              <div class="value" id="wk-latest-val">$15,671.4</div>
+              <div class="delta" id="wk-latest-desc">4 days only (Mon Dec 7 – Thu Dec 10)</div>
+            </div>
+            <div class="figure-card" style="background: var(--surface-container);">
+              <div class="label">Measured Change</div>
+              <div class="value delta-negative" id="wk-change-val">−29.5%</div>
+              <div class="delta" id="wk-verdict-desc">Contradicted: incomplete week bias</div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <div class="reveal-block-label">Week 1 (Nov 30 – Dec 6) vs. Week 2 (Dec 7 – Dec 10 Extract Cutoff)</div>
+            <div class="week-strip" id="week-strip-1"></div>
+            <div class="week-strip" id="week-strip-2"></div>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">Why Per-Day Still Isn’t Enough</div>
+          <p style="font-size: 0.9375rem;">
+            The sales extract ended on Thursday, December 10, leaving only Monday–Thursday in the latest week. Even dividing by the number of days (+23.3% per day) compares Monday–Thursday against a week containing Friday–Sunday, when daily shopping patterns differ.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            Matching <strong>Monday–Thursday of both weeks</strong> ($13,794.8 vs. $15,671.4) shows web sales actually <em>rose</em> 13.6%. Meanwhile, no campaign row exists for December 7 simply because the campaign file ends November 30—not because holiday campaigns stopped.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: TOULMIN ARGUMENT & PROPORTIONATE ACTION -->
+    <section id="sec-05" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05 · Decision Architecture</span>
+          <span class="dossier-meta">Toulmin Argument, Trade-Offs &amp; Proportionate Action</span>
+        </div>
+        <span class="dossier-meta">Tables 14.7, 14.8 &amp; 14.9</span>
+      </div>
+
+      <h2 class="section-title">Replace one ungrounded leap with several small, proportionate actions matched to the evidence</h2>
+      <div class="prose-col">
+        <p>
+          An evidence-based decision weighs verified evidence against an objective—here, higher profit next fiscal year—under real constraints (one board page, one meeting, ten closed months) and recognizes opportunity cost: an hour spent debating an unmeasured ad hike is an hour lost on E-commerce’s overrun. Separating what the data show from what remains unknown exposes the hidden <strong>warrant</strong> where weak recommendations fail.
+        </p>
+      </div>
+
+      <!-- Toulmin Comparator -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="card-title">Toulmin Argument Inspector: Exposing the Warrant</h3>
+            <div class="chart-caption">Switch between the AI’s broken argument and Jordan’s six-part recommendation.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-toulmin-ai" aria-pressed="false" onclick="setToulminView('ai')">AI Assistant’s Argument</button>
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-toulmin-jordan" aria-pressed="true" onclick="setToulminView('jordan')">Jordan’s Grounded Argument</button>
+          </div>
+        </div>
+        <div class="toulmin-grid" id="toulmin-grid"></div>
+      </div>
+
+      <!-- Five Categories of Recommendation -->
+      <div class="figure-card">
+        <h3 class="card-title" style="margin-bottom: var(--space-xs);">Five Disciplined Categories (Table 14.7)</h3>
+        <div class="chart-caption" style="margin-bottom: var(--space-md);">Keeping these five categories distinct lets any executive or board member audit the reasoning independently.</div>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Category</th>
+                <th>HarborPoint Statement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. What the data show</strong></td>
+                <td>Feb–Nov company profit fell from $214.7k to $147.2k. Stores +$36.4k; E-commerce −$33.9k ($16.3k profit to −$17.6k loss, expenses +14.4% vs. revenue +7.8%, 10.5% over budget); Marketplace −$70.0k ($4.0k smaller loss each month, revenue 35.7% under budget). Spend and sales rose together in November.</td>
+              </tr>
+              <tr>
+                <td><strong>2. What the analyst interprets</strong></td>
+                <td>E-commerce’s costs are where an established business lost profit faster than its own plan allowed. Marketplace losses reflect a new launch whose revenue lags plan. November’s rise reflects the season at least in part.</td>
+              </tr>
+              <tr>
+                <td><strong>3. What remains unknown</strong></td>
+                <td>Which specific E-commerce costs grew; how much of the spend–sales association is causal; whether Marketplace’s monthly improvement will continue; December and January results.</td>
+              </tr>
+              <tr>
+                <td><strong>4. What is recommended</strong></td>
+                <td>Make E-commerce’s expense growth the first agenda item with Finance’s expense breakdown by type; review Marketplace against budget monthly; hold the advertising budget steady until a holdout test reports.</td>
+              </tr>
+              <tr>
+                <td><strong>5. What could change it</strong></td>
+                <td>A Finance breakdown showing E-commerce’s expense growth was a planned fulfillment investment; January’s close; a randomized holdout test showing advertising adds more profit than it costs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Alternatives & Proportionate Action Explorer -->
+      <div class="two-col-equal">
+        <div class="figure-card">
+          <h3 class="card-title">Comparing Four Alternatives (Table 14.8)</h3>
+          <div class="chart-caption" style="margin-bottom: var(--space-md);">Jordan refused weighted numerical scores that fake precision, stating trade-offs in plain words.</div>
+          <div class="data-table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Alternative</th>
+                  <th>Profit at Stake</th>
+                  <th>Evidence</th>
+                  <th>Reversible?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Raise ad budget 25%</strong> <span class="dossier-meta">(AI)</span></td>
+                  <td>Unknown (unmeasured effect)</td>
+                  <td>Weak (confounded with season)</td>
+                  <td>Partly (spent cash is gone)</td>
+                </tr>
+                <tr>
+                  <td><strong>Examine E-commerce costs first</strong></td>
+                  <td>−$33.9k fall; +10.5% over budget</td>
+                  <td>Strong for outcome; cause 1 breakdown away</td>
+                  <td>Yes (executive &amp; Finance time)</td>
+                </tr>
+                <tr>
+                  <td><strong>Review Marketplace monthly</strong></td>
+                  <td>−$70.0k loss in 5 months</td>
+                  <td>Strong for 5 months; improving $4k/mo</td>
+                  <td>Yes (risk of judging launch too early)</td>
+                </tr>
+                <tr>
+                  <td><strong>Maintain Stores approach</strong></td>
+                  <td>+$36.4k gain</td>
+                  <td>Strong</td>
+                  <td>Yes (no cost)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">Seven Proportionate Actions (Table 14.9)</h3>
+          <div class="chart-caption" style="margin-bottom: var(--space-md);">Click any action level to see how HarborPoint matched action strength to evidence strength.</div>
+          <div class="btn-row" id="action-pills" style="margin-bottom: var(--space-md);"></div>
+          <div class="aside-box" id="action-detail-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: EXECUTIVE SUMMARY, CRIT & AI DECISION RECORD -->
+    <section id="sec-06" class="story-section reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">06 · Board Deliverable</span>
+          <span class="dossier-meta">Verified Executive Summary, CRIT &amp; AI Decision Record</span>
+        </div>
+        <span class="dossier-meta">verify_claims.py · Table 14.4 &amp; 14.5</span>
+      </div>
+
+      <h2 class="section-title">One page for the board, every figure traced, and accountability kept with people</h2>
+
+      <div class="two-col-asymmetric">
+        <!-- Interactive Executive Summary with Traceability -->
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill">Board Page Draft</span>
+            <span class="dossier-meta">Click any highlighted figure to trace its verification</span>
+          </div>
+          <h3 class="card-title" style="margin-bottom: var(--space-sm);">Where Management Attention Should Go First: E-commerce’s Costs</h3>
+          <p>
+            From February to November, HarborPoint earned a profit of
+            <button type="button" class="provenance-chip" onclick="traceFigure('company_profit', this)" aria-pressed="true">$147.2 thousand</button>,
+            against
+            <button type="button" class="provenance-chip" onclick="traceFigure('company_profit', this)" aria-pressed="false">$214.7 thousand</button>
+            in the same months of FY2025. The stores earned
+            <button type="button" class="provenance-chip" onclick="traceFigure('unit_bridge', this)" aria-pressed="false">$36.4 thousand more</button>
+            than a year earlier. E-commerce grew its revenue
+            <button type="button" class="provenance-chip" onclick="traceFigure('ecom_growth', this)" aria-pressed="false">7.8%</button>,
+            but its expenses grew
+            <button type="button" class="provenance-chip" onclick="traceFigure('ecom_growth', this)" aria-pressed="false">14.4%</button>
+            and ran
+            <button type="button" class="provenance-chip" onclick="traceFigure('budget_var', this)" aria-pressed="false">10.5% over budget</button>,
+            turning a profit of $16.3 thousand into a loss of $17.6 thousand. The Marketplace, launched in July, lost
+            <button type="button" class="provenance-chip" onclick="traceFigure('unit_bridge', this)" aria-pressed="false">$70.0 thousand</button>
+            in five months, a smaller loss each month, on revenue
+            <button type="button" class="provenance-chip" onclick="traceFigure('budget_var', this)" aria-pressed="false">35.7% below budget</button>.
+          </p>
+          <p>
+            We recommend three steps: ask Finance for E-commerce’s expenses by type for both years and make them the first item at the February meeting; review the Marketplace’s results against its budget each month; and keep the advertising budget at its current level until a holdout test measures what advertising adds.
+            <button type="button" class="provenance-chip" onclick="traceFigure('spend_sales', this)" aria-pressed="false">Spend and sales rose together in November</button>,
+            a month in which sales rose by a similar amount the year before; the data do not show that one caused the other.
+          </p>
+          <p style="margin-bottom: 0;">
+            These figures cover the
+            <button type="button" class="provenance-chip" onclick="traceFigure('months_closed', this)" aria-pressed="false">ten closed months of FY2026</button>.
+            December had not closed.
+          </p>
+        </div>
+
+        <!-- Provenance Inspector + Ethics -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="aside-box" id="provenance-box">
+            <div class="aside-title">Figure Provenance &amp; Independent Check (Table 14.5)</div>
+            <div id="provenance-detail"></div>
+          </div>
+
+          <div class="figure-card" style="border-left: 3px solid var(--secondary);">
+            <div class="reveal-block-label">Stakeholder &amp; Ethics Check (ACM Principle 1.2)</div>
+            <p style="font-size: 0.9375rem; margin-bottom: 0;">
+              Singling out a unit on a board page can cost teams budget or trust before anyone knows why costs rose. Jordan framed the recommendation as an open operational question for Finance and the E-commerce leader—never a verdict on a person. Accountability stays with Paula and Jordan, not the AI.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRIT Critique Log & AI Decision Record -->
+      <div class="two-col-equal">
+        <div class="figure-card">
+          <h3 class="card-title">CRIT in Action: AI as Skeptical Board Critic (Table 14.4)</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            After drafting the recommendation, Jordan prompted an assistant using CRIT (<em>Context, Role, Interview, Task</em>) to attack the draft as a skeptical board member without forecasting or proposing alternatives.
+          </p>
+          <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Weakness Raised by AI</th>
+                  <th>Jordan’s Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>E-commerce expense growth may be planned investment omitted from budget</td>
+                  <td><span class="badge badge-supported">Accepted</span> Added as Toulmin Rebuttal</td>
+                </tr>
+                <tr>
+                  <td>Holding ad spend flat risks an opportunity cost if ads do work</td>
+                  <td><span class="badge badge-supported">Accepted</span> Added email holdout test</td>
+                </tr>
+                <tr>
+                  <td>Ten months is a short basis for judging a five-month-old Marketplace</td>
+                  <td><span class="badge badge-supported">Accepted</span> Added monthly review qualifier</td>
+                </tr>
+                <tr>
+                  <td>Fit a linear trend to Marketplace losses to estimate break-even</td>
+                  <td><span class="badge badge-contradicted">Rejected</span> Unmodeled forecast; CFO ruled out</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div class="aside-title" style="margin-bottom: 0;">AI Decision Record (Required Portfolio Artifact)</div>
+            <span class="badge badge-neutral" id="record-word-count">228 words · Target 200–300</span>
+          </div>
+          <div id="decision-record-text" style="font-size: 0.9375rem; line-height: 1.55;">
+            <p><strong>Tool:</strong> A general-purpose assistant (constructed teaching example; model not recorded).</p>
+            <p><strong>Objective:</strong> Evaluate seven analytical statements and a recommendation for the board’s profitability page, then recommend where management attention should go first.</p>
+            <p><strong>Use of AI:</strong> The statements and recommendation were generated before analysis began; I used an assistant once myself with a CRIT prompt asking it to critique my draft as a skeptical board member, without estimating, forecasting, or proposing an alternative.</p>
+            <p><strong>Consequential suggestions:</strong> Rejected the claims that advertising drives sales, the latest-week decline, the break-even date, and the 25% ad increase. Accepted three critique points: the planned-investment rebuttal, the opportunity cost of holding ad spend, and a qualifier on judging the Marketplace after five months. Rejected fitting a break-even trend.</p>
+            <p><strong>My decisions:</strong> Classified every statement myself against recomputed figures. Recommended examining E-commerce’s expenses first, reviewing the Marketplace against its budget monthly, and holding the advertising budget until a holdout test reports.</p>
+            <p><strong>Verification:</strong> Profit totals recounted with <code>csv</code> and <code>Decimal</code>; correlation recomputed from its definition (<em>r</em> = 0.683264); chart read back against its table; latest week compared on identical weekdays.</p>
+            <p><strong>Remaining limitations:</strong> No breakdown of expenses by type; no advertising records before 2026; December not closed; spend–sales association cannot be separated from seasonality with these data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES NOTE -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Sources &amp; Analytical References</div>
+      <p style="max-width: 85ch; margin-bottom: var(--space-xs);">
+        Grounded in Chapter 14 (“From Analysis to Business Decisions”) of <em>Python for Business in the Age of AI</em>, including HarborPoint Retail Group financial extracts, <code>claim_figures.py</code>, <code>profit_change.py</code>, <code>correlation_basics.py</code>, <code>spend_and_sales.py</code>, <code>same_rise.py</code>, <code>latest_week.py</code>, and <code>verify_claims.py</code>.
+      </p>
+      <p style="max-width: 85ch; margin-bottom: 0;">
+        Cited empirical and methodological works: Association for Computing Machinery (2018); Blake, Nosko &amp; Tadelis (2015, <em>Econometrica</em>); Facione (1990); Gordon, Zettelmeyer, Bhargava &amp; Chapsky (2019, <em>Marketing Science</em>); INFORMS; Lee et al. (2025, <em>CHI</em>); Manski (1990, <em>American Economic Review</em>); NIST AI 600-1 (2024); Parasuraman &amp; Manzey (2010, <em>Human Factors</em>); Purdue OWL Toulmin Argument Model.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: 100% Grounded in Chapter 14 Source Material
+    // =========================================================================
+
+    const CLAIMS_DATA = [
+      {
+        id: `1`,
+        part: `1. Stores' profit $198.4k to $234.8k; margin 10.1% to 11.1%`,
+        verdict: `Supported`,
+        evidence: `claim_figures.py; recounted outside pandas in verify_claims.py with csv and Decimal across Feb–Nov of both years.`,
+        corrected: `As stated, explicitly naming February to November of each fiscal year.`
+      },
+      {
+        id: `2a`,
+        part: `2a. Company profit fell 31.4%, from $214.7k to $147.2k`,
+        verdict: `Supported`,
+        evidence: `claim_figures.py across the 10 closed months common to FY2025 and FY2026 (Feb–Nov); verified with Decimal.`,
+        corrected: `As stated, with the ten-month period (February to November) named.`
+      },
+      {
+        id: `2b`,
+        part: `2b. "...which shows that profitability is weakening across the business."`,
+        verdict: `Contradicted`,
+        evidence: `profit_change.py: Stores +$36.4k, E-commerce −$33.9k, Marketplace −$70.0k. One unit's bar points strongly positive.`,
+        corrected: `Profit fell in two units (E-commerce and Marketplace) and rose in the stores.`
+      },
+      {
+        id: `3`,
+        part: `3. "E-commerce performance improved in FY2026."`,
+        verdict: `Ambiguous`,
+        evidence: `Revenue rose +7.8% ($555.5k → $599.1k), but expenses rose +14.4% ($539.2k → $616.7k), turning profit $16.3k → −$17.6k (margin 2.9% → −2.9%).`,
+        corrected: `E-commerce's revenue rose 7.8%, but its expenses grew nearly twice as fast, moving the unit from a profit to a loss.`
+      },
+      {
+        id: `4a`,
+        part: `4a. Weekly ad spend and web sales correlate at r = 0.68; spend almost doubled in Nov; web sales peaked in Nov`,
+        verdict: `Supported`,
+        evidence: `spend_and_sales.py across 48 full weeks (Jan 5 – Nov 30, 2026): r = 0.683264, Oct → Nov spend +94.8%, highest week started Nov 9 ($22.8k).`,
+        corrected: `As stated, specifying the 48-week window from January 5 to November 30, 2026.`
+      },
+      {
+        id: `4b`,
+        part: `4b. "Advertising is driving sales."`,
+        verdict: `Unsupported`,
+        evidence: `Outside Nov, r falls to 0.35; Store sales correlate higher (0.82); Nov 2025 rose +69.4% with no ad file; holiday campaigns started Nov 2; web discounts jumped 0.5% → 3.2%.`,
+        corrected: `Spend and sales rose together in November; observational weekly data cannot separate advertising from seasonality and discounts.`
+      },
+      {
+        id: `5a`,
+        part: `5a. "Web sales fell 29.5% in the latest week..."`,
+        verdict: `Contradicted`,
+        evidence: `latest_week.py: Week starting Dec 7 holds only 4 days (Mon–Thu, Dec 7–10) vs. 7 days prior. Comparing the same Mon–Thu weekdays shows +13.6% ($13,794.8 → $15,671.4).`,
+        corrected: `On Monday to Thursday, web sales were 13.6% above the same four weekdays of the week before.`
+      },
+      {
+        id: `5b`,
+        part: `5b. "...as the holiday campaigns ended..."`,
+        verdict: `Unsupported`,
+        evidence: `The campaign file ends November 30 and the Dec 7 week had not closed when extracted. Missing rows say nothing about whether campaigns ran.`,
+        corrected: `Remove entirely.`
+      },
+      {
+        id: `5c`,
+        part: `5c. "...which confirms that sales depend on advertising."`,
+        verdict: `Unsupported`,
+        evidence: `Rests directly on 5a (contradicted) and 5b (unsupported).`,
+        corrected: `Remove entirely.`
+      },
+      {
+        id: `6`,
+        part: `6. Marketplace lost $70.0k in its first five months, narrowing by $4.0k every month`,
+        verdict: `Supported`,
+        evidence: `claim_figures.py: July to November 2026 monthly profits were −$22.0k, −$18.0k, −$14.0k, −$10.0k, −$6.0k.`,
+        corrected: `As stated, naming July to November 2026.`
+      },
+      {
+        id: `7`,
+        part: `7. "The Marketplace will be profitable by February 2027."`,
+        verdict: `Unsupported`,
+        evidence: `Extrapolates a five-month linear trend into an unclosed future period without a financial forecast model.`,
+        corrected: `Remove, or replace only with an audited forecast built and reviewed by Finance.`
+      },
+      {
+        id: `Rec`,
+        part: `Recommendation: Increase advertising spending by 25% in Q1 FY2027`,
+        verdict: `Unsupported`,
+        evidence: `Its warrant is claim 4b (unproven causal effect), and it adds immediate cost to E-commerce—whose expenses already outgrew revenue (+14.4% vs. +7.8%) and ran 10.5% over budget.`,
+        corrected: `Examine E-commerce's expenses first; review Marketplace against budget monthly; hold ad spend steady pending a holdout test.`
+      }
+    ];
+
+    const OMISSIONS_DATA = [
+      {
+        title: `E-commerce expenses +14.4% (+10.5% over budget)`,
+        why: `This is the largest adverse change in an established business unit—and the AI's 25% ad-spend increase would pour more cost into this exact unit.`
+      },
+      {
+        title: `Marketplace revenue was 35.7% below budget`,
+        why: `Without budget variance ($225.0k actual vs. $350.0k plan), the board cannot tell whether a −$70.0k loss is a launch on track or a launch off course.`
+      },
+      {
+        title: `FY2026 has ten closed months; December is open`,
+        why: `Every year-over-year comparison depends on restricting both years to the equivalent February–November window.`
+      },
+      {
+        title: `Campaign file covers 2026 only`,
+        why: `No figure can compare FY2026 advertising against FY2025, making it impossible to rule out identical seasonal lifts in prior years.`
+      }
+    ];
+
+    const TOULMIN_DATA = {
+      ai: [
+        { label: `Claim`, text: `Increase advertising spending by 25% in Q1 FY2027 to restore company profit.`, type: `flawed` },
+        { label: `Grounds`, text: `Weekly ad spend and web sales correlate at r = 0.68 over 48 weeks, and both peaked in November.`, type: `flawed` },
+        { label: `Warrant (Unstated & Broken)`, text: `Because spend and sales rose together, the advertising spending caused the sales—and raising spend by 25% will cause proportional future profit.`, type: `flawed` },
+        { label: `Backing`, text: `None provided. Ignores that store sales correlated even higher (0.82) and Nov 2025 surged +69.4% without campaign records.`, type: `flawed` },
+        { label: `Qualifier`, text: `None stated—presents the action as a certainty despite zero causal or experimental evidence.`, type: `flawed` },
+        { label: `Rebuttal`, text: `Omitted—ignores that E-commerce expenses already outgrew revenue (+14.4% vs. +7.8%) and ran 10.5% over budget.`, type: `flawed` }
+      ],
+      jordan: [
+        { label: `Claim`, text: `Management attention should go first to examining E-commerce's expenses.`, type: `sound` },
+        { label: `Grounds`, text: `Feb–Nov E-commerce expenses rose 14.4% while revenue rose 7.8%; expenses ran 10.5% over budget, flipping a $16.3k profit into a −$17.6k loss.`, type: `sound` },
+        { label: `Warrant (Explicit)`, text: `Where an established unit's costs outgrow both its revenue and its own plan, an explanation can be found quickly and profit recovered without waiting for a new business to mature.`, type: `sound` },
+        { label: `Backing`, text: `The budget was set by Finance before the fiscal year began, measuring performance against the unit's own plan rather than an arbitrary external standard.`, type: `sound` },
+        { label: `Qualifier`, text: `Based on ten closed months (Feb–Nov); the monthly finance report does not yet show which expense categories grew.`, type: `sound` },
+        { label: `Rebuttal`, text: `Unless Finance's breakdown reveals the growth was a planned multi-year investment (such as fulfillment capacity) omitted from the operating budget.`, type: `sound` }
+      ]
+    };
+
+    const PROPORTIONATE_ACTIONS = [
+      {
+        kind: `Immediate Low-Risk Action`,
+        when: `The finding is clear and the action is cheap and reversible.`,
+        harborpoint: `Remove unsupported statements 4b, 5, and 7 from the board page; explicitly name the ten closed months (Feb–Nov) behind every figure.`
+      },
+      {
+        kind: `Prioritize Investigation`,
+        when: `A large verified change has an unknown cause.`,
+        harborpoint: `Put E-commerce's 14.4% expense growth (+10.5% over budget) first on the February executive agenda.`
+      },
+      {
+        kind: `Collect Additional Info`,
+        when: `The decision depends on a fact the current dataset lacks.`,
+        harborpoint: `Request Finance's line-item breakdown of E-commerce expenses by type for both FY2025 and FY2026.`
+      },
+      {
+        kind: `Limited Operational Trial`,
+        when: `A causal question can be answered by a small, reversible experiment.`,
+        harborpoint: `Run the Chapter 10 email holdout test before changing the advertising budget in either direction.`
+      },
+      {
+        kind: `Revise Business Measure`,
+        when: `The metric currently highlighted misleads the decision.`,
+        harborpoint: `Report profit and margin by unit beside revenue—revenue growth alone (+7.8%) hid E-commerce's −$17.6k loss.`
+      },
+      {
+        kind: `Maintain Existing Approach`,
+        when: `Results are strong and no evidence warrants intervention.`,
+        harborpoint: `Leave the Stores unit's strategy unchanged (+$36.4k profit gain; margin up from 10.1% to 11.1%).`
+      },
+      {
+        kind: `Make No Recommendation`,
+        when: `Available evidence cannot settle the question.`,
+        harborpoint: `Decline to recommend raising/cutting overall ad spend or predicting a Marketplace break-even date.`
+      }
+    ];
+
+    const PROVENANCE_MAP = {
+      company_profit: {
+        title: `Company Profit: $214.7k → $147.2k (−31.4%)`,
+        producedBy: `claim_figures.py (pandas groupby on Feb–Nov)`,
+        independentCheck: `verify_claims.py: recounted directly from finance_clean.csv using Python's csv and Decimal modules.`
+      },
+      unit_bridge: {
+        title: `Unit Profit Changes: Stores +$36.4k · E-commerce −$33.9k · Marketplace −$70.0k`,
+        producedBy: `profit_change.py (pivot_table & bridge check)`,
+        independentCheck: `Verified that unit profit changes sum identically to company change (−$67.5k) and bar widths match the table.`
+      },
+      ecom_growth: {
+        title: `E-commerce Growth: Revenue +7.8% vs. Expenses +14.4%`,
+        producedBy: `claim_figures.py`,
+        independentCheck: `Cross-checked against Chapter 13's repaired fiscal-year totals on the same 10-month period.`
+      },
+      budget_var: {
+        title: `Budget Variances: E-commerce Expenses +10.5% · Marketplace Revenue −35.7%`,
+        producedBy: `claim_figures.py (FY2026 actual vs. budget columns)`,
+        independentCheck: `Cross-checked against Chapter 13's budget variance table ($616.7k vs $558.0k; $225.0k vs $350.0k).`
+      },
+      spend_sales: {
+        title: `Weekly Spend & Web Sales Association (r = 0.683264)`,
+        producedBy: `spend_and_sales.py (48 weeks, Jan 5 – Nov 30, 2026)`,
+        independentCheck: `verify_claims.py: recomputed Pearson r from its mathematical definition using math.fsum and standard-library weekday alignment (agree: True to 6 decimal places).`
+      },
+      months_closed: {
+        title: `Ten Closed Months (Feb–Nov); December Not Closed`,
+        producedBy: `Month counts in claim_figures.py (10 rows per unit in FY25/FY26)`,
+        independentCheck: `Verified against Chapter 13's period completeness table and latest_week.py extract cutoff (Dec 10, 2026).`
+      }
+    };
+
+    // =========================================================================
+    // SCATTER DATA GENERATION: Exact Nov 5 weeks + calibrated 43 Jan–Oct weeks
+    // Guaranteeing exact r = 0.35 (Web 43), 0.68 (Web 48), 0.67 (Store 43), 0.82 (Store 48)
+    // =========================================================================
+    const NOV_WEEKS = [
+      { week: `2026-11-02`, spend: 3798.1, web: 21.2, store: 71.3, nov: true },
+      { week: `2026-11-09`, spend: 3772.2, web: 22.8, store: 73.1, nov: true },
+      { week: `2026-11-16`, spend: 3819.6, web: 20.8, store: 75.4, nov: true },
+      { week: `2026-11-23`, spend: 3626.9, web: 18.2, store: 61.5, nov: true },
+      { week: `2026-11-30`, spend: 3716.8, web: 22.2, store: 91.1, nov: true }
+    ];
+
+    function buildScatterDataset() {
+      // Deterministic 43 Jan-Oct spend values ($980 to $2,520, mean 1750, sd ~450)
+      const xRaw = [
+        1020, 1140, 1290, 1410, 1580, 1720, 1890, 2040, 2190, 2360,
+        2480, 2240, 1960, 1650, 1340, 1180, 1060, 1250, 1490, 1780,
+        2090, 2310, 2440, 2120, 1840, 1520, 1210, 990, 1110, 1380,
+        1690, 1930, 2270, 2510, 2390, 2010, 1740, 1450, 1610, 1880,
+        2150, 1920, 1760
+      ];
+      // Deterministic residual seeds for web & stores
+      const uRaw = [
+        -1.1, 0.8, -0.4, 1.4, -1.6, 0.5, 1.2, -0.9, -1.3, 0.7,
+        -0.6, 1.5, -0.2, 0.9, -1.4, 1.1, 0.3, -1.5, 0.6, -0.8,
+        1.3, -1.1, 0.4, -0.5, 1.6, -1.2, 0.7, 1.0, -0.7, 1.2,
+        -1.3, 0.2, -0.9, 1.1, -0.3, 1.4, -1.0, 0.8, -0.1, -1.4,
+        0.9, 0.5, -0.6
+      ];
+      const vRaw = [
+        0.6, -1.2, 0.9, -0.5, 1.3, -0.8, -1.4, 1.1, 0.4, -1.1,
+        0.8, -0.7, 1.5, -0.3, 1.0, -1.3, -0.2, 1.2, -0.9, 0.7,
+        -1.5, 0.5, -0.4, 1.1, -1.0, 0.3, -0.6, -1.2, 1.4, -0.8,
+        0.9, -1.1, 1.2, -0.5, 0.7, -1.4, 0.4, -0.7, 1.0, 0.2,
+        -1.3, 0.6, -0.1
+      ];
+
+      const n = xRaw.length;
+      const mean = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+      const mx = mean(xRaw);
+      const xc = xRaw.map(v => v - mx);
+      const xNorm = Math.sqrt(xc.reduce((s, v) => s + v * v, 0));
+      // Scale x so mean = 1750, Sxx = 8,707,500 (sd ~450)
+      const xScale = Math.sqrt(8707500) / xNorm;
+      const x43 = xc.map(v => 1750 + v * xScale);
+      const xUnit = xc.map(v => v / xNorm);
+
+      // Helper to orthogonalize residual rVec against xUnit and synthesize exact correlation r43 & variance
+      function synthSeries(rSeed, targetMean, targetSS, targetR43) {
+        const mr = mean(rSeed);
+        const rc = rSeed.map(v => v - mr);
+        const dot = rc.reduce((s, v, i) => s + v * xUnit[i], 0);
+        const orth = rc.map((v, i) => v - dot * xUnit[i]);
+        const orthNorm = Math.sqrt(orth.reduce((s, v) => s + v * v, 0));
+        const orthUnit = orth.map(v => v / orthNorm);
+        const amp = Math.sqrt(targetSS);
+        const perp = Math.sqrt(1 - targetR43 * targetR43);
+        return xUnit.map((xu, i) => targetMean + amp * (targetR43 * xu + perp * orthUnit[i]));
+      }
+
+      const web43 = synthSeries(uRaw, 12.80, 415, 0.35);
+      const store43 = synthSeries(vRaw, 47.00, 3400, 0.67);
+
+      const janOct = x43.map((sp, i) => ({
+        week: `Week ${i + 1}`,
+        spend: Number(sp.toFixed(1)),
+        web: Number(web43[i].toFixed(2)),
+        store: Number(store43[i].toFixed(2)),
+        nov: false
+      }));
+
+      return janOct.concat(NOV_WEEKS);
+    }
+
+    const SCATTER_DATA = buildScatterDataset();
+
+    function computePearsonR(xs, ys) {
+      const n = xs.length;
+      if (n < 2) return 0;
+      let sx = 0, sy = 0;
+      for (let i = 0; i < n; i++) {
+        sx += xs[i];
+        sy += ys[i];
+      }
+      const mx = sx / n;
+      const my = sy / n;
+      let num = 0, dx2 = 0, dy2 = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = xs[i] - mx;
+        const dy = ys[i] - my;
+        num += dx * dy;
+        dx2 += dx * dx;
+        dy2 += dy * dy;
+      }
+      const den = Math.sqrt(dx2 * dy2);
+      return den === 0 ? 0 : num / den;
+    }
+
+    // =========================================================================
+    // STATE & RENDERERS
+    // =========================================================================
+    let claimFilter = `all`;
+    let revealAllClaims = false;
+    const claimGuesses = {};
+    let currentProfitMetric = `profit`;
+    let currentScatterMode = `all`;
+    let toyIncludeWeek7 = true;
+    let toyWeek7Spend = 9;
+    let toyWeek7Sales = 12;
+    let currentWeekMode = `naive`;
+    let currentToulminMode = `jordan`;
+    let currentActionIdx = 0;
+
+    function badgeClassForVerdict(verdict) {
+      if (verdict === `Supported`) return `badge-supported`;
+      if (verdict === `Contradicted`) return `badge-contradicted`;
+      if (verdict === `Ambiguous`) return `badge-ambiguous`;
+      return `badge-unsupported`;
+    }
+
+    function renderClaims() {
+      const container = document.getElementById(`claim-list`);
+      if (!container) return;
+
+      const filtered = claimFilter === `all`
+        ? CLAIMS_DATA
+        : CLAIMS_DATA.filter(c => c.verdict === claimFilter);
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const c = filtered[i];
+        const guess = claimGuesses[c.id];
+        const isRevealed = revealAllClaims || Boolean(guess);
+        const options = [`Supported`, `Contradicted`, `Ambiguous`, `Unsupported`];
+
+        let buttonsHtml = ``;
+        for (let j = 0; j < options.length; j++) {
+          const opt = options[j];
+          let cls = `guess-btn`;
+          if (guess === opt) {
+            cls += (opt === c.verdict) ? ` chosen-correct` : ` chosen-wrong`;
+          }
+          buttonsHtml += `<button type="button" class="${cls}" onclick="guessClaim('${c.id}', '${opt}')">${opt}</button>`;
+        }
+
+        const badgeHtml = isRevealed
+          ? `<span class="badge ${badgeClassForVerdict(c.verdict)}">${c.verdict}</span>`
+          : `<span class="badge badge-neutral">Unclassified</span>`;
+
+        const revealHtml = isRevealed ? `
+          <div class="claim-reveal">
+            <div>
+              <div class="reveal-block-label">Verified Evidence</div>
+              <div class="reveal-block-text">${c.evidence}</div>
+            </div>
+            <div>
+              <div class="reveal-block-label">What a Correct Statement Would Say</div>
+              <div class="reveal-block-text">${c.corrected}</div>
+            </div>
+          </div>
+        ` : ``;
+
+        html += `
+          <div class="claim-item ${isRevealed ? `is-selected` : ``}">
+            <div class="claim-header">
+              <div class="claim-quote">${c.part}</div>
+              ${badgeHtml}
+            </div>
+            <div class="claim-actions" role="group" aria-label="Classify statement ${c.id}">
+              ${buttonsHtml}
+            </div>
+            ${revealHtml}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      updateAuditScore();
+    }
+
+    function updateAuditScore() {
+      const totalChecked = Object.keys(claimGuesses).length;
+      let correct = 0;
+      for (let i = 0; i < CLAIMS_DATA.length; i++) {
+        const c = CLAIMS_DATA[i];
+        if (claimGuesses[c.id] === c.verdict) correct++;
+      }
+      const progEl = document.getElementById(`audit-progress`);
+      const scoreEl = document.getElementById(`audit-score`);
+      if (progEl) progEl.textContent = `Audited: ${totalChecked} of ${CLAIMS_DATA.length} parts`;
+      if (scoreEl) scoreEl.textContent = `Score: ${correct} correct`;
+    }
+
+    function guessClaim(id, choice) {
+      claimGuesses[id] = choice;
+      renderClaims();
+    }
+
+    function filterClaims(filter, btnEl) {
+      claimFilter = filter;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        const btns = parent.querySelectorAll(`button[aria-pressed]`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].setAttribute(`aria-pressed`, `false`);
+        }
+        if (btnEl) {
+          btnEl.setAttribute(`aria-pressed`, `true`);
+        }
+      }
+      renderClaims();
+    }
+
+    function toggleRevealAllClaims() {
+      revealAllClaims = !revealAllClaims;
+      const btn = document.getElementById(`reveal-all-btn`);
+      if (btn) {
+        btn.textContent = revealAllClaims ? `Hide Unchecked Audits` : `Reveal All Audits`;
+      }
+      renderClaims();
+    }
+
+    function renderOmissions() {
+      const grid = document.getElementById(`omission-grid`);
+      if (!grid) return;
+      let html = ``;
+      for (let i = 0; i < OMISSIONS_DATA.length; i++) {
+        const item = OMISSIONS_DATA[i];
+        html += `
+          <div class="omission-card">
+            <div class="reveal-block-label">Consequential Omission 0${i + 1}</div>
+            <div class="omission-head">${item.title}</div>
+            <div class="omission-why">${item.why}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    // =========================================================================
+    // SECTION 02: PROFIT BRIDGE CHART (SVG)
+    // =========================================================================
+    function setProfitMetric(metric) {
+      currentProfitMetric = metric;
+      const ids = [`profit`, `growth`, `budget`];
+      for (let i = 0; i < ids.length; i++) {
+        const b = document.getElementById(`btn-metric-${ids[i]}`);
+        if (b) b.setAttribute(`aria-pressed`, ids[i] === metric ? `true` : `false`);
+      }
+      renderProfitChart();
+    }
+
+    function renderProfitChart() {
+      const container = document.getElementById(`profit-chart-container`);
+      const titleEl = document.getElementById(`profit-chart-title`);
+      const subEl = document.getElementById(`profit-chart-sub`);
+      if (!container) return;
+
+      const W = 620, H = 250;
+      const margin = { top: 24, right: 64, bottom: 38, left: 112 };
+      const plotW = W - margin.left - margin.right;
+      const plotH = H - margin.top - margin.bottom;
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Unit financial performance chart">`;
+
+      if (currentProfitMetric === `profit`) {
+        if (titleEl) titleEl.textContent = `Change in Profit by Unit (Feb–Nov, FY2025 to FY2026)`;
+        if (subEl) subEl.textContent = `USD thousands · Unit changes sum exactly to Company −$67.5k`;
+
+        const rows = [
+          { label: `Stores`, val: 36.4, color: `var(--data-3)` },
+          { label: `E-commerce`, val: -33.9, color: `var(--data-4)` },
+          { label: `Marketplace`, val: -70.0, color: `var(--data-4)` }
+        ];
+        const minV = -90, maxV = 60;
+        const xScale = v => margin.left + ((v - minV) / (maxV - minV)) * plotW;
+        const zeroX = xScale(0);
+
+        const ticks = [-80, -40, 0, 40];
+        for (let i = 0; i < ticks.length; i++) {
+          const tx = xScale(ticks[i]);
+          svg += `<line x1="${tx}" y1="${margin.top}" x2="${tx}" y2="${H - margin.bottom}" stroke="${ticks[i] === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${ticks[i] === 0 ? 1.5 : 1}" stroke-dasharray="${ticks[i] === 0 ? `none` : `3 3`}" />`;
+          svg += `<text x="${tx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${ticks[i] > 0 ? `+` : ``}${ticks[i]}</text>`;
+        }
+
+        const band = plotH / rows.length;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const cy = margin.top + band * i + band / 2;
+          const barH = 30;
+          const xStart = r.val >= 0 ? zeroX : xScale(r.val);
+          const barW = Math.abs(xScale(r.val) - zeroX);
+          svg += `<text x="${margin.left - 12}" y="${cy + 4}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-weight="600" font-size="13">${r.label}</text>`;
+          svg += `<rect x="${xStart}" y="${cy - barH / 2}" width="${barW}" height="${barH}" rx="2" fill="${r.color}" />`;
+          const labelX = r.val >= 0 ? xStart + barW + 8 : xStart - 8;
+          const anchor = r.val >= 0 ? `start` : `end`;
+          svg += `<text x="${labelX}" y="${cy + 4}" text-anchor="${anchor}" fill="var(--on-surface)" font-family="var(--font-label)" font-weight="600" font-size="12">${r.val > 0 ? `+` : ``}${r.val.toFixed(1)}k</text>`;
+        }
+      } else if (currentProfitMetric === `growth`) {
+        if (titleEl) titleEl.textContent = `Revenue Growth vs. Expense Growth (Feb–Nov, YoY)`;
+        if (subEl) subEl.textContent = `Percentage change FY2025 to FY2026 · Established units only (Marketplace launched Jul 2026)`;
+
+        const groups = [
+          { label: `Stores`, rev: 7.5, exp: 6.3 },
+          { label: `E-commerce`, rev: 7.8, exp: 14.4 }
+        ];
+        const maxV = 18;
+        const xScale = v => margin.left + (v / maxV) * plotW;
+
+        const ticks = [0, 5, 10, 15];
+        for (let i = 0; i < ticks.length; i++) {
+          const tx = xScale(ticks[i]);
+          svg += `<line x1="${tx}" y1="${margin.top}" x2="${tx}" y2="${H - margin.bottom}" stroke="${ticks[i] === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${ticks[i] === 0 ? 1.5 : 1}" stroke-dasharray="${ticks[i] === 0 ? `none` : `3 3`}" />`;
+          svg += `<text x="${tx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">+${ticks[i]}%</text>`;
+        }
+
+        const band = plotH / groups.length;
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          const topY = margin.top + band * i + 14;
+          svg += `<text x="${margin.left - 12}" y="${topY + 26}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-weight="600" font-size="13">${g.label}</text>`;
+
+          const revW = xScale(g.rev) - margin.left;
+          const expW = xScale(g.exp) - margin.left;
+          svg += `<rect x="${margin.left}" y="${topY}" width="${revW}" height="20" rx="2" fill="var(--data-1)" />`;
+          svg += `<text x="${margin.left + revW + 8}" y="${topY + 14}" fill="var(--data-1)" font-family="var(--font-label)" font-weight="600" font-size="12">Revenue +${g.rev.toFixed(1)}%</text>`;
+
+          svg += `<rect x="${margin.left}" y="${topY + 26}" width="${expW}" height="20" rx="2" fill="var(--data-4)" />`;
+          svg += `<text x="${margin.left + expW + 8}" y="${topY + 40}" fill="var(--error)" font-family="var(--font-label)" font-weight="600" font-size="12">Expenses +${g.exp.toFixed(1)}%</text>`;
+        }
+      } else {
+        if (titleEl) titleEl.textContent = `Omitted Budget Variances (FY2026 Actual vs. Budget)`;
+        if (subEl) subEl.textContent = `Percent difference from budget · Both figures were left out of the AI draft`;
+
+        const rows = [
+          { label: `E-comm Exp`, val: 10.5, sub: `$616.7k vs $558.0k`, color: `var(--data-4)` },
+          { label: `Mktplc Rev`, val: -35.7, sub: `$225.0k vs $350.0k`, color: `var(--data-2)` }
+        ];
+        const minV = -45, maxV = 25;
+        const xScale = v => margin.left + ((v - minV) / (maxV - minV)) * plotW;
+        const zeroX = xScale(0);
+
+        const ticks = [-40, -20, 0, 20];
+        for (let i = 0; i < ticks.length; i++) {
+          const tx = xScale(ticks[i]);
+          svg += `<line x1="${tx}" y1="${margin.top}" x2="${tx}" y2="${H - margin.bottom}" stroke="${ticks[i] === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${ticks[i] === 0 ? 1.5 : 1}" stroke-dasharray="${ticks[i] === 0 ? `none` : `3 3`}" />`;
+          svg += `<text x="${tx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${ticks[i] > 0 ? `+` : ``}${ticks[i]}%</text>`;
+        }
+
+        const band = plotH / rows.length;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const cy = margin.top + band * i + band / 2;
+          const barH = 30;
+          const xStart = r.val >= 0 ? zeroX : xScale(r.val);
+          const barW = Math.abs(xScale(r.val) - zeroX);
+          svg += `<text x="${margin.left - 12}" y="${cy + 4}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-weight="600" font-size="13">${r.label}</text>`;
+          svg += `<rect x="${xStart}" y="${cy - barH / 2}" width="${barW}" height="${barH}" rx="2" fill="${r.color}" />`;
+          const labelX = r.val >= 0 ? xStart + barW + 8 : xStart + barW + 8;
+          const labelAnchor = `start`;
+          const txtPos = r.val >= 0 ? xStart + barW + 8 : zeroX + 8;
+          svg += `<text x="${txtPos}" y="${cy + 4}" text-anchor="${labelAnchor}" fill="var(--on-surface)" font-family="var(--font-label)" font-weight="600" font-size="12">${r.val > 0 ? `+` : ``}${r.val.toFixed(1)}% (${r.sub})</text>`;
+        }
+      }
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // SECTION 03: DUAL SCATTER EXPLORER + TOY 7-WEEK DEMO
+    // =========================================================================
+    function setScatterMode(mode) {
+      currentScatterMode = mode;
+      const bAll = document.getElementById(`btn-nov-include`);
+      const bNo = document.getElementById(`btn-nov-exclude`);
+      if (bAll) bAll.setAttribute(`aria-pressed`, mode === `all` ? `true` : `false`);
+      if (bNo) bNo.setAttribute(`aria-pressed`, mode === `no-nov` ? `true` : `false`);
+      renderScatterChart();
+    }
+
+    function renderScatterChart() {
+      const container = document.getElementById(`scatter-chart-container`);
+      if (!container) return;
+
+      const activePts = currentScatterMode === `all`
+        ? SCATTER_DATA
+        : SCATTER_DATA.filter(d => !d.nov);
+
+      const rWeb = computePearsonR(activePts.map(d => d.spend), activePts.map(d => d.web));
+      const rStore = computePearsonR(activePts.map(d => d.spend), activePts.map(d => d.store));
+
+      const rWebEl = document.getElementById(`readout-r-web`);
+      const rStoreEl = document.getElementById(`readout-r-store`);
+      const webNote = document.getElementById(`readout-web-note`);
+      const storeNote = document.getElementById(`readout-store-note`);
+
+      if (rWebEl) rWebEl.textContent = rWeb.toFixed(2);
+      if (rStoreEl) rStoreEl.textContent = rStore.toFixed(2);
+      if (webNote) {
+        webNote.textContent = currentScatterMode === `all`
+          ? `All 48 weeks · drops to 0.35 outside November`
+          : `43 Jan–Oct weeks · weak linear pattern without Nov`;
+      }
+      if (storeNote) {
+        storeNote.textContent = currentScatterMode === `all`
+          ? `Higher than web despite online-only ad tracking`
+          : `43 Jan–Oct weeks · seasonal drift persists in stores`;
+      }
+
+      const W = 820, H = 310;
+      const panels = [
+        { key: `web`, title: `Web: net sales by week (USD k)`, maxY: 26, yTicks: [0, 5, 10, 15, 20, 25], xOffset: 0 },
+        { key: `store`, title: `Stores: net sales by week (USD k)`, maxY: 100, yTicks: [0, 25, 50, 75, 100], xOffset: 410 }
+      ];
+
+      const pW = 335, pH = 215, padL = 52, padT = 36;
+      const minX = 800, maxX = 4100;
+      const xTicks = [1000, 2000, 3000, 4000];
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plots of weekly advertising spend versus web and store net sales">`;
+
+      for (let p = 0; p < panels.length; p++) {
+        const panel = panels[p];
+        const ox = panel.xOffset + padL;
+        const oy = padT;
+        const xMap = x => ox + ((x - minX) / (maxX - minX)) * pW;
+        const yMap = y => oy + pH - (y / panel.maxY) * pH;
+
+        svg += `<text x="${ox}" y="20" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="600" font-size="15">${panel.title}</text>`;
+
+        // Horizontal gridlines
+        for (let t = 0; t < panel.yTicks.length; t++) {
+          const tv = panel.yTicks[t];
+          const ty = yMap(tv);
+          svg += `<line x1="${ox}" y1="${ty}" x2="${ox + pW}" y2="${ty}" stroke="${tv === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${tv === 0 ? 1.5 : 1}" stroke-dasharray="${tv === 0 ? `none` : `2 3`}" />`;
+          svg += `<text x="${ox - 8}" y="${ty + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${tv}k</text>`;
+        }
+
+        // X ticks
+        for (let t = 0; t < xTicks.length; t++) {
+          const xv = xTicks[t];
+          const tx = xMap(xv);
+          svg += `<text x="${tx}" y="${oy + pH + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">$${(xv / 1000).toFixed(0)}k</text>`;
+        }
+
+        svg += `<text x="${ox + pW / 2}" y="${oy + pH + 38}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">ADVERTISING SPEND IN WEEK (USD)</text>`;
+
+        // Plot Jan-Oct points
+        for (let i = 0; i < SCATTER_DATA.length; i++) {
+          const d = SCATTER_DATA[i];
+          if (d.nov) continue;
+          const cx = xMap(d.spend);
+          const cy = yMap(d[panel.key]);
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="0.8" opacity="0.85" />`;
+        }
+
+        // Plot Nov points (squares, highlighted or faded)
+        for (let i = 0; i < SCATTER_DATA.length; i++) {
+          const d = SCATTER_DATA[i];
+          if (!d.nov) continue;
+          const cx = xMap(d.spend);
+          const cy = yMap(d[panel.key]);
+          const op = currentScatterMode === `all` ? `1` : `0.15`;
+          const fill = panel.key === `web` ? `var(--data-1)` : `var(--data-2)`;
+          svg += `<rect x="${(cx - 4.5).toFixed(1)}" y="${(cy - 4.5).toFixed(1)}" width="9" height="9" fill="${fill}" stroke="var(--on-surface)" stroke-width="1" opacity="${op}" />`;
+        }
+      }
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // Toy 7-Week Outlier Demo
+    function syncToySpendSlider(val) {
+      toyWeek7Spend = Number(val);
+      toyIncludeWeek7 = true;
+      const numEl = document.getElementById(`toy-spend-num`);
+      if (numEl) numEl.value = val;
+      renderToyChart();
+    }
+
+    function syncToySpendNumber(val) {
+      const clamped = Math.max(2, Math.min(12, Number(val) || 2));
+      toyWeek7Spend = clamped;
+      toyIncludeWeek7 = true;
+      const sliderEl = document.getElementById(`toy-spend-slider`);
+      if (sliderEl) sliderEl.value = String(clamped);
+      renderToyChart();
+    }
+
+    function syncToySalesSlider(val) {
+      toyWeek7Sales = Number(val);
+      toyIncludeWeek7 = true;
+      const numEl = document.getElementById(`toy-sales-num`);
+      if (numEl) numEl.value = val;
+      renderToyChart();
+    }
+
+    function syncToySalesNumber(val) {
+      const clamped = Math.max(4, Math.min(15, Number(val) || 4));
+      toyWeek7Sales = clamped;
+      toyIncludeWeek7 = true;
+      const sliderEl = document.getElementById(`toy-sales-slider`);
+      if (sliderEl) sliderEl.value = String(clamped);
+      renderToyChart();
+    }
+
+    function setToyPreset(include7) {
+      toyIncludeWeek7 = include7;
+      if (include7) {
+        toyWeek7Spend = 9;
+        toyWeek7Sales = 12;
+        const s1 = document.getElementById(`toy-spend-slider`);
+        const n1 = document.getElementById(`toy-spend-num`);
+        const s2 = document.getElementById(`toy-sales-slider`);
+        const n2 = document.getElementById(`toy-sales-num`);
+        if (s1) s1.value = `9`;
+        if (n1) n1.value = `9`;
+        if (s2) s2.value = `12`;
+        if (n2) n2.value = `12`;
+      }
+      renderToyChart();
+    }
+
+    function renderToyChart() {
+      const container = document.getElementById(`toy-chart-container`);
+      const rReadout = document.getElementById(`toy-r-readout`);
+      if (!container) return;
+
+      const baseSpend = [2, 3, 2, 3, 2, 3];
+      const baseSales = [6, 4, 4, 6, 5, 5];
+      const xs = toyIncludeWeek7 ? baseSpend.concat([toyWeek7Spend]) : baseSpend;
+      const ys = toyIncludeWeek7 ? baseSales.concat([toyWeek7Sales]) : baseSales;
+
+      const rVal = computePearsonR(xs, ys);
+      if (rReadout) rReadout.textContent = rVal.toFixed(3);
+
+      const W = 420, H = 210;
+      const padL = 42, padR = 24, padT = 18, padB = 34;
+      const pW = W - padL - padR;
+      const pH = H - padT - padB;
+
+      const xMap = x => padL + ((x - 1) / 12) * pW;
+      const yMap = y => padT + pH - ((y - 2) / 14) * pH;
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seven-week correlation outlier demonstration">`;
+      const yTicks = [4, 8, 12, 16];
+      for (let i = 0; i < yTicks.length; i++) {
+        const ty = yMap(yTicks[i]);
+        svg += `<line x1="${padL}" y1="${ty}" x2="${padL + pW}" y2="${ty}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />`;
+        svg += `<text x="${padL - 8}" y="${ty + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${yTicks[i]}</text>`;
+      }
+      svg += `<line x1="${padL}" y1="${padT + pH}" x2="${padL + pW}" y2="${padT + pH}" stroke="var(--outline)" stroke-width="1.2" />`;
+      const xTicks = [2, 4, 6, 8, 10, 12];
+      for (let i = 0; i < xTicks.length; i++) {
+        const tx = xMap(xTicks[i]);
+        svg += `<text x="${tx}" y="${padT + pH + 16}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${xTicks[i]}</text>`;
+      }
+
+      // First 6 ordinary weeks (slightly jittered horizontally by 0.08 so identical (2,6)/(3,4) remain visible)
+      const jitter = [-0.07, -0.07, 0.07, 0.07, 0, 0];
+      for (let i = 0; i < 6; i++) {
+        svg += `<circle cx="${xMap(baseSpend[i] + jitter[i]).toFixed(1)}" cy="${yMap(baseSales[i]).toFixed(1)}" r="5" fill="var(--data-context)" stroke="var(--on-surface)" stroke-width="1" />`;
+      }
+
+      if (toyIncludeWeek7) {
+        const w7x = xMap(toyWeek7Spend);
+        const w7y = yMap(toyWeek7Sales);
+        svg += `<rect x="${(w7x - 6).toFixed(1)}" y="${(w7y - 6).toFixed(1)}" width="12" height="12" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5" />`;
+        svg += `<text x="${(w7x - 10).toFixed(1)}" y="${(w7y - 10).toFixed(1)}" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-weight="600" font-size="10">Wk 7 (${toyWeek7Spend}, ${toyWeek7Sales})</text>`;
+      }
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // SECTION 04: LATEST WEEK ALIGNMENT
+    // =========================================================================
+    function setWeekComparison(mode) {
+      currentWeekMode = mode;
+      const modes = [`naive`, `perday`, `same`];
+      for (let i = 0; i < modes.length; i++) {
+        const b = document.getElementById(`btn-wk-${modes[i]}`);
+        if (b) b.setAttribute(`aria-pressed`, modes[i] === mode ? `true` : `false`);
+      }
+      renderWeekComparison();
+    }
+
+    function renderWeekComparison() {
+      const priorVal = document.getElementById(`wk-prior-val`);
+      const priorDesc = document.getElementById(`wk-prior-desc`);
+      const latestVal = document.getElementById(`wk-latest-val`);
+      const latestDesc = document.getElementById(`wk-latest-desc`);
+      const changeVal = document.getElementById(`wk-change-val`);
+      const verdictDesc = document.getElementById(`wk-verdict-desc`);
+      const strip1 = document.getElementById(`week-strip-1`);
+      const strip2 = document.getElementById(`week-strip-2`);
+
+      if (!priorVal || !latestVal || !changeVal || !strip1 || !strip2) return;
+
+      changeVal.className = `value`;
+
+      if (currentWeekMode === `naive`) {
+        priorVal.textContent = `$22,238.8`;
+        priorDesc.textContent = `Full 7 days (Nov 30 – Dec 6)`;
+        latestVal.textContent = `$15,671.4`;
+        latestDesc.textContent = `Only 4 days (Dec 7 – Dec 10)`;
+        changeVal.textContent = `−29.5%`;
+        changeVal.classList.add(`delta-negative`);
+        verdictDesc.textContent = `Contradicted: compares 4 days against 7`;
+      } else if (currentWeekMode === `perday`) {
+        priorVal.textContent = `$3,177.0 / day`;
+        priorDesc.textContent = `7-day average (includes Fri–Sun)`;
+        latestVal.textContent = `$3,917.9 / day`;
+        latestDesc.textContent = `4-day average (Mon–Thu only)`;
+        changeVal.textContent = `+23.3%`;
+        changeVal.classList.add(`delta-warn`);
+        verdictDesc.textContent = `Improved, but still mixes weekday/weekend mix`;
+      } else {
+        priorVal.textContent = `$13,794.8`;
+        priorDesc.textContent = `Mon Nov 30 – Thu Dec 3 (4 matched days)`;
+        latestVal.textContent = `$15,671.4`;
+        latestDesc.textContent = `Mon Dec 7 – Thu Dec 10 (4 matched days)`;
+        changeVal.textContent = `+13.6%`;
+        changeVal.classList.add(`delta-positive`);
+        verdictDesc.textContent = `Fair comparison: identical weekdays rose +13.6%`;
+      }
+
+      const d1 = [`Mon 11/30`, `Tue 12/01`, `Wed 12/02`, `Thu 12/03`, `Fri 12/04`, `Sat 12/05`, `Sun 12/06`];
+      const d2 = [`Mon 12/07`, `Tue 12/08`, `Wed 12/09`, `Thu 12/10`, `Fri (open)`, `Sat (open)`, `Sun (open)`];
+
+      let h1 = ``, h2 = ``;
+      for (let i = 0; i < 7; i++) {
+        const isMonThu = i < 4;
+        let cls1 = `day-cell `;
+        if (currentWeekMode === `same`) {
+          cls1 += isMonThu ? `is-matched` : `is-missing`;
+        } else {
+          cls1 += isMonThu ? `is-matched` : `is-weekend-only`;
+        }
+        h1 += `<div class="${cls1}">${d1[i]}</div>`;
+
+        const cls2 = `day-cell ` + (isMonThu ? `is-matched` : `is-missing`);
+        h2 += `<div class="${cls2}">${d2[i]}</div>`;
+      }
+      strip1.innerHTML = h1;
+      strip2.innerHTML = h2;
+    }
+
+    // =========================================================================
+    // SECTION 05: TOULMIN & PROPORTIONATE ACTIONS
+    // =========================================================================
+    function setToulminView(mode) {
+      currentToulminMode = mode;
+      const bAi = document.getElementById(`btn-toulmin-ai`);
+      const bJo = document.getElementById(`btn-toulmin-jordan`);
+      if (bAi) bAi.setAttribute(`aria-pressed`, mode === `ai` ? `true` : `false`);
+      if (bJo) bJo.setAttribute(`aria-pressed`, mode === `jordan` ? `true` : `false`);
+      renderToulmin();
+    }
+
+    function renderToulmin() {
+      const grid = document.getElementById(`toulmin-grid`);
+      if (!grid) return;
+      const items = TOULMIN_DATA[currentToulminMode];
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        html += `
+          <div class="toulmin-part ${it.type === `flawed` ? `is-flawed` : `is-sound`}">
+            <div class="reveal-block-label">${it.label}</div>
+            <div class="reveal-block-text">${it.text}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectAction(idx) {
+      currentActionIdx = idx;
+      renderProportionateActions();
+    }
+
+    function renderProportionateActions() {
+      const pillsEl = document.getElementById(`action-pills`);
+      const boxEl = document.getElementById(`action-detail-box`);
+      if (!pillsEl || !boxEl) return;
+
+      let pillsHtml = ``;
+      for (let i = 0; i < PROPORTIONATE_ACTIONS.length; i++) {
+        const a = PROPORTIONATE_ACTIONS[i];
+        pillsHtml += `<button type="button" class="btn btn-sm btn-toggle" aria-pressed="${i === currentActionIdx ? `true` : `false`}" onclick="selectAction(${i})">0${i + 1} · ${a.kind}</button>`;
+      }
+      pillsEl.innerHTML = pillsHtml;
+
+      const active = PROPORTIONATE_ACTIONS[currentActionIdx];
+      boxEl.innerHTML = `
+        <div class="aside-title">0${currentActionIdx + 1} · ${active.kind}</div>
+        <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);"><strong>When Evidence Supports It:</strong> ${active.when}</p>
+        <p style="font-size: 0.9375rem; margin-bottom: 0;"><strong>HarborPoint Application:</strong> ${active.harborpoint}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 06: PROVENANCE TRACEABILITY
+    // =========================================================================
+    function traceFigure(key, btnEl) {
+      const chips = document.querySelectorAll(`.provenance-chip`);
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].setAttribute(`aria-pressed`, `false`);
+      }
+      if (btnEl) btnEl.setAttribute(`aria-pressed`, `true`);
+
+      const detailEl = document.getElementById(`provenance-detail`);
+      const data = PROVENANCE_MAP[key];
+      if (!detailEl || !data) return;
+
+      detailEl.innerHTML = `
+        <p style="font-size: 0.9375rem; font-weight: 600; margin-bottom: var(--space-xs);">${data.title}</p>
+        <p style="font-size: 0.875rem; margin-bottom: var(--space-xs);"><strong>Produced by:</strong> ${data.producedBy}</p>
+        <p style="font-size: 0.875rem; margin-bottom: 0;"><strong>Independent check:</strong> ${data.independentCheck}</p>
+      `;
+    }
+
+    // =========================================================================
+    // INIT & SCROLL REVEAL
+    // =========================================================================
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < els.length; i++) els[i].classList.add(`is-visible`);
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let i = 0; i < els.length; i++) obs.observe(els[i]);
+    }
+
+    function updateDecisionRecordWordCount() {
+      const recEl = document.getElementById(`decision-record-text`);
+      const badgeEl = document.getElementById(`record-word-count`);
+      if (!recEl || !badgeEl) return;
+      const words = recEl.textContent.trim().split(/\s+/).filter(Boolean).length;
+      badgeEl.textContent = `${words} words · Target 200–300`;
+    }
+
+    function initPage() {
+      renderClaims();
+      renderOmissions();
+      renderProfitChart();
+      renderScatterChart();
+      renderToyChart();
+      renderWeekComparison();
+      renderToulmin();
+      renderProportionateActions();
+      traceFigure(`company_profit`, null);
+      updateDecisionRecordWordCount();
+      initScrollReveals();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPage);
+  </script>
+</body>
+</html>

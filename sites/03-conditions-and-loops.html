@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Business Rules, Decisions, and Repetition — HarborPoint Briefing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #b36b00;
+      --positive-tint: #ebf5f0;
+      --warning-tint: #fdf3dc;
+      --error-tint: #fbeceb;
+      --secondary-tint: #eaf1f4;
+      --badge-amber-bg: #f5e6c4;
+
+      /* Focus ring */
+      --focus: var(--secondary);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+    .prose {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin-top: var(--space-sm);
+    }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Quick section jump strip */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      padding: 0.45rem 0.7rem;
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .stat-delta.warn {
+      color: var(--tertiary);
+    }
+    .stat-delta.danger {
+      color: var(--error);
+    }
+
+    /* Index badges & section structure */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .index-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.18rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Aside / methodology callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    /* Interactive workbench & container query */
+    .workbench {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .workbench-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .workbench-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .workbench-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .workbench-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Controls: buttons, segmented toggles, sliders, inputs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn.gold-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    input[type="number"] {
+      width: 130px;
+    }
+    input[type="range"] {
+      accent-color: var(--secondary);
+      min-height: 44px;
+      flex: 1 1 180px;
+      cursor: pointer;
+    }
+
+    /* Status badges */
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag.pass {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .tag.warn {
+      background: var(--badge-amber-bg);
+      color: var(--tertiary);
+    }
+    .tag.fail {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .tag.info {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag.neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    tbody tr.highlight-row {
+      background: var(--warning-tint);
+    }
+    tbody tr.clickable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tbody tr.clickable-row:hover {
+      background: var(--surface-container);
+    }
+    tbody tr.selected-row {
+      background: var(--secondary-tint);
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Code blocks & interactive line inspector */
+    .code-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .code-line {
+      display: flex;
+      gap: var(--space-sm);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      white-space: pre;
+    }
+    .code-line.defect {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .code-line.fixed {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .code-ln {
+      color: var(--on-surface-variant);
+      user-select: none;
+      width: 2ch;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Outcome comparison cards */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rule-card.disagree {
+      border-color: var(--tertiary);
+      background: var(--warning-tint);
+    }
+
+    /* Receipt distribution bar matrix */
+    .receipt-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .receipt-cell {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      text-align: right;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .receipt-cell.qualifies {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .receipt-cell.boundary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+
+    /* SVG Flowchart & Charts */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Stepper / Rush queue */
+    .rush-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .rush-item {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .rush-item.current {
+      border-color: var(--outline);
+      background: var(--warning-tint);
+    }
+    .rush-item.picked {
+      border-color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .rush-item.skipped {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Defect diagnostic cards */
+    .defect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .defect-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .defect-reveal {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .defect-reveal.open {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .section-lead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .receipt-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .workbench, .figure-card {
+        padding: var(--space-md);
+      }
+      .receipt-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier · Ch. 03</span>
+        <span class="dossier-meta">HarborPoint Retail Group · Monday, March 23, 2026</span>
+        <span class="dossier-meta">Python Decisions &amp; Repetition</span>
+      </div>
+      <h1>One Cent, One Customer, Three Silent Bugs</h1>
+      <p class="standfirst">
+        On a single Monday morning, analyst Jordan Ellis had to turn three plain-English retail policies into exact Python rules. The hardest part was not syntax—it was catching where plausible-looking programs quietly misclassified real customers, inventory, and shipments.
+      </p>
+      <nav class="jump-nav" aria-label="Briefing sections">
+        <a class="jump-link" href="#sec-01">01 · Boundaries</a>
+        <a class="jump-link" href="#sec-02">02 · Decision Tables</a>
+        <a class="jump-link" href="#sec-03">03 · Loops &amp; Rush Limits</a>
+        <a class="jump-link" href="#sec-04">04 · AI Defect Audit</a>
+        <a class="jump-link" href="#sec-05">05 · Verification &amp; Files</a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE FIGURES -->
+    <section aria-label="Key briefing metrics">
+      <div class="stat-grid">
+        <article class="figure-card">
+          <div class="stat-label">Loyalty Eligibility (S01, Mar 16–22)</div>
+          <div class="value stat-value">16 vs 15</div>
+          <div class="stat-delta warn">1-cent wording gap = receipt T0003396 ($100.00)</div>
+        </article>
+        <article class="figure-card">
+          <div class="stat-label">Member Checkout Receipts</div>
+          <div class="value stat-value">$3,509.00</div>
+          <div class="stat-delta">28 of 54 store transactions · $160 total discount cost</div>
+        </article>
+        <article class="figure-card">
+          <div class="stat-label">AI Assistant’s Reported Count</div>
+          <div class="value stat-value">17</div>
+          <div class="stat-delta danger">16 − 6 missed multi-line + 7 non-member lines</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: THRESHOLDS & BOUNDARIES -->
+    <section id="sec-01" class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · Thresholds</span>
+        <span class="dossier-meta">Claire Brennan · Marketing Loyalty Rule</span>
+      </div>
+
+      <div class="section-lead">
+        <div class="prose">
+          <h2>A one-cent gap in wording changes who receives the $10 discount</h2>
+          <p>
+            Claire Brennan, HarborPoint’s VP of marketing, wanted to know how many Harbor Square (<code>S01</code>) purchases during March 16–22, 2026 would have earned a $10 spring loyalty reward. Yet her two documents contradicted each other: the internal policy draft rewarded members who spend <strong>“more than $100”</strong> (exclusive: <code>spend &gt; 100</code>), while the customer email already drafted promised <strong>“$100 or more”</strong> (inclusive: <code>spend &gt;= 100</code>).
+          </p>
+          <p>
+            Testing a rule at $50 or $500 never exposes that discrepancy, because both operators agree everywhere except at the <strong>boundary value</strong> of exactly <code>$100.00</code>. Worse, Chapter 2’s floating-point arithmetic can store a $100 total as <code>99.99999999999999</code>—so comparing raw floats without <code>round(total, 2)</code> can disqualify an exact $100.00 receipt even under <code>&gt;=</code>.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Three Boundary Questions Before Coding</div>
+          <p><strong>1. Inclusive or exclusive?</strong> At <code>$100.00</code>, does the customer qualify?</p>
+          <p><strong>2. Single receipt or weekly spend?</strong> Claire confirmed one receipt at checkout, before any later return.</p>
+          <p><strong>3. Members only?</strong> Guest checkouts have an empty <code>customer_id</code> and never qualify—checked via <code>is not None</code> or <code>!= ""</code>.</p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 1: BOUNDARY PROBE -->
+      <div class="workbench" id="boundary-workbench">
+        <div class="workbench-head">
+          <div>
+            <div class="workbench-kicker">Interactive Probe · policy_boundaries.py</div>
+            <h3>Test the Loyalty Rule at Its Boundary ($99.99 / $100.00 / $100.01)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="setBoundaryPreset(99.99, true)">$99.99 Member</button>
+            <button type="button" class="btn gold-active" onclick="setBoundaryPreset(100.00, true)">$100.00 (T0003396)</button>
+            <button type="button" class="btn" onclick="setBoundaryPreset(100.01, true)">$100.01 Member</button>
+            <button type="button" class="btn" onclick="setBoundaryPreset(99.99999999999999, true)">Float 99.99999999999999</button>
+            <button type="button" class="btn" onclick="setBoundaryPreset(150.00, false)">$150.00 Guest (T4)</button>
+          </div>
+        </div>
+
+        <div class="workbench-split">
+          <div class="prose">
+            <div class="control-group">
+              <label class="control-label" for="spend-number">Receipt Total After Discounts ($)</label>
+              <div class="input-row">
+                <input type="range" id="spend-slider" min="95" max="105" step="0.01" value="100.00" oninput="syncSpendFromSlider(this.value)">
+                <input type="number" id="spend-number" step="0.01" min="0" max="500" value="100.00" oninput="syncSpendFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Shopper Status (<code>customer_id</code>)</span>
+              <div class="btn-row">
+                <button type="button" id="btn-member-yes" class="btn active" onclick="setMemberStatus(true)">Loyalty Member ("C02251")</button>
+                <button type="button" id="btn-member-no" class="btn" onclick="setMemberStatus(false)">Guest Shopper ("")</button>
+              </div>
+            </div>
+
+            <div class="aside-box" id="boundary-note">
+              <div class="aside-title">Real Harbor Square Receipt T0003396 (Sat, Mar 21)</div>
+              <p>Picture Frame Set (3) <code>$32.00</code> + Fabric Bins (6) <code>$36.00</code> + Pour-Over Coffee Kit <code>$32.00</code> = <strong><code>$100.00</code></strong>. The draft and email disagree only here.</p>
+            </div>
+          </div>
+
+          <div class="rule-grid" id="boundary-results">
+            <div class="rule-card" id="card-draft">
+              <div class="stat-label">Draft Policy (<code>spend &gt; 100</code>)</div>
+              <div class="mono" style="font-size: 1.35rem; font-weight: 600;" id="res-draft-val">False</div>
+              <span class="tag fail" id="res-draft-tag">Rejected ($0)</span>
+              <div class="stat-delta" id="res-draft-why">100.00 is not strictly greater than 100.</div>
+            </div>
+
+            <div class="rule-card" id="card-email">
+              <div class="stat-label">Customer Email (<code>round(spend, 2) &gt;= 100</code>)</div>
+              <div class="mono" style="font-size: 1.35rem; font-weight: 600;" id="res-email-val">True</div>
+              <span class="tag pass" id="res-email-tag">Qualifies ($10 off)</span>
+              <div class="stat-delta" id="res-email-why">Inclusive threshold + member verified.</div>
+            </div>
+
+            <div class="rule-card" id="card-rawfloat">
+              <div class="stat-label">Unrounded Float (<code>raw &gt;= 100</code>)</div>
+              <div class="mono" style="font-size: 1.35rem; font-weight: 600;" id="res-raw-val">True</div>
+              <span class="tag pass" id="res-raw-tag">Qualifies</span>
+              <div class="stat-delta" id="res-raw-why">Exact float equals 100.00.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: DECISION TABLES & CONDITION ORDER -->
+    <section id="sec-02" class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · Decision Tables</span>
+        <span class="dossier-meta">Ravi Mehta (DC-EAST Stock) &amp; Tomás Herrera (Shipments)</span>
+      </div>
+
+      <div class="section-lead">
+        <div class="prose">
+          <h2>Put special cases first, and test every empty row in the table</h2>
+          <p>
+            In Python, an <code>if / elif / else</code> chain executes only the <em>first</em> branch whose condition is true. That makes branch order a business decision. For Ravi Mehta’s 12 Bedding &amp; Bath items at DC-EAST, a stockout (<code>0</code> units) is also “10 or fewer” (<code>&lt;= 10</code>). If a programmer puts <code>&lt;= 10</code> first, <code>Shower Curtain</code> is misclassified as a routine reorder instead of an urgent stockout—and Python gives no error.
+          </p>
+          <p>
+            Tomás Herrera’s fulfillment report adds a second trap: missing delivery dates arrive from CSV files as empty strings (<code>""</code>) or <code>None</code>. A naive string comparison (<code>delivered &gt; promised</code>) evaluates <code>"" &gt; "2026-03-23"</code> as <code>False</code>, silently labeling unshipped, overdue packages as <strong>on time</strong>.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Why Averages Mislead Operations</div>
+          <p>
+            Across Ravi’s 12 products, total inventory is <strong>258 units</strong> and the mean is <strong>21.5 units</strong>—which sounds comfortable. Yet the tail holds 1 stockout (<code>0</code>) and 5 reorder items (<code>1, 7, 9, 9, 10</code>). Loops and rules protect the tail that averages hide.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 2A: RAVI'S INVENTORY -->
+      <div class="workbench">
+        <div class="workbench-head">
+          <div>
+            <div class="workbench-kicker">Interactive Classifier · stock_status.py</div>
+            <h3>DC-EAST Bedding &amp; Bath Inventory (Monday, March 16, 2026)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="stock-mode-ravi" class="btn active" onclick="setStockMode('ravi')">Ravi’s Order (== 0, then &lt;= 10)</button>
+            <button type="button" id="stock-mode-reversed" class="btn" onclick="setStockMode('reversed')">Reversed Order (&lt;= 10 first)</button>
+            <button type="button" id="stock-mode-lt10" class="btn" onclick="setStockMode('lt10')">Strict &lt; 10 (“fewer than 10”)</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="stock-summary-strip">
+          <div class="rule-card">
+            <div class="stat-label">Stockouts (Top Priority)</div>
+            <div class="mono" style="font-size: 1.5rem; font-weight: 600;" id="stock-cnt-out">1</div>
+            <div class="stat-delta" id="stock-list-out">Shower Curtain</div>
+          </div>
+          <div class="rule-card">
+            <div class="stat-label">Reorder List</div>
+            <div class="mono" style="font-size: 1.5rem; font-weight: 600;" id="stock-cnt-re">5</div>
+            <div class="stat-delta" id="stock-list-re">Includes Bath Mat (10 units)</div>
+          </div>
+          <div class="rule-card">
+            <div class="stat-label">Enough on Hand</div>
+            <div class="mono" style="font-size: 1.5rem; font-weight: 600;" id="stock-cnt-ok">6</div>
+            <div class="stat-delta" id="stock-list-ok">Sum = 258 · Avg = 21.5</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th class="num">On Hand</th>
+                <th>Assigned Status</th>
+                <th>Diagnostic Note</th>
+              </tr>
+            </thead>
+            <tbody id="stock-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 2B: TOMAS'S SHIPMENTS + FLOWCHART -->
+      <div class="workbench">
+        <div class="workbench-head">
+          <div>
+            <div class="workbench-kicker">Decision Table &amp; Flowchart · shipment_status.py</div>
+            <h3>Online Shipments as of Monday Morning, March 23, 2026</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="ship-mode-correct" class="btn active" onclick="setShipMode('correct')">Agreed Decision Table (&lt;= promised)</button>
+            <button type="button" id="ship-mode-strict" class="btn" onclick="setShipMode('strict')">Strict &lt; Bug (misses exact date)</button>
+            <button type="button" id="ship-mode-empty" class="btn" onclick="setShipMode('empty')">CSV Empty-String Bug ("" &gt; promised)</button>
+          </div>
+        </div>
+
+        <div class="workbench-split">
+          <div>
+            <div class="stat-label" style="margin-bottom: var(--space-sm);">Click any shipment row to trace its path through Figure 3.1</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Shipment</th>
+                    <th>Promised</th>
+                    <th>Delivered</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ship-tbody"></tbody>
+              </table>
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-md);" id="ship-counts-bar"></div>
+          </div>
+
+          <div class="figure-card" style="padding: var(--space-md);">
+            <div class="stat-label">Decision Path Trace · <span id="ship-trace-id">SH001573</span></div>
+            <div class="svg-box" id="ship-flowchart-box">
+              <svg viewBox="0 0 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shipment decision flowchart">
+                <!-- Connectors -->
+                <line id="edge-a-b" x1="150" y1="55" x2="105" y2="115" stroke="var(--outline-variant)" stroke-width="2" />
+                <line id="edge-a-c" x1="270" y1="55" x2="315" y2="115" stroke="var(--outline-variant)" stroke-width="2" />
+                <line id="edge-b-d" x1="80" y1="165" x2="55" y2="230" stroke="var(--outline-variant)" stroke-width="2" />
+                <line id="edge-b-e" x1="130" y1="165" x2="155" y2="230" stroke="var(--outline-variant)" stroke-width="2" />
+                <line id="edge-c-f" x1="290" y1="165" x2="265" y2="230" stroke="var(--outline-variant)" stroke-width="2" />
+                <line id="edge-c-g" x1="340" y1="165" x2="365" y2="230" stroke="var(--outline-variant)" stroke-width="2" />
+
+                <!-- Edge labels -->
+                <text x="110" y="88" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">yes</text>
+                <text x="296" y="88" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">no</text>
+                <text x="48" y="200" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">yes</text>
+                <text x="148" y="200" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">no</text>
+                <text x="256" y="200" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">yes</text>
+                <text x="356" y="200" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">no</text>
+
+                <!-- Node A -->
+                <rect id="node-a" x="125" y="15" width="170" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="210" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Delivery recorded?</text>
+
+                <!-- Node B -->
+                <rect id="node-b" x="20" y="115" width="170" height="50" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="105" y="137" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11.5" fill="var(--on-surface)">delivered &lt;= promised?</text>
+                <text x="105" y="154" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)" id="node-b-sub"></text>
+
+                <!-- Node C -->
+                <rect id="node-c" x="230" y="115" width="170" height="50" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="315" y="137" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11.5" fill="var(--on-surface)">promised &lt; 2026-03-23?</text>
+                <text x="315" y="154" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)" id="node-c-sub"></text>
+
+                <!-- Leaf D: on time -->
+                <rect id="leaf-ontime" x="12" y="230" width="88" height="40" rx="20" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="56" y="255" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">on time</text>
+
+                <!-- Leaf E: late -->
+                <rect id="leaf-late" x="114" y="230" width="84" height="40" rx="20" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="156" y="255" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">late</text>
+
+                <!-- Leaf F: overdue -->
+                <rect id="leaf-overdue" x="218" y="230" width="90" height="40" rx="20" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="263" y="255" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">overdue</text>
+
+                <!-- Leaf G: in transit -->
+                <rect id="leaf-transit" x="320" y="230" width="90" height="40" rx="20" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="365" y="255" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">in transit</text>
+              </svg>
+            </div>
+            <p class="stat-delta" id="ship-trace-note" style="margin-top: var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LOOPS, ACCUMULATORS & RUSH REORDERS -->
+    <section id="sec-03" class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · Loops &amp; Control Flow</span>
+        <span class="dossier-meta">Counters, Accumulators, break, continue &amp; Infinite Loops</span>
+      </div>
+
+      <div class="section-lead">
+        <div class="prose">
+          <h2>Three loop patterns run almost all retail checks—until an index or update slips</h2>
+          <p>
+            Most business loops do one of three jobs: a <strong>counter</strong> adds <code>1</code> when a record matches; an <strong>accumulator</strong> starts at <code>0</code> <em>once before the loop</em> and adds an amount on each iteration; and a <strong>collection</strong> gathers matching items via <code>append</code> or <code>add</code>.
+          </p>
+          <p>
+            When loops index by position instead of iterating directly over items, <strong>off-by-one errors</strong> creep in quietly: on Riverside’s March 1–3 daily net sales (<code>[436.00, 178.40, 323.00]</code>, true total <code>$937.40</code>), <code>range(1, len(daily))</code> skips March 1 and prints <code>$501.40</code>, while <code>range(len(daily) - 1)</code> stops before March 3 and prints <code>$614.40</code>. Even trickier, a <code>while</code> loop that updates its counter <em>after</em> a <code>continue</code> statement creates an <strong>infinite loop</strong> the moment a skipped record appears.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Silent Tie-Breaking in rush_reorders.py</div>
+          <p>
+            Ravi’s supplier accepts at most <strong>3 rush reorders</strong> per week (lowest stock upward, skipping <code>0</code>-unit stockouts). Two products tie at <code>9</code> units: <em>Mattress Protector Queen</em> and <em>Throw Blanket</em>. Because the list was sorted alphabetically on ties, Python picked <em>Mattress Protector Queen</em>—a business decision made silently by “M” before “T”.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 3: RUSH REORDER STEPPER -->
+      <div class="workbench">
+        <div class="workbench-head">
+          <div>
+            <div class="workbench-kicker">Interactive Loop Tracer · rush_reorders.py vs runaway_loop.py</div>
+            <h3>Step Through the Rush-Reorder <code>while</code> Loop</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="rush-mode-safe" class="btn active" onclick="setRushMode('safe')">Safe: <code>position += 1</code> before <code>continue</code></button>
+            <button type="button" id="rush-mode-bug" class="btn" onclick="setRushMode('bug')">Bug: <code>position += 1</code> after <code>continue</code></button>
+            <button type="button" class="btn primary" onclick="stepRush()">Step Once</button>
+            <button type="button" class="btn" onclick="resetRush()">Reset</button>
+          </div>
+        </div>
+
+        <div class="rush-track" id="rush-track"></div>
+
+        <div class="workbench-split">
+          <div class="code-panel" id="rush-code-box"></div>
+          <div class="figure-card" style="padding: var(--space-md);">
+            <div class="stat-label">Execution State</div>
+            <div class="mono" id="rush-state-readout" style="font-size: 0.95rem; line-height: 1.7;"></div>
+            <p class="stat-delta" id="rush-explain" style="margin-top: var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: AI DEFECT AUDIT -->
+    <section id="sec-04" class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · AI Defect Audit</span>
+        <span class="dossier-meta">Verify the Evidence · Why 17 Was Wrong</span>
+      </div>
+
+      <div class="section-lead">
+        <div class="prose">
+          <h2>How an AI assistant got the rules right in conversation, then broke them in three lines</h2>
+          <p>
+            Using CRIT’s Interview step, Jordan asked an AI assistant to clarify the loyalty rule before coding. The assistant asked the exact right business questions—threshold wording, single receipt vs. week, and returns—and Jordan pasted back Claire’s answers. Yet the resulting program reported <strong>17</strong> qualifying purchases for Harbor Square’s 54 transactions.
+          </p>
+          <p>
+            Seventeen sounded reasonable—roughly a third of 54. Only testing against six hand-calculated receipts (<code>T1</code>–<code>T6</code>) exposed that three separate defects had collided: two errors nearly cancelled each other on real store data (<code>16 − 6 + 7 = 17</code>).
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Reconciling the Assistant’s 17</div>
+          <p><strong>16</strong> true qualifying member receipts</p>
+          <p><strong>− 6</strong> multi-line member receipts missed (including <code>T0003396</code>)</p>
+          <p><strong>+ 7</strong> single lines over $100 bought by non-members</p>
+          <p><strong>= 17</strong> plausible-looking lines reported</p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 4: AI CODE & T1-T6 TEST SUITE -->
+      <div class="workbench">
+        <div class="workbench-head">
+          <div>
+            <div class="workbench-kicker">Interactive Debugger · ai_loyalty_test.py</div>
+            <h3>Toggle Each AI Defect and Inspect the 6 Test Receipts</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="fix-op" class="btn" onclick="toggleAiFix('op')">Fix 1: <code>&gt;= 100</code></button>
+            <button type="button" id="fix-mem" class="btn" onclick="toggleAiFix('mem')">Fix 2: Member Check</button>
+            <button type="button" id="fix-acc" class="btn" onclick="toggleAiFix('acc')">Fix 3: Accumulate Receipt</button>
+            <button type="button" id="t6-discount-btn" class="btn gold-active" onclick="toggleT6Discount()">Verify It: T6 Discount = $11.00</button>
+          </div>
+        </div>
+
+        <div class="workbench-split">
+          <div>
+            <div class="stat-label" style="margin-bottom: var(--space-xs);">Program Logic Under Test</div>
+            <div class="code-panel" id="ai-code-box"></div>
+            <div class="stat-grid" style="margin-top: var(--space-md);">
+              <div class="rule-card">
+                <div class="stat-label">Test Suite Output (Expected: 3)</div>
+                <div class="mono" style="font-size: 1.35rem; font-weight: 600;" id="ai-test-count">2</div>
+                <div class="stat-delta" id="ai-test-ids">['T3', 'T4']</div>
+              </div>
+              <div class="rule-card">
+                <div class="stat-label">Harbor Square Real Week (True: 16)</div>
+                <div class="mono" style="font-size: 1.35rem; font-weight: 600;" id="ai-real-count">17</div>
+                <div class="stat-delta" id="ai-real-note">16 − 6 + 7 = 17</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="stat-label" style="margin-bottom: var(--space-xs);">Jordan’s 6 Hand-Checked Test Receipts (7 CSV Rows)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Receipt</th>
+                    <th>Member</th>
+                    <th class="num">Receipt Total</th>
+                    <th>Expected</th>
+                    <th>Current Code</th>
+                  </tr>
+                </thead>
+                <tbody id="ai-test-tbody"></tbody>
+              </table>
+            </div>
+            <p class="stat-delta" id="t6-verify-note" style="margin-top: var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 28 REAL MEMBER RECEIPTS + RECONCILIATION -->
+      <div class="figure-card">
+        <div class="stat-label">Independent Check · loyalty_week_check.py (Exact Decimal Arithmetic)</div>
+        <h3 style="margin-bottom: var(--space-xs);">All 28 Harbor Square Loyalty Member Receipts, Lowest to Highest</h3>
+        <p class="stat-delta" style="margin-bottom: var(--space-md);">
+          Sum = <strong>$3,509.00</strong> (matches <code>loop_total</code> and <code>sum()</code>; member net sales after one $49.00 return on <code>T0003265</code> = $3,460.00). Count from <strong>$100.00</strong> upward = <strong>16</strong> qualifying receipts across 15 members.
+        </p>
+        <div class="receipt-strip" id="receipt-strip"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: VERIFICATION, FILES & SIX DEFECTS -->
+    <section id="sec-05" class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · Verification &amp; Standards</span>
+        <span class="dossier-meta">Standard Library, CSV Text Traps &amp; The Six Defects</span>
+      </div>
+
+      <div class="section-lead">
+        <div class="prose">
+          <h2>How to trust a program you cannot check by eye</h2>
+          <p>
+            Jordan’s corrected script could not be audited by reading 41,401 rows of <code>sales_export.csv</code>. Instead, Chapter 3 combines three defenses: boundary test records (<code>$99.99</code>, <code>$100.00</code>, <code>$100.01</code>), agreement between a loop accumulator and Python’s built-in <code>sum()</code>, and an independent second script using <code>decimal.Decimal</code> and a different grouping structure.
+          </p>
+          <p>
+            The same discipline applies to tools and packages. Python’s standard library already provides <code>os</code>, <code>string</code>, and <code>csv.DictReader</code> (remembering that CSV cells arrive as strings, so <code>"False"</code> is truthy!). Before installing third-party packages like <code>pandas</code> with <code>pip</code>, verify every AI-suggested package name against the official index—a 2024 study of 576,000 LLM code samples found at least <strong>5.2%</strong> of commercial and <strong>21.7%</strong> of open-source package recommendations did not exist.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Ethics &amp; Data Minimization</div>
+          <p>
+            Threshold rules are fair when published and applied consistently with customer promises. Notice also what Jordan’s output leaves out: because the rule checks only <em>whether</em> a shopper is a member, no personal <code>customer_id</code> is printed in the summary report.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR 5: TABLE 3.3 DEFECT DIAGNOSTIC -->
+      <div>
+        <div class="stat-label" style="margin-bottom: var(--space-sm);">Table 3.3 Interactive Reference · Click Any Defect to Reveal the Test That Exposes It</div>
+        <div class="defect-grid" id="defect-grid"></div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <div class="aside-title">Sources &amp; Grounding</div>
+      <p style="font-size: 0.9rem; color: var(--on-surface-variant); max-width: 78ch;">
+        Adapted from Chapter 3, <em>Business Rules, Decisions, and Repetition</em> (HarborPoint Retail Group case study, March 2026), referencing the Python 3.12 documentation (tutorial, built-in functions, built-in types, <code>csv</code>, <code>os</code>, <code>string</code>, and PEP 8), the Python Packaging User Guide, pandas 3.1.2 documentation, Jeannette Wing’s computational thinking framework (2006), and Spracklen et al. (2024) on LLM package hallucinations.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // --- SECTION 01: BOUNDARY PROBE ---
+    var boundaryState = { spend: 100.00, isMember: true };
+
+    function setBoundaryPreset(amount, member) {
+      boundaryState.spend = amount;
+      boundaryState.isMember = member;
+      var slider = document.getElementById('spend-slider');
+      var num = document.getElementById('spend-number');
+      if (slider) slider.value = Math.min(105, Math.max(95, amount)).toFixed(2);
+      if (num) num.value = amount === 99.99999999999999 ? '99.99999999999999' : amount.toFixed(2);
+      renderBoundaryProbe();
+    }
+
+    function syncSpendFromSlider(val) {
+      var parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      boundaryState.spend = parsed;
+      var num = document.getElementById('spend-number');
+      if (num) num.value = parsed.toFixed(2);
+      renderBoundaryProbe();
+    }
+
+    function syncSpendFromNumber(val) {
+      var parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      boundaryState.spend = parsed;
+      var slider = document.getElementById('spend-slider');
+      if (slider) slider.value = Math.min(105, Math.max(95, parsed)).toFixed(2);
+      renderBoundaryProbe();
+    }
+
+    function setMemberStatus(member) {
+      boundaryState.isMember = member;
+      renderBoundaryProbe();
+    }
+
+    function renderBoundaryProbe() {
+      var s = boundaryState.spend;
+      var m = boundaryState.isMember;
+      var rounded = Math.round(s * 100) / 100;
+
+      var btnYes = document.getElementById('btn-member-yes');
+      var btnNo = document.getElementById('btn-member-no');
+      if (btnYes) btnYes.className = m ? 'btn active' : 'btn';
+      if (btnNo) btnNo.className = !m ? 'btn active' : 'btn';
+
+      var draftPass = m && s > 100;
+      var emailPass = m && rounded >= 100;
+      var rawPass = m && s >= 100;
+
+      var cardDraft = document.getElementById('card-draft');
+      var cardEmail = document.getElementById('card-email');
+      var cardRaw = document.getElementById('card-rawfloat');
+      if (cardDraft) cardDraft.className = (draftPass !== emailPass) ? 'rule-card disagree' : 'rule-card';
+      if (cardEmail) cardEmail.className = (draftPass !== emailPass) ? 'rule-card disagree' : 'rule-card';
+      if (cardRaw) cardRaw.className = (rawPass !== emailPass) ? 'rule-card disagree' : 'rule-card';
+
+      setText('res-draft-val', draftPass ? 'True' : 'False');
+      setTag('res-draft-tag', draftPass ? 'Qualifies ($10 off)' : 'Rejected ($0)', draftPass ? 'pass' : 'fail');
+      setText('res-draft-why', !m ? 'Guest checkout (no customer_id).' : (s > 100 ? 'Strictly above $100.' : 'Fails exclusive > 100 check.'));
+
+      setText('res-email-val', emailPass ? 'True' : 'False');
+      setTag('res-email-tag', emailPass ? 'Qualifies ($10 off)' : 'Rejected ($0)', emailPass ? 'pass' : 'fail');
+      setText('res-email-why', !m ? 'Guest checkout (no customer_id).' : ('round(total, 2) = $' + rounded.toFixed(2) + (rounded >= 100 ? ' meets >= 100.' : ' is below 100.')));
+
+      setText('res-raw-val', rawPass ? 'True' : 'False');
+      setTag('res-raw-tag', rawPass ? 'Qualifies ($10 off)' : 'Rejected ($0)', rawPass ? 'pass' : 'fail');
+      setText('res-raw-why', !m ? 'Guest checkout (no customer_id).' : (s === 99.99999999999999 ? 'Float artifact 99.99999999999999 fails without round()!' : 'Raw float comparison matches rounded.'));
+    }
+
+    // --- SECTION 02A: RAVI'S INVENTORY ---
+    var stockData = [
+      { id: `P013`, product: `Cotton Sheet Set Queen`, on_hand: 61 },
+      { id: `P014`, product: `Linen Duvet Cover Queen`, on_hand: 37 },
+      { id: `P015`, product: `Down-Alternative Pillows (2)`, on_hand: 54 },
+      { id: `P016`, product: `Bath Towel Set (6)`, on_hand: 28 },
+      { id: `P017`, product: `Waffle Robe`, on_hand: 13 },
+      { id: `P018`, product: `Weighted Blanket 15 lb`, on_hand: 29 },
+      { id: `P019`, product: `Bath Mat`, on_hand: 10 },
+      { id: `P020`, product: `Quilt Full/Queen`, on_hand: 1 },
+      { id: `P021`, product: `Mattress Protector Queen`, on_hand: 9 },
+      { id: `P022`, product: `Shower Curtain`, on_hand: 0 },
+      { id: `P023`, product: `Throw Blanket`, on_hand: 9 },
+      { id: `P024`, product: `Hand Towel Set (4)`, on_hand: 7 }
+    ];
+    var stockMode = 'ravi';
+
+    function setStockMode(mode) {
+      stockMode = mode;
+      var m1 = document.getElementById('stock-mode-ravi');
+      var m2 = document.getElementById('stock-mode-reversed');
+      var m3 = document.getElementById('stock-mode-lt10');
+      if (m1) m1.className = mode === 'ravi' ? 'btn active' : 'btn';
+      if (m2) m2.className = mode === 'reversed' ? 'btn active' : 'btn';
+      if (m3) m3.className = mode === 'lt10' ? 'btn active' : 'btn';
+      renderStockTable();
+    }
+
+    function renderStockTable() {
+      var tbody = document.getElementById('stock-tbody');
+      if (!tbody) return;
+      var out = [], re = [], ok = 0;
+      var html = '';
+
+      for (var i = 0; i < stockData.length; i++) {
+        var item = stockData[i];
+        var status = '';
+        var tagCls = 'neutral';
+        var note = '—';
+        var rowCls = '';
+
+        if (stockMode === 'ravi') {
+          if (item.on_hand === 0) {
+            status = 'stockout'; tagCls = 'fail'; out.push(item.product);
+            note = 'Special case caught first (== 0).';
+          } else if (item.on_hand <= 10) {
+            status = 'reorder'; tagCls = 'warn'; re.push(item.product);
+            if (item.on_hand === 10) note = 'Threshold boundary (10 <= 10).';
+          } else {
+            status = 'enough on hand'; tagCls = 'pass'; ok++;
+          }
+        } else if (stockMode === 'reversed') {
+          if (item.on_hand <= 10) {
+            status = 'reorder'; tagCls = 'warn'; re.push(item.product);
+            if (item.on_hand === 0) {
+              note = 'BUG: 0 <= 10 matched first; elif == 0 never reached!';
+              rowCls = 'highlight-row';
+            }
+          } else if (item.on_hand === 0) {
+            status = 'stockout'; tagCls = 'fail'; out.push(item.product);
+          } else {
+            status = 'enough on hand'; tagCls = 'pass'; ok++;
+          }
+        } else {
+          if (item.on_hand === 0) {
+            status = 'stockout'; tagCls = 'fail'; out.push(item.product);
+          } else if (item.on_hand < 10) {
+            status = 'reorder'; tagCls = 'warn'; re.push(item.product);
+          } else {
+            status = 'enough on hand'; tagCls = 'pass'; ok++;
+            if (item.on_hand === 10) {
+              note = 'CHANGED: Bath Mat dropped from reorder under < 10!';
+              rowCls = 'highlight-row';
+            }
+          }
+        }
+
+        html += '<tr class="' + rowCls + '">'
+          + '<td class="mono">' + item.id + '</td>'
+          + '<td>' + item.product + '</td>'
+          + '<td class="num">' + item.on_hand + '</td>'
+          + '<td><span class="tag ' + tagCls + '">' + status + '</span></td>'
+          + '<td style="font-size:0.84rem; color: var(--on-surface-variant);">' + note + '</td>'
+          + '</tr>';
+      }
+      tbody.innerHTML = html;
+
+      setText('stock-cnt-out', String(out.length));
+      setText('stock-list-out', out.length ? out.join(', ') : 'None (0 hidden!)');
+      setText('stock-cnt-re', String(re.length));
+      setText('stock-list-re', re.join(', '));
+      setText('stock-cnt-ok', String(ok));
+    }
+
+    // --- SECTION 02B: TOMAS'S SHIPMENTS ---
+    var shipmentsData = [
+      { id: `SH001573`, promised: `2026-03-18`, delivered: null, rawDelivered: `2026-03-22` },
+      { id: `SH001579`, promised: `2026-03-18`, delivered: null, rawDelivered: `2026-03-19` },
+      { id: `SH001587`, promised: `2026-03-21`, delivered: null, rawDelivered: `2026-03-20` },
+      { id: `SH001588`, promised: `2026-03-21`, delivered: null, rawDelivered: null },
+      { id: `SH001593`, promised: `2026-03-22`, delivered: null, rawDelivered: `2026-03-22` },
+      { id: `SH001620`, promised: `2026-03-23`, delivered: null, rawDelivered: null },
+      { id: `SH001630`, promised: `2026-03-20`, delivered: null, rawDelivered: null },
+      { id: `SH001631`, promised: `2026-03-20`, delivered: null, rawDelivered: `2026-03-20` }
+    ];
+    var shipReportDate = `2026-03-23`;
+    var shipMode = 'correct';
+    var selectedShipId = `SH001573`;
+
+    function classifyShipment(s, mode) {
+      var del = s.rawDelivered;
+      if (mode === 'correct') {
+        if (del !== null) {
+          return del <= s.promised ? 'on time' : 'late';
+        } else if (s.promised < shipReportDate) {
+          return 'overdue';
+        } else {
+          return 'in transit';
+        }
+      } else if (mode === 'strict') {
+        if (del !== null) {
+          return del < s.promised ? 'on time' : 'late';
+        } else if (s.promised < shipReportDate) {
+          return 'overdue';
+        } else {
+          return 'in transit';
+        }
+      } else {
+        // CSV empty string bug: "" > promised is false -> classified as on time!
+        var textDel = del === null ? '' : del;
+        return textDel > s.promised ? 'late' : 'on time';
+      }
+    }
+
+    function setShipMode(mode) {
+      shipMode = mode;
+      var b1 = document.getElementById('ship-mode-correct');
+      var b2 = document.getElementById('ship-mode-strict');
+      var b3 = document.getElementById('ship-mode-empty');
+      if (b1) b1.className = mode === 'correct' ? 'btn active' : 'btn';
+      if (b2) b2.className = mode === 'strict' ? 'btn active' : 'btn';
+      if (b3) b3.className = mode === 'empty' ? 'btn active' : 'btn';
+      renderShipments();
+    }
+
+    function selectShipment(id) {
+      selectedShipId = id;
+      renderShipments();
+    }
+
+    function statusTagClass(st) {
+      if (st === 'on time') return 'pass';
+      if (st === 'late') return 'warn';
+      if (st === 'overdue') return 'fail';
+      return 'info';
+    }
+
+    function renderShipments() {
+      var tbody = document.getElementById('ship-tbody');
+      if (!tbody) return;
+      var counts = { 'on time': 0, 'late': 0, 'overdue': 0, 'in transit': 0 };
+      var html = '';
+      var activeShip = shipmentsData[0];
+
+      for (var i = 0; i < shipmentsData.length; i++) {
+        var s = shipmentsData[i];
+        var st = classifyShipment(s, shipMode);
+        var correctSt = classifyShipment(s, 'correct');
+        counts[st]++;
+        if (s.id === selectedShipId) activeShip = s;
+
+        var cls = 'clickable-row';
+        if (s.id === selectedShipId) cls += ' selected-row';
+        else if (st !== correctSt) cls += ' highlight-row';
+
+        html += '<tr class="' + cls + '" onclick="selectShipment(\'' + s.id + '\')">'
+          + '<td class="mono">' + s.id + '</td>'
+          + '<td class="mono">' + s.promised + '</td>'
+          + '<td class="mono">' + (s.rawDelivered ? s.rawDelivered : 'None') + '</td>'
+          + '<td><span class="tag ' + statusTagClass(st) + '">' + st + '</span>'
+          + (st !== correctSt ? ' <span class="mono" style="font-size:0.75rem; color:var(--error);"> (was ' + correctSt + ')</span>' : '')
+          + '</td></tr>';
+      }
+      tbody.innerHTML = html;
+
+      var bar = document.getElementById('ship-counts-bar');
+      if (bar) {
+        bar.innerHTML = '<span class="tag pass">on time: ' + counts['on time'] + '</span>'
+          + '<span class="tag warn">late: ' + counts['late'] + '</span>'
+          + '<span class="tag fail">overdue: ' + counts['overdue'] + '</span>'
+          + '<span class="tag info">in transit: ' + counts['in transit'] + '</span>';
+      }
+      renderShipmentFlowchart(activeShip);
+    }
+
+    function renderShipmentFlowchart(s) {
+      setText('ship-trace-id', s.id);
+      var st = classifyShipment(s, shipMode);
+      var del = s.rawDelivered;
+
+      var ids = ['edge-a-b','edge-a-c','edge-b-d','edge-b-e','edge-c-f','edge-c-g'];
+      for (var i = 0; i < ids.length; i++) {
+        var e = document.getElementById(ids[i]);
+        if (e) { e.setAttribute('stroke', 'var(--outline-variant)'); e.setAttribute('stroke-width', '2'); }
+      }
+      var nodes = ['node-b','node-c','leaf-ontime','leaf-late','leaf-overdue','leaf-transit'];
+      for (var j = 0; j < nodes.length; j++) {
+        var n = document.getElementById(nodes[j]);
+        if (n) { n.setAttribute('stroke', 'var(--outline-variant)'); n.setAttribute('fill', j < 2 ? 'var(--surface-container-low)' : 'var(--surface-container)'); }
+      }
+
+      setText('node-b-sub', del ? (del + (shipMode === 'strict' ? ' < ' : ' <= ') + s.promised) : '(skipped)');
+      setText('node-c-sub', !del ? (s.promised + ' < 2026-03-23') : '(skipped)');
+
+      if (shipMode === 'empty') {
+        setText('ship-trace-note', 'Empty-string bug skips the flowchart entirely: `delivered_date > promised_date` treats `""` as earlier than every date, classifying unrecorded overdue shipments as on time.');
+        highlightSvg('leaf-ontime', st === 'on time' ? 'var(--warning)' : 'var(--outline-variant)');
+        highlightSvg('leaf-late', st === 'late' ? 'var(--tertiary)' : 'var(--outline-variant)');
+        return;
+      }
+
+      if (del !== null) {
+        highlightEdge('edge-a-b');
+        highlightBox('node-b');
+        if (st === 'on time') {
+          highlightEdge('edge-b-d');
+          highlightLeaf('leaf-ontime', 'var(--positive-tint)', 'var(--positive)');
+          setText('ship-trace-note', s.id + ': Delivered ' + del + ' vs promised ' + s.promised + ' -> on time.');
+        } else {
+          highlightEdge('edge-b-e');
+          highlightLeaf('leaf-late', 'var(--warning-tint)', 'var(--tertiary)');
+          setText('ship-trace-note', s.id + ': Delivered ' + del + ' vs promised ' + s.promised + ' -> late' + (shipMode === 'strict' && del === s.promised ? ' (broken by < instead of <=!).' : '.'));
+        }
+      } else {
+        highlightEdge('edge-a-c');
+        highlightBox('node-c');
+        if (st === 'overdue') {
+          highlightEdge('edge-c-f');
+          highlightLeaf('leaf-overdue', 'var(--error-tint)', 'var(--error)');
+          setText('ship-trace-note', s.id + ': Not delivered (None) and promised ' + s.promised + ' < report date 2026-03-23 -> overdue.');
+        } else {
+          highlightEdge('edge-c-g');
+          highlightLeaf('leaf-transit', 'var(--secondary-tint)', 'var(--secondary)');
+          setText('ship-trace-note', s.id + ': Not delivered (None) and promised ' + s.promised + ' is on report date -> still in transit.');
+        }
+      }
+    }
+
+    function highlightEdge(id) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute('stroke', 'var(--secondary)'); el.setAttribute('stroke-width', '3'); }
+    }
+    function highlightBox(id) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute('stroke', 'var(--secondary)'); el.setAttribute('fill', 'var(--secondary-tint)'); }
+    }
+    function highlightLeaf(id, fill, stroke) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute('fill', fill); el.setAttribute('stroke', stroke); }
+    }
+    function highlightSvg(id, stroke) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute('stroke', stroke); }
+    }
+
+    // --- SECTION 03: RUSH REORDER STEPPER ---
+    var rushItems = [
+      { units: 0, product: `Shower Curtain` },
+      { units: 1, product: `Quilt Full/Queen` },
+      { units: 7, product: `Hand Towel Set (4)` },
+      { units: 9, product: `Mattress Protector Queen` },
+      { units: 9, product: `Throw Blanket` },
+      { units: 10, product: `Bath Mat` }
+    ];
+    var rushState = { mode: 'safe', position: 0, passes: 0, rush: [], done: false, lastAction: `Ready at position 0.` };
+
+    function setRushMode(mode) {
+      rushState.mode = mode;
+      var b1 = document.getElementById('rush-mode-safe');
+      var b2 = document.getElementById('rush-mode-bug');
+      if (b1) b1.className = mode === 'safe' ? 'btn active' : 'btn';
+      if (b2) b2.className = mode === 'bug' ? 'btn active' : 'btn';
+      resetRush();
+    }
+
+    function resetRush() {
+      rushState.position = 0;
+      rushState.passes = 0;
+      rushState.rush = [];
+      rushState.done = false;
+      rushState.lastAction = `Ready at position 0. Click Step Once to trace each iteration.`;
+      renderRush();
+    }
+
+    function stepRush() {
+      if (rushState.done) return;
+      if (rushState.mode === 'safe') {
+        if (rushState.position >= rushItems.length) {
+          rushState.done = true;
+          rushState.lastAction = `Loop ended naturally.`;
+          renderRush();
+          return;
+        }
+        rushState.passes++;
+        var item = rushItems[rushState.position];
+        rushState.position++;
+        if (item.units === 0) {
+          rushState.lastAction = `Pass ` + rushState.passes + `: units == 0 (` + item.product + `) -> position already incremented to ` + rushState.position + `, continue skips append.`;
+        } else {
+          rushState.rush.push(item.product);
+          if (rushState.rush.length === 3) {
+            rushState.done = true;
+            rushState.lastAction = `Pass ` + rushState.passes + `: Added ` + item.product + `. len(rush) == 3 -> break exits loop at position ` + rushState.position + `.`;
+          } else {
+            rushState.lastAction = `Pass ` + rushState.passes + `: Added ` + item.product + ` (` + item.units + ` units) to rush.`;
+          }
+        }
+      } else {
+        if (rushState.passes >= 20) {
+          rushState.done = true;
+          rushState.lastAction = `Safety guard stopped infinite loop after 20 passes!`;
+          renderRush();
+          return;
+        }
+        rushState.passes++;
+        var bItem = rushItems[rushState.position];
+        if (bItem.units === 0) {
+          rushState.lastAction = `Pass ` + rushState.passes + `: units == 0 (` + bItem.product + `) -> continue jumps over position += 1! Stuck at position 0.`;
+          if (rushState.passes >= 20) rushState.done = true;
+        }
+      }
+      renderRush();
+    }
+
+    function renderRush() {
+      var track = document.getElementById('rush-track');
+      if (track) {
+        var html = '';
+        for (var i = 0; i < rushItems.length; i++) {
+          var it = rushItems[i];
+          var cls = 'rush-item';
+          var badge = '<span class="tag neutral">pending</span>';
+          if (rushState.rush.indexOf(it.product) !== -1) {
+            cls += ' picked';
+            badge = '<span class="tag pass">picked #' + (rushState.rush.indexOf(it.product) + 1) + '</span>';
+          } else if (i < rushState.position && it.units === 0) {
+            cls += ' skipped';
+            badge = '<span class="tag fail">skipped (0)</span>';
+          } else if (i === rushState.position && !rushState.done) {
+            cls += ' current';
+            badge = '<span class="tag warn">pos = ' + i + '</span>';
+          } else if (it.units === 9 && i === 4 && rushState.done) {
+            badge = '<span class="tag info">tied at 9</span>';
+          }
+          html += '<div class="' + cls + '">'
+            + '<div class="mono" style="font-size:0.75rem; color:var(--on-surface-variant);">[' + i + '] ' + it.units + ' units</div>'
+            + '<div style="font-weight:600; font-size:0.88rem;">' + it.product + '</div>'
+            + '<div>' + badge + '</div>'
+            + '</div>';
+        }
+        track.innerHTML = html;
+      }
+
+      var codeBox = document.getElementById('rush-code-box');
+      if (codeBox) {
+        var lines = rushState.mode === 'safe'
+          ? [
+              `while position < len(low_stock):`,
+              `    units, product = low_stock[position]`,
+              `    position += 1  # safe: runs before continue`,
+              `    if units == 0: continue`,
+              `    rush.append(product)`,
+              `    if len(rush) == 3: break`
+            ]
+          : [
+              `while position < len(low_stock) and passes < 20:`,
+              `    passes += 1`,
+              `    units, product = low_stock[position]`,
+              `    if units == 0: continue  # BUG: skips update below!`,
+              `    position += 1`,
+              `    rush.append(product)`
+            ];
+        var codeHtml = '';
+        for (var k = 0; k < lines.length; k++) {
+          var lCls = 'code-line';
+          if (rushState.mode === 'bug' && (k === 3 || k === 4)) lCls += ' defect';
+          if (rushState.mode === 'safe' && k === 2) lCls += ' fixed';
+          codeHtml += '<div class="' + lCls + '"><span class="code-ln">' + (k + 1) + '</span><span>' + escapeHtml(lines[k]) + '</span></div>';
+        }
+        codeBox.innerHTML = codeHtml;
+      }
+
+      var readout = document.getElementById('rush-state-readout');
+      if (readout) {
+        readout.innerHTML = 'Passes: <strong>' + rushState.passes + '</strong> | position: <strong>' + rushState.position + '</strong><br>'
+          + 'rush: <strong>[' + (rushState.rush.length ? rushState.rush.map(function(x){ return '\'' + x + '\''; }).join(', ') : '') + ']</strong>';
+      }
+      setText('rush-explain', rushState.lastAction);
+    }
+
+    // --- SECTION 04: AI DEFECT AUDIT & RECEIPTS ---
+    var aiFixes = { op: false, mem: false, acc: false };
+    var t6Discount = 11.00;
+
+    function getTestRows() {
+      return [
+        { tid: `T1`, cid: `C1`, qty: 1, price: 99.99, disc: 0.00 },
+        { tid: `T2`, cid: `C2`, qty: 1, price: 100.00, disc: 0.00 },
+        { tid: `T3`, cid: `C3`, qty: 1, price: 100.01, disc: 0.00 },
+        { tid: `T4`, cid: ``, qty: 1, price: 150.00, disc: 0.00 },
+        { tid: `T5`, cid: `C5`, qty: 1, price: 60.00, disc: 0.00 },
+        { tid: `T5`, cid: `C5`, qty: 1, price: 45.00, disc: 0.00 },
+        { tid: `T6`, cid: `C6`, qty: 2, price: 55.00, disc: t6Discount }
+      ];
+    }
+
+    function toggleAiFix(which) {
+      aiFixes[which] = !aiFixes[which];
+      renderAiAudit();
+    }
+
+    function toggleT6Discount() {
+      t6Discount = t6Discount === 11.00 ? 10.00 : 11.00;
+      var btn = document.getElementById('t6-discount-btn');
+      if (btn) btn.textContent = 'Verify It: T6 Discount = $' + t6Discount.toFixed(2);
+      renderAiAudit();
+    }
+
+    function renderAiAudit() {
+      var bOp = document.getElementById('fix-op');
+      var bMem = document.getElementById('fix-mem');
+      var bAcc = document.getElementById('fix-acc');
+      if (bOp) bOp.className = aiFixes.op ? 'btn active' : 'btn';
+      if (bMem) bMem.className = aiFixes.mem ? 'btn active' : 'btn';
+      if (bAcc) bAcc.className = aiFixes.acc ? 'btn active' : 'btn';
+
+      // Render dynamic code lines
+      var codeBox = document.getElementById('ai-code-box');
+      if (codeBox) {
+        var lines = aiFixes.acc
+          ? [
+              { txt: `receipts, customers = {}, {}`, cls: 'fixed' },
+              { txt: `for row in test_rows:`, cls: '' },
+              { txt: `    tid = row["transaction_id"]`, cls: 'fixed' },
+              { txt: `    receipts[tid] = receipts.get(tid, 0.0) + amount`, cls: 'fixed' },
+              { txt: `    customers[tid] = row["customer_id"]`, cls: 'fixed' },
+              { txt: `for tid, total in receipts.items():`, cls: 'fixed' },
+              { txt: aiFixes.mem ? `    if customers[tid] != "" and ` + (aiFixes.op ? `round(total, 2) >= 100:` : `round(total, 2) > 100:`) : `    if ` + (aiFixes.op ? `round(total, 2) >= 100:  # missing member check` : `round(total, 2) > 100:  # missing member check`), cls: (aiFixes.mem && aiFixes.op) ? 'fixed' : 'defect' },
+              { txt: `        qualifying.append(tid)`, cls: '' }
+            ]
+          : [
+              { txt: `count = 0`, cls: '' },
+              { txt: `for row in test_rows:`, cls: '' },
+              { txt: `    total = 0  # BUG: resets on every line!`, cls: 'defect' },
+              { txt: `    total += int(row["quantity"]) * price - disc`, cls: '' },
+              { txt: aiFixes.mem ? `    if row["customer_id"] != "" and ` + (aiFixes.op ? `total >= 100:` : `total > 100:`) : `    if ` + (aiFixes.op ? `total >= 100:  # BUG: no member check` : `total > 100:  # BUG: > 100 and no member check`), cls: (aiFixes.mem && aiFixes.op) ? '' : 'defect' },
+              { txt: `        count += 1`, cls: '' }
+            ];
+        var ch = '';
+        for (var i = 0; i < lines.length; i++) {
+          ch += '<div class="code-line ' + lines[i].cls + '"><span class="code-ln">' + (i + 1) + '</span><span>' + escapeHtml(lines[i].txt) + '</span></div>';
+        }
+        codeBox.innerHTML = ch;
+      }
+
+      // Run simulation on testRows
+      var rows = getTestRows();
+      var counted = [];
+      if (aiFixes.acc) {
+        var receipts = {}, customers = {}, order = [];
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var amt = r.qty * r.price - r.disc;
+          if (!(r.tid in receipts)) { receipts[r.tid] = 0; order.push(r.tid); }
+          receipts[r.tid] += amt;
+          customers[r.tid] = r.cid;
+        }
+        for (var j = 0; j < order.length; j++) {
+          var tid = order[j];
+          var tot = Math.round(receipts[tid] * 100) / 100;
+          var passOp = aiFixes.op ? tot >= 100 : tot > 100;
+          var passMem = aiFixes.mem ? customers[tid] !== '' : true;
+          if (passOp && passMem) counted.push(tid);
+        }
+      } else {
+        for (var k = 0; k < rows.length; k++) {
+          var rw = rows[k];
+          var lineTot = Math.round((rw.qty * rw.price - rw.disc) * 100) / 100;
+          var pOp = aiFixes.op ? lineTot >= 100 : lineTot > 100;
+          var pMem = aiFixes.mem ? rw.cid !== '' : true;
+          if (pOp && pMem) counted.push(rw.tid);
+        }
+      }
+
+      setText('ai-test-count', String(counted.length));
+      setText('ai-test-ids', counted.length ? '[' + counted.map(function(x){ return '\'' + x + '\''; }).join(', ') + ']' : '[]');
+
+      // Real Harbor Square week arithmetic breakdown:
+      // Base true qualifying (>=100, member, receipt) = 16; if >100 only, loses 1 (T0003396) -> 15.
+      // If not accumulated by receipt: loses 6 multi-line member receipts (one of which is T0003396!).
+      // Actually: if acc=false & op=false -> 10 member lines > 100; if acc=false & op=true -> still 10 (no single line == 100 in S01; T0003396 was 32+36+32).
+      // Plus non-member: if mem=false & acc=false -> +7 lines; if mem=false & acc=true -> non-member receipts >=100 (at least 7+).
+      var realCountText = '17';
+      var realNote = '16 − 6 missed multi-line + 7 non-member lines = 17';
+      if (aiFixes.op && aiFixes.mem && aiFixes.acc) {
+        realCountText = '16';
+        realNote = 'Matches Decimal check & manual count (15 unique members, $160 cost).';
+      } else if (!aiFixes.op && aiFixes.mem && aiFixes.acc) {
+        realCountText = '15';
+        realNote = 'Draft wording (> 100) misses exactly T0003396 ($100.00).';
+      } else if (!aiFixes.acc && aiFixes.mem) {
+        realCountText = '10';
+        realNote = 'Member filter works, but misplaced total = 0 drops 6 multi-line receipts.';
+      } else if (!aiFixes.acc && !aiFixes.mem) {
+        realCountText = '17';
+        realNote = '10 member lines + 7 guest lines = 17 (two errors nearly cancel!).';
+      } else if (aiFixes.acc && !aiFixes.mem) {
+        realCountText = aiFixes.op ? '23+' : '22+';
+        realNote = 'Accumulates receipts properly, but still counts guest checkouts.';
+      }
+      setText('ai-real-count', realCountText);
+      setText('ai-real-note', realNote);
+
+      // Render T1-T6 summary table
+      var summary = [
+        { tid: `T1`, cid: `C1`, total: 99.99, exp: false, label: `Below ($99.99)` },
+        { tid: `T2`, cid: `C2`, total: 100.00, exp: true, label: `Boundary ($100.00)` },
+        { tid: `T3`, cid: `C3`, total: 100.01, exp: true, label: `Above ($100.01)` },
+        { tid: `T4`, cid: `(guest)`, total: 150.00, exp: false, label: `Guest ($150.00)` },
+        { tid: `T5`, cid: `C5`, total: 105.00, exp: true, label: `2 lines ($60+$45)` },
+        { tid: `T6`, cid: `C6`, total: Math.round((110 - t6Discount) * 100) / 100, exp: (110 - t6Discount) >= 100, label: `After -$${t6Discount.toFixed(2)} disc.` }
+      ];
+      var tbody = document.getElementById('ai-test-tbody');
+      if (tbody) {
+        var th = '';
+        for (var m = 0; m < summary.length; m++) {
+          var item = summary[m];
+          var got = counted.indexOf(item.tid) !== -1;
+          var match = got === item.exp;
+          th += '<tr class="' + (!match ? 'highlight-row' : '') + '">'
+            + '<td class="mono">' + item.tid + ' <span style="font-size:0.75rem; color:var(--on-surface-variant);">(' + item.label + ')</span></td>'
+            + '<td class="mono">' + item.cid + '</td>'
+            + '<td class="num">$' + item.total.toFixed(2) + '</td>'
+            + '<td><span class="tag ' + (item.exp ? 'pass' : 'neutral') + '">' + (item.exp ? 'Count' : 'Skip') + '</span></td>'
+            + '<td><span class="tag ' + (match ? 'pass' : 'fail') + '">' + (got ? 'Counted' : 'Skipped') + (match ? '' : ' · Mismatch') + '</span></td>'
+            + '</tr>';
+        }
+        tbody.innerHTML = th;
+      }
+
+      var t6Note = document.getElementById('t6-verify-note');
+      if (t6Note) {
+        t6Note.textContent = t6Discount === 10.00
+          ? 'Verify It active: With T6 discount = $10.00, T6 totals exactly $100.00. The corrected rule increases from 3 to 4 qualifying receipts; the AI loop stays at 2 because > 100 still rejects $100.00.'
+          : 'Click "Verify It: T6 Discount = $11.00" above to change T6’s discount to $10.00 and see which program changes its answer.';
+      }
+    }
+
+    // --- 28 REAL RECEIPTS ---
+    var memberReceipts = [
+      22.00, 32.00, 49.00, 50.00, 59.00, 69.00, 71.00,
+      79.00, 85.00, 90.00, 92.00, 97.00, 100.00, 107.00,
+      108.00, 110.00, 119.00, 119.00, 139.00, 145.00, 155.00,
+      158.00, 165.00, 228.00, 232.00, 234.00, 266.00, 329.00
+    ];
+
+    function renderReceiptStrip() {
+      var strip = document.getElementById('receipt-strip');
+      if (!strip) return;
+      var html = '';
+      for (var i = 0; i < memberReceipts.length; i++) {
+        var v = memberReceipts[i];
+        var cls = 'receipt-cell';
+        if (v === 100.00) cls += ' boundary';
+        else if (v > 100.00) cls += ' qualifies';
+        html += '<div class="' + cls + '" title="' + (v === 100 ? 'T0003396: exact $100.00 boundary' : (v > 100 ? 'Qualifies' : 'Below $100')) + '">$' + v.toFixed(2) + '</div>';
+      }
+      strip.innerHTML = html;
+    }
+
+    // --- SECTION 05: TABLE 3.3 SIX DEFECTS ---
+    var sixDefects = [
+      {
+        title: `1. Wrong comparison operator`,
+        where: `Assistant’s total > 100 instead of >= 100`,
+        test: `Test a record exactly at the threshold ($100.00, receipt T2 / T0003396).`
+      },
+      {
+        title: `2. Missing condition`,
+        where: `No customer_id member check in the loop`,
+        test: `Test a record that fails only the missing condition (guest T4 spending $150.00).`
+      },
+      {
+        title: `3. Misplaced accumulator`,
+        where: `total = 0 placed inside the for loop`,
+        test: `Test a multi-line receipt that qualifies only in total (T5: $60.00 + $45.00).`
+      },
+      {
+        title: `4. Wrong loop boundaries`,
+        where: `range(1, len(daily)) or range(len(daily) - 1)`,
+        test: `Compare loop output against built-in sum() or a manual total ($937.40 vs $501.40 / $614.40).`
+      },
+      {
+        title: `5. Infinite-loop risk`,
+        where: `position += 1 placed after continue`,
+        test: `Run a record that takes the continue path (0-unit stockout Shower Curtain) with a pass guard.`
+      },
+      {
+        title: `6. Records sorted into wrong category`,
+        where: `Empty delivered date "" compared as text, or "False" tested as truthy`,
+        test: `Include one test record for every row of the decision table—especially unrecorded deliveries.`
+      }
+    ];
+
+    function renderDefects() {
+      var grid = document.getElementById('defect-grid');
+      if (!grid) return;
+      var html = '';
+      for (var i = 0; i < sixDefects.length; i++) {
+        var d = sixDefects[i];
+        html += '<article class="defect-card">'
+          + '<div class="stat-label">Defect 0' + (i + 1) + '</div>'
+          + '<h3 style="font-size: 1.08rem;">' + d.title + '</h3>'
+          + '<p style="font-size:0.9rem; color:var(--on-surface-variant);"><strong>Where:</strong> ' + d.where + '</p>'
+          + '<button type="button" class="btn" onclick="toggleDefect(' + i + ')" id="def-btn-' + i + '">Expose with Test</button>'
+          + '<div class="defect-reveal" id="def-rev-' + i + '"><strong>Catch it:</strong> ' + d.test + '</div>'
+          + '</article>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function toggleDefect(idx) {
+      var rev = document.getElementById('def-rev-' + idx);
+      var btn = document.getElementById('def-btn-' + idx);
+      if (!rev || !btn) return;
+      var isOpen = rev.classList.contains('open');
+      if (isOpen) {
+        rev.classList.remove('open');
+        btn.textContent = 'Expose with Test';
+        btn.className = 'btn';
+      } else {
+        rev.classList.add('open');
+        btn.textContent = 'Hide Test';
+        btn.className = 'btn active';
+      }
+    }
+
+    // --- HELPERS ---
+    function setText(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+    function setTag(id, text, cls) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.textContent = text;
+        el.className = 'tag ' + cls;
+      }
+    }
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // --- INIT ---
+    renderBoundaryProbe();
+    renderStockTable();
+    renderShipments();
+    renderRush();
+    renderAiAudit();
+    renderReceiptStrip();
+    renderDefects();
+  </script>
+</body>
+</html>

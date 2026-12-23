@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Best at What? Business Measures &amp; Data Visualization — HarborPoint 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
+
+      /* Shared tokens */
+      --positive: #1b8a6b;
+      --warning: #9a4a06;
+      --focus: #121212;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reading column vs breakout figure width */
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Typography roles */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    /* Mono numbers & figures */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Stat strips */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-num {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.blue > span {
+      background: var(--data-2);
+    }
+
+    /* Figure wrapper (Newsroom chart furniture) */
+    .figure-box {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) 0;
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    /* Controls & buttons */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .btn[aria-pressed="true"], .btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.story-active[aria-pressed="true"], .btn.story-active.active {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    select.field-select, input.field-input {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    select.field-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Aside / methodology panel */
+    .aside-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    /* SVG chart containers */
+    .chart-stage {
+      width: 100%;
+      min-height: 220px;
+      position: relative;
+    }
+    .chart-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* SVG Figure classes */
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .tick-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .bar-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-green {
+      stroke: var(--data-3);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 11.5px;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 11.5px;
+    }
+    .label-green {
+      fill: var(--positive);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 11.5px;
+    }
+
+    /* Dual panel layout for count vs rate */
+    .dual-chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tables (Figure style: no vertical lines, no zebra fills, ink rule under header, hairlines between rows) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table.fig-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.fig-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    table.fig-table thead th.num,
+    table.fig-table tbody td.num {
+      text-align: right;
+    }
+    table.fig-table tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.fig-table tbody td.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.fig-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    table.fig-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    table.fig-table tbody tr.row-highlight {
+      background-color: var(--surface-container);
+    }
+
+    /* Container-queried grids */
+    .panel-container {
+      container-type: inline-size;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 700px) {
+      .split-grid, .dual-chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sandbox slider styling */
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tertiary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Pill-less square tabs/chips */
+    .chip {
+      display: inline-block;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded-full);
+    }
+    .chip.alert {
+      background-color: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+    .chip.ok {
+      background-color: color-mix(in srgb, var(--positive) 12%, var(--background));
+      color: var(--positive);
+    }
+
+    /* Interactive Question Matrix */
+    .question-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .q-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 52px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-in-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .q-btn:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .q-btn[aria-pressed="true"] {
+      border-color: var(--on-surface);
+      border-left: 4px solid var(--data-1);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+
+    /* Readout card without box shadow */
+    .readout-strip {
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    details.inline-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+
+    /* Callout quote / decision memo */
+    .decision-memo {
+      border-left: 3px solid var(--on-surface);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .decision-memo blockquote {
+      margin: 0 0 var(--space-sm) 0;
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+    }
+
+    /* Interactive SVG clickable rows */
+    .svg-row-hit {
+      cursor: pointer;
+    }
+    .svg-row-hit:hover rect.row-bg {
+      fill: var(--surface-container-low);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .dual-chart-grid, .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING HOOK -->
+    <header>
+      <p class="kicker">HarborPoint Retail Group · 2026 Campaign Audit</p>
+      <h1>Best at What? Why One Measure Reverses a $101,034 Marketing Review</h1>
+      <p class="deck">
+        On December 21, 2026, VP of Marketing Claire Brennan drafted a budget slide ranking HarborPoint’s ten advertising campaigns by total conversions—and proposed shifting 2027 dollars to “the top three.” Before the January meeting, analyst Jordan Ellis checked the raw file, recalculated every denominator, and discovered four ways the same data reverses its own rankings.
+      </p>
+      <div class="byline-bar">
+        <span>Dataset: <span class="mono">campaigns_raw.csv</span> → <span class="mono">campaigns_clean.csv</span></span>
+        <span>Window: Jan 5 – Nov 30, 2026 (<span class="mono">248</span> campaign-weeks)</span>
+        <span>Channels: Search · Social · Email · Display · Affiliate</span>
+      </div>
+
+      <div class="stat-row" aria-label="2026 Verified Summary Figures">
+        <div class="stat">
+          <div class="stat-label">Verified 2026 Spend</div>
+          <div class="stat-num">$101,033.56</div>
+          <div class="stat-delta">Corrected from $925,971.85 raw</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Attributed Conversions</div>
+          <div class="stat-num">5,961</div>
+          <div class="stat-delta neutral">Across 10 campaigns · 410,692 clicks</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pooled Cost / Acquisition</div>
+          <div class="stat-num">$16.95</div>
+          <div class="stat-delta compare">vs. $28.56 unweighted campaign mean</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pooled Click-Through Rate</div>
+          <div class="stat-num">0.90%</div>
+          <div class="stat-delta">vs. 3.06% unweighted campaign mean</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: DISTRIBUTION & UNIT ERROR -->
+    <section class="section-block panel-container" aria-labelledby="sec1-head">
+      <div class="prose-col">
+        <span class="section-num">01 · Look at the distribution first</span>
+        <h2 id="sec1-head">One histogram exposed $824,938 in phantom spend before a single ranking was built</h2>
+        <p>
+          Before trusting any summary total, Jordan computed each campaign-week’s own cost per acquisition (CPA) and plotted the 248-week distribution. Three-quarters of the weeks sat below <span class="mono">$44.78</span>, with a median of <span class="mono">$14.07</span>—yet the mean exploded to <span class="mono">$166.77</span>.
+        </p>
+        <p>
+          The histogram revealed an isolated cluster far to the right: <span class="hl-1">22 consecutive weeks of affiliate campaign CMP08 (July 6 to November 30)</span> sitting between <span class="mono">$1,200</span> and <span class="mono">$2,249.44</span> per conversion. Checking weekly cost per click—which should stay stable inside a campaign—confirmed the cause: while every other campaign shifted by under 10%, CMP08’s median CPC jumped ninety-fold from <span class="mono">$0.214</span> to <span class="mono">$19.323</span>, with every post-July 6 spend entry landing on a whole dollar. Wen Zhao’s data team confirmed that the affiliate export had reported spend in cents since July 6.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Impact of the July 6 unit error on CMP08 and total 2026 spend</h3>
+            <p class="chart-sub">Weekly cost per click (USD) and annual campaign measures, 248 campaign-weeks</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Dataset state toggle">
+            <button type="button" class="btn story-active" id="btn-unit-raw" aria-pressed="true" onclick="setUnitMode('raw')">Raw Export (Cents Bug)</button>
+            <button type="button" class="btn story-active" id="btn-unit-clean" aria-pressed="false" onclick="setUnitMode('clean')">Corrected File (Divided by 100)</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="chart-stage" id="chart-unit-error" style="min-height: 250px;"></div>
+            <p class="source" id="unit-chart-caption">Source: HarborPoint raw/campaigns_raw.csv. CMP08 spend from 2026-07-06 onward was exported in cents.</p>
+          </div>
+
+          <div class="aside-panel" style="margin: 0;">
+            <div class="stat-label" style="margin-bottom: var(--space-sm);">Three rows verified outside pandas (<span class="mono">csv + Decimal</span>)</div>
+            <p style="font-size: 0.95rem; margin-bottom: var(--space-md);">
+              To guarantee the pandas pipeline did not hide an aggregation or rounding bug, Jordan checked three contrasting weeks directly from CSV text: one ordinary email week, one flagged corrected week, and one tiny-denominator launch week.
+            </p>
+            <div class="btn-group" role="group" aria-label="Inspect hand-verified week" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn active" id="btn-row-cmp08" aria-pressed="true" onclick="selectVerifiedRow('CMP08')">CMP08 · Jul 6</button>
+              <button type="button" class="btn" id="btn-row-cmp05" aria-pressed="false" onclick="selectVerifiedRow('CMP05')">CMP05 · Apr 6</button>
+              <button type="button" class="btn" id="btn-row-cmp10" aria-pressed="false" onclick="selectVerifiedRow('CMP10')">CMP10 · Jun 1</button>
+            </div>
+            <div id="verified-row-readout" class="stat" style="padding-top: var(--space-sm);"></div>
+          </div>
+        </div>
+
+        <div class="stat-row" id="unit-stats-row"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COUNTS VS RATES & RANK REVERSAL -->
+    <section class="section-block panel-container" aria-labelledby="sec2-head">
+      <div class="prose-col">
+        <span class="section-num">02 · Every total has a rate</span>
+        <h2 id="sec2-head">Claire’s “top three” ranked volume—hiding a sixfold gap in acquisition cost and the highest-converting campaign</h2>
+        <p>
+          A performance indicator is a measure chosen because a specific decision depends on it. Counts grow with spend and run length: <span class="hl-2">CMP01 Search</span> ran all 48 weeks and produced the most conversions (<span class="mono">1,970</span>), while <span class="hl-1">CMP08 Affiliate</span> placed second (<span class="mono">1,069</span> in 48 weeks) ahead of <span class="mono">CMP05 Email</span> (<span class="mono">1,030</span>).
+        </p>
+        <p>
+          Switch from total counts to normalized rates, however, and the leaderboard turns inside out. Five-week holiday sprint <span class="mono">CMP02 Search</span> converted <span class="mono">2.07%</span> of clicks at <span class="mono">83.8</span> conversions per week—nearly four times <span class="hl-1">CMP08</span>’s weekly pace (<span class="mono">22.3</span>) and almost double its conversion rate (<span class="mono">1.23%</span>). Meanwhile, display retargeting <span class="mono">CMP10</span> posted the highest conversion rate of any campaign (<span class="mono">2.47%</span>), yet missed Claire’s top three entirely.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title" id="rank-chart-title">Conversions vs. Conversion Rate across all 10 campaigns (2026)</h3>
+            <p class="chart-sub" id="rank-chart-sub">Weeks starting Jan 5 to Nov 30, 2026 · Click any campaign bar to inspect its rank reversal</p>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label" for="decision-select">Management Decision / Metric Pair</label>
+            <select id="decision-select" class="field-select" onchange="setDecisionMetric(this.value)">
+              <option value="cvr">Volume vs. Persuasion: Conversions &amp; Conversion Rate</option>
+              <option value="cpa">Budget Efficiency: Spend &amp; Cost per Acquisition (CPA)</option>
+              <option value="ctr">Ad Interest: Clicks &amp; Click-Through Rate (CTR)</option>
+              <option value="roas">Revenue Return: Attributed Revenue &amp; ROAS</option>
+              <option value="pace">Run-Length Effect: Total Conversions &amp; Conv. per Week</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Bar Order</span>
+            <div class="btn-group" role="group" aria-label="Sort order">
+              <button type="button" class="btn active" id="btn-order-conv" aria-pressed="true" onclick="setRankOrder('conversions')">Lock by Conversions (Claire’s Slide)</button>
+              <button type="button" class="btn" id="btn-order-rate" aria-pressed="false" onclick="setRankOrder('rate')">Sort by Efficiency Rate</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Axis Baseline (Proportional Ink)</span>
+            <div class="btn-group" role="group" aria-label="Zero baseline toggle">
+              <button type="button" class="btn active" id="btn-zero-on" aria-pressed="true" onclick="setZeroBaseline(true)">Start at 0 (Honest)</button>
+              <button type="button" class="btn" id="btn-zero-off" aria-pressed="false" onclick="setZeroBaseline(false)">Truncated Axis Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-chart-grid">
+          <div class="chart-stage" id="chart-left-panel" style="min-height: 340px;"></div>
+          <div class="chart-stage" id="chart-right-panel" style="min-height: 340px;"></div>
+        </div>
+
+        <div id="axis-warning-banner" class="aside-panel" style="display: none; border-top-color: var(--error); margin-top: var(--space-md);">
+          <div class="stat-label" style="color: var(--error);">Proportional Ink Violation Active</div>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Notice how truncating the left bar baseline above zero exaggerates small gaps into huge visual ratios—just as starting a linear bar axis at 50 makes a value of 100 look twice as long as 75 instead of a 4:3 ratio. Always start bar charts at zero.
+          </p>
+        </div>
+
+        <div id="campaign-inspector" class="readout-strip" aria-live="polite"></div>
+        <p class="source" id="rank-source-note">Source: HarborPoint campaigns_clean.csv. Note: Email impressions measure delivered emails, so Email CTR (6.17%–8.44%) is not comparable to ad-impression channels.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POOLED RATES VS UNWEIGHTED AVERAGES & SEABORN TRAPS -->
+    <section class="section-block panel-container" aria-labelledby="sec3-head">
+      <div class="prose-col">
+        <span class="section-num">03 · Averages of rates &amp; plotting defaults</span>
+        <h2 id="sec3-head">An AI chart averaged weekly rates—and falsely pushed Display past Affiliate</h2>
+        <p>
+          Claire’s team also reported an “average conversion rate” by taking the simple mean of campaign rates. By pure coincidence, the unweighted mean of the ten campaigns’ conversion rates (<span class="mono">1.44%</span>) sits near the pooled rate (<span class="mono">1.45%</span>). On every other metric, they diverge sharply: the unweighted mean CTR (<span class="mono">3.06%</span>) is more than triple the pooled <span class="mono">0.90%</span> because two small-denominator email campaigns carry the same weight as <span class="mono">31.6 million</span> display impressions.
+        </p>
+        <p>
+          The trap gets worse inside charting libraries. When a colleague asked an AI assistant for a channel conversion-rate bar chart, the generated <span class="mono">seaborn.barplot</span> ran with its silent defaults: <span class="mono">estimator='mean'</span> and <span class="mono">errorbar=('ci', 95)</span>. Averaging each week equally gave <span class="hl-1">Display</span> a mean weekly rate of <span class="mono">1.422%</span> (pulled up by CMP10’s 35-click launch week at <span class="mono">5.71%</span>) versus its true pooled rate of <span class="mono">1.074%</span>—pushing Display above <span class="hl-2">Affiliate (1.226%)</span> and adding inferential error bars to a complete 2026 record.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="split-grid">
+          <!-- Left: AI Chart vs Pooled Audit -->
+          <div>
+            <div class="figure-header" style="margin-bottom: var(--space-sm);">
+              <div>
+                <h3 class="chart-title">Channel Conversion Rate: AI Default vs. Pooled Ratio</h3>
+                <p class="chart-sub" id="ai-audit-sub">Click toggle to compare seaborn’s default mean + 95% CI against the verified pooled rate</p>
+              </div>
+            </div>
+            <div class="btn-group" role="group" aria-label="Chart aggregation mode" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn story-active" id="btn-ai-default" aria-pressed="true" onclick="setAuditMode('ai')">AI Default (Mean of Weeks + 95% CI)</button>
+              <button type="button" class="btn story-active" id="btn-ai-pooled" aria-pressed="false" onclick="setAuditMode('pooled')">Verified Pooled (Σ Conv ÷ Σ Clicks)</button>
+            </div>
+            <div class="chart-stage" id="chart-ai-audit" style="min-height: 250px;"></div>
+            <p class="source" id="ai-audit-note">Seaborn default draws 5 inferential error bars and elevates Display (+0.349 pts) above Affiliate.</p>
+          </div>
+
+          <!-- Right: Interactive Denominator Sandbox (Exercises 5 & 6) -->
+          <div class="aside-panel" style="margin: 0;">
+            <div class="stat-label" style="margin-bottom: var(--space-xs);">Denominator Weighting Sandbox</div>
+            <h3 style="margin-bottom: var(--space-xs);">Why unweighted means swing on tiny campaigns</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+              Test how Campaign C (100 clicks) pulls the unweighted mean away from the click-weighted pooled rate.
+            </p>
+
+            <div class="slider-row">
+              <div class="control-group">
+                <label class="control-label" for="slider-c-conv">Campaign C Conversions (out of <span id="lbl-c-clicks">100</span> clicks)</label>
+                <input type="range" id="slider-c-conv" min="0" max="25" value="6" oninput="syncCConvFromSlider(this.value)">
+              </div>
+              <div class="control-group" style="width: 84px;">
+                <label class="control-label" for="input-c-conv">Value</label>
+                <input type="number" id="input-c-conv" class="field-input" min="0" max="25" value="6" oninput="syncCConvFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="control-group">
+                <label class="control-label" for="slider-c-clicks">Campaign C Clicks (Denominator)</label>
+                <input type="range" id="slider-c-clicks" min="25" max="1000" step="25" value="100" oninput="syncCClicksFromSlider(this.value)">
+              </div>
+              <div class="control-group" style="width: 84px;">
+                <label class="control-label" for="input-c-clicks">Clicks</label>
+                <input type="number" id="input-c-clicks" class="field-input" min="25" max="1000" step="25" value="100" oninput="syncCClicksFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn" onclick="loadSandboxPreset(6, 100)">Ex. 5 (6 / 100)</button>
+              <button type="button" class="btn" onclick="loadSandboxPreset(1, 100)">Ex. 6 (1 / 100)</button>
+              <button type="button" class="btn" onclick="loadSandboxPreset(2, 35)">CMP10 Wk 1 (2 / 35)</button>
+            </div>
+
+            <div id="sandbox-readout" class="table-wrap" style="margin: 0;"></div>
+          </div>
+        </div>
+
+        <!-- Global Mean vs Pooled Table -->
+        <details class="inline-details">
+          <summary>Compare all four campaign-level unweighted means against 2026 pooled rates (and see why adding rates fails)</summary>
+          <div class="table-wrap">
+            <table class="fig-table">
+              <thead>
+                <tr>
+                  <th>Measure</th>
+                  <th class="num">Mean of 10 Campaigns</th>
+                  <th class="num">2026 Pooled Rate</th>
+                  <th>Why They Differ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Click-through rate (CTR)</td>
+                  <td class="num">3.06%</td>
+                  <td class="num">0.90%</td>
+                  <td>Email’s small delivery counts outweigh 31.6M Display impressions in the unweighted mean. (Adding Search campaigns’ CTRs gives 9.56% vs. 4.63% pooled.)</td>
+                </tr>
+                <tr>
+                  <td>Conversion rate (CVR)</td>
+                  <td class="num">1.44%</td>
+                  <td class="num">1.45%</td>
+                  <td>Agreement here is coincidence, not a property of the formula. Weighting by clicks recovers 1.45% exactly.</td>
+                </tr>
+                <tr>
+                  <td>Cost per acquisition (CPA)</td>
+                  <td class="num">$28.56</td>
+                  <td class="num">$16.95</td>
+                  <td>CMP07’s $98.26 CPA pulls up the 10-campaign mean despite representing only 190 of 5,961 conversions.</td>
+                </tr>
+                <tr>
+                  <td>Return on ad spend (ROAS)</td>
+                  <td class="num">11.99</td>
+                  <td class="num">7.93</td>
+                  <td>CMP05’s 48.52 ROAS on only $2,869 of spend inflates the unweighted average by over 50%.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SHARES, SPREAD, AND MONTHLY TRAJECTORY -->
+    <section class="section-block panel-container" aria-labelledby="sec4-head">
+      <div class="prose-col">
+        <span class="section-num">04 · Proportions, spread &amp; stability over time</span>
+        <h2 id="sec4-head">Where dollars go vs. where credit lands—and why annual rankings held steady all year</h2>
+        <p>
+          Three further lenses answer the remaining questions on Claire’s budget list. First, reshaping channel totals into tidy proportions reveals that <span class="hl-2">Search (29.4% of spend → 40.1% of conversions)</span> and <span class="hl-3">Email (3.4% → 18.8%)</span> earn far more credit than their share of dollars, while Display (<span class="mono">26.3% → 13.6%</span>) and Social (<span class="mono">23.3% → 9.6%</span>) earn less—though overlapping platform attribution means these shares measure credit, not separate orders.
+        </p>
+        <p>
+          Second, box plots of weekly CPA separate level from week-to-week volatility. Third, a monthly point plot of the three always-on campaigns proves their conversion-rate hierarchy never crossed across eleven months—while illustrating why a move from <span class="mono">2.231%</span> to <span class="mono">2.516%</span> must distinguish <span class="hl-1">+0.28 percentage points</span> from a <span class="mono">+12.7%</span> relative gain.
+        </p>
+      </div>
+
+      <!-- 4A: Channel Shares & Weekly CPA Box Plot -->
+      <div class="figure-box">
+        <div class="split-grid">
+          <div>
+            <div class="figure-header" style="margin-bottom: var(--space-sm);">
+              <div>
+                <h3 class="chart-title">Share of 2026 spend vs. attributed conversions</h3>
+                <p class="chart-sub">Percent of $101,033.56 spend and 5,961 conversions by channel (tidy format)</p>
+              </div>
+              <div class="btn-group" role="group" aria-label="Share chart metric">
+                <button type="button" class="btn active" id="btn-share-pct" aria-pressed="true" onclick="setShareMode('pct')">Share (%)</button>
+                <button type="button" class="btn" id="btn-share-ratio" aria-pressed="false" onclick="setShareMode('ratio')">Credit / Spend Ratio</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="chart-channel-shares" style="min-height: 250px;"></div>
+            <p class="source">Source: HarborPoint campaigns_clean.csv. Search (1.36×) and Email (5.53×) receive more credit than spend; Affiliate is 1.02×.</p>
+          </div>
+
+          <div>
+            <div class="figure-header" style="margin-bottom: var(--space-sm);">
+              <div>
+                <h3 class="chart-title">Weekly CPA distribution by campaign</h3>
+                <p class="chart-sub">Box = Q1–Q3, line = median, whiskers = 1.5× IQR · Click any campaign</p>
+              </div>
+            </div>
+            <div class="chart-stage" id="chart-cpa-box" style="min-height: 270px;"></div>
+            <div id="box-readout" class="stat" style="margin-top: var(--space-xs);" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B: Monthly Trajectory + Percentage Points vs Percent Change -->
+      <div class="figure-box" style="border-top: var(--hairline); padding-top: var(--space-xl);">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Monthly conversion rate, three always-on campaigns (Jan–Nov 2026)</h3>
+            <p class="chart-sub">Ratio of sums per month (conversions per 100 clicks; week assigned to start month) · Click any month to compare changes</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Highlight month transition">
+            <button type="button" class="btn story-active" id="btn-month-apr" aria-pressed="true" onclick="selectMonthPoint('2026-04')">Highlight Mar → Apr (CMP05 +0.28 pts / +12.7%)</button>
+            <button type="button" class="btn" id="btn-month-aug" aria-pressed="false" onclick="selectMonthPoint('2026-08')">Peak Search (Aug: 2.07%)</button>
+          </div>
+        </div>
+
+        <div class="chart-stage" id="chart-monthly-points" style="min-height: 270px;"></div>
+
+        <div class="readout-strip" id="month-change-readout" aria-live="polite"></div>
+        <p class="source">Source: HarborPoint campaigns_clean.csv (144 campaign-weeks). Y-axis starts at 0 so vertical gaps stay proportional.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHART GUIDE, VERIFICATION RECORD & DECISION MEMO -->
+    <section class="section-block" aria-labelledby="sec5-head">
+      <div class="prose-col">
+        <span class="section-num">05 · Choose the chart &amp; verify the evidence</span>
+        <h2 id="sec5-head">Match the visual to the question—and verify every bar against an independent table</h2>
+        <p>
+          Graphical perception research by Cleveland and McGill, replicated by Heer and Bostock, shows that readers judge position on a common scale and aligned bar lengths far more accurately than angles, areas, or color shades. Choosing the right chart starts by naming the question and the variable types.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <h3 class="chart-title" style="margin-bottom: var(--space-sm);">Interactive Question-to-Chart Selector (Table 9.1)</h3>
+        <div class="question-list" role="group" aria-label="Analytical Questions">
+          <button type="button" class="q-btn" aria-pressed="true" onclick="selectChartGuide(0)">How large is each group’s amount?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(1)">How do two measures rank the same groups?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(2)">What share of a whole does each group have?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(3)">How many rows fall in each category?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(4)">How are one measure’s values distributed?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(5)">How do distributions differ across groups?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(6)">How do two measures vary together?</button>
+          <button type="button" class="q-btn" aria-pressed="false" onclick="selectChartGuide(7)">How does a measure change over ordered periods?</button>
+        </div>
+
+        <div class="aside-panel" id="chart-guide-readout" style="margin-top: 0;"></div>
+      </div>
+
+      <!-- Business Measure Record & Chart Verification Record -->
+      <div class="prose-col" style="margin-top: var(--space-xl);">
+        <h3>Business Measure Record &amp; Chart Verification Record</h3>
+        <p>
+          Every figure in Jordan’s review pairs a stated denominator with a programmatic read-back check confirming that drawn marks match the summary table—plus an outside-pandas verification in Python’s <span class="mono">csv</span> and <span class="mono">Decimal</span> modules.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="fig-table">
+          <thead>
+            <tr>
+              <th>Measure</th>
+              <th>Formula</th>
+              <th>Units</th>
+              <th>Denominator</th>
+              <th>Key Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Click-through rate (CTR)</td>
+              <td class="mono">Σ clicks ÷ Σ impressions</td>
+              <td class="mono">%</td>
+              <td class="mono">impressions</td>
+              <td>Email impressions count deliveries, not ad views</td>
+            </tr>
+            <tr>
+              <td>Conversion rate (CVR)</td>
+              <td class="mono">Σ conversions ÷ Σ clicks</td>
+              <td class="mono">%</td>
+              <td class="mono">clicks</td>
+              <td>Conversions reflect each platform’s own attribution</td>
+            </tr>
+            <tr>
+              <td>Cost per click (CPC)</td>
+              <td class="mono">Σ spend ÷ Σ clicks</td>
+              <td class="mono">USD</td>
+              <td class="mono">clicks</td>
+              <td>Sensitive to unit changes (caught CMP08 cents bug)</td>
+            </tr>
+            <tr>
+              <td>Cost per acquisition (CPA)</td>
+              <td class="mono">Σ spend ÷ Σ conversions</td>
+              <td class="mono">USD</td>
+              <td class="mono">conversions</td>
+              <td>Attribution overlaps across platforms</td>
+            </tr>
+            <tr>
+              <td>Return on ad spend (ROAS)</td>
+              <td class="mono">Σ attributed revenue ÷ Σ spend</td>
+              <td class="mono">ratio</td>
+              <td class="mono">spend</td>
+              <td>Uses gross revenue, not profit; observational, not causal</td>
+            </tr>
+            <tr>
+              <td>Share of spend</td>
+              <td class="mono">group spend ÷ total spend</td>
+              <td class="mono">%</td>
+              <td class="mono">total spend</td>
+              <td>Covers weeks starting Jan 5 to Nov 30, 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="inline-details">
+        <summary>Inspect the full 6-figure Chart Verification Record &amp; CRIT Prompt Pattern</summary>
+        <div class="table-wrap">
+          <table class="fig-table">
+            <thead>
+              <tr>
+                <th>Figure</th>
+                <th>Measure</th>
+                <th>Verified Check</th>
+                <th>Label &amp; Scale Check</th>
+                <th>Finding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fig 9.1 · Histogram</td>
+                <td>Weekly CPA (raw)</td>
+                <td>47 bin heights sum to 248 weeks</td>
+                <td>USD on x-axis; raw file named in title</td>
+                <td>22 CMP08 weeks exported in cents</td>
+              </tr>
+              <tr>
+                <td>Fig 9.2 · Paired Bars</td>
+                <td>Conversions &amp; CVR</td>
+                <td>20 bars equal campaign table</td>
+                <td>Both axes from 0; identical campaign order</td>
+                <td>Count and rate rank campaigns differently</td>
+              </tr>
+              <tr>
+                <td>Fig 9.3 · Grouped Bars</td>
+                <td>Spend &amp; conversion shares</td>
+                <td>10 bars equal channel shares table</td>
+                <td>From 0; Jan 5–Nov 30 stated; values labeled</td>
+                <td>Email &amp; Search earn more credit than spend</td>
+              </tr>
+              <tr>
+                <td>Fig 9.4 · Box Plot</td>
+                <td>Weekly CPA spread</td>
+                <td>10 drawn medians equal describe() table</td>
+                <td>One value per week stated</td>
+                <td>Remaining outliers are real launch/low weeks</td>
+              </tr>
+              <tr>
+                <td>Fig 9.5 · Scatter Plot</td>
+                <td>Weekly spend vs. conv.</td>
+                <td>144 points drawn = 144 always-on rows</td>
+                <td>Units on both axes; y from 0</td>
+                <td>Tight spend bands per campaign; non-causal</td>
+              </tr>
+              <tr>
+                <td>Fig 9.6 · Point Plot</td>
+                <td>Monthly CVR</td>
+                <td>33 points equal monthly ratio-of-sums table</td>
+                <td>From 0; month-assignment rule stated</td>
+                <td>Campaign rankings held steady all 11 months</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="aside-panel" style="margin-top: var(--space-md);">
+          <div class="stat-label">CRIT Prompt Pattern for Verified AI Charts</div>
+          <p style="font-size: 0.95rem; margin-bottom: var(--space-xs);">
+            <strong>Context:</strong> State row granularity and explicitly define group rates as <span class="mono">total conversions ÷ total clicks</span>, never an average of weekly rates.
+          </p>
+          <p style="font-size: 0.95rem; margin-bottom: var(--space-xs);">
+            <strong>Role &amp; Interview:</strong> Act as an analyst preparing figures for an audited budget meeting; ask clarifying questions one at a time before coding.
+          </p>
+          <p style="font-size: 0.95rem; margin: 0;">
+            <strong>Task:</strong> Compute the ratio-of-sums summary table first, plot with <span class="mono">errorbar=None</span> and a zero baseline, and print read-back checks from the axes.
+          </p>
+        </div>
+      </details>
+
+      <!-- Decision Memo -->
+      <div class="prose-col">
+        <div class="decision-memo">
+          <div class="stat-label" style="margin-bottom: var(--space-xs);">Decision Checkpoint · Jordan to Claire</div>
+          <blockquote>
+            “There isn’t one best campaign, only a best one for each question. By volume, CMP01. By cost per conversion, the two email campaigns, then search and retargeting. Search and Email earn a larger share of conversions than of spend; Display and Social a smaller one. Two warnings: the affiliate network’s spend was in cents from July (corrected, its CPA is $16.63), and every conversion is the platforms’ attribution, which overlaps and doesn’t prove the ads caused the orders. Next year’s split needs these measures and those limits on the same page.”
+          </blockquote>
+        </div>
+        <p class="source" style="border-top: none; padding-top: 0;">
+          Sources: Excerpts from Chapter 9, “Business Measures and Data Visualization,” in <em>Python for Business in the Age of AI</em> (HarborPoint Retail Group fictional case study). Graphical perception benchmarks from Cleveland &amp; McGill (1984) and Heer &amp; Bostock (2010); proportional ink from Wilke (2019); tidy data from Wickham (2014); seaborn defaults from Waskom (2021, 2026).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA FROM CHAPTER 9 (campaigns_raw.csv & campaigns_clean.csv)
+    // =========================================================================
+    const CAMPAIGNS = [
+      {
+        id: `CMP01`, channel: `Search`, weeks: 48, clicks: 102748, conversions: 1970,
+        spend: 24543.42, revenue: 264769.92, ctr: 4.57, cvr: 1.92, cpc: 0.2389, cpa: 12.46, roas: 10.79,
+        convPerWeek: 41.0,
+        ranks: { conversions: 1, cvr: 4, spend: 1, cpa: 4, clicks: 1, ctr: 4, revenue: 1, roas: 4 },
+        box: { min: 9.32, q1: 11.10, med: 12.67, q3: 14.05, max: 17.18, outliers: 0 },
+        note: `Always-on flagship search. #1 in conversions, spend, clicks, and revenue, yet #4 across every efficiency rate.`
+      },
+      {
+        id: `CMP08`, channel: `Affiliate`, weeks: 48, clicks: 87176, conversions: 1069,
+        spend: 17777.44, revenue: 142975.06, ctr: 2.00, cvr: 1.23, cpc: 0.2039, cpa: 16.63, roas: 8.04,
+        convPerWeek: 22.3,
+        ranks: { conversions: 2, cvr: 6, spend: 3, cpa: 6, clicks: 2, ctr: 5, revenue: 2, roas: 6 },
+        box: { min: 11.79, q1: 14.76, med: 16.48, q3: 19.16, max: 24.87, outliers: 0 },
+        note: `Affiliate partner network. #2 in total conversions (48 weeks) but #6 in conversion rate (1.23%) and CPA ($16.63). Raw file exported post-July 6 spend in cents.`
+      },
+      {
+        id: `CMP05`, channel: `Email`, weeks: 48, clicks: 44387, conversions: 1030,
+        spend: 2868.63, revenue: 139179.23, ctr: 8.44, cvr: 2.32, cpc: 0.0646, cpa: 2.79, roas: 48.52,
+        convPerWeek: 21.5,
+        ranks: { conversions: 3, cvr: 2, spend: 9, cpa: 1, clicks: 4, ctr: 1, revenue: 3, roas: 1 },
+        box: { min: 2.03, q1: 2.54, med: 2.81, q3: 3.11, max: 4.05, outliers: 1 },
+        note: `Loyalty email. #9 in spend yet #1 in CPA ($2.79) and ROAS (48.52). Email impressions measure deliveries, and loyalty purchases are not proven causal.`
+      },
+      {
+        id: `CMP10`, channel: `Display`, weeks: 27, clicks: 25089, conversions: 620,
+        spend: 7860.01, revenue: 84629.51, ctr: 0.60, cvr: 2.47, cpc: 0.3133, cpa: 12.68, roas: 10.77,
+        convPerWeek: 23.0,
+        ranks: { conversions: 4, cvr: 1, spend: 5, cpa: 5, clicks: 6, ctr: 9, revenue: 4, roas: 5 },
+        box: { min: 5.70, q1: 11.29, med: 12.19, q3: 14.74, max: 18.31, outliers: 1 },
+        note: `Display retargeting. #1 in conversion rate (2.47%) yet omitted from Claire's volume top three. Its single outlier ($5.70) was a 35-click launch week.`
+      },
+      {
+        id: `CMP02`, channel: `Search`, weeks: 5, clicks: 20245, conversions: 419,
+        spend: 5196.55, revenue: 57513.86, ctr: 5.00, cvr: 2.07, cpc: 0.2567, cpa: 12.40, roas: 11.07,
+        convPerWeek: 83.8,
+        ranks: { conversions: 5, cvr: 3, spend: 8, cpa: 3, clicks: 8, ctr: 3, revenue: 5, roas: 3 },
+        box: { min: 11.39, q1: 11.91, med: 12.70, q3: 12.71, max: 13.47, outliers: 0 },
+        note: `Five-week holiday search sprint. Delivered 83.8 conversions per week (nearly 4x CMP08's pace) and ranked #3 on every efficiency rate.`
+      },
+      {
+        id: `CMP03`, channel: `Social`, weeks: 13, clicks: 32047, conversions: 242,
+        spend: 9650.10, revenue: 32599.97, ctr: 1.16, cvr: 0.76, cpc: 0.3011, cpa: 39.88, roas: 3.38,
+        convPerWeek: 18.6,
+        ranks: { conversions: 6, cvr: 8, spend: 4, cpa: 8, clicks: 5, ctr: 7, revenue: 6, roas: 8 },
+        box: { min: 29.94, q1: 37.56, med: 39.57, q3: 45.40, max: 56.00, outliers: 0 },
+        note: `13-week social campaign. #4 in spend ($9,650) yet #8 in CPA ($39.88) and ROAS (3.38).`
+      },
+      {
+        id: `CMP07`, channel: `Display`, weeks: 30, clicks: 50345, conversions: 190,
+        spend: 18670.29, revenue: 25055.53, ctr: 0.18, cvr: 0.38, cpc: 0.3708, cpa: 98.26, roas: 1.34,
+        convPerWeek: 6.3,
+        ranks: { conversions: 7, cvr: 10, spend: 2, cpa: 10, clicks: 3, ctr: 10, revenue: 7, roas: 10 },
+        box: { min: 71.47, q1: 89.18, med: 99.19, q3: 111.96, max: 132.99, outliers: 0 },
+        note: `Brand-awareness display. #2 in total spend ($18,670) and #3 in clicks, yet #10 (least efficient) on every rate: $98.26 CPA and 0.38% CVR.`
+      },
+      {
+        id: `CMP09`, channel: `Social`, weeks: 5, clicks: 18910, conversions: 166,
+        spend: 6065.74, revenue: 21389.62, ctr: 1.31, cvr: 0.88, cpc: 0.3208, cpa: 36.54, roas: 3.53,
+        convPerWeek: 33.2,
+        ranks: { conversions: 8, cvr: 7, spend: 7, cpa: 7, clicks: 9, ctr: 6, revenue: 9, roas: 7 },
+        box: { min: 28.80, q1: 36.61, med: 37.66, q3: 38.82, max: 44.50, outliers: 2 },
+        note: `Five-week holiday social sprint. #8 in conversions and #7 across efficiency rates.`
+      },
+      {
+        id: `CMP04`, channel: `Social`, weeks: 11, clicks: 24512, conversions: 165,
+        spend: 7793.84, revenue: 21420.59, ctr: 1.15, cvr: 0.67, cpc: 0.3180, cpa: 47.24, roas: 2.75,
+        convPerWeek: 15.0,
+        ranks: { conversions: 9, cvr: 9, spend: 6, cpa: 9, clicks: 7, ctr: 8, revenue: 8, roas: 9 },
+        box: { min: 38.21, q1: 43.64, med: 44.89, q3: 53.04, max: 59.81, outliers: 0 },
+        note: `11-week social campaign. Ranked #9 across every efficiency measure ($47.24 CPA).`
+      },
+      {
+        id: `CMP06`, channel: `Email`, weeks: 13, clicks: 5233, conversions: 90,
+        spend: 607.54, revenue: 11975.22, ctr: 6.17, cvr: 1.72, cpc: 0.1161, cpa: 6.75, roas: 19.71,
+        convPerWeek: 6.9,
+        ranks: { conversions: 10, cvr: 5, spend: 10, cpa: 2, clicks: 10, ctr: 2, revenue: 10, roas: 2 },
+        box: { min: 5.52, q1: 6.12, med: 6.99, q3: 7.13, max: 9.00, outliers: 2 },
+        note: `Seasonal email. Last (#10) on all four totals, yet #2 in CPA ($6.75), CTR (6.17%), and ROAS (19.71).`
+      }
+    ];
+
+    const VERIFIED_ROWS = {
+      CMP08: {
+        id: `CMP08`, date: `2026-07-06`, clicks: `1,729`, conv: `23`, spend: `$328.22`,
+        rawSpend: `$32,822.00`, corrected: `True`, cpa: `$14.27`, cvr: `1.330%`,
+        note: `First week exported in cents ($32,822.00 raw). Divided by 100, its $14.27 CPA aligns with CMP08's 26 earlier weeks.`
+      },
+      CMP05: {
+        id: `CMP05`, date: `2026-04-06`, clicks: `840`, conv: `22`, spend: `$64.43`,
+        rawSpend: `$64.43`, corrected: `False`, cpa: `$2.93`, cvr: `2.619%`,
+        note: `Ordinary loyalty email week verified by hand with csv.DictReader and Decimal: $64.43 / 22 = $2.93 per conversion.`
+      },
+      CMP10: {
+        id: `CMP10`, date: `2026-06-01`, clicks: `35`, conv: `2`, spend: `$11.41`,
+        rawSpend: `$11.41`, corrected: `False`, cpa: `$5.70`, cvr: `5.714%`,
+        note: `Tiny-denominator launch week. Only 35 clicks produced a 5.71% weekly rate—pulling up Display's unweighted weekly average.`
+      }
+    };
+
+    const UNIT_CPC_CHECK = [
+      { id: `CMP01`, before: 0.232, rawAfter: 0.252, cleanAfter: 0.252, focus: false },
+      { id: `CMP02`, before: null, rawAfter: 0.263, cleanAfter: 0.263, focus: false },
+      { id: `CMP03`, before: 0.289, rawAfter: null, cleanAfter: null, focus: false },
+      { id: `CMP04`, before: 0.322, rawAfter: 0.328, cleanAfter: 0.328, focus: false },
+      { id: `CMP05`, before: 0.068, rawAfter: 0.062, cleanAfter: 0.062, focus: false },
+      { id: `CMP06`, before: null, rawAfter: 0.111, cleanAfter: 0.111, focus: false },
+      { id: `CMP07`, before: 0.362, rawAfter: 0.392, cleanAfter: 0.392, focus: false },
+      { id: `CMP08`, before: 0.214, rawAfter: 19.323, cleanAfter: 0.204, focus: true },
+      { id: `CMP09`, before: null, rawAfter: 0.321, cleanAfter: 0.321, focus: false },
+      { id: `CMP10`, before: 0.299, rawAfter: 0.313, cleanAfter: 0.313, focus: false }
+    ];
+
+    const CHANNEL_AUDIT = [
+      { channel: `Email`, meanWeeks: 2.187, pooled: 2.257, ciHalf: 0.145, gap: -0.070, role: `context` },
+      { channel: `Search`, meanWeeks: 1.933, pooled: 1.942, ciHalf: 0.095, gap: -0.009, role: `context` },
+      { channel: `Affiliate`, meanWeeks: 1.224, pooled: 1.226, ciHalf: 0.072, gap: -0.002, role: `compare` },
+      { channel: `Display`, meanWeeks: 1.422, pooled: 1.074, ciHalf: 0.310, gap: 0.349, role: `story` },
+      { channel: `Social`, meanWeeks: 0.744, pooled: 0.759, ciHalf: 0.075, gap: -0.015, role: `context` }
+    ];
+
+    const CHANNEL_SHARES = [
+      { channel: `Search`, spendPct: 29.4, convPct: 40.1, role: `compare` },
+      { channel: `Display`, spendPct: 26.3, convPct: 13.6, role: `story` },
+      { channel: `Social`, spendPct: 23.3, convPct: 9.6, role: `context` },
+      { channel: `Affiliate`, spendPct: 17.6, convPct: 17.9, role: `context` },
+      { channel: `Email`, spendPct: 3.4, convPct: 18.8, role: `green` }
+    ];
+
+    const MONTHS = [`2026-01`, `2026-02`, `2026-03`, `2026-04`, `2026-05`, `2026-06`, `2026-07`, `2026-08`, `2026-09`, `2026-10`, `2026-11`];
+    const MONTHLY_SERIES = {
+      CMP05: [2.27, 2.19, 2.231, 2.516, 2.39, 2.22, 2.36, 2.29, 2.44, 2.31, 2.32],
+      CMP01: [1.83, 1.85, 1.91, 1.85, 1.79, 1.88, 2.04, 2.07, 1.95, 1.98, 1.92],
+      CMP08: [1.16, 1.19, 1.30, 1.14, 1.19, 1.20, 1.28, 1.30, 1.27, 1.18, 1.24]
+    };
+
+    const CHART_GUIDE = [
+      {
+        q: `How large is each group’s amount?`,
+        vars: `1 categorical, 1 quantitative`,
+        chart: `Bar chart starting from zero`,
+        here: `Conversions by campaign (or channel totals)`,
+        trap: `Using seaborn.barplot without estimator="sum" and errorbar=None draws weekly means with 95% confidence intervals instead of totals.`
+      },
+      {
+        q: `How do two measures rank the same groups?`,
+        vars: `1 categorical, 2 quantitative`,
+        chart: `Two aligned horizontal bar panels in one fixed order`,
+        here: `Conversions vs. conversion rate by campaign (Fig. 9.2)`,
+        trap: `Sorting each panel independently hides rank reversals like CMP08 (#2 in conversions, #6 in rate) vs. CMP02 (#5 in conversions, #3 in rate).`
+      },
+      {
+        q: `What share of a whole does each group have?`,
+        vars: `1 categorical, proportions`,
+        chart: `Side-by-side horizontal bars (hue) from tidy data`,
+        here: `Share of spend vs. share of conversions by channel (Fig. 9.3)`,
+        trap: `Two pie charts force readers to judge angles and areas, which perceptual experiments show are far less accurate than aligned bar lengths.`
+      },
+      {
+        q: `How many rows fall in each category?`,
+        vars: `1 categorical`,
+        chart: `Count plot`,
+        here: `Campaign-weeks by channel`,
+        trap: `A count plot counts rows—here, campaign-weeks (Email = 61)—not distinct campaigns (Social has 3 campaigns vs. Email's 2).`
+      },
+      {
+        q: `How are one measure’s values distributed?`,
+        vars: `1 quantitative`,
+        chart: `Histogram`,
+        here: `Weekly CPA across 248 raw campaign-weeks (Fig. 9.1)`,
+        trap: `Jumping straight to campaign sums would have hidden the 22 post-July 6 CMP08 weeks clustered above $1,200.`
+      },
+      {
+        q: `How do distributions differ across groups?`,
+        vars: `1 categorical, 1 quantitative`,
+        chart: `Box plot`,
+        here: `Weekly CPA distribution by campaign (Fig. 9.4)`,
+        trap: `Deleting 1.5x IQR outliers blindly removes real business facts, such as CMP10's 35-click launch week at $5.70 CPA.`
+      },
+      {
+        q: `How do two measures vary together?`,
+        vars: `2 quantitative (plus a group hue)`,
+        chart: `Scatter plot (hue)`,
+        here: `Weekly spend vs. conversions for the 3 always-on campaigns (Fig. 9.5)`,
+        trap: `Treating observational clusters as a causal curve. Narrow spend bands show what happened, not what adding budget would yield.`
+      },
+      {
+        q: `How does a measure change over ordered periods?`,
+        vars: `Ordered categorical, quantitative, group`,
+        chart: `Point plot (hue) from pre-aggregated ratios`,
+        here: `Monthly conversion rate, Jan–Nov 2026 (Fig. 9.6)`,
+        trap: `Passing unaggregated rows to pointplot averages weekly rates and adds confidence intervals; truncating the y-axis exaggerates small shifts.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let unitMode = `raw`;
+    let verifiedRowKey = `CMP08`;
+    let decisionMetric = `cvr`;
+    let rankOrder = `conversions`;
+    let zeroBaseline = true;
+    let selectedCampaignId = `CMP08`;
+    let auditMode = `ai`;
+    let sandboxConv = 6;
+    let sandboxClicks = 100;
+    let shareMode = `pct`;
+    let selectedBoxCampaign = `CMP10`;
+    let selectedMonth = `2026-04`;
+
+    // =========================================================================
+    // SECTION 1: UNIT ERROR & VERIFIED ROWS
+    // =========================================================================
+    function setUnitMode(mode) {
+      unitMode = mode;
+      const btnRaw = document.getElementById(`btn-unit-raw`);
+      const btnClean = document.getElementById(`btn-unit-clean`);
+      if (btnRaw) btnRaw.setAttribute(`aria-pressed`, mode === `raw` ? `true` : `false`);
+      if (btnClean) btnClean.setAttribute(`aria-pressed`, mode === `clean` ? `true` : `false`);
+      renderUnitErrorChart();
+    }
+
+    function selectVerifiedRow(key) {
+      verifiedRowKey = key;
+      const keys = [`CMP08`, `CMP05`, `CMP10`];
+      keys.forEach((k) => {
+        const b = document.getElementById(`btn-row-${k.toLowerCase()}`);
+        if (b) {
+          const active = k === key;
+          b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          b.classList.toggle(`active`, active);
+        }
+      });
+      renderVerifiedRow();
+    }
+
+    function renderVerifiedRow() {
+      const container = document.getElementById(`verified-row-readout`);
+      if (!container) return;
+      const r = VERIFIED_ROWS[verifiedRowKey];
+      const badgeClass = r.corrected === `True` ? `chip alert` : `chip ok`;
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="figure-value" style="font-size:1.1rem;">${r.id} · ${r.date}</span>
+          <span class="${badgeClass}">spend_corrected: ${r.corrected}</span>
+        </div>
+        <div class="mono" style="font-size:0.85rem; color:var(--on-surface-variant); margin-bottom:var(--space-xs);">
+          Clicks: <strong>${r.clicks}</strong> · Conv: <strong>${r.conv}</strong> · Clean Spend: <strong>${r.spend}</strong>
+        </div>
+        <div class="mono" style="font-size:0.85rem; margin-bottom:var(--space-xs);">
+          Computed CVR: <strong style="color:var(--secondary);">${r.cvr}</strong> · Computed CPA: <strong style="color:var(--tertiary);">${r.cpa}</strong>
+        </div>
+        <p style="font-size:0.9rem; margin:0; color:var(--on-surface-variant);">${r.note}</p>
+      `;
+    }
+
+    function renderUnitErrorChart() {
+      const stage = document.getElementById(`chart-unit-error`);
+      const statsRow = document.getElementById(`unit-stats-row`);
+      const cap = document.getElementById(`unit-chart-caption`);
+      if (!stage || !statsRow) return;
+
+      const isRaw = unitMode === `raw`;
+      const rows = UNIT_CPC_CHECK.filter((d) => (isRaw ? d.rawAfter !== null : d.cleanAfter !== null));
+      const maxVal = isRaw ? 20 : 0.45;
+
+      const W = 560;
+      const H = 250;
+      const m = { top: 20, right: 64, bottom: 26, left: 64 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const step = ph / rows.length;
+
+      const ticks = isRaw ? [0, 5, 10, 15, 20] : [0, 0.1, 0.2, 0.3, 0.4];
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Median cost per click from July 6 by campaign">`;
+
+      ticks.forEach((t) => {
+        const x = m.left + (t / maxVal) * pw;
+        svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">$${isRaw ? t : t.toFixed(2)}</text>`;
+      });
+
+      svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+      rows.forEach((d, idx) => {
+        const val = isRaw ? d.rawAfter : d.cleanAfter;
+        const y = m.top + idx * step + 4;
+        const bh = Math.max(10, step - 8);
+        const bw = (val / maxVal) * pw;
+        const barFill = d.focus ? (isRaw ? `var(--data-1)` : `var(--data-2)`) : `var(--data-context)`;
+        const lblClass = d.focus ? (isRaw ? `label-story` : `label-compare`) : `bar-label`;
+
+        svg += `<text x="${m.left - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="${d.focus ? lblClass : `tick-label`}">${d.id}</text>`;
+        svg += `<rect x="${m.left}" y="${y}" width="${bw}" height="${bh}" fill="${barFill}" />`;
+        svg += `<text x="${m.left + bw + 6}" y="${y + bh / 2 + 4}" class="${lblClass}">$${val.toFixed(3)}</text>`;
+      });
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+
+      if (cap) {
+        cap.textContent = isRaw
+          ? `Raw file: CMP08 median CPC jumps 90x from $0.214 (before Jul 6) to $19.323 (from Jul 6).`
+          : `Corrected file: Dividing post-July 6 CMP08 spend by 100 restores CPC to $0.204 ($0.157–$0.246 weekly).`;
+      }
+
+      const statData = isRaw
+        ? [
+            { label: `Total Spend (Raw)`, val: `$925,971.85`, delta: `+$824,938.29 inflated`, cls: `` },
+            { label: `CMP08 Annual CPA`, val: `$788.32`, delta: `Raw median CPC $19.323`, cls: `` },
+            { label: `CMP08 Annual ROAS`, val: `0.17`, delta: `Appeared deeply unprofitable`, cls: `` },
+            { label: `Max Weekly CPA`, val: `$2,249.44`, delta: `22 weeks > $1,000`, cls: `` }
+          ]
+        : [
+            { label: `Total Spend (Clean)`, val: `$101,033.56`, delta: `Matches Decimal audit`, cls: `compare` },
+            { label: `CMP08 Annual CPA`, val: `$16.63`, delta: `Clean median CPC $0.204`, cls: `compare` },
+            { label: `CMP08 Annual ROAS`, val: `8.04`, delta: `47x higher than raw file`, cls: `compare` },
+            { label: `CMP08 Max Weekly CPA`, val: `$24.87`, delta: `Zero extreme outliers`, cls: `neutral` }
+          ];
+
+      statsRow.innerHTML = statData.map((s) => `
+        <div class="stat">
+          <div class="stat-label">${s.label}</div>
+          <div class="stat-num">${s.val}</div>
+          <div class="stat-delta ${s.cls}">${s.delta}</div>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 2: COUNTS VS RATES PAIRED HORIZONTAL BARS
+    // =========================================================================
+    const METRIC_CONFIG = {
+      cvr: {
+        title: `Conversions (total) vs. Conversion Rate (conversions ÷ clicks)`,
+        sub: `2026 campaign totals and pooled conversion rates · Click any bar to inspect`,
+        leftKey: `conversions`, leftLabel: `Conversions (count)`, leftFmt: (v) => v.toLocaleString(), leftMax: 2100, leftTicks: [0, 500, 1000, 1500, 2000],
+        rightKey: `cvr`, rightLabel: `Conversion rate (% of clicks)`, rightFmt: (v) => `${v.toFixed(2)}%`, rightMax: 2.8, rightTicks: [0, 0.5, 1.0, 1.5, 2.0, 2.5],
+        higherBetter: true,
+        truncLeftMin: 80
+      },
+      cpa: {
+        title: `Total Spend (USD) vs. Cost per Acquisition (spend ÷ conversions)`,
+        sub: `Lower CPA is cheaper; CMP07 spent #2 most yet cost $98.26 per conversion`,
+        leftKey: `spend`, leftLabel: `Total spend (USD)`, leftFmt: (v) => `$${Math.round(v).toLocaleString()}`, leftMax: 26000, leftTicks: [0, 5000, 10000, 15000, 20000, 25000],
+        rightKey: `cpa`, rightLabel: `Cost per acquisition (USD)`, rightFmt: (v) => `$${v.toFixed(2)}`, rightMax: 105, rightTicks: [0, 25, 50, 75, 100],
+        higherBetter: false,
+        truncLeftMin: 500
+      },
+      ctr: {
+        title: `Total Clicks vs. Click-Through Rate (clicks ÷ impressions)`,
+        sub: `Note: Email impressions count delivered emails, making Email CTR incomparable to ad channels`,
+        leftKey: `clicks`, leftLabel: `Total clicks`, leftFmt: (v) => v.toLocaleString(), leftMax: 110000, leftTicks: [0, 25000, 50000, 75000, 100000],
+        rightKey: `ctr`, rightLabel: `Click-through rate (%)`, rightFmt: (v) => `${v.toFixed(2)}%`, rightMax: 9.2, rightTicks: [0, 2, 4, 6, 8],
+        higherBetter: true,
+        truncLeftMin: 4000
+      },
+      roas: {
+        title: `Attributed Revenue (USD) vs. Return on Ad Spend (revenue ÷ spend)`,
+        sub: `ROAS uses gross platform-attributed revenue, not profit, and does not show causal effect`,
+        leftKey: `revenue`, leftLabel: `Attributed revenue (USD)`, leftFmt: (v) => `$${Math.round(v / 1000)}k`, leftMax: 280000, leftTicks: [0, 70000, 140000, 210000, 280000],
+        rightKey: `roas`, rightLabel: `ROAS (revenue ÷ spend)`, rightFmt: (v) => `${v.toFixed(2)}x`, rightMax: 52, rightTicks: [0, 10, 20, 30, 40, 50],
+        higherBetter: true,
+        truncLeftMin: 10000
+      },
+      pace: {
+        title: `Total Conversions vs. Conversions per Week (normalized for run length)`,
+        sub: `CMP02 ran for 5 weeks (83.8/wk) vs. CMP08's 48 weeks (22.3/wk)`,
+        leftKey: `conversions`, leftLabel: `Total conversions`, leftFmt: (v) => v.toLocaleString(), leftMax: 2100, leftTicks: [0, 500, 1000, 1500, 2000],
+        rightKey: `convPerWeek`, rightLabel: `Conversions per active week`, rightFmt: (v) => v.toFixed(1), rightMax: 90, rightTicks: [0, 20, 40, 60, 80],
+        higherBetter: true,
+        truncLeftMin: 80
+      }
+    };
+
+    function setDecisionMetric(val) {
+      decisionMetric = val;
+      renderPairedRankCharts();
+    }
+
+    function setRankOrder(order) {
+      rankOrder = order;
+      const b1 = document.getElementById(`btn-order-conv`);
+      const b2 = document.getElementById(`btn-order-rate`);
+      if (b1) {
+        b1.setAttribute(`aria-pressed`, order === `conversions` ? `true` : `false`);
+        b1.classList.toggle(`active`, order === `conversions`);
+      }
+      if (b2) {
+        b2.setAttribute(`aria-pressed`, order === `rate` ? `true` : `false`);
+        b2.classList.toggle(`active`, order === `rate`);
+      }
+      renderPairedRankCharts();
+    }
+
+    function setZeroBaseline(isZero) {
+      zeroBaseline = isZero;
+      const b1 = document.getElementById(`btn-zero-on`);
+      const b2 = document.getElementById(`btn-zero-off`);
+      if (b1) {
+        b1.setAttribute(`aria-pressed`, isZero ? `true` : `false`);
+        b1.classList.toggle(`active`, isZero);
+      }
+      if (b2) {
+        b2.setAttribute(`aria-pressed`, !isZero ? `true` : `false`);
+        b2.classList.toggle(`active`, !isZero);
+      }
+      const warn = document.getElementById(`axis-warning-banner`);
+      if (warn) warn.style.display = isZero ? `none` : `block`;
+      renderPairedRankCharts();
+    }
+
+    function selectCampaign(id) {
+      selectedCampaignId = id;
+      renderPairedRankCharts();
+    }
+
+    function renderPairedRankCharts() {
+      const cfg = METRIC_CONFIG[decisionMetric];
+      const titleEl = document.getElementById(`rank-chart-title`);
+      const subEl = document.getElementById(`rank-chart-sub`);
+      const leftEl = document.getElementById(`chart-left-panel`);
+      const rightEl = document.getElementById(`chart-right-panel`);
+      const inspEl = document.getElementById(`campaign-inspector`);
+      if (!leftEl || !rightEl || !inspEl) return;
+
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (subEl) subEl.textContent = cfg.sub;
+
+      const sorted = [...CAMPAIGNS].sort((a, b) => {
+        if (rankOrder === `conversions`) {
+          return b.conversions - a.conversions;
+        }
+        return cfg.higherBetter
+          ? b[cfg.rightKey] - a[cfg.rightKey]
+          : a[cfg.rightKey] - b[cfg.rightKey];
+      });
+
+      const leftMin = zeroBaseline ? 0 : cfg.truncLeftMin;
+
+      leftEl.innerHTML = buildHorizontalBarSvg(sorted, {
+        key: cfg.leftKey,
+        title: cfg.leftLabel,
+        fmt: cfg.leftFmt,
+        min: leftMin,
+        max: cfg.leftMax,
+        ticks: zeroBaseline ? cfg.leftTicks : [leftMin, Math.round((leftMin + cfg.leftMax) / 2), cfg.leftMax],
+        colorToken: `var(--data-2)`,
+        textToken: `var(--secondary)`,
+        showLabels: true
+      });
+
+      rightEl.innerHTML = buildHorizontalBarSvg(sorted, {
+        key: cfg.rightKey,
+        title: cfg.rightLabel,
+        fmt: cfg.rightFmt,
+        min: 0,
+        max: cfg.rightMax,
+        ticks: cfg.rightTicks,
+        colorToken: `var(--data-1)`,
+        textToken: `var(--tertiary)`,
+        showLabels: false
+      });
+
+      const sel = CAMPAIGNS.find((c) => c.id === selectedCampaignId) || CAMPAIGNS[0];
+      inspEl.innerHTML = `
+        <div>
+          <div class="stat-label">Selected Campaign</div>
+          <div class="figure-value" style="font-size:1.25rem;">${sel.id} · ${sel.channel}</div>
+          <div class="mono" style="font-size:0.82rem; color:var(--on-surface-variant);">${sel.weeks} weeks active (${sel.convPerWeek.toFixed(1)} conv/wk)</div>
+        </div>
+        <div>
+          <div class="stat-label">Total Ranks (of 10)</div>
+          <div class="mono" style="font-size:0.9rem;">
+            Conv: <strong>#${sel.ranks.conversions}</strong> · Spend: <strong>#${sel.ranks.spend}</strong><br>
+            Clicks: <strong>#${sel.ranks.clicks}</strong> · Rev: <strong>#${sel.ranks.revenue}</strong>
+          </div>
+        </div>
+        <div>
+          <div class="stat-label">Rate Ranks (of 10)</div>
+          <div class="mono" style="font-size:0.9rem; color:var(--tertiary);">
+            CVR: <strong>#${sel.ranks.cvr}</strong> · CPA: <strong>#${sel.ranks.cpa}</strong><br>
+            CTR: <strong>#${sel.ranks.ctr}</strong> · ROAS: <strong>#${sel.ranks.roas}</strong>
+          </div>
+        </div>
+        <div>
+          <div class="stat-label">Takeaway</div>
+          <div style="font-size:0.92rem; line-height:1.4;">${sel.note}</div>
+        </div>
+      `;
+    }
+
+    function buildHorizontalBarSvg(rows, opts) {
+      const W = 470;
+      const H = 336;
+      const leftPad = opts.showLabels ? 112 : 52;
+      const m = { top: 34, right: 64, bottom: 26, left: leftPad };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const step = ph / rows.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.title}">`;
+      svg += `<text x="${m.left}" y="16" style="font-family:var(--font-headline); font-weight:600; font-size:13px; fill:var(--on-surface);">${opts.title}</text>`;
+
+      opts.ticks.forEach((t) => {
+        const ratio = Math.max(0, (t - opts.min) / (opts.max - opts.min));
+        const x = m.left + ratio * pw;
+        svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">${opts.fmt(t)}</text>`;
+      });
+
+      svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+      rows.forEach((r, i) => {
+        const val = r[opts.key];
+        const ratio = Math.max(0.01, (val - opts.min) / (opts.max - opts.min));
+        const bw = Math.min(pw, ratio * pw);
+        const y = m.top + i * step + 4;
+        const bh = Math.max(12, step - 8);
+        const isSel = r.id === selectedCampaignId;
+        const isCompare = r.id === `CMP02` && selectedCampaignId === `CMP08`;
+        const fill = isSel ? opts.colorToken : (isCompare ? `var(--on-surface)` : `var(--data-context)`);
+
+        svg += `<g class="svg-row-hit" onclick="selectCampaign('${r.id}')" tabindex="0" role="button" aria-label="Select ${r.id} ${r.channel}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCampaign('${r.id}');}">`;
+        svg += `<rect x="0" y="${y - 2}" width="${W}" height="${bh + 4}" fill="transparent" class="row-bg" />`;
+        if (opts.showLabels) {
+          svg += `<text x="${m.left - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="tick-label" style="${isSel ? `fill:var(--on-surface); font-weight:500;` : ``}">${r.id} (${r.channel})</text>`;
+        } else {
+          svg += `<text x="${m.left - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="tick-label" style="${isSel ? `fill:var(--on-surface); font-weight:500;` : ``}">${r.id}</text>`;
+        }
+        svg += `<rect x="${m.left}" y="${y}" width="${bw}" height="${bh}" fill="${fill}" />`;
+        svg += `<text x="${m.left + bw + 6}" y="${y + bh / 2 + 4}" class="bar-label" style="${isSel ? `fill:${opts.textToken}; font-weight:500;` : ``}">${opts.fmt(val)}</text>`;
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // =========================================================================
+    // SECTION 3: AI AUDIT CHART & DENOMINATOR SANDBOX
+    // =========================================================================
+    function setAuditMode(mode) {
+      auditMode = mode;
+      const b1 = document.getElementById(`btn-ai-default`);
+      const b2 = document.getElementById(`btn-ai-pooled`);
+      if (b1) b1.setAttribute(`aria-pressed`, mode === `ai` ? `true` : `false`);
+      if (b2) b2.setAttribute(`aria-pressed`, mode === `pooled` ? `true` : `false`);
+      renderAuditChart();
+    }
+
+    function renderAuditChart() {
+      const stage = document.getElementById(`chart-ai-audit`);
+      const note = document.getElementById(`ai-audit-note`);
+      if (!stage) return;
+
+      const isAi = auditMode === `ai`;
+      const sorted = [...CHANNEL_AUDIT].sort((a, b) =>
+        isAi ? b.meanWeeks - a.meanWeeks : b.pooled - a.pooled
+      );
+
+      const W = 540;
+      const H = 250;
+      const m = { top: 22, right: 68, bottom: 28, left: 82 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const step = ph / sorted.length;
+      const maxVal = 2.6;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Channel conversion rate comparison">`;
+      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach((t) => {
+        const x = m.left + (t / maxVal) * pw;
+        svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">${t.toFixed(1)}%</text>`;
+      });
+
+      svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+      sorted.forEach((d, i) => {
+        const val = isAi ? d.meanWeeks : d.pooled;
+        const y = m.top + i * step + 6;
+        const bh = Math.max(14, step - 12);
+        const bw = (val / maxVal) * pw;
+        const fill = d.role === `story` ? `var(--data-1)` : (d.role === `compare` ? `var(--data-2)` : `var(--data-context)`);
+        const lblCls = d.role === `story` ? `label-story` : (d.role === `compare` ? `label-compare` : `bar-label`);
+
+        svg += `<text x="${m.left - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="${d.role !== `context` ? lblCls : `tick-label`}">${d.channel}</text>`;
+        svg += `<rect x="${m.left}" y="${y}" width="${bw}" height="${bh}" fill="${fill}" />`;
+
+        let labelX = m.left + bw + 6;
+        if (isAi) {
+          const ciMin = Math.max(0, val - d.ciHalf);
+          const ciMax = val + d.ciHalf;
+          const x1 = m.left + (ciMin / maxVal) * pw;
+          const x2 = m.left + (ciMax / maxVal) * pw;
+          const cy = y + bh / 2;
+          svg += `<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="var(--on-surface)" stroke-width="1.8" />`;
+          svg += `<line x1="${x1}" y1="${cy - 4}" x2="${x1}" y2="${cy + 4}" stroke="var(--on-surface)" stroke-width="1.5" />`;
+          svg += `<line x1="${x2}" y1="${cy - 4}" x2="${x2}" y2="${cy + 4}" stroke="var(--on-surface)" stroke-width="1.5" />`;
+          labelX = x2 + 6;
+        }
+        svg += `<text x="${labelX}" y="${y + bh / 2 + 4}" class="${lblCls}">${val.toFixed(3)}%</text>`;
+      });
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+
+      if (note) {
+        note.textContent = isAi
+          ? `AI assistant chart: seaborn defaults to mean of weekly rates + 5 confidence intervals. Display jumps +0.349 pts to 1.422%, falsely overtaking Affiliate (1.224%).`
+          : `Verified pooled chart (Σ conversions ÷ Σ clicks, errorbar=None): Affiliate (1.226%) ranks #3 ahead of Display (1.074%), with no inferential error bars.`;
+      }
+    }
+
+    function syncCConvFromSlider(val) {
+      sandboxConv = Math.max(0, Math.min(sandboxClicks, Number(val)));
+      const numEl = document.getElementById(`input-c-conv`);
+      if (numEl) numEl.value = sandboxConv;
+      renderSandbox();
+    }
+    function syncCConvFromNumber(val) {
+      const clamped = Math.max(0, Math.min(sandboxClicks, Number(val) || 0));
+      sandboxConv = clamped;
+      const slEl = document.getElementById(`slider-c-conv`);
+      if (slEl) slEl.value = clamped;
+      renderSandbox();
+    }
+    function syncCClicksFromSlider(val) {
+      sandboxClicks = Math.max(25, Math.min(1000, Number(val)));
+      if (sandboxConv > sandboxClicks) sandboxConv = sandboxClicks;
+      const numEl = document.getElementById(`input-c-clicks`);
+      const convSl = document.getElementById(`slider-c-conv`);
+      const convNum = document.getElementById(`input-c-conv`);
+      if (numEl) numEl.value = sandboxClicks;
+      if (convSl) { convSl.max = Math.min(25, sandboxClicks); convSl.value = sandboxConv; }
+      if (convNum) { convNum.max = Math.min(25, sandboxClicks); convNum.value = sandboxConv; }
+      renderSandbox();
+    }
+    function syncCClicksFromNumber(val) {
+      const clamped = Math.max(25, Math.min(1000, Number(val) || 25));
+      sandboxClicks = clamped;
+      if (sandboxConv > sandboxClicks) sandboxConv = sandboxClicks;
+      const slEl = document.getElementById(`slider-c-clicks`);
+      const convSl = document.getElementById(`slider-c-conv`);
+      const convNum = document.getElementById(`input-c-conv`);
+      if (slEl) slEl.value = clamped;
+      if (convSl) { convSl.max = Math.min(25, sandboxClicks); convSl.value = sandboxConv; }
+      if (convNum) { convNum.max = Math.min(25, sandboxClicks); convNum.value = sandboxConv; }
+      renderSandbox();
+    }
+    function loadSandboxPreset(conv, clicks) {
+      sandboxConv = conv;
+      sandboxClicks = clicks;
+      const cSl = document.getElementById(`slider-c-conv`);
+      const cNum = document.getElementById(`input-c-conv`);
+      const kSl = document.getElementById(`slider-c-clicks`);
+      const kNum = document.getElementById(`input-c-clicks`);
+      if (cSl) cSl.value = conv;
+      if (cNum) cNum.value = conv;
+      if (kSl) kSl.value = clicks;
+      if (kNum) kNum.value = clicks;
+      renderSandbox();
+    }
+
+    function renderSandbox() {
+      const lbl = document.getElementById(`lbl-c-clicks`);
+      const out = document.getElementById(`sandbox-readout`);
+      if (!out) return;
+      if (lbl) lbl.textContent = sandboxClicks;
+
+      const campA = { name: `Campaign A`, clicks: 2000, conv: 40 };
+      const campB = { name: `Campaign B`, clicks: 500, conv: 20 };
+      const campC = { name: `Campaign C`, clicks: sandboxClicks, conv: sandboxConv };
+
+      const rateA = campA.conv / campA.clicks;
+      const rateB = campB.conv / campB.clicks;
+      const rateC = campC.conv / campC.clicks;
+      const unweightedMean = (rateA + rateB + rateC) / 3;
+      const totalConv = campA.conv + campB.conv + campC.conv;
+      const totalClicks = campA.clicks + campB.clicks + campC.clicks;
+      const pooledRate = totalConv / totalClicks;
+      const gapPts = (unweightedMean - pooledRate) * 100;
+
+      out.innerHTML = `
+        <table class="fig-table" style="font-size:0.86rem;">
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th class="num">Clicks</th>
+              <th class="num">Conv</th>
+              <th class="num">Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Campaign A</td><td class="num">2,000</td><td class="num">40</td><td class="num">2.00%</td></tr>
+            <tr><td>Campaign B</td><td class="num">500</td><td class="num">20</td><td class="num">4.00%</td></tr>
+            <tr class="row-highlight"><td>Campaign C</td><td class="num">${campC.clicks.toLocaleString()}</td><td class="num">${campC.conv}</td><td class="num" style="color:var(--tertiary);">${(rateC * 100).toFixed(2)}%</td></tr>
+            <tr><td><strong>Unweighted mean</strong></td><td class="num">—</td><td class="num">—</td><td class="num" style="color:var(--tertiary); font-weight:500;">${(unweightedMean * 100).toFixed(2)}%</td></tr>
+            <tr><td><strong>Pooled rate (weighted)</strong></td><td class="num">${totalClicks.toLocaleString()}</td><td class="num">${totalConv}</td><td class="num" style="color:var(--secondary); font-weight:500;">${(pooledRate * 100).toFixed(2)}%</td></tr>
+          </tbody>
+        </table>
+        <div class="mono" style="font-size:0.82rem; margin-top:var(--space-sm); color:var(--on-surface-variant);">
+          Distortion gap: <strong style="color:var(--tertiary);">${gapPts >= 0 ? `+` : ``}${gapPts.toFixed(2)} percentage points</strong> (${((campC.clicks / totalClicks) * 100).toFixed(1)}% of clicks vs. 33.3% unweighted vote).
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 4A: CHANNEL SHARES & WEEKLY CPA BOX PLOT
+    // =========================================================================
+    function setShareMode(mode) {
+      shareMode = mode;
+      const b1 = document.getElementById(`btn-share-pct`);
+      const b2 = document.getElementById(`btn-share-ratio`);
+      if (b1) { b1.setAttribute(`aria-pressed`, mode === `pct` ? `true` : `false`); b1.classList.toggle(`active`, mode === `pct`); }
+      if (b2) { b2.setAttribute(`aria-pressed`, mode === `ratio` ? `true` : `false`); b2.classList.toggle(`active`, mode === `ratio`); }
+      renderSharesChart();
+    }
+
+    function renderSharesChart() {
+      const stage = document.getElementById(`chart-channel-shares`);
+      if (!stage) return;
+
+      const W = 520;
+      const H = 250;
+      const m = { top: 28, right: 56, bottom: 26, left: 78 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const step = ph / CHANNEL_SHARES.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Channel share of spend and conversions">`;
+
+      if (shareMode === `pct`) {
+        svg += `<text x="${m.left}" y="14" class="label-compare">■ Share of spend</text>`;
+        svg += `<text x="${m.left + 128}" y="14" class="label-story">■ Share of conversions</text>`;
+
+        [0, 10, 20, 30, 40].forEach((t) => {
+          const x = m.left + (t / 45) * pw;
+          svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+          svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">${t}%</text>`;
+        });
+        svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+        CHANNEL_SHARES.forEach((d, i) => {
+          const y0 = m.top + i * step + 4;
+          const bh = Math.max(9, (step - 12) / 2);
+          const w1 = (d.spendPct / 45) * pw;
+          const w2 = (d.convPct / 45) * pw;
+          svg += `<text x="${m.left - 8}" y="${y0 + bh + 3}" text-anchor="end" class="tick-label">${d.channel}</text>`;
+          svg += `<rect x="${m.left}" y="${y0}" width="${w1}" height="${bh}" fill="var(--data-2)" />`;
+          svg += `<text x="${m.left + w1 + 5}" y="${y0 + bh - 1}" class="label-compare" style="font-size:10.5px;">${d.spendPct.toFixed(1)}%</text>`;
+          svg += `<rect x="${m.left}" y="${y0 + bh + 2}" width="${w2}" height="${bh}" fill="var(--data-1)" />`;
+          svg += `<text x="${m.left + w2 + 5}" y="${y0 + bh * 2 + 1}" class="label-story" style="font-size:10.5px;">${d.convPct.toFixed(1)}%</text>`;
+        });
+      } else {
+        svg += `<text x="${m.left}" y="14" class="tick-label">Ratio = Share of conversions ÷ Share of spend (1.0x = parity)</text>`;
+        [0, 1, 2, 3, 4, 5].forEach((t) => {
+          const x = m.left + (t / 6) * pw;
+          svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+          svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">${t}x</text>`;
+        });
+        const parityX = m.left + (1 / 6) * pw;
+        svg += `<line x1="${parityX}" y1="${m.top}" x2="${parityX}" y2="${H - m.bottom}" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="4 2" />`;
+        svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+        CHANNEL_SHARES.forEach((d, i) => {
+          const ratio = d.convPct / d.spendPct;
+          const y0 = m.top + i * step + 6;
+          const bh = Math.max(14, step - 12);
+          const bw = (ratio / 6) * pw;
+          const fill = ratio >= 1 ? `var(--data-2)` : `var(--data-1)`;
+          const cls = ratio >= 1 ? `label-compare` : `label-story`;
+          svg += `<text x="${m.left - 8}" y="${y0 + bh / 2 + 4}" text-anchor="end" class="tick-label">${d.channel}</text>`;
+          svg += `<rect x="${m.left}" y="${y0}" width="${bw}" height="${bh}" fill="${fill}" />`;
+          svg += `<text x="${m.left + bw + 6}" y="${y0 + bh / 2 + 4}" class="${cls}">${ratio.toFixed(2)}x</text>`;
+        });
+      }
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+    }
+
+    function selectBoxCampaign(id) {
+      selectedBoxCampaign = id;
+      renderBoxPlot();
+    }
+
+    function renderBoxPlot() {
+      const stage = document.getElementById(`chart-cpa-box`);
+      const readout = document.getElementById(`box-readout`);
+      if (!stage || !readout) return;
+
+      const sorted = [...CAMPAIGNS].sort((a, b) => a.box.med - b.box.med);
+      const W = 520;
+      const H = 270;
+      const m = { top: 18, right: 24, bottom: 26, left: 60 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const step = ph / sorted.length;
+      const maxCpa = 140;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly CPA box plot by campaign">`;
+      [0, 25, 50, 75, 100, 125].forEach((t) => {
+        const x = m.left + (t / maxCpa) * pw;
+        svg += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" class="gridline" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label">$${t}</text>`;
+      });
+      svg += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${H - m.bottom}" class="baseline" />`;
+
+      sorted.forEach((c, i) => {
+        const yCenter = m.top + i * step + step / 2;
+        const xMin = m.left + (c.box.min / maxCpa) * pw;
+        const xQ1 = m.left + (c.box.q1 / maxCpa) * pw;
+        const xMed = m.left + (c.box.med / maxCpa) * pw;
+        const xQ3 = m.left + (c.box.q3 / maxCpa) * pw;
+        const xMax = m.left + (c.box.max / maxCpa) * pw;
+        const isSel = c.id === selectedBoxCampaign;
+        const stroke = isSel ? `var(--data-1)` : `var(--on-surface)`;
+        const boxFill = isSel ? `color-mix(in srgb, var(--data-1) 18%, var(--background))` : `var(--surface-container-high)`;
+
+        svg += `<g class="svg-row-hit" onclick="selectBoxCampaign('${c.id}')" tabindex="0" role="button" aria-label="Inspect ${c.id} weekly CPA" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoxCampaign('${c.id}');}">`;
+        svg += `<rect x="0" y="${yCenter - step / 2}" width="${W}" height="${step}" fill="transparent" class="row-bg" />`;
+        svg += `<text x="${m.left - 8}" y="${yCenter + 4}" text-anchor="end" class="${isSel ? `label-story` : `tick-label`}">${c.id}</text>`;
+        svg += `<line x1="${xMin}" y1="${yCenter}" x2="${xMax}" y2="${yCenter}" stroke="${stroke}" stroke-width="1.3" />`;
+        svg += `<line x1="${xMin}" y1="${yCenter - 4}" x2="${xMin}" y2="${yCenter + 4}" stroke="${stroke}" stroke-width="1.3" />`;
+        svg += `<line x1="${xMax}" y1="${yCenter - 4}" x2="${xMax}" y2="${yCenter + 4}" stroke="${stroke}" stroke-width="1.3" />`;
+        svg += `<rect x="${xQ1}" y="${yCenter - 6}" width="${Math.max(3, xQ3 - xQ1)}" height="12" fill="${boxFill}" stroke="${stroke}" stroke-width="1.4" />`;
+        svg += `<line x1="${xMed}" y1="${yCenter - 6}" x2="${xMed}" y2="${yCenter + 6}" stroke="${isSel ? `var(--tertiary)` : `var(--data-2)`}" stroke-width="2.4" />`;
+        if (c.box.outliers > 0) {
+          svg += `<circle cx="${xMin}" cy="${yCenter}" r="2.8" fill="none" stroke="${stroke}" stroke-width="1.4" />`;
+        }
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+
+      const sel = CAMPAIGNS.find((c) => c.id === selectedBoxCampaign) || CAMPAIGNS[0];
+      readout.innerHTML = `
+        <div class="stat-label">${sel.id} (${sel.channel}) · ${sel.weeks} weeks · ${sel.box.outliers} outlier week(s)</div>
+        <div class="mono" style="font-size:0.86rem;">
+          Min <strong>$${sel.box.min.toFixed(2)}</strong> · Q1 <strong>$${sel.box.q1.toFixed(2)}</strong> · Median <strong style="color:var(--tertiary);">$${sel.box.med.toFixed(2)}</strong> · Q3 <strong>$${sel.box.q3.toFixed(2)}</strong> · Max <strong>$${sel.box.max.toFixed(2)}</strong>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 4B: MONTHLY POINT PLOT & PERCENTAGE POINTS VS PERCENT CHANGE
+    // =========================================================================
+    function selectMonthPoint(mStr) {
+      selectedMonth = mStr;
+      const bApr = document.getElementById(`btn-month-apr`);
+      const bAug = document.getElementById(`btn-month-aug`);
+      if (bApr) bApr.setAttribute(`aria-pressed`, mStr === `2026-04` ? `true` : `false`);
+      if (bAug) bAug.setAttribute(`aria-pressed`, mStr === `2026-08` ? `true` : `false`);
+      renderMonthlyPointChart();
+    }
+
+    function renderMonthlyPointChart() {
+      const stage = document.getElementById(`chart-monthly-points`);
+      const readout = document.getElementById(`month-change-readout`);
+      if (!stage || !readout) return;
+
+      const W = 940;
+      const H = 270;
+      const m = { top: 24, right: 120, bottom: 32, left: 48 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const maxY = 3.0;
+      const xStep = pw / (MONTHS.length - 1);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly conversion rate for CMP05, CMP01, and CMP08">`;
+
+      [0, 1, 2, 3].forEach((t) => {
+        const y = m.top + ph - (t / maxY) * ph;
+        svg += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" class="${t === 0 ? `baseline` : `gridline`}" />`;
+        svg += `<text x="${m.left - 10}" y="${y + 4}" text-anchor="end" class="tick-label">${t.toFixed(1)}%</text>`;
+      });
+
+      const selIdx = MONTHS.indexOf(selectedMonth);
+      if (selIdx >= 0) {
+        const sx = m.left + selIdx * xStep;
+        svg += `<line x1="${sx}" y1="${m.top}" x2="${sx}" y2="${m.top + ph}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="3 3" />`;
+      }
+
+      const defs = [
+        { key: `CMP05`, label: `CMP05 Email`, cls: `series-story`, dotFill: `var(--data-1)`, lblCls: `label-story` },
+        { key: `CMP01`, label: `CMP01 Search`, cls: `series-compare`, dotFill: `var(--data-2)`, lblCls: `label-compare` },
+        { key: `CMP08`, label: `CMP08 Affiliate`, cls: `series-green`, dotFill: `var(--data-3)`, lblCls: `label-green` }
+      ];
+
+      defs.forEach((s) => {
+        const vals = MONTHLY_SERIES[s.key];
+        const pts = vals.map((v, i) => ({
+          x: m.left + i * xStep,
+          y: m.top + ph - (v / maxY) * ph,
+          v: v
+        }));
+        const dPath = pts.map((p, i) => `${i === 0 ? `M` : `L`}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(` `);
+        svg += `<path d="${dPath}" class="${s.cls}" />`;
+
+        pts.forEach((p, i) => {
+          const isSel = i === selIdx;
+          svg += `<circle cx="${p.x}" cy="${p.y}" r="${isSel ? 5.5 : 3.2}" fill="${isSel ? `var(--background)` : s.dotFill}" stroke="${s.dotFill}" stroke-width="${isSel ? 2.5 : 0}" />`;
+          if (i === pts.length - 1) {
+            svg += `<text x="${p.x + 10}" y="${p.y + 4}" class="${s.lblCls}">${s.label} (${p.v.toFixed(2)}%)</text>`;
+          }
+        });
+      });
+
+      // Direct annotation on Mar -> Apr for CMP05 if April selected
+      if (selectedMonth === `2026-04`) {
+        const aprX = m.left + 3 * xStep;
+        const aprY = m.top + ph - (2.516 / maxY) * ph;
+        svg += `<line x1="${aprX}" y1="${aprY - 8}" x2="${aprX + 26}" y2="${aprY - 22}" stroke="var(--on-surface)" stroke-width="1" />`;
+        svg += `<text x="${aprX + 30}" y="${aprY - 20}" class="label-story">+0.28 pts (+12.7% vs Mar)</text>`;
+      }
+
+      MONTHS.forEach((mo, i) => {
+        const x = m.left + i * xStep;
+        svg += `<g class="svg-row-hit" onclick="selectMonthPoint('${mo}')" tabindex="0" role="button" aria-label="Select month ${mo}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMonthPoint('${mo}');}">`;
+        svg += `<rect x="${x - 22}" y="${m.top}" width="44" height="${ph + 26}" fill="transparent" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="tick-label" style="${i === selIdx ? `fill:var(--on-surface); font-weight:500;` : ``}">${mo.slice(5)}/26</text>`;
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+
+      const idx = Math.max(0, MONTHS.indexOf(selectedMonth));
+      const prevIdx = Math.max(0, idx - 1);
+      const currMonth = MONTHS[idx];
+      const prevMonth = MONTHS[prevIdx];
+
+      const cmp05Curr = MONTHLY_SERIES.CMP05[idx];
+      const cmp05Prev = MONTHLY_SERIES.CMP05[prevIdx];
+      const diffPts = cmp05Curr - cmp05Prev;
+      const pctChg = prevIdx === idx ? 0 : (diffPts / cmp05Prev) * 100;
+
+      readout.innerHTML = `
+        <div>
+          <div class="stat-label">Selected Month</div>
+          <div class="figure-value" style="font-size:1.25rem;">${currMonth}</div>
+          <div class="mono" style="font-size:0.82rem; color:var(--on-surface-variant);">${idx === 0 ? `Baseline month` : `Compared against ${prevMonth}`}</div>
+        </div>
+        <div>
+          <div class="stat-label">Monthly Conversion Rates</div>
+          <div class="mono" style="font-size:0.88rem;">
+            <span style="color:var(--tertiary);">CMP05: <strong>${cmp05Curr.toFixed(idx === 2 || idx === 3 ? 3 : 2)}%</strong></span> ·
+            <span style="color:var(--secondary);">CMP01: <strong>${MONTHLY_SERIES.CMP01[idx].toFixed(2)}%</strong></span> ·
+            <span style="color:var(--positive);">CMP08: <strong>${MONTHLY_SERIES.CMP08[idx].toFixed(2)}%</strong></span>
+          </div>
+        </div>
+        <div>
+          <div class="stat-label">CMP05 Percentage-Point Change</div>
+          <div class="figure-value" style="font-size:1.2rem; color:var(--tertiary);">${diffPts >= 0 ? `+` : ``}${diffPts.toFixed(2)} pts</div>
+          <div class="mono" style="font-size:0.8rem; color:var(--on-surface-variant);">Simple difference of two rates</div>
+        </div>
+        <div>
+          <div class="stat-label">CMP05 Relative % Change</div>
+          <div class="figure-value" style="font-size:1.2rem; color:var(--secondary);">${pctChg >= 0 ? `+` : ``}${pctChg.toFixed(1)}%</div>
+          <div class="mono" style="font-size:0.8rem; color:var(--on-surface-variant);">Confusing pts &amp; % misstates Mar→Apr 45x</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 5: QUESTION-TO-CHART SELECTOR
+    // =========================================================================
+    function selectChartGuide(idx) {
+      const btns = document.querySelectorAll(`.q-btn`);
+      btns.forEach((b, i) => {
+        b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      });
+      const readout = document.getElementById(`chart-guide-readout`);
+      if (!readout) return;
+      const g = CHART_GUIDE[idx];
+      readout.innerHTML = `
+        <div class="stat-row" style="margin:0;">
+          <div class="stat" style="border-top:none; padding-top:0;">
+            <div class="stat-label">Variables</div>
+            <div class="mono" style="font-size:0.95rem;">${g.vars}</div>
+          </div>
+          <div class="stat" style="border-top:none; padding-top:0;">
+            <div class="stat-label">Recommended Chart</div>
+            <div style="font-family:var(--font-headline); font-weight:600; font-size:1.05rem; color:var(--tertiary);">${g.chart}</div>
+          </div>
+          <div class="stat" style="border-top:none; padding-top:0;">
+            <div class="stat-label">HarborPoint Example</div>
+            <div style="font-size:0.95rem;">${g.here}</div>
+          </div>
+        </div>
+        <p style="margin:var(--space-md) 0 0 0; padding-top:var(--space-sm); border-top:var(--hairline); font-size:0.95rem;">
+          <strong>Common trap to avoid:</strong> ${g.trap}
+        </p>
+      `;
+    }
+
+    // =========================================================================
+    // INITIALIZE ALL INTERACTIVE VIEWS
+    // =========================================================================
+    (function init() {
+      renderUnitErrorChart();
+      renderVerifiedRow();
+      renderPairedRankCharts();
+      renderAuditChart();
+      renderSandbox();
+      renderSharesChart();
+      renderBoxPlot();
+      renderMonthlyPointChart();
+      selectChartGuide(0);
+    })();
+  </script>
+</body>
+</html>

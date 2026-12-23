@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Functions, Debugging, and Verification — HarborPoint Retail Group Dossier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-tint: #fef2f2;
+      --positive: #1f6b48;
+      --positive-tint: #ecf7f1;
+      --warning: #92560a;
+      --warning-tint: #fef8eb;
+
+      /* Code surface tokens (harmonized dark slate for Python listings) */
+      --code-bg: #1c1f24;
+      --code-surface: #252930;
+      --code-ink: #f3f1ea;
+      --code-muted: #a1a7b3;
+      --code-accent: #f2b705;
+      --code-teal: #7cc4e8;
+      --code-green: #7dd3a8;
+      --code-red: #f98c82;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic focus */
+      --focus: var(--secondary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    code, .mono {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+    }
+    .inline-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: 0.1em 0.35em;
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+    }
+
+    /* Dossier bar & Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.25;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+
+    .section-block {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.38;
+      margin-top: var(--space-xs);
+      max-width: 60ch;
+    }
+
+    /* Quick chapter nav strip (in-flow, non-sticky) */
+    .dossier-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-top: var(--space-md);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-jump .index-num {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Figure cards & aside boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Disagreement cards (Hero opening) */
+    .disagree-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .disagree-card:hover {
+      background: var(--surface-container);
+    }
+    .disagree-card.is-active {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .disagree-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-chip.ok {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .tag-chip.err {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .tag-chip.warn {
+      background: var(--warning-tint);
+      color: var(--warning);
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+    }
+    .compare-side-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .compare-side-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.4rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .compare-side-val.wrong { color: var(--error); }
+    .compare-side-val.right { color: var(--positive); }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:focus-visible, .select-input:focus-visible {
+      border-color: var(--secondary);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Code blocks */
+    .code-panel {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      border: 1px solid var(--outline);
+    }
+    .code-header {
+      background: var(--code-surface);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--on-surface-variant);
+    }
+    .code-filename {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--code-accent);
+      font-weight: 600;
+    }
+    .code-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--code-muted);
+    }
+    .code-body {
+      margin: 0;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .code-output {
+      background: var(--code-surface);
+      border-top: 1px solid var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--code-green);
+      white-space: pre-wrap;
+    }
+    .code-output.is-error {
+      color: var(--code-red);
+    }
+
+    /* Interactive Traceback frames */
+    .tb-frame {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--code-ink);
+      cursor: pointer;
+      white-space: pre-wrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tb-frame:hover, .tb-frame.is-active {
+      background: var(--code-surface);
+      border-left-color: var(--code-accent);
+    }
+    .tb-frame.is-exception {
+      color: var(--code-red);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    table.dossier-table th.num,
+    table.dossier-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tr.row-highlight td {
+      background: var(--warning-tint);
+      font-weight: 600;
+    }
+    table.dossier-table tr.row-total td {
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      font-weight: 700;
+      background: var(--surface-container);
+    }
+
+    /* Charts & SVG containers */
+    .chart-box {
+      min-height: 250px;
+      width: 100%;
+    }
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Range slider */
+    .range-slider {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    /* Stepper / 10-step debugger */
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Status result banner */
+    .result-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .result-banner.is-ok {
+      border-left-color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .result-banner.is-err {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+    .result-banner.is-warn {
+      border-left-color: var(--warning);
+      background: var(--warning-tint);
+    }
+
+    /* Flowchart boxes (4-function scorecard pipeline) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .pipeline-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .pipeline-node-title {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .pipeline-node-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .two-col-split,
+      .equal-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .step-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ================================================================
+         OPENING DOSSIER HEADER & FOUR-DISAGREEMENT BRIEF
+         ================================================================ -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing</span>
+          <span class="dossier-meta">Chapter 04 · HarborPoint Retail Group · Monday, April 6, 2026</span>
+        </div>
+        <span class="dossier-meta">Python for Business in the Age of AI</span>
+      </div>
+
+      <h1 class="title">Four Programs Ran Without Errors—And Reported Four Different Truths</h1>
+      <p class="standfirst">
+        Before Thursday’s executive review, CFO Adaeze Okonkwo found four March figures reported two conflicting ways. Every script ran to completion. Explore how Jordan Ellis replaced fragmented team calculations with one tested Python module, pre-written test oracles, and a ten-step debugging investigation.
+      </p>
+
+      <nav class="dossier-nav" aria-label="Chapter sections">
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-disagreements')"><span class="index-num">00</span> Four Disagreements</button>
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-functions')"><span class="index-num">01</span> Functions &amp; Scope</button>
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-oracles')"><span class="index-num">02</span> Known-Input Tests</button>
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-recalculated')"><span class="index-num">03</span> March Recalculated</button>
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-debugging')"><span class="index-num">04</span> Debugging &amp; AI Fixes</button>
+        <button type="button" class="nav-jump" onclick="jumpTo('sec-diagnostics')"><span class="index-num">05</span> Diagnostics &amp; Verdict</button>
+      </nav>
+    </header>
+
+    <!-- ================================================================
+         SECTION 00: THE FOUR MARCH DISAGREEMENTS
+         ================================================================ -->
+    <section id="sec-disagreements" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Case Audit</span>
+          <span class="dossier-meta">00 · The Business Problem</span>
+        </div>
+        <span class="dossier-meta">Select any figure to inspect its stake &amp; root cause</span>
+      </div>
+
+      <div class="two-col-split">
+        <div class="card-grid" id="disagreement-cards">
+          <button type="button" class="disagree-card is-active" onclick="selectDisagreement(0, this)">
+            <div class="disagree-header">
+              <span class="index-num">01 · RIVERSIDE GROSS MARGIN</span>
+              <span class="tag-chip err">8.2 pt gap</span>
+            </div>
+            <div class="compare-pair">
+              <div>
+                <span class="compare-side-label">Merchandising</span>
+                <span class="compare-side-val wrong">56.8%</span>
+              </div>
+              <div>
+                <span class="compare-side-label">Finance (Oracle)</span>
+                <span class="compare-side-val right">48.6%</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="disagree-card" onclick="selectDisagreement(1, this)">
+            <div class="disagree-header">
+              <span class="index-num">02 · CONVERSION RATE</span>
+              <span class="tag-chip err">117× illusion</span>
+            </div>
+            <div class="compare-pair">
+              <div>
+                <span class="compare-side-label">Mixed Column</span>
+                <span class="compare-side-val wrong">2.23 vs 0.0191</span>
+              </div>
+              <div>
+                <span class="compare-side-label">Shared Units</span>
+                <span class="compare-side-val right">2.2% vs 1.9%</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="disagree-card" onclick="selectDisagreement(2, this)">
+            <div class="disagree-header">
+              <span class="index-num">03 · AFFILIATE COMMISSION</span>
+              <span class="tag-chip err">$400 apart</span>
+            </div>
+            <div class="compare-pair">
+              <div>
+                <span class="compare-side-label">Finance Reading</span>
+                <span class="compare-side-val wrong">$1,994.02</span>
+              </div>
+              <div>
+                <span class="compare-side-label">Tiered Reading</span>
+                <span class="compare-side-val right">$1,594.02</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="disagree-card" onclick="selectDisagreement(3, this)">
+            <div class="disagree-header">
+              <span class="index-num">04 · ON-TIME DELIVERY</span>
+              <span class="tag-chip err">False 0.0%</span>
+            </div>
+            <div class="compare-pair">
+              <div>
+                <span class="compare-side-label">AI Quick Fix</span>
+                <span class="compare-side-val wrong">0.0% (Last)</span>
+              </div>
+              <div>
+                <span class="compare-side-label">Shared Module</span>
+                <span class="compare-side-val right">n/a (0 deliv.)</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <aside class="figure-card" id="disagreement-detail" aria-live="polite">
+          <!-- Populated dynamically by selectDisagreement() -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 01: ESSENTIAL CONCEPTS — FUNCTIONS, RETURN, SCOPE & DOCSTRINGS
+         ================================================================ -->
+    <section id="sec-functions" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Python Architecture</span>
+          <span class="dossier-meta">01 · Write Each Rule Once</span>
+        </div>
+        <span class="dossier-meta">harborpoint_metrics.py</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Printing Shows a Human; Returning Feeds the Program</h2>
+        <p class="section-standfirst">
+          A shared business function separates calculation from display, isolates local variables from the rest of the program, and turns the data dictionary into an executable contract.
+        </p>
+      </div>
+
+      <div class="equal-split">
+        <div class="figure-card">
+          <span class="aside-label">Interactive Concept Lab · Print vs Return &amp; Scope</span>
+          <p>
+            Select a scenario below to trace what Python actually hands back to the caller—and why a function without <code class="inline-code">return</code> breaks downstream business comparisons.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-selected" id="btn-concept-print" onclick="showConceptDemo('print')">1. Print vs Return</button>
+            <button type="button" class="btn" id="btn-concept-scope" onclick="showConceptDemo('scope')">2. Local vs Outer Scope</button>
+            <button type="button" class="btn" id="btn-concept-args" onclick="showConceptDemo('args')">3. Default &amp; Keyword Args</button>
+          </div>
+          <div class="code-panel">
+            <div class="code-header">
+              <span class="code-filename" id="concept-filename">examples/ch04/print_vs_return.py</span>
+              <span class="code-subtitle" id="concept-badge">NoneType trap</span>
+            </div>
+            <pre class="code-body" id="concept-code"></pre>
+            <div class="code-output" id="concept-output"></div>
+          </div>
+          <p id="concept-note" style="margin-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.94rem;"></p>
+        </div>
+
+        <div class="figure-card">
+          <span class="aside-label">Shared Module Explorer · harborpoint_metrics.py</span>
+          <p>
+            Every function in Jordan’s shared module follows three disciplined stages: <strong>validate invalid inputs</strong> (<code class="inline-code">raise ValueError</code>), <strong>handle undefined denominators</strong> (<code class="inline-code">return None</code>), then <strong>calculate</strong>.
+          </p>
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label for="module-fn-select" class="control-label">Inspect Shared Function &amp; Docstring Contract</label>
+            <select id="module-fn-select" class="select-input" onchange="inspectModuleFunction(this.value)">
+              <option value="gross_margin">gross_margin(net_sales, cogs)</option>
+              <option value="conversion_rate">conversion_rate(conversions, clicks)</option>
+              <option value="on_time_rate">on_time_rate(on_time, delivered)</option>
+              <option value="affiliate_commission">affiliate_commission(revenue, base_rate=0.08, bonus_rate=0.12, tier=2000.00)</option>
+              <option value="line_net_sales">line_net_sales(quantity, unit_price, discount_amount=0.0)</option>
+              <option value="shipment_status">shipment_status(promised, delivered, report_date)</option>
+              <option value="format_rate">format_rate(rate)</option>
+            </select>
+          </div>
+          <div class="code-panel">
+            <div class="code-header">
+              <span class="code-filename" id="fn-sig-header">def gross_margin(net_sales, cogs)</span>
+              <span class="code-subtitle">PEP 257 Contract</span>
+            </div>
+            <pre class="code-body" id="fn-code-display"></pre>
+          </div>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="aside-label">Design Rule</span>
+            <p id="fn-design-note" style="font-size: 0.94rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="aside-label">Modular Decomposition · Figure 4.1</span>
+        <p style="margin-bottom: var(--space-md);">
+          Rather than writing one monolithic report script, the supplier scorecard decomposes into four single-purpose functions. A defect in status classification, counting, rate math, or text formatting stays isolated to its own testable stage.
+        </p>
+        <div class="pipeline-grid">
+          <div class="pipeline-node">
+            <div class="pipeline-node-title">1. shipment_status()</div>
+            <div class="pipeline-node-desc">Classifies each shipment as <em>on time</em>, <em>late</em>, <em>overdue</em>, or <em>in transit</em>.</div>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-title">2. week_counts()</div>
+            <div class="pipeline-node-desc">Reads orders &amp; shipments to count total, delivered, on-time, and overdue per group.</div>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-title">3. on_time_rate()</div>
+            <div class="pipeline-node-desc">Divides on-time by delivered; returns <code class="inline-code">None</code> when zero delivered, raises on invalid counts.</div>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-title">4. format_rate()</div>
+            <div class="pipeline-node-desc">Converts proportions like <code class="inline-code">0.4863</code> to <code class="inline-code">"48.6%"</code> and <code class="inline-code">None</code> to <code class="inline-code">"n/a"</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 02: THINK BEFORE YOU CODE — TEST ORACLES & KNOWN-INPUT SANDBOX
+         ================================================================ -->
+    <section id="sec-oracles" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Verification</span>
+          <span class="dossier-meta">02 · Think Before You Code</span>
+        </div>
+        <span class="dossier-meta">Test Oracles &amp; Boundary Guards</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">A Program That Runs Can Still Lie: Establish the Oracle First</h2>
+        <p class="section-standfirst">
+          Python catches syntax errors before running and runtime exceptions during execution. Only a human with an independent test oracle catches logical errors—before any code is written.
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div class="figure-card">
+          <span class="aside-label">Jordan’s Pre-Code Test Oracle · Table 4.3</span>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-sm);">
+            Filter Jordan’s expected results by case type. Every expected output was computed by hand, from Chapter 2’s <code class="inline-code">Decimal</code> audit, or from the data dictionary <em>before</em> writing <code class="inline-code">harborpoint_metrics.py</code>.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-selected" id="filter-oracle-all" onclick="filterOracleTable('all', this)">All (14)</button>
+            <button type="button" class="btn" id="filter-oracle-normal" onclick="filterOracleTable('normal', this)">Normal</button>
+            <button type="button" class="btn" id="filter-oracle-boundary" onclick="filterOracleTable('boundary', this)">Boundary / Undefined</button>
+            <button type="button" class="btn" id="filter-oracle-invalid" onclick="filterOracleTable('invalid', this)">Invalid / Missing</button>
+          </div>
+          <div class="table-wrap">
+            <table class="dossier-table" id="oracle-table">
+              <thead>
+                <tr>
+                  <th>Function</th>
+                  <th>Case</th>
+                  <th>Inputs</th>
+                  <th class="num">Expected</th>
+                  <th>Oracle Source</th>
+                </tr>
+              </thead>
+              <tbody id="oracle-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="aside-label">Interactive Known-Input Tester</span>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-md);">
+            Test how the shared functions separate <strong>valid</strong>, <strong>undefined</strong> (<code class="inline-code">None</code>, never <code class="inline-code">0</code>), and <strong>invalid</strong> (<code class="inline-code">ValueError</code>) inputs. Try <code class="inline-code">0 / 0</code>, negative numbers, or <code class="inline-code">11 of 10</code>.
+          </p>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label for="tester-fn" class="control-label">Select Function to Test</label>
+            <select id="tester-fn" class="select-input" onchange="switchTesterFunction()">
+              <option value="gross_margin">gross_margin(net_sales, cogs)</option>
+              <option value="conversion_rate">conversion_rate(conversions, clicks)</option>
+              <option value="on_time_rate">on_time_rate(on_time, delivered)</option>
+              <option value="affiliate_commission">affiliate_commission(revenue)</option>
+            </select>
+          </div>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="control-group">
+              <label for="tester-arg1" class="control-label" id="tester-label1">Net Sales ($)</label>
+              <input type="text" id="tester-arg1" class="text-input" value="937.40" oninput="runFunctionTester()">
+            </div>
+            <div class="control-group" id="tester-arg2-wrap">
+              <label for="tester-arg2" class="control-label" id="tester-label2">COGS ($)</label>
+              <input type="text" id="tester-arg2" class="text-input" value="439.60" oninput="runFunctionTester()">
+            </div>
+          </div>
+
+          <div class="btn-row" id="tester-presets" style="margin-bottom: var(--space-md);"></div>
+
+          <div id="tester-output" class="result-banner" aria-live="polite"></div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="aside-label">Why raise instead of assert for validation?</span>
+            <p style="font-size: 0.9rem;">
+              <code class="inline-code">assert</code> statements can be stripped out when Python runs in optimized mode—they belong in test suites like <code class="inline-code">check_metrics.py</code>, while production guards use <code class="inline-code">raise ValueError(...)</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 03: MARCH, RECALCULATED (MARGIN, CONVERSIONS, COMMISSION)
+         ================================================================ -->
+    <section id="sec-recalculated" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Evidence</span>
+          <span class="dossier-meta">03 · Settling Three March Figures</span>
+        </div>
+        <span class="dossier-meta">Riverside Margin · Campaign Units · Partner Tier</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Why Averaging Margins Overstated Riverside by 8.2 Points—And How One Sentence Shifted $400</h2>
+        <p class="section-standfirst">
+          Running the shared, tested functions on March exports exposes three distinct logical traps: unweighted line averaging, mixed percentage units, and a cliff-edge reading of a tiered contract.
+        </p>
+      </div>
+
+      <!-- 3A: Riverside Gross Margin Explorer -->
+      <div class="figure-card">
+        <div class="two-col-split">
+          <div>
+            <span class="aside-label">Disagreement 01 · Riverside (S02) March Gross Margin</span>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Ratio of Sums (48.6%) vs. Average of 291 Line Margins (56.8%)</h3>
+            <p style="font-size: 0.95rem;">
+              Averaging line margins treats a <strong>$22.00</strong> Utensil Set (<code class="inline-code">69.1%</code> margin) as equal to a <strong>$119.00</strong> Air Fryer (<code class="inline-code">29.4%</code> margin). In March, Small Appliances generated <strong>40.9% of Riverside’s net sales</strong> ($10,451.20) across just 57 of 291 kept lines at a <strong>28.0%</strong> margin—pulling the true store margin down to <strong>48.6%</strong>.
+            </p>
+            <div class="btn-row" style="margin: var(--space-md) 0;">
+              <button type="button" class="btn is-selected" id="btn-margin-ratio" onclick="setMarginView('ratio')">Finance: Ratio of Sums (48.6%)</button>
+              <button type="button" class="btn" id="btn-margin-avg" onclick="setMarginView('average')">Merchandising: Avg of Lines (56.8%)</button>
+            </div>
+            <div id="margin-callout" class="result-banner is-ok"></div>
+          </div>
+
+          <div>
+            <div class="table-wrap">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th>Category (S02)</th>
+                    <th class="num">Net Sales</th>
+                    <th class="num">Sales Share</th>
+                    <th class="num">Margin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Home Decor</td>
+                    <td class="num">$3,974.20</td>
+                    <td class="num">15.6%</td>
+                    <td class="num">66.1%</td>
+                  </tr>
+                  <tr>
+                    <td>Bedding &amp; Bath</td>
+                    <td class="num">$5,486.20</td>
+                    <td class="num">21.5%</td>
+                    <td class="num">65.1%</td>
+                  </tr>
+                  <tr>
+                    <td>Kitchen</td>
+                    <td class="num">$3,762.20</td>
+                    <td class="num">14.7%</td>
+                    <td class="num">62.6%</td>
+                  </tr>
+                  <tr>
+                    <td>Storage</td>
+                    <td class="num">$1,850.40</td>
+                    <td class="num">7.3%</td>
+                    <td class="num">50.5%</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Small Appliances (57 lines)</td>
+                    <td class="num">$10,451.20</td>
+                    <td class="num">40.9%</td>
+                    <td class="num">28.0%</td>
+                  </tr>
+                  <tr class="row-total">
+                    <td>All Categories (291 lines)</td>
+                    <td class="num">$25,524.20</td>
+                    <td class="num">100.0%</td>
+                    <td class="num" id="margin-table-total">48.6%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B & 3C: Conversion Units + Commission Tier Explorer -->
+      <div class="two-col-split">
+        <div class="figure-card">
+          <span class="aside-label">Disagreement 02 · March Conversion Rates</span>
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">Same Scale, Different Story: Email 2.2% vs. Search 1.9%</h3>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-md);">
+            Mixing percentage <code class="inline-code">2.23</code> with proportion <code class="inline-code">0.0191</code> made Email look 117× stronger than Search. Returning proportions everywhere and formatting only at display fixes the distortion.
+          </p>
+          <div class="chart-box" id="conversion-chart-box" style="min-height: 230px;">
+            <svg id="conversion-svg" class="svg-chart" viewBox="0 0 460 225" role="img" aria-label="Bar chart of March campaign conversion rates"></svg>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm);">Source: campaigns.csv · 5 weekly rows beginning March 2026 · Shared conversion_rate()</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="aside-label">Disagreement 03 · Partner Commission Explorer</span>
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">The $2,000 Tier Cliff vs. Marginal Excess</h3>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-md);">
+            Slide weekly attributed revenue across the <strong>$2,000.00</strong> tier to compare the tiered formula (<code class="inline-code">8%</code> up to $2,000, <code class="inline-code">12%</code> above) against finance’s whole-week reading (<code class="inline-code">12%</code> of everything once past $2,000).
+          </p>
+
+          <div class="controls-row" style="margin-bottom: var(--space-sm);">
+            <div class="control-group">
+              <label for="comm-slider" class="control-label">Weekly Revenue Slider ($0 – $4,500)</label>
+              <input type="range" id="comm-slider" class="range-slider" min="0" max="4500" step="0.01" value="2500" oninput="syncCommissionFromSlider(this.value)">
+            </div>
+            <div class="control-group">
+              <label for="comm-number" class="control-label">Exact Revenue ($)</label>
+              <input type="number" id="comm-number" class="text-input" min="0" max="10000" step="0.01" value="2500.00" oninput="syncCommissionFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn" onclick="setCommissionPreset(2000.00)">$2,000.00 (At tier)</button>
+            <button type="button" class="btn" onclick="setCommissionPreset(2000.01)">$2,000.01 (1¢ above)</button>
+            <button type="button" class="btn" onclick="setCommissionPreset(3383.43)">$3,383.43 (Wk Mar 2)</button>
+          </div>
+
+          <div class="compare-pair" style="border-top: none; padding-top: 0; margin-bottom: var(--space-md);">
+            <div class="aside-box" style="border-top-color: var(--positive);">
+              <span class="compare-side-label">Tiered Formula (8% + 12% excess)</span>
+              <span class="compare-side-val right" id="comm-tiered-out">$220.00</span>
+            </div>
+            <div class="aside-box" style="border-top-color: var(--error);">
+              <span class="compare-side-label">Misread (12% of whole week)</span>
+              <span class="compare-side-val wrong" id="comm-whole-out">$300.00</span>
+            </div>
+          </div>
+          <p id="comm-cliff-note" style="font-size: 0.9rem; color: var(--on-surface-variant);"></p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="aside-label">March 5-Week Commission Reconciliation &amp; Q1 Decimal Oracle</span>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Week Of (CMP08)</th>
+                <th class="num">Attributed Revenue</th>
+                <th class="num">Current Fee Paid</th>
+                <th class="num">Tiered Proposed</th>
+                <th class="num">12% of Whole Week</th>
+                <th class="num">Gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-03-02</td><td class="num">$3,383.43</td><td class="num">$376.83</td><td class="num">$326.01</td><td class="num">$406.01</td><td class="num">+$80.00</td></tr>
+              <tr><td>2026-03-09</td><td class="num">$2,883.79</td><td class="num">$340.69</td><td class="num">$266.05</td><td class="num">$346.05</td><td class="num">+$80.00</td></tr>
+              <tr><td>2026-03-16</td><td class="num">$4,228.48</td><td class="num">$342.02</td><td class="num">$427.42</td><td class="num">$507.42</td><td class="num">+$80.00</td></tr>
+              <tr><td>2026-03-23</td><td class="num">$2,943.04</td><td class="num">$341.61</td><td class="num">$273.16</td><td class="num">$353.16</td><td class="num">+$80.00</td></tr>
+              <tr><td>2026-03-30</td><td class="num">$3,178.14</td><td class="num">$394.04</td><td class="num">$301.38</td><td class="num">$381.38</td><td class="num">+$80.00</td></tr>
+              <tr class="row-total">
+                <td>March 5-Week Total</td>
+                <td class="num">$16,616.88</td>
+                <td class="num">$1,795.19</td>
+                <td class="num">$1,594.02</td>
+                <td class="num">$1,994.02</td>
+                <td class="num">+$400.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 0.94rem; color: var(--on-surface-variant);">
+          <strong>Independent Oracle Check (<code class="inline-code">oracle_commission.py</code>):</strong> Recomputed all <strong>13 Q1 weeks</strong> directly from text using Python’s <code class="inline-code">Decimal</code>—all 13 matched <code class="inline-code">affiliate_commission()</code> to the cent. Yet no test can resolve contract ambiguity: Claire Brennan must confirm the excess reading in writing before signing.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04: DEBUGGING THE SCORECARD & EVALUATING AI FIXES
+         ================================================================ -->
+    <section id="sec-debugging" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Investigation</span>
+          <span class="dossier-meta">04 · Ten-Step Debugging &amp; AI Scrutiny</span>
+        </div>
+        <span class="dossier-meta">March 30 ZeroDivisionError · CRIT Prompt · Scorecard</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Silencing an Exception Changed the Meaning of the Scorecard</h2>
+        <p class="section-standfirst">
+          Asking an AI assistant to “Fix this error” cured the crash on March 30 by returning 0.0%—falsely branding Saltmarsh Linens’ Priority service the worst supplier when zero shipments had arrived yet.
+        </p>
+      </div>
+
+      <!-- 4A: Interactive Traceback Reader + 10-Step Debugging Log -->
+      <div class="equal-split">
+        <div class="figure-card">
+          <span class="aside-label">Interactive Traceback Reader · Read Bottom-Up</span>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-sm);">
+            Click any frame in the March 30 traceback to see what it reveals about where and why the program stopped.
+          </p>
+          <div class="code-panel">
+            <div class="code-header">
+              <span class="code-filename">ops_scorecard_original.py</span>
+              <span class="code-subtitle">Click a line to inspect</span>
+            </div>
+            <div class="code-body" style="white-space: normal; padding: var(--space-sm);">
+              <button type="button" class="tb-frame" onclick="inspectTraceFrame(0, this)">SUP05 Standard 100.0%  (10th group printed; 11th group never printed)</button>
+              <button type="button" class="tb-frame" onclick="inspectTraceFrame(1, this)">Traceback (most recent call last):
+  File "ops_scorecard_original.py", line 14, in &lt;module&gt;
+    print(supplier, level, f"{on_time_rate(on_time, delivered):.1%}")</button>
+              <button type="button" class="tb-frame" onclick="inspectTraceFrame(2, this)">  File "ops_scorecard_original.py", line 7, in on_time_rate
+    return on_time / delivered</button>
+              <button type="button" class="tb-frame is-exception is-active" onclick="inspectTraceFrame(3, this)">ZeroDivisionError: division by zero</button>
+            </div>
+          </div>
+          <div class="aside-box" id="trace-explanation" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+
+        <div class="figure-card">
+          <span class="aside-label">Jordan’s 10-Step Debugging Record · Table 4.4</span>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-sm);">
+            Debugging is a scientific investigation, not guessing. Step through all ten steps from preserving the failing code to documenting the rule.
+          </p>
+          <div class="step-pills" id="debug-step-pills"></div>
+          <div class="aside-box" id="debug-step-detail" style="margin-top: var(--space-md);" aria-live="polite"></div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn" id="debug-prev-btn" onclick="stepDebugger(-1)">Previous step</button>
+            <button type="button" class="btn primary" id="debug-next-btn" onclick="stepDebugger(1)">Next step</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B: AI Fix vs Shared Function Showdown (check_ai_fix.py) -->
+      <div class="figure-card">
+        <div class="two-col-split">
+          <div>
+            <span class="aside-label">Evaluating AI Proposals · check_ai_fix.py</span>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">The Symptom Patch (3/5) vs. The CRIT-Guided Shared Function (5/5)</h3>
+            <p style="font-size: 0.94rem;">
+              The naive prompt (<em>“Fix this error”</em>) wrapped <code class="inline-code">on_time / delivered</code> in <code class="inline-code">except ZeroDivisionError: return 0.0</code>. That passes the three easy cases it could never get wrong—and fails both edge cases that define business accuracy.
+            </p>
+            <p style="font-size: 0.94rem;">
+              Using the <strong>CRIT framework</strong> (Context, Role, Interview, Task), Jordan required the assistant to explain the business cause first and ask Tomás Herrera how unmeasured groups should appear before changing a single line.
+            </p>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <span class="aside-label">Self-Agreeing AI Tests Warning</span>
+              <p style="font-size: 0.92rem;">
+                When Claire’s analyst asked an assistant to write <em>both</em> the commission function and its test, the test passed—because its <code class="inline-code">expected</code> repeated the buggy formula (<code class="inline-code">2500 * 0.12 = 300.0</code>). A formula can never be its own oracle.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="table-wrap">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th>Known-Input Case</th>
+                    <th class="num">Expected</th>
+                    <th class="num">AI Fix</th>
+                    <th class="num">Shared</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>9 of 10 on time</td>
+                    <td class="num">90.0%</td>
+                    <td class="num">90.0%</td>
+                    <td class="num">90.0%</td>
+                  </tr>
+                  <tr>
+                    <td>All 10 on time</td>
+                    <td class="num">100.0%</td>
+                    <td class="num">100.0%</td>
+                    <td class="num">100.0%</td>
+                  </tr>
+                  <tr>
+                    <td>All 10 late</td>
+                    <td class="num">0.0%</td>
+                    <td class="num">0.0%</td>
+                    <td class="num">0.0%</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Nothing delivered yet (0, 0)</td>
+                    <td class="num">n/a</td>
+                    <td class="num"><span class="tag-chip err">0.0% (Fail)</span></td>
+                    <td class="num"><span class="tag-chip ok">n/a (Pass)</span></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>11 on time of 10 delivered</td>
+                    <td class="num">ValueError</td>
+                    <td class="num"><span class="tag-chip err">110.0% (Fail)</span></td>
+                    <td class="num"><span class="tag-chip ok">ValueError (Pass)</span></td>
+                  </tr>
+                  <tr class="row-total">
+                    <td>Tests Matched</td>
+                    <td class="num">5 of 5</td>
+                    <td class="num">3</td>
+                    <td class="num">5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C: Interactive Scorecard As-Of Explorer (March 30 vs April 6) -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom: var(--card-border);">
+          <div class="dossier-bar-left">
+            <span class="aside-label" style="margin-bottom: 0;">Interactive Weekly Scorecard · Week of March 23–29</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn is-selected" id="btn-date-mar30" onclick="setScorecardDate('2026-03-30')">As of Mon, March 30</button>
+            <button type="button" class="btn" id="btn-date-apr06" onclick="setScorecardDate('2026-04-06')">As of Mon, April 6</button>
+          </div>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-md);">
+          <div class="aside-box">
+            <span class="aside-label">Week On-Time Rate</span>
+            <div class="value" style="font-size: 1.75rem;" id="sc-week-rate">89.5%</div>
+            <span class="dossier-meta" id="sc-week-counts">136 of 152 delivered</span>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">Overdue Shipments</span>
+            <div class="value" style="font-size: 1.75rem;" id="sc-overdue-total">7</div>
+            <span class="dossier-meta" id="sc-overdue-note">Still in transit past promised date</span>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">Lowest Measured Rate</span>
+            <div class="value" style="font-size: 1.45rem;" id="sc-lowest-group">SUP08 Priority · 50.0%</div>
+            <span class="dossier-meta" id="sc-lowest-note">Only 1 of 2 shipments — tiny sample</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Supplier &amp; Service</th>
+                <th class="num">On Time</th>
+                <th class="num">Delivered</th>
+                <th class="num">Rate</th>
+                <th class="num">Overdue</th>
+                <th>Status Note</th>
+              </tr>
+            </thead>
+            <tbody id="scorecard-tbody"></tbody>
+          </table>
+        </div>
+        <p id="scorecard-takeaway" style="margin-top: var(--space-md); font-size: 0.94rem; color: var(--on-surface-variant);"></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 05: DIAGNOSTICS, SELF-CHECK CHALLENGES & EXECUTIVE VERDICT
+         ================================================================ -->
+    <section id="sec-diagnostics" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Field Guide &amp; Decision</span>
+          <span class="dossier-meta">05 · Diagnostics, Predictions &amp; Thursday Brief</span>
+        </div>
+        <span class="dossier-meta">Table 4.5 · Decision Checkpoint</span>
+      </div>
+
+      <div class="equal-split">
+        <!-- 5A: Symptom-to-Cause Diagnostic Matcher (Table 4.5) -->
+        <div class="figure-card">
+          <span class="aside-label">Failure Diagnostic Guide · Table 4.5</span>
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">When Things Go Wrong: Match the Symptom</h3>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-md);">
+            Select a Python error symptom to inspect its most likely cause, a minimal example, and what to check first.
+          </p>
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label for="symptom-select" class="control-label">Observed Error or Anomaly</label>
+            <select id="symptom-select" class="select-input" onchange="showDiagnostic(this.value)">
+              <option value="syntax">SyntaxError pointing at end of def line</option>
+              <option value="nonetype">TypeError mentioning 'NoneType'</option>
+              <option value="name">NameError for a variable set inside a function</option>
+              <option value="module">ModuleNotFoundError for harborpoint_metrics</option>
+              <option value="shadow">AttributeError: module 'csv' has no attribute 'DictReader'</option>
+              <option value="logical">Plausible number that disagrees with another team</option>
+            </select>
+          </div>
+          <div id="diagnostic-detail" class="aside-box" aria-live="polite"></div>
+          <div class="code-panel" style="margin-top: var(--space-md);">
+            <div class="code-header">
+              <span class="code-filename" id="diag-file">examples/ch04/syntax_error.py</span>
+              <span class="code-subtitle" id="diag-kind">Syntax Error</span>
+            </div>
+            <pre class="code-body" id="diag-code"></pre>
+          </div>
+        </div>
+
+        <!-- 5B: Interactive Prediction Exercises (Exercises 6 & 7) -->
+        <div class="figure-card">
+          <span class="aside-label">Predict Before You Run · Exercises 6 &amp; 7</span>
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Test Your Mental Model of Scope &amp; Exceptions</h3>
+          <p style="font-size: 0.94rem; margin-bottom: var(--space-md);">
+            Choose what each snippet prints <em>before</em> revealing the Python output.
+          </p>
+
+          <div class="code-panel" style="margin-bottom: var(--space-sm);">
+            <div class="code-header">
+              <span class="code-filename">examples/ch04/exercise06.py</span>
+              <span class="code-subtitle">Scope &amp; Keyword Arguments</span>
+            </div>
+            <pre class="code-body">def net_after_discount(price, discount=0.0):
+    price = price - discount
+    return price
+
+price = 45.00
+print(net_after_discount(price, 5.00), price)
+print(net_after_discount(discount=2.50, price=20.00))
+print(net_after_discount(price))</pre>
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn" onclick="checkPrediction(1, 'a', this)">40.0 40.0 / 17.5 / 40.0</button>
+            <button type="button" class="btn" onclick="checkPrediction(1, 'b', this)">40.0 45.0 / 17.5 / 45.0</button>
+            <button type="button" class="btn" onclick="checkPrediction(1, 'c', this)">40.0 45.0 / TypeError / 45.0</button>
+          </div>
+          <div id="pred-feedback-1" style="margin-bottom: var(--space-lg);" aria-live="polite"></div>
+
+          <div class="code-panel" style="margin-bottom: var(--space-sm);">
+            <div class="code-header">
+              <span class="code-filename">examples/ch04/exercise07.py</span>
+              <span class="code-subtitle">Exception Handling in a Loop</span>
+            </div>
+            <pre class="code-body">def rate(part, whole):
+    if whole == 0:
+        return None
+    return part / whole
+
+results = []
+for part, whole in [(3, 4), (0, 0), (2, "5")]:
+    try:
+        results.append(rate(part, whole))
+    except TypeError:
+        results.append("error")
+print(results)</pre>
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn" onclick="checkPrediction(2, 'a', this)">[0.75, 0.0, 'error']</button>
+            <button type="button" class="btn" onclick="checkPrediction(2, 'b', this)">[0.75, None, 0.4]</button>
+            <button type="button" class="btn" onclick="checkPrediction(2, 'c', this)">[0.75, None, 'error']</button>
+          </div>
+          <div id="pred-feedback-2" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 5C: Executive Decision Checkpoint & Key Takeaways -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Decision Checkpoint</span>
+            <span class="dossier-meta">Jordan Ellis → CFO Adaeze Okonkwo</span>
+          </div>
+          <span class="dossier-meta">Ready for Thursday Leadership Review</span>
+        </div>
+
+        <blockquote style="margin: 0 0 var(--space-lg); padding-left: var(--space-md); border-left: 3px solid var(--primary-container); font-family: var(--font-headline); font-size: 1.125rem; line-height: 1.55;">
+          “For Thursday I recommend these March figures, each from one shared, tested function. Riverside’s gross margin: <strong>48.6%</strong>, the data dictionary’s ratio of sums (56.8% averaged line margins). Conversion: <strong>Email 2.2%</strong>, <strong>Search 1.9%</strong> (the earlier table mixed percentages and proportions). The partner proposal: <strong>$1,594.02</strong> for March’s five weeks if the 12% applies only above $2,000, against $1,795.19 in fees; Claire is confirming that reading, since the other costs $1,994.02. Saltmarsh Linens’ priority shipments: <strong>no rate</strong>, because none had been delivered when the scorecard ran.”
+        </blockquote>
+
+        <div class="card-grid">
+          <div class="aside-box">
+            <span class="index-num">TAKEAWAY 01</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;"><strong>Return values, don’t print them.</strong> Business functions return proportions or dollar amounts; reports handle display via <code class="inline-code">format_rate()</code>.</p>
+          </div>
+          <div class="aside-box">
+            <span class="index-num">TAKEAWAY 02</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;"><strong>Establish oracles before code.</strong> Write normal, boundary, and invalid test expectations from definitions or hand math—never from the function itself.</p>
+          </div>
+          <div class="aside-box">
+            <span class="index-num">TAKEAWAY 03</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;"><strong>Separate invalid from undefined.</strong> Return <code class="inline-code">None</code> when a denominator is zero; raise <code class="inline-code">ValueError</code> for impossible inputs. Never return <code class="inline-code">0</code> for either.</p>
+          </div>
+          <div class="aside-box">
+            <span class="index-num">TAKEAWAY 04</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;"><strong>Interrogate AI proposals.</strong> Ask for the cause before a fix, test the suggestion against known-input edge cases, and keep counts visible before penalizing suppliers.</p>
+          </div>
+        </div>
+
+        <p class="dossier-meta" style="margin-top: var(--space-lg); text-transform: none;">
+          Source basis: Chapter 4, “Functions, Debugging, and Verification,” in Python for Business in the Age of AI (HarborPoint Retail Group case study; referencing Python 3.12 documentation, PEP 8, PEP 257, Zeller’s The Debugging Book, Barr et al. on test oracles, Dijkstra EWD 340, and Prather et al., 2024).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER (all strings use backticks per defensive JS rules)
+    // =========================================================================
+    const DISAGREEMENTS = [
+      {
+        title: `01 · Riverside Gross Margin (March 2026)`,
+        stakeholder: `Adaeze Okonkwo (CFO) & Ravi Mehta (Merchandising)`,
+        wrongLabel: `56.8% — Merchandising`,
+        rightLabel: `48.6% — Finance & Data Dictionary`,
+        cause: `Merchandising averaged the gross margin of each of the 291 kept sales lines. Finance summed all net sales ($25,524.20) and all COGS first, then divided.`,
+        consequence: `High-ticket Small Appliances (40.9% of sales at 28.0% margin) were down-weighted to equal a $22 utensil set. HarborPoint risked promoting low-margin products as if store margin were 56.8%.`,
+        resolution: `gross_margin(store_net, store_cogs) takes group totals, never an average of line margins, settling the store figure at 48.6%.`
+      },
+      {
+        title: `02 · March Campaign Conversion Rate`,
+        stakeholder: `Claire Brennan (Marketing)`,
+        wrongLabel: `2.23 vs 0.0191 — Mixed Column`,
+        rightLabel: `2.2% vs 1.9% — Shared Proportion`,
+        cause: `One team script returned percentages (2.23) while the agency template returned proportions (0.0191). Placing both in one table column made Email look 117 times as effective as Search.`,
+        consequence: `Marketing could misallocate advertising budget toward Email on a false 100× advantage when Email is actually only slightly ahead (97 of 4,347 clicks = 2.2% vs 189 of 9,891 = 1.9%).`,
+        resolution: `conversion_rate() always returns a proportion; format_rate() formats all proportions uniformly at report time.`
+      },
+      {
+        title: `03 · Partner Network Proposed Commission`,
+        stakeholder: `Claire Brennan (Marketing) & Finance`,
+        wrongLabel: `$1,994.02 — Whole-Week 12%`,
+        rightLabel: `$1,594.02 — Tiered Excess 8% / 12%`,
+        cause: `Finance read “8% up to $2,000 and 12% above $2,000” as applying 12% to the entire week once revenue crossed $2,000—adding $80/week across all five March weeks ($400 total).`,
+        consequence: `Against $1,795.19 in current fees, $1,594.02 looks cheaper while $1,994.02 looks costlier—reversing the contract decision. A whole-week jump also creates an implausible $80 cliff at $2,000.01.`,
+        resolution: `affiliate_commission() models the marginal tier and passes a 13-week Q1 Decimal audit to the cent; Claire is confirming the contract wording in writing.`
+      },
+      {
+        title: `04 · Priority On-Time Delivery (Week of March 23)`,
+        stakeholder: `Tomás Herrera (Operations) & Saltmarsh Linens`,
+        wrongLabel: `0.0% (Ranked Last) — AI Quick Fix`,
+        rightLabel: `n/a (0 of 0 Delivered) — Shared Module`,
+        cause: `On March 30, SUP06 Priority crashed with ZeroDivisionError because its sole shipment (SH001835, promised March 29) had not arrived yet. An AI fix caught ZeroDivisionError and returned 0.0.`,
+        consequence: `Operations nearly penalized a supplier whose Standard service delivered 16 of 16 on time, confusing “nothing delivered yet” with “every delivery was late.”`,
+        resolution: `on_time_rate() returns None when delivered == 0, displays “n/a” beside “1 overdue”, and ranks only measured rates (lowest measured: SUP08 Priority at 50.0%, 1 of 2).`
+      }
+    ];
+
+    const CONCEPT_DEMOS = {
+      print: {
+        filename: `examples/ch04/print_vs_return.py`,
+        badge: `NoneType comparison crash`,
+        code: `def show_margin(net_sales, cogs):
+    print(f"Gross margin: {(net_sales - cogs) / net_sales:.1%}")
+
+def gross_margin(net_sales, cogs):
+    return (net_sales - cogs) / net_sales
+
+printed = show_margin(937.40, 439.60)
+returned = gross_margin(937.40, 439.60)
+print("show_margin gave back:", printed)
+print("Above 50% target?", returned > 0.50)`,
+        output: `Gross margin: 53.1%
+show_margin gave back: None
+Above 50% target? True
+# Note: printed > 0.50 raises TypeError: '>' not supported between 'NoneType' and 'float'`,
+        isError: false,
+        note: `A function without a return statement implicitly returns None. Shared business functions always return values and leave formatting and printing to the reporting layer.`
+      },
+      scope: {
+        filename: `examples/ch04/scope.py`,
+        badge: `Isolated local symbol table`,
+        code: `def receipt_total(amounts):
+    running = 0.0  # local variable: exists only during the call
+    for amount in amounts:
+        running += amount
+    return running
+
+running = 500.00   # different variable outside the function
+print(receipt_total([149.00, 36.00, 89.00, 49.00]))
+print(running)`,
+        output: `323.0
+500.0`,
+        isError: false,
+        note: `Because running inside receipt_total lives in its own local scope, it never overwrites the outer running = 500.00. Inputs enter via parameters; outputs leave via return.`
+      },
+      args: {
+        filename: `examples/ch04/arguments.py`,
+        badge: `Self-documenting defaults & keywords`,
+        code: `def affiliate_commission(revenue, base_rate=0.08, bonus_rate=0.12, tier=2000.00):
+    if revenue <= tier:
+        commission = revenue * base_rate
+    else:
+        commission = tier * base_rate + (revenue - tier) * bonus_rate
+    return round(commission, 2)
+
+week = 3383.43
+print(affiliate_commission(week))                   # uses all defaults
+print(affiliate_commission(week, bonus_rate=0.15))  # keyword names what changed`,
+        output: `326.01
+367.51`,
+        isError: false,
+        note: `Defaults capture the standard agreement while keyword arguments make overrides self-documenting. Never use mutable lists or dicts as default values—Python evaluates defaults once at definition time.`
+      }
+    };
+
+    const MODULE_FUNCTIONS = {
+      gross_margin: {
+        sig: `def gross_margin(net_sales, cogs)`,
+        code: `def gross_margin(net_sales, cogs):
+    """Return gross margin as a proportion: (net sales - COGS) / net sales.
+
+    Pass totals for the whole group, never an average of line margins. Return None
+    when net_sales is 0 (no sales, so no margin). Raise ValueError if an amount is
+    missing (None) or negative.
+    """
+    if net_sales is None or cogs is None:
+        raise ValueError("net_sales and cogs are both required")
+    if net_sales < 0 or cogs < 0:
+        raise ValueError("net_sales and cogs cannot be negative")
+    if net_sales == 0:
+        return None
+    return (net_sales - cogs) / net_sales`,
+        note: `Rejects missing (None) or negative amounts with ValueError, returns None when net_sales is 0, and permits negative margins when sold below cost (e.g., $80 sales, $100 COGS -> -0.25).`
+      },
+      conversion_rate: {
+        sig: `def conversion_rate(conversions, clicks)`,
+        code: `def conversion_rate(conversions, clicks):
+    """Return conversions / clicks as a proportion, or None when there were no clicks.
+
+    Raise ValueError if either count is negative.
+    """
+    if conversions < 0 or clicks < 0:
+        raise ValueError("conversions and clicks cannot be negative")
+    if clicks == 0:
+        return None
+    return conversions / clicks`,
+        note: `Guarantees every campaign returns a proportion (e.g. 0.0223) rather than mixing percentages and decimals in one table.`
+      },
+      on_time_rate: {
+        sig: `def on_time_rate(on_time, delivered)`,
+        code: `def on_time_rate(on_time, delivered):
+    """Return the share of delivered shipments that arrived on time, as a proportion.
+
+    The denominator is delivered shipments only: a shipment not yet delivered is
+    neither on time nor late. Return None when nothing has been delivered. Raise
+    ValueError if on_time is negative or larger than delivered.
+    """
+    if on_time < 0 or on_time > delivered:
+        raise ValueError(f"{on_time} on time out of {delivered} delivered")
+    if delivered == 0:
+        return None
+    return on_time / delivered`,
+        note: `Checking on_time > delivered catches impossible counts like 11 on time out of 10 delivered—and cleanly returns None when 0 delivered.`
+      },
+      affiliate_commission: {
+        sig: `def affiliate_commission(revenue, base_rate=0.08, bonus_rate=0.12, tier=2000.00)`,
+        code: `def affiliate_commission(revenue, base_rate=0.08, bonus_rate=0.12, tier=2000.00):
+    """Return a week's commission, in dollars, under the proposed partner agreement.
+
+    The base rate applies to attributed revenue up to the tier, and the bonus rate
+    only to the revenue above it. Rounded to cents. Raise ValueError if revenue is
+    negative.
+    """
+    if revenue < 0:
+        raise ValueError(f"revenue cannot be negative, got {revenue}")
+    if revenue <= tier:
+        commission = revenue * base_rate
+    else:
+        commission = tier * base_rate + (revenue - tier) * bonus_rate
+    return round(commission, 2)`,
+        note: `Applies 8% up to $2,000 and 12% only to the excess above $2,000, avoiding the $80 discontinuity cliff at $2,000.01.`
+      },
+      line_net_sales: {
+        sig: `def line_net_sales(quantity, unit_price, discount_amount=0.0)`,
+        code: `def line_net_sales(quantity, unit_price, discount_amount=0.0):
+    """Return one kept line's net sales: quantity times unit price, less the discount.
+
+    Raise ValueError if quantity is not positive or an amount is negative.
+    """
+    if quantity <= 0:
+        raise ValueError(f"quantity must be positive, got {quantity}")
+    if unit_price < 0 or discount_amount < 0:
+        raise ValueError("unit_price and discount_amount cannot be negative")
+    return quantity * unit_price - discount_amount`,
+        note: `Default discount_amount=0.0 handles full-price lines while rejecting zero/negative quantities or negative prices.`
+      },
+      shipment_status: {
+        sig: `def shipment_status(promised, delivered, report_date)`,
+        code: `def shipment_status(promised, delivered, report_date):
+    """Return "on time", "late", "overdue", or "in transit" for one shipment.
+
+    Dates are YYYY-MM-DD text; delivered is None until a delivery is recorded.
+    """
+    if delivered is not None:
+        if delivered <= promised:
+            return "on time"
+        return "late"
+    if promised < report_date:
+        return "overdue"
+    return "in transit"`,
+        note: `Implements Chapter 3's shipment decision table as a pure, independently testable function.`
+      },
+      format_rate: {
+        sig: `def format_rate(rate)`,
+        code: `def format_rate(rate):
+    """Return a proportion as percentage text, such as "48.6%", or "n/a" for None."""
+    if rate is None:
+        return "n/a"
+    return f"{rate:.1%}"`,
+        note: `The single function in the module that converts proportions to display strings—ensuring every team formats rates identically.`
+      }
+    };
+
+    const ORACLE_CASES = [
+      { fn: `gross_margin`, type: `normal`, inputs: `937.40, 439.60`, expected: `0.531`, oracle: `Chapter 2 Decimal audit (53.1%)` },
+      { fn: `gross_margin`, type: `boundary`, inputs: `100.00, 100.00`, expected: `0.0`, oracle: `Sold at cost` },
+      { fn: `gross_margin`, type: `boundary`, inputs: `0.00, 0.00`, expected: `None`, oracle: `Not defined (no sales)` },
+      { fn: `gross_margin`, type: `invalid`, inputs: `-120.00, 40.00`, expected: `ValueError`, oracle: `Net sales cannot be negative` },
+      { fn: `gross_margin`, type: `invalid`, inputs: `100.00, None`, expected: `ValueError`, oracle: `Missing cost is not zero` },
+      { fn: `conversion_rate`, type: `normal`, inputs: `97, 4347`, expected: `0.0223`, oracle: `Email, March, by hand` },
+      { fn: `conversion_rate`, type: `boundary`, inputs: `0, 0`, expected: `None`, oracle: `Not defined (no clicks)` },
+      { fn: `on_time_rate`, type: `normal`, inputs: `136, 152`, expected: `0.895`, oracle: `Week of March 23, by hand` },
+      { fn: `on_time_rate`, type: `boundary`, inputs: `0, 0`, expected: `None`, oracle: `Not defined (nothing delivered)` },
+      { fn: `on_time_rate`, type: `invalid`, inputs: `11, 10`, expected: `ValueError`, oracle: `More on time than delivered` },
+      { fn: `affiliate_commission`, type: `normal`, inputs: `1000.00`, expected: `80.00`, oracle: `8% below tier` },
+      { fn: `affiliate_commission`, type: `boundary`, inputs: `2000.00`, expected: `160.00`, oracle: `8% of $2,000 at tier` },
+      { fn: `affiliate_commission`, type: `normal`, inputs: `2500.00`, expected: `220.00`, oracle: `$160.00 + 12% of $500.00` },
+      { fn: `affiliate_commission`, type: `invalid`, inputs: `-1.00`, expected: `ValueError`, oracle: `Revenue cannot be negative` }
+    ];
+
+    const TESTER_CONFIGS = {
+      gross_margin: {
+        label1: `Net Sales ($)`,
+        label2: `COGS ($)`,
+        hasArg2: true,
+        presets: [
+          { label: `Audit (937.40, 439.60)`, a1: `937.40`, a2: `439.60` },
+          { label: `No sales (0, 0)`, a1: `0`, a2: `0` },
+          { label: `Negative (-120, 40)`, a1: `-120`, a2: `40` },
+          { label: `Missing (100, None)`, a1: `100`, a2: `None` }
+        ]
+      },
+      conversion_rate: {
+        label1: `Conversions`,
+        label2: `Clicks`,
+        hasArg2: true,
+        presets: [
+          { label: `Email (97, 4347)`, a1: `97`, a2: `4347` },
+          { label: `No clicks (0, 0)`, a1: `0`, a2: `0` },
+          { label: `Zero conv (0, 50)`, a1: `0`, a2: `50` },
+          { label: `Negative (-1, 10)`, a1: `-1`, a2: `10` }
+        ]
+      },
+      on_time_rate: {
+        label1: `On-Time Shipments`,
+        label2: `Delivered Shipments`,
+        hasArg2: true,
+        presets: [
+          { label: `Week Mar 23 (136, 152)`, a1: `136`, a2: `152` },
+          { label: `None delivered (0, 0)`, a1: `0`, a2: `0` },
+          { label: `Invalid (11, 10)`, a1: `11`, a2: `10` }
+        ]
+      },
+      affiliate_commission: {
+        label1: `Weekly Attributed Revenue ($)`,
+        label2: ``,
+        hasArg2: false,
+        presets: [
+          { label: `Below ($1,000)`, a1: `1000.00`, a2: `` },
+          { label: `At tier ($2,000)`, a1: `2000.00`, a2: `` },
+          { label: `Above ($2,500)`, a1: `2500.00`, a2: `` },
+          { label: `Invalid (-1.00)`, a1: `-1.00`, a2: `` }
+        ]
+      }
+    };
+
+    const TRACE_FRAMES = [
+      {
+        title: `Stdout before the crash`,
+        body: `Ten supplier-service pairs (SUP01 Priority through SUP05 Standard) printed before the error. Because the loop iterates in sorted(counts) order, the crash occurred on the 11th key: SUP06 Priority (Saltmarsh Linens).`
+      },
+      {
+        title: `Caller frame (ops_scorecard_original.py, line 14)`,
+        body: `Reading bottom-up, the second frame up shows the exact call site in your main script: printing on_time_rate(on_time, delivered) inside the supplier loop.`
+      },
+      {
+        title: `Raising frame (ops_scorecard_original.py, line 7)`,
+        body: `The bottom frame shows the exact line that could not execute: return on_time / delivered inside on_time_rate().`
+      },
+      {
+        title: `Exception & Message (Last Line)`,
+        body: `Always read the bottom line first: ZeroDivisionError: division by zero. It tells you what happened—the denominator delivered was 0—before you trace up to find where and why.`
+      }
+    ];
+
+    const DEBUG_STEPS = [
+      { num: `01`, name: `Preserve the original code`, detail: `Kept both the original March 30 scorecard and the AI-edited script unchanged as separate files before touching anything.` },
+      { num: `02`, name: `Reproduce the problem`, detail: `Ran the original script on March 23–29 data (report_date="2026-03-30"): ten groups printed, then ZeroDivisionError stopped execution.` },
+      { num: `03`, name: `Identify the expected result`, detail: `Consulted Table 4.3 (the oracle): a group with zero delivered shipments has no on-time rate (None / "n/a"), never 0.0%.` },
+      { num: `04`, name: `Describe the observed result`, detail: `Original crashed at SUP06 Priority. The AI-patched version ran to completion and ranked SUP06 Priority last of all suppliers at 0.0%.` },
+      { num: `05`, name: `Consider competing explanations`, detail: `(a) A delivery existed in shipments.csv but was dropped when reading; (b) the report_date rule hid a March delivery; (c) the group truly had zero deliveries by March 30.` },
+      { num: `06`, name: `Inspect the relevant lines`, detail: `Ran inspect_group.py for SUP06 Priority: found one shipment, SH001835, shipped 2026-03-26, promised 2026-03-29, delivered 2026-04-03—after March 30. That rules out (a) and (b).` },
+      { num: `07`, name: `Modify the smallest necessary portion`, detail: `Built minimal reproducible example mre_zero_delivered.py, asked CRIT questions to Tomás, and updated only on_time_rate() to return None when delivered == 0 (displayed as "n/a").` },
+      { num: `08`, name: `Rerun the failing example`, detail: `Rebuilt scorecard completes cleanly: SUP06 Priority shows "0 of 0  n/a  1 overdue (no deliveries recorded)", and SUP08 Priority (50.0%) is the lowest measured rate.` },
+      { num: `09`, name: `Test an additional example`, detail: `Tested all 5 known-input cases (9/10, 10/10, 0/10, 0/0, 11/10) plus re-ran with report_date="2026-04-06" to verify provisional Monday reporting.` },
+      { num: `10`, name: `Document the correction`, detail: `Recorded the denominator and None rule in on_time_rate’s docstring and archived this 10-step debugging log as portfolio evidence.` }
+    ];
+
+    const SCORECARD_DATA = {
+      '2026-03-30': {
+        weekRate: `89.5%`,
+        weekCounts: `136 of 152 delivered`,
+        overdueTotal: `7`,
+        overdueNote: `Overdue shipments cannot arrive on time; rate is provisional`,
+        lowestGroup: `SUP08 Priority · 50.0%`,
+        lowestNote: `1 of 2 on time — small sample requires caution`,
+        takeaway: `On Monday March 30, Saltmarsh Linens (SUP06 Priority) had 0 delivered shipments and 1 overdue shipment (SH001835). Showing "n/a" beside "1 overdue" preserves the distinction between unmeasured and late.`,
+        rows: [
+          { sup: `SUP01 Priority`, ot: 5, del: 6, rate: `83.3%`, ov: 0, note: `` },
+          { sup: `SUP01 Standard`, ot: 18, del: 21, rate: `85.7%`, ov: 0, note: `` },
+          { sup: `SUP02 Priority`, ot: 4, del: 4, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP02 Standard`, ot: 12, del: 12, rate: `100.0%`, ov: 1, note: `Provisional (1 overdue)` },
+          { sup: `SUP03 Priority`, ot: 24, del: 30, rate: `80.0%`, ov: 0, note: `` },
+          { sup: `SUP03 Standard`, ot: 9, del: 9, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP04 Priority`, ot: 3, del: 3, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP04 Standard`, ot: 6, del: 6, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP05 Priority`, ot: 5, del: 7, rate: `71.4%`, ov: 1, note: `Provisional (1 overdue)` },
+          { sup: `SUP05 Standard`, ot: 16, del: 16, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP06 Priority`, ot: 0, del: 0, rate: `n/a`, ov: 1, note: `No deliveries recorded yet`, highlight: true },
+          { sup: `SUP06 Standard`, ot: 16, del: 16, rate: `100.0%`, ov: 1, note: `Provisional (1 overdue)` },
+          { sup: `SUP07 Priority`, ot: 4, del: 6, rate: `66.7%`, ov: 1, note: `Provisional (1 overdue)` },
+          { sup: `SUP07 Standard`, ot: 10, del: 11, rate: `90.9%`, ov: 1, note: `Provisional (1 overdue)` },
+          { sup: `SUP08 Priority`, ot: 1, del: 2, rate: `50.0%`, ov: 0, note: `Lowest measured rate (2 shipments)`, highlight: true },
+          { sup: `SUP08 Standard`, ot: 3, del: 3, rate: `100.0%`, ov: 1, note: `Provisional (1 overdue)` }
+        ]
+      },
+      '2026-04-06': {
+        weekRate: `85.5%`,
+        weekCounts: `136 of 159 delivered`,
+        overdueTotal: `0`,
+        overdueNote: `All 7 overdue shipments arrived late by April 6`,
+        lowestGroup: `SUP06 Priority · 0.0%`,
+        lowestNote: `SH001835 delivered April 3 (0 of 1 on time)`,
+        takeaway: `By April 6, all 7 overdue shipments had arrived late, dropping the week rate from 89.5% to 85.5%. Even though SUP06 Priority eventually became 0.0% (0 of 1), the March 30 AI fix only matched by accident—and wrongly outputs 0.0% for shipments not yet due.`,
+        rows: [
+          { sup: `SUP01 Priority`, ot: 5, del: 6, rate: `83.3%`, ov: 0, note: `` },
+          { sup: `SUP01 Standard`, ot: 18, del: 21, rate: `85.7%`, ov: 0, note: `` },
+          { sup: `SUP02 Priority`, ot: 4, del: 4, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP02 Standard`, ot: 12, del: 13, rate: `92.3%`, ov: 0, note: `Dropped from 100.0% (1 late)` },
+          { sup: `SUP03 Priority`, ot: 24, del: 30, rate: `80.0%`, ov: 0, note: `` },
+          { sup: `SUP03 Standard`, ot: 9, del: 9, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP04 Priority`, ot: 3, del: 3, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP04 Standard`, ot: 6, del: 6, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP05 Priority`, ot: 5, del: 8, rate: `62.5%`, ov: 0, note: `Dropped from 71.4% (1 late)` },
+          { sup: `SUP05 Standard`, ot: 16, del: 16, rate: `100.0%`, ov: 0, note: `` },
+          { sup: `SUP06 Priority`, ot: 0, del: 1, rate: `0.0%`, ov: 0, note: `SH001835 arrived Apr 3 (5 days late)`, highlight: true },
+          { sup: `SUP06 Standard`, ot: 16, del: 17, rate: `94.1%`, ov: 0, note: `Dropped from 100.0% (1 late)` },
+          { sup: `SUP07 Priority`, ot: 4, del: 7, rate: `57.1%`, ov: 0, note: `Dropped from 66.7% (1 late)` },
+          { sup: `SUP07 Standard`, ot: 10, del: 12, rate: `83.3%`, ov: 0, note: `Dropped from 90.9% (1 late)` },
+          { sup: `SUP08 Priority`, ot: 1, del: 2, rate: `50.0%`, ov: 0, note: `Unchanged` },
+          { sup: `SUP08 Standard`, ot: 3, del: 4, rate: `75.0%`, ov: 0, note: `Dropped from 100.0% (1 late)` }
+        ]
+      }
+    };
+
+    const DIAGNOSTICS = {
+      syntax: {
+        cause: `Missing colon (:) at the end of the function definition line.`,
+        firstCheck: `Inspect the line the caret points to, and the line immediately above it.`,
+        file: `examples/ch04/syntax_error.py`,
+        kind: `Syntax Error (pre-execution)`,
+        code: `def gross_margin(net_sales, cogs)
+    return (net_sales - cogs) / net_sales
+
+# SyntaxError: expected ':'`
+      },
+      nonetype: {
+        cause: `A function printed its output or forgot to return a value on every path, handing back None.`,
+        firstCheck: `Confirm every branch through the function ends with an explicit return expression.`,
+        file: `examples/ch04/print_then_compare.py`,
+        kind: `Runtime Exception (TypeError)`,
+        code: `margin = show_margin(937.40, 439.60)  # prints 53.1%, returns None
+if margin > 0.50:
+    print("Above target")
+
+# TypeError: '>' not supported between instances of 'NoneType' and 'float'`
+      },
+      name: {
+        cause: `Using a local variable outside the function where it was created.`,
+        firstCheck: `Check whether the caller assigned the returned value to a variable.`,
+        file: `examples/ch04/scope_error.py`,
+        kind: `Runtime Exception (NameError)`,
+        code: `gross_margin(937.40, 439.60)  # result returned, not saved!
+print(f"Gross margin: {margin:.1%}")
+
+# NameError: name 'margin' is not defined`
+      },
+      module: {
+        cause: `The running script sits in a different folder from harborpoint_metrics.py.`,
+        firstCheck: `Verify which folder the input script is running from—Python searches that folder first.`,
+        file: `examples/ch04/elsewhere/report.py`,
+        kind: `Runtime Exception (ModuleNotFoundError)`,
+        code: `from harborpoint_metrics import gross_margin
+
+# ModuleNotFoundError: No module named 'harborpoint_metrics'`
+      },
+      shadow: {
+        cause: `A personal scratch file in the same folder has the same name as a standard module (csv.py).`,
+        firstCheck: `Look in the script's folder for a file named csv.py and rename it.`,
+        file: `examples/ch04/shadow/read_export.py`,
+        kind: `Module Shadowing (AttributeError)`,
+        code: `import csv  # loads local scratch csv.py instead of stdlib csv!
+for row in csv.DictReader(f):
+    print(row["transaction_id"])
+
+# AttributeError: module 'csv' has no attribute 'DictReader'`
+      },
+      logical: {
+        cause: `A logical error or conflicting business definition—Python reports no error at all.`,
+        firstCheck: `Compare the actual output against your pre-written expected-results table and data dictionary.`,
+        file: `examples/ch04/margin_two_ways.py`,
+        kind: `Logical Error (Silent)`,
+        code: `# Both run cleanly with zero errors:
+avg_lines = sum(line_margins) / len(line_margins)  # 56.8% (wrong)
+store_rate = gross_margin(net_total, cogs_total)   # 48.6% (right)`
+      }
+    };
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (hoisted function declarations)
+    // =========================================================================
+    let currentDebugStep = 0;
+
+    function jumpTo(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectDisagreement(index, btn) {
+      const cards = document.querySelectorAll('#disagreement-cards .disagree-card');
+      cards.forEach(function (card) { card.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+
+      const item = DISAGREEMENTS[index];
+      const detail = document.getElementById('disagreement-detail');
+      if (!item || !detail) return;
+
+      detail.innerHTML = `
+        <span class="aside-label">${item.title}</span>
+        <div class="compare-pair" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="compare-side-label">Reported Conflict</span>
+            <span class="compare-side-val wrong" style="font-size: 1.15rem;">${item.wrongLabel}</span>
+          </div>
+          <div>
+            <span class="compare-side-label">Verified Standard</span>
+            <span class="compare-side-val right" style="font-size: 1.15rem;">${item.rightLabel}</span>
+          </div>
+        </div>
+        <p style="font-size: 0.94rem;"><strong>Stakeholders:</strong> ${item.stakeholder}</p>
+        <p style="font-size: 0.94rem;"><strong>What differed:</strong> ${item.cause}</p>
+        <p style="font-size: 0.94rem;"><strong>Decision risk:</strong> ${item.consequence}</p>
+        <div class="aside-box" style="margin-top: var(--space-sm);">
+          <span class="aside-label">Shared Fix</span>
+          <p style="font-size: 0.92rem;">${item.resolution}</p>
+        </div>
+      `;
+    }
+
+    function showConceptDemo(key) {
+      const demo = CONCEPT_DEMOS[key];
+      if (!demo) return;
+      ['print', 'scope', 'args'].forEach(function (k) {
+        const b = document.getElementById('btn-concept-' + k);
+        if (b) b.classList.toggle('is-selected', k === key);
+      });
+      const fnEl = document.getElementById('concept-filename');
+      const badgeEl = document.getElementById('concept-badge');
+      const codeEl = document.getElementById('concept-code');
+      const outEl = document.getElementById('concept-output');
+      const noteEl = document.getElementById('concept-note');
+      if (fnEl) fnEl.textContent = demo.filename;
+      if (badgeEl) badgeEl.textContent = demo.badge;
+      if (codeEl) codeEl.textContent = demo.code;
+      if (outEl) {
+        outEl.textContent = demo.output;
+        outEl.classList.toggle('is-error', !!demo.isError);
+      }
+      if (noteEl) noteEl.textContent = demo.note;
+    }
+
+    function inspectModuleFunction(name) {
+      const fn = MODULE_FUNCTIONS[name];
+      if (!fn) return;
+      const sigEl = document.getElementById('fn-sig-header');
+      const codeEl = document.getElementById('fn-code-display');
+      const noteEl = document.getElementById('fn-design-note');
+      if (sigEl) sigEl.textContent = fn.sig;
+      if (codeEl) codeEl.textContent = fn.code;
+      if (noteEl) noteEl.textContent = fn.note;
+    }
+
+    function filterOracleTable(filter, btn) {
+      ['all', 'normal', 'boundary', 'invalid'].forEach(function (k) {
+        const el = document.getElementById('filter-oracle-' + k);
+        if (el) el.classList.toggle('is-selected', k === filter);
+      });
+      if (btn) btn.classList.add('is-selected');
+
+      const tbody = document.getElementById('oracle-tbody');
+      if (!tbody) return;
+      const rows = ORACLE_CASES.filter(function (c) {
+        return filter === 'all' || c.type === filter;
+      });
+
+      tbody.innerHTML = rows.map(function (c) {
+        let chipClass = '';
+        if (c.type === 'invalid') chipClass = 'err';
+        else if (c.type === 'boundary') chipClass = 'warn';
+        else chipClass = 'ok';
+        return `
+          <tr>
+            <td class="mono">${c.fn}</td>
+            <td><span class="tag-chip ${chipClass}">${c.type}</span></td>
+            <td class="mono">${c.inputs}</td>
+            <td class="num">${c.expected}</td>
+            <td>${c.oracle}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function switchTesterFunction() {
+      const select = document.getElementById('tester-fn');
+      if (!select) return;
+      const cfg = TESTER_CONFIGS[select.value];
+      if (!cfg) return;
+
+      const l1 = document.getElementById('tester-label1');
+      const l2 = document.getElementById('tester-label2');
+      const w2 = document.getElementById('tester-arg2-wrap');
+      const a1 = document.getElementById('tester-arg1');
+      const a2 = document.getElementById('tester-arg2');
+      const presets = document.getElementById('tester-presets');
+
+      if (l1) l1.textContent = cfg.label1;
+      if (l2) l2.textContent = cfg.label2;
+      if (w2) w2.style.display = cfg.hasArg2 ? 'flex' : 'none';
+      if (a1 && cfg.presets[0]) a1.value = cfg.presets[0].a1;
+      if (a2 && cfg.presets[0]) a2.value = cfg.presets[0].a2;
+
+      if (presets) {
+        presets.innerHTML = cfg.presets.map(function (p, i) {
+          return `<button type="button" class="btn" onclick="applyTesterPreset(${i})">${p.label}</button>`;
+        }).join('');
+      }
+      runFunctionTester();
+    }
+
+    function applyTesterPreset(idx) {
+      const select = document.getElementById('tester-fn');
+      if (!select) return;
+      const cfg = TESTER_CONFIGS[select.value];
+      if (!cfg || !cfg.presets[idx]) return;
+      const a1 = document.getElementById('tester-arg1');
+      const a2 = document.getElementById('tester-arg2');
+      if (a1) a1.value = cfg.presets[idx].a1;
+      if (a2) a2.value = cfg.presets[idx].a2;
+      runFunctionTester();
+    }
+
+    function parsePyNumber(raw) {
+      const trimmed = String(raw || '').trim();
+      if (trimmed === '' || trimmed.toLowerCase() === 'none') return null;
+      const val = Number(trimmed);
+      return Number.isNaN(val) ? NaN : val;
+    }
+
+    function runFunctionTester() {
+      const select = document.getElementById('tester-fn');
+      const a1El = document.getElementById('tester-arg1');
+      const a2El = document.getElementById('tester-arg2');
+      const outEl = document.getElementById('tester-output');
+      if (!select || !a1El || !a2El || !outEl) return;
+
+      const fnName = select.value;
+      const v1 = parsePyNumber(a1El.value);
+      const v2 = parsePyNumber(a2El.value);
+
+      let bannerClass = 'is-ok';
+      let headline = '';
+      let detail = '';
+
+      if (Number.isNaN(v1) || (TESTER_CONFIGS[fnName].hasArg2 && Number.isNaN(v2))) {
+        bannerClass = 'is-err';
+        headline = `ValueError: invalid numeric literal`;
+        detail = `Enter numbers or None to simulate Python argument parsing.`;
+      } else if (fnName === 'gross_margin') {
+        if (v1 === null || v2 === null) {
+          bannerClass = 'is-err';
+          headline = `ValueError: net_sales and cogs are both required`;
+          detail = `Missing cost or sales cannot be silently treated as 0.`;
+        } else if (v1 < 0 || v2 < 0) {
+          bannerClass = 'is-err';
+          headline = `ValueError: net_sales and cogs cannot be negative`;
+          detail = `Impossible inputs are rejected immediately at the top of the function.`;
+        } else if (v1 === 0) {
+          bannerClass = 'is-warn';
+          headline = `Returns None  (format_rate -> "n/a")`;
+          detail = `Zero net sales means the margin is undefined—never 0.0%.`;
+        } else {
+          const r = (v1 - v2) / v1;
+          headline = `Returns ${r.toFixed(4)}  (format_rate -> "${(r * 100).toFixed(1)}%")`;
+          detail = r < 0 ? `Negative margin is valid when sold below cost.` : `Proportion returned for downstream comparison.`;
+        }
+      } else if (fnName === 'conversion_rate') {
+        if (v1 === null || v2 === null) {
+          bannerClass = 'is-err';
+          headline = `TypeError: missing numeric argument`;
+          detail = `Both conversions and clicks must be numbers.`;
+        } else if (v1 < 0 || v2 < 0) {
+          bannerClass = 'is-err';
+          headline = `ValueError: conversions and clicks cannot be negative`;
+          detail = `Impossible negative counts raise ValueError.`;
+        } else if (v2 === 0) {
+          bannerClass = 'is-warn';
+          headline = `Returns None  (format_rate -> "n/a")`;
+          detail = `Zero clicks means conversion rate is undefined—never 0.0%.`;
+        } else {
+          const r = v1 / v2;
+          headline = `Returns ${r.toFixed(4)}  (format_rate -> "${(r * 100).toFixed(1)}%")`;
+          detail = `Consistent proportion avoids the 2.23 vs 0.0191 unit trap.`;
+        }
+      } else if (fnName === 'on_time_rate') {
+        if (v1 === null || v2 === null) {
+          bannerClass = 'is-err';
+          headline = `TypeError: missing numeric argument`;
+          detail = `Both counts must be integers.`;
+        } else if (v1 < 0 || v1 > v2) {
+          bannerClass = 'is-err';
+          headline = `ValueError: ${v1} on time out of ${v2} delivered`;
+          detail = `On-time deliveries cannot be negative or exceed delivered shipments.`;
+        } else if (v2 === 0) {
+          bannerClass = 'is-warn';
+          headline = `Returns None  (format_rate -> "n/a")`;
+          detail = `Nothing delivered yet is unmeasured, not a 0.0% failure.`;
+        } else {
+          const r = v1 / v2;
+          headline = `Returns ${r.toFixed(3)}  (format_rate -> "${(r * 100).toFixed(1)}%")`;
+          detail = `Measured rate across delivered shipments only.`;
+        }
+      } else if (fnName === 'affiliate_commission') {
+        if (v1 === null) {
+          bannerClass = 'is-err';
+          headline = `TypeError: revenue must be a number`;
+          detail = `Supply a weekly revenue amount.`;
+        } else if (v1 < 0) {
+          bannerClass = 'is-err';
+          headline = `ValueError: revenue cannot be negative, got ${v1}`;
+          detail = `Negative attributed revenue raises an informative ValueError.`;
+        } else {
+          const comm = v1 <= 2000 ? v1 * 0.08 : 2000 * 0.08 + (v1 - 2000) * 0.12;
+          headline = `Returns $${comm.toFixed(2)}`;
+          detail = v1 <= 2000 ? `8% base rate applied up to the $2,000.00 tier.` : `$160.00 base + 12% on $${(v1 - 2000).toFixed(2)} above tier.`;
+        }
+      }
+
+      outEl.className = `result-banner ${bannerClass}`;
+      outEl.innerHTML = `
+        <strong class="mono">${headline}</strong>
+        <span style="font-size: 0.92rem;">${detail}</span>
+      `;
+    }
+
+    function setMarginView(mode) {
+      const btnRatio = document.getElementById('btn-margin-ratio');
+      const btnAvg = document.getElementById('btn-margin-avg');
+      const callout = document.getElementById('margin-callout');
+      const totalCell = document.getElementById('margin-table-total');
+      if (btnRatio) btnRatio.classList.toggle('is-selected', mode === 'ratio');
+      if (btnAvg) btnAvg.classList.toggle('is-selected', mode === 'average');
+
+      if (mode === 'ratio') {
+        if (totalCell) totalCell.textContent = `48.6%`;
+        if (callout) {
+          callout.className = `result-banner is-ok`;
+          callout.innerHTML = `
+            <strong class="mono">48.6% · Finance (Ratio of Sums)</strong>
+            <span style="font-size: 0.92rem;">Weighted by real dollars: $25,524.20 net sales after COGS yields 48.6%. Two-line example ($119 fryer + $22 utensil set): $50.20 / $141.00 = <strong>35.6%</strong>.</span>
+          `;
+        }
+      } else {
+        if (totalCell) totalCell.textContent = `56.8%`;
+        if (callout) {
+          callout.className = `result-banner is-err`;
+          callout.innerHTML = `
+            <strong class="mono">56.8% · Merchandising (Average of 291 Lines)</strong>
+            <span style="font-size: 0.92rem;">Counts each line equally regardless of dollar size, inflating margin by +8.2 percentage points. Two-line example: (29.4% + 69.1%) / 2 = <strong>49.3%</strong>.</span>
+          `;
+        }
+      }
+    }
+
+    function renderConversionChart() {
+      const svg = document.getElementById('conversion-svg');
+      if (!svg) return;
+      const data = [
+        { name: `Email - Loyalty`, conv: 97, clicks: 4347, rate: 2.23, label: `2.2%`, focal: true },
+        { name: `Search - Always On`, conv: 189, clicks: 9891, rate: 1.91, label: `1.9%`, focal: false },
+        { name: `Affiliate - Partner`, conv: 115, clicks: 8833, rate: 1.30, label: `1.3%`, focal: false },
+        { name: `Social - Spring`, conv: 98, clicks: 13357, rate: 0.73, label: `0.7%`, focal: false }
+      ];
+
+      const maxRate = 2.5;
+      const xStart = 152;
+      const barMaxW = 235;
+      let html = '';
+
+      // Baseline
+      html += `<line x1="${xStart}" y1="12" x2="${xStart}" y2="195" stroke="var(--on-surface)" stroke-width="1" />`;
+      // Gridline at 1% and 2%
+      [1.0, 2.0].forEach(function (tick) {
+        const tx = xStart + (tick / maxRate) * barMaxW;
+        html += `<line x1="${tx}" y1="12" x2="${tx}" y2="195" stroke="var(--outline-variant)" stroke-dasharray="2 3" stroke-width="1" />`;
+        html += `<text x="${tx}" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${tick.toFixed(1)}%</text>`;
+      });
+      html += `<text x="${xStart}" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0%</text>`;
+
+      data.forEach(function (d, i) {
+        const y = 24 + i * 44;
+        const w = (d.rate / maxRate) * barMaxW;
+        const fill = d.focal ? `var(--data-1)` : `var(--data-2)`;
+        html += `<text x="${xStart - 8}" y="${y + 17}" text-anchor="end" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">${d.name}</text>`;
+        html += `<rect x="${xStart}" y="${y}" width="${w}" height="24" fill="${fill}" rx="2" />`;
+        html += `<text x="${xStart + w + 8}" y="${y + 17}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">${d.label} (${d.conv}/${d.clicks.toLocaleString()})</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function updateCommissionOutputs(rawVal) {
+      const rev = Math.max(0, Number(rawVal) || 0);
+      const tiered = rev <= 2000 ? rev * 0.08 : 2000 * 0.08 + (rev - 2000) * 0.12;
+      const whole = rev <= 2000 ? rev * 0.08 : rev * 0.12;
+      const tEl = document.getElementById('comm-tiered-out');
+      const wEl = document.getElementById('comm-whole-out');
+      const nEl = document.getElementById('comm-cliff-note');
+      if (tEl) tEl.textContent = `$` + tiered.toFixed(2);
+      if (wEl) wEl.textContent = `$` + whole.toFixed(2);
+      if (nEl) {
+        if (rev <= 2000) {
+          nEl.textContent = `At or below the $2,000.00 tier, both readings match at 8% ($${tiered.toFixed(2)}). Cross $2,000.01 to watch the $80.00 cliff appear.`;
+        } else {
+          nEl.textContent = `Above $2,000.00, the whole-week reading adds an extra $80.00 (4% of the first $2,000) regardless of how much excess revenue was earned.`;
+        }
+      }
+    }
+
+    function syncCommissionFromSlider(val) {
+      const numEl = document.getElementById('comm-number');
+      if (numEl) numEl.value = Number(val).toFixed(2);
+      updateCommissionOutputs(val);
+    }
+
+    function syncCommissionFromNumber(val) {
+      const sliderEl = document.getElementById('comm-slider');
+      const clamped = Math.min(4500, Math.max(0, Number(val) || 0));
+      if (sliderEl) sliderEl.value = clamped;
+      updateCommissionOutputs(val);
+    }
+
+    function setCommissionPreset(val) {
+      const sliderEl = document.getElementById('comm-slider');
+      const numEl = document.getElementById('comm-number');
+      if (sliderEl) sliderEl.value = Math.min(4500, val);
+      if (numEl) numEl.value = val.toFixed(2);
+      updateCommissionOutputs(val);
+    }
+
+    function inspectTraceFrame(idx, btn) {
+      const frames = document.querySelectorAll('.tb-frame');
+      frames.forEach(function (f) { f.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+
+      const info = TRACE_FRAMES[idx];
+      const box = document.getElementById('trace-explanation');
+      if (!info || !box) return;
+      box.innerHTML = `
+        <span class="aside-label">${info.title}</span>
+        <p style="font-size: 0.94rem;">${info.body}</p>
+      `;
+    }
+
+    function renderDebugStep(idx) {
+      currentDebugStep = Math.max(0, Math.min(DEBUG_STEPS.length - 1, idx));
+      const pillsWrap = document.getElementById('debug-step-pills');
+      if (pillsWrap) {
+        pillsWrap.innerHTML = DEBUG_STEPS.map(function (s, i) {
+          return `<button type="button" class="step-pill ${i === currentDebugStep ? 'is-active' : ''}" onclick="renderDebugStep(${i})"><span>${s.num}</span></button>`;
+        }).join('');
+      }
+      const step = DEBUG_STEPS[currentDebugStep];
+      const detail = document.getElementById('debug-step-detail');
+      if (detail && step) {
+        detail.innerHTML = `
+          <span class="aside-label">Step ${step.num} of 10 · ${step.name}</span>
+          <p style="font-size: 0.94rem;">${step.detail}</p>
+        `;
+      }
+      const prevBtn = document.getElementById('debug-prev-btn');
+      const nextBtn = document.getElementById('debug-next-btn');
+      if (prevBtn) prevBtn.disabled = currentDebugStep === 0;
+      if (nextBtn) nextBtn.disabled = currentDebugStep === DEBUG_STEPS.length - 1;
+    }
+
+    function stepDebugger(delta) {
+      renderDebugStep(currentDebugStep + delta);
+    }
+
+    function setScorecardDate(dateKey) {
+      const d = SCORECARD_DATA[dateKey];
+      if (!d) return;
+      const b1 = document.getElementById('btn-date-mar30');
+      const b2 = document.getElementById('btn-date-apr06');
+      if (b1) b1.classList.toggle('is-selected', dateKey === '2026-03-30');
+      if (b2) b2.classList.toggle('is-selected', dateKey === '2026-04-06');
+
+      const rEl = document.getElementById('sc-week-rate');
+      const cEl = document.getElementById('sc-week-counts');
+      const oEl = document.getElementById('sc-overdue-total');
+      const onEl = document.getElementById('sc-overdue-note');
+      const lgEl = document.getElementById('sc-lowest-group');
+      const lnEl = document.getElementById('sc-lowest-note');
+      const tkEl2 = document.getElementById('scorecard-takeaway');
+      const tbody = document.getElementById('scorecard-tbody');
+
+      if (rEl) rEl.textContent = d.weekRate;
+      if (cEl) cEl.textContent = d.weekCounts;
+      if (oEl) oEl.textContent = d.overdueTotal;
+      if (onEl) onEl.textContent = d.overdueNote;
+      if (lgEl) lgEl.textContent = d.lowestGroup;
+      if (lnEl) lnEl.textContent = d.lowestNote;
+      if (tkEl2) tkEl2.textContent = d.takeaway;
+
+      if (tbody) {
+        tbody.innerHTML = d.rows.map(function (row) {
+          return `
+            <tr class="${row.highlight ? 'row-highlight' : ''}">
+              <td class="mono">${row.sup}</td>
+              <td class="num">${row.ot}</td>
+              <td class="num">${row.del}</td>
+              <td class="num">${row.rate}</td>
+              <td class="num">${row.ov}</td>
+              <td>${row.note}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function showDiagnostic(key) {
+      const diag = DIAGNOSTICS[key];
+      if (!diag) return;
+      const detail = document.getElementById('diagnostic-detail');
+      const fileEl = document.getElementById('diag-file');
+      const kindEl = document.getElementById('diag-kind');
+      const codeEl = document.getElementById('diag-code');
+
+      if (detail) {
+        detail.innerHTML = `
+          <span class="aside-label">Likely Cause &amp; First Check</span>
+          <p style="font-size: 0.94rem;"><strong>Cause:</strong> ${diag.cause}</p>
+          <p style="font-size: 0.94rem;"><strong>Check first:</strong> ${diag.firstCheck}</p>
+        `;
+      }
+      if (fileEl) fileEl.textContent = diag.file;
+      if (kindEl) kindEl.textContent = diag.kind;
+      if (codeEl) codeEl.textContent = diag.code;
+    }
+
+    function checkPrediction(exNum, choice, btn) {
+      const fb = document.getElementById('pred-feedback-' + exNum);
+      if (!fb) return;
+      if (btn && btn.parentElement) {
+        Array.from(btn.parentElement.querySelectorAll('button')).forEach(function (b) {
+          b.classList.remove('is-selected');
+        });
+        btn.classList.add('is-selected');
+      }
+
+      if (exNum === 1) {
+        const correct = choice === 'b';
+        fb.innerHTML = `
+          <div class="result-banner ${correct ? 'is-ok' : 'is-err'}">
+            <strong class="mono">${correct ? 'Correct: 40.0 45.0 / 17.5 / 45.0' : 'Not quite — actual output is 40.0 45.0 / 17.5 / 45.0'}</strong>
+            <span style="font-size: 0.9rem;">Inside net_after_discount, price = price - discount updates only the local parameter. The outer price stays 45.00, so the final call prints 45.0.</span>
+          </div>
+        `;
+      } else {
+        const correct = choice === 'c';
+        fb.innerHTML = `
+          <div class="result-banner ${correct ? 'is-ok' : 'is-err'}">
+            <strong class="mono">${correct ? 'Correct: [0.75, None, "error"]' : 'Not quite — actual output is [0.75, None, "error"]'}</strong>
+            <span style="font-size: 0.9rem;">(3, 4) returns 0.75; (0, 0) hits whole == 0 and returns None; (2, "5") raises TypeError inside rate(), which the try/except block catches and replaces with "error".</span>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize all interactive modules on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectDisagreement(0, document.querySelector('#disagreement-cards .disagree-card'));
+      showConceptDemo('print');
+      inspectModuleFunction('gross_margin');
+      filterOracleTable('all', document.getElementById('filter-oracle-all'));
+      switchTesterFunction();
+      setMarginView('ratio');
+      renderConversionChart();
+      updateCommissionOutputs(2500);
+      inspectTraceFrame(3, document.querySelectorAll('.tb-frame')[3]);
+      renderDebugStep(0);
+      setScorecardDate('2026-03-30');
+      showDiagnostic('syntax');
+    });
+  </script>
+</body>
+</html>

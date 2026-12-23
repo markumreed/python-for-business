@@ -732,6 +732,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/09-business-visualization.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>On Monday, December 21, 2026, Claire Brennan, vice president of marketing at HarborPoint Retail Group (a fictional home-goods retailer), sent Jordan Ellis a slide drafted for the January budget meeting. It was titled “Our best campaigns of 2026” and showed ten bars, one per advertising campaign, ranked by conversions. The always-on search campaign led, the affiliate partner network came second, and the holiday search campaign sat in the middle of the pack. The draft’s last line proposed moving next year’s money toward “the top three.”</p>
 <p>Claire’s note was short: “Before I take this to the meeting, tell me whether it’s right. Which of our campaigns performed best this year?” Jordan’s first reply was a question: best at what?</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -2194,6 +2210,17 @@ Table&nbsp;9.4: Symptoms and checks for campaign measures and charts
 <p>A group’s rate is a ratio of its sums, which is a weighted average of its members’ rates. The unweighted average of rates is a different quantity. In this data it more than tripled the click-through rate and raised Display’s conversion rate by a third.</p>
 <p>The choice of chart follows from the question and the variable types. Position and aligned length are read most accurately, and bars start at zero. Plotting functions expect tidy data, which <code class="nobreak">melt</code> produces. seaborn’s axes-level functions draw into axes that we create, while its figure-level functions create their own figure. Its bar and point plots draw a mean with a confidence interval unless we state the estimator and set <code class="nobreak">errorbar=None</code>.</p>
 <p>We also saw a histogram expose a unit error that totals would have hidden, and a box plot show that the remaining outliers were real weeks. Every chart was read back against its table, and the tables were checked outside pandas.</p>
+<p><a href="#fig-ch09-infographic" class="quarto-xref">Figure&nbsp;<span>9.7</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch09-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled Evaluating Campaign Performance. Left: totals show size and rates show efficiency; pool conversions and clicks instead of averaging weekly rates; a move from 2.2 to 2.5 percent is 0.3 percentage points or 12.7 percent; and a table gives the denominators of click-through rate (impressions), conversion rate (clicks), and cost per acquisition (conversions). Right: set the estimator and remove error bars in seaborn, use histograms to find spend logged in cents, and start bar axes at zero.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch09-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/09-business-visualization.jpg" class="img-fluid figure-img" alt="Infographic titled Evaluating Campaign Performance. Left: totals show size and rates show efficiency; pool conversions and clicks instead of averaging weekly rates; a move from 2.2 to 2.5 percent is 0.3 percentage points or 12.7 percent; and a table gives the denominators of click-through rate (impressions), conversion rate (clicks), and cost per acquisition (conversions). Right: set the estimator and remove error bars in seaborn, use histograms to find spend logged in cents, and start bar axes at zero.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch09-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.7: Chapter 9 on one page: matching measures and charts to the decision. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
 <p>The measures are now defined and verified. However, Claire’s question about next year’s money is still open. In Chapter 10 we turn the measures into charts and a recommendation, and we ask how much of the credit the platforms claim can be believed.</p>
 </section>
 <section id="sec-ch09-terms" class="level2 unnumbered">

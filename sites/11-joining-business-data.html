@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>How Clean-Running Joins Invented $667,927 — Combining Business Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: #1f5fa8;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Soft tints derived via color-mix */
+      --tint-story: color-mix(in srgb, var(--data-1) 10%, var(--background));
+      --tint-compare: color-mix(in srgb, var(--data-2) 10%, var(--background));
+      --tint-positive: color-mix(in srgb, var(--positive) 10%, var(--background));
+      --tint-error: color-mix(in srgb, var(--error) 8%, var(--background));
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-thick: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reading column & breakout layout */
+    .prose-col {
+      max-width: 65ch;
+      width: 100%;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Figure typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+    h1.display-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(var(--body-size) * 1.12);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .byline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    section.chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Color-keyed prose highlights (matching plotted series only) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span {
+      background: var(--data-2);
+    }
+
+    /* Figure wrapper (chart furniture) */
+    .figure-block {
+      width: 100%;
+      padding: var(--space-lg) 0 var(--space-md);
+      border-top: var(--ink-rule-thick);
+      border-bottom: var(--hairline);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-sub, .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source-line {
+      padding-top: var(--space-xs);
+    }
+
+    /* Controls & buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button.fig-btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    button.fig-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    button.fig-btn:active {
+      background: var(--primary-container);
+    }
+    button.fig-btn.is-active,
+    button.fig-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.fig-btn.is-active-story {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    button.fig-btn.is-active-compare {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    button.fig-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Chips & status tags */
+    .mono-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mono-chip.story {
+      background: var(--tint-story);
+      color: var(--tertiary);
+    }
+    .mono-chip.compare {
+      background: var(--tint-compare);
+      color: var(--secondary);
+    }
+    .mono-chip.ok {
+      background: var(--tint-positive);
+      color: var(--positive);
+    }
+
+    /* Tables (no vertical lines, no zebra fills) */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.fig-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.fig-table th {
+      text-align: left;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    table.fig-table th.num,
+    table.fig-table td.num {
+      text-align: right;
+    }
+    table.fig-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    table.fig-table tr.row-story td {
+      background: var(--tint-story);
+    }
+    table.fig-table tr.row-compare td {
+      background: var(--tint-compare);
+    }
+    table.fig-table tr.row-total td {
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+      font-weight: 500;
+    }
+    table.fig-table tr.clickable-row {
+      cursor: pointer;
+    }
+    table.fig-table tr.clickable-row:hover td {
+      background: var(--surface-container-low);
+    }
+
+    /* Interactive 2-col split containers */
+    .split-panel {
+      container-type: inline-size;
+      width: 100%;
+    }
+    .split-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .split-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+    @media (max-width: 640px) {
+      .equal-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Schema & SVG styles */
+    .svg-stage {
+      width: 100%;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1; }
+    .svg-label { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .svg-label-ink { font-family: var(--font-label); font-size: 11.5px; font-weight: 500; fill: var(--on-surface); }
+    .svg-label-story { font-family: var(--font-label); font-size: 11.5px; font-weight: 500; fill: var(--tertiary); }
+    .svg-label-compare { font-family: var(--font-label); font-size: 11.5px; font-weight: 500; fill: var(--secondary); }
+    .svg-head { font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface); }
+
+    /* Schema interactive nodes */
+    .schema-node { cursor: pointer; }
+    .schema-node rect.node-box {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-in-out), stroke var(--dur-micro) var(--ease-in-out);
+    }
+    .schema-node:hover rect.node-box {
+      fill: var(--surface-container-low);
+    }
+    .schema-node.is-selected rect.node-box {
+      fill: var(--tint-compare);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .schema-node.has-fault rect.node-box {
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .schema-node.is-selected.has-fault rect.node-box {
+      fill: var(--tint-story);
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+
+    /* Aside / methodology panel */
+    .aside-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--ink-rule);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .aside-panel.alert {
+      border-top: 2px solid var(--tertiary);
+      background: var(--tint-story);
+    }
+
+    /* Collapsible details */
+    details.fig-details {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    details.fig-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.fig-details summary::-webkit-details-marker { display: none; }
+    details.fig-details summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.1rem;
+      color: var(--on-surface-variant);
+    }
+    details.fig-details[open] summary::after {
+      content: "−";
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    pre.code-block {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin: 0;
+      overflow-x: auto;
+      border-left: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+
+    /* Inline mini bars inside tables/cards */
+    .inline-bar-track {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      width: 100%;
+      min-width: 72px;
+      position: relative;
+    }
+    .inline-bar-fill {
+      height: 100%;
+      background: var(--data-context);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .inline-bar-fill.story { background: var(--data-1); }
+    .inline-bar-fill.compare { background: var(--data-2); }
+
+    /* Sort button in table headers */
+    button.th-sort {
+      background: none;
+      border: none;
+      padding: var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+    }
+    button.th-sort:hover,
+    button.th-sort.is-sorted {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Scroll reveal */
+    .reveal-target {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-block {
+        padding: var(--space-md) 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & HOOK -->
+    <header>
+      <span class="kicker">Combining Business Data · Relational Verification Essay</span>
+      <h1 class="display-title">How Clean-Running Joins Invented $667,927</h1>
+      <p class="deck">
+        On Monday, December 28, 2026, HarborPoint Retail Group needed an annual fact sheet for eight drop-ship suppliers and an order count by loyalty tier. An automated join returned plausible figures with zero errors—and doubled reality. Here is how to catch every silent join failure before anyone sees the report.
+      </p>
+      <div class="byline-strip">
+        <span>Case: HarborPoint Retail Group (Jan 1 – Dec 10, 2026)</span>
+        <span>Tables: 7 source files · 41,401 sales lines · 8,267 shipments</span>
+        <span>Source: Python for Business in the Age of AI, Ch. 11</span>
+      </div>
+    </header>
+
+    <!-- HERO INK-RULED STAT CONTRAST -->
+    <section aria-label="Headline discrepancy summary">
+      <div class="prose-col">
+        <p>
+          No single file at HarborPoint holds a supplier’s complete story. Shipments live in one extract, the products each supplier makes live in a second, sales lines live in a third, and supplier names live in a fourth. When analyst Jordan Ellis asked an AI assistant to join the four tables on their shared keys, the script ran without a warning and produced <span class="hl-1">overstated totals across every metric</span>. Compared against the <span class="hl-2">reconciled source truth</span>, nearly half of the reported dollars and shipments were phantom duplicates.
+        </p>
+      </div>
+
+      <div class="stats-grid" style="margin-top: var(--space-lg);">
+        <div class="stat">
+          <div class="stat-label">Online Net Sales</div>
+          <div class="stat-value">$677,984.35</div>
+          <div class="stat-delta">AI naive join: $1,345,911.65 (+98.5%)</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 50.4%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Shipping Cost</div>
+          <div class="stat-value">$93,289.62</div>
+          <div class="stat-delta">AI naive join: $204,572.13 (+119.3%)</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 45.6%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Shipments</div>
+          <div class="stat-value">8,267</div>
+          <div class="stat-delta">AI naive join: 17,689 (+114.0%)</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 46.7%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Guest Orders Misclassified</div>
+          <div class="stat-value">1,305</div>
+          <div class="stat-delta compare">Turned into Bronze via blank-key match</div>
+          <div class="stat-bar compare" aria-hidden="true"><span style="width: 35.4%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SCHEMA & PRE-JOIN KEY AUDIT -->
+    <section class="chapter-section" id="sec-schema">
+      <div class="prose-col">
+        <span class="kicker">01 · Entity &amp; Referential Integrity</span>
+        <h2 class="section-title">Two Master Tables Fail Key Integrity Before Any Join Runs</h2>
+        <p>
+          Each operational system at HarborPoint records one kind of observation: transactional events (sales lines, online orders, shipments) and lasting master records (products, stores, customers, suppliers). Under relational rules, <strong>entity integrity</strong> requires every primary key to be unique and never missing, while <strong>referential integrity</strong> requires every foreign key to match an existing primary key or be null.
+        </p>
+        <p>
+          Before combining a single column, running <code class="inline-code">key_profile.py</code> reveals two silent defects hidden inside the master tables. Neither triggers a file-read error; both only detonate when a join uses the broken key.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">HarborPoint’s Seven-Table System &amp; Pre-Join Key Audit</h3>
+            <p class="chart-sub">Click any table node to inspect its unit of observation, primary key, foreign keys, and key_report() health</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="fig-btn" id="btn-audit-toggle" aria-pressed="true" onclick="toggleAuditHighlight()">
+              Highlight Failing Keys (2)
+            </button>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div class="split-inner">
+            <div class="svg-stage">
+              <svg id="schema-svg" viewBox="0 0 640 370" role="img" aria-label="Interactive HarborPoint 7-table relational diagram">
+                <!-- Foreign key connector paths -->
+                <g id="schema-edges">
+                  <!-- sales -> products -->
+                  <path id="edge-sales-products" class="series-context" d="M 185 88 C 230 88, 225 65, 260 65" />
+                  <!-- sales -> stores -->
+                  <path id="edge-sales-stores" class="series-context" d="M 185 110 C 230 110, 225 148, 260 148" />
+                  <!-- sales -> orders -->
+                  <path id="edge-sales-orders" class="series-context" d="M 110 140 L 110 218" />
+                  <!-- sales -> customers -->
+                  <path id="edge-sales-customers" class="series-context" d="M 185 125 C 215 125, 215 245, 260 245" />
+                  <!-- products -> suppliers -->
+                  <path id="edge-products-suppliers" class="series-context" d="M 420 65 C 455 65, 455 115, 480 115" />
+                  <!-- orders -> customers -->
+                  <path id="edge-orders-customers" class="series-context" d="M 185 255 L 260 255" />
+                  <!-- customers -> stores -->
+                  <path id="edge-customers-stores" class="series-context" d="M 340 218 L 340 178" />
+                  <!-- shipments -> orders -->
+                  <path id="edge-shipments-orders" class="series-context" d="M 480 285 C 360 335, 190 335, 110 296" />
+                  <!-- shipments -> suppliers -->
+                  <path id="edge-shipments-suppliers" class="series-context" d="M 555 218 L 555 162" />
+                </g>
+
+                <!-- Table Nodes -->
+                <g class="schema-node is-selected" data-table="sales" onclick="selectSchemaTable('sales')" onkeydown="handleSchemaKey(event, 'sales')" tabindex="0" role="button" aria-label="Select sales lines table">
+                  <rect class="node-box" x="20" y="52" width="165" height="88" rx="2" />
+                  <text class="svg-head" x="32" y="75">sales lines</text>
+                  <text class="svg-label" x="32" y="94">PK: line_id</text>
+                  <text class="svg-label" x="32" y="110">41,401 rows · 0 missing</text>
+                  <text class="svg-label-compare" x="32" y="127">primary_key: True</text>
+                </g>
+
+                <g class="schema-node has-fault" data-table="products" onclick="selectSchemaTable('products')" onkeydown="handleSchemaKey(event, 'products')" tabindex="0" role="button" aria-label="Select products table">
+                  <rect class="node-box" x="260" y="20" width="160" height="88" rx="2" />
+                  <text class="svg-head" x="272" y="43">products (raw)</text>
+                  <text class="svg-label" x="272" y="62">PK: product_id</text>
+                  <text class="svg-label" x="272" y="78">61 rows · 60 distinct</text>
+                  <text class="svg-label-story" x="272" y="95">PK: False (dup P017)</text>
+                </g>
+
+                <g class="schema-node" data-table="stores" onclick="selectSchemaTable('stores')" onkeydown="handleSchemaKey(event, 'stores')" tabindex="0" role="button" aria-label="Select stores table">
+                  <rect class="node-box" x="260" y="118" width="160" height="60" rx="2" />
+                  <text class="svg-head" x="272" y="140">stores</text>
+                  <text class="svg-label" x="272" y="156">PK: store_id · 9 rows</text>
+                  <text class="svg-label-compare" x="272" y="170">primary_key: True</text>
+                </g>
+
+                <g class="schema-node has-fault" data-table="customers" onclick="selectSchemaTable('customers')" onkeydown="handleSchemaKey(event, 'customers')" tabindex="0" role="button" aria-label="Select customers table">
+                  <rect class="node-box" x="260" y="218" width="160" height="88" rx="2" />
+                  <text class="svg-head" x="272" y="241">customers (raw)</text>
+                  <text class="svg-label" x="272" y="260">PK: customer_id</text>
+                  <text class="svg-label" x="272" y="276">3,201 rows · 1 missing</text>
+                  <text class="svg-label-story" x="272" y="293">PK: False (guest NaN)</text>
+                </g>
+
+                <g class="schema-node" data-table="orders" onclick="selectSchemaTable('orders')" onkeydown="handleSchemaKey(event, 'orders')" tabindex="0" role="button" aria-label="Select orders table">
+                  <rect class="node-box" x="20" y="218" width="165" height="78" rx="2" />
+                  <text class="svg-head" x="32" y="241">orders</text>
+                  <text class="svg-label" x="32" y="260">PK: order_id</text>
+                  <text class="svg-label" x="32" y="276">5,232 rows · 0 missing</text>
+                  <text class="svg-label-compare" x="32" y="290">primary_key: True</text>
+                </g>
+
+                <g class="schema-node" data-table="suppliers" onclick="selectSchemaTable('suppliers')" onkeydown="handleSchemaKey(event, 'suppliers')" tabindex="0" role="button" aria-label="Select suppliers table">
+                  <rect class="node-box" x="480" y="74" width="145" height="88" rx="2" />
+                  <text class="svg-head" x="492" y="97">suppliers</text>
+                  <text class="svg-label" x="492" y="116">PK: supplier_id</text>
+                  <text class="svg-label" x="492" y="132">8 rows · 8 distinct</text>
+                  <text class="svg-label-compare" x="492" y="149">primary_key: True</text>
+                </g>
+
+                <g class="schema-node" data-table="shipments" onclick="selectSchemaTable('shipments')" onkeydown="handleSchemaKey(event, 'shipments')" tabindex="0" role="button" aria-label="Select shipments table">
+                  <rect class="node-box" x="480" y="218" width="145" height="88" rx="2" />
+                  <text class="svg-head" x="492" y="241">shipments (raw)</text>
+                  <text class="svg-label" x="492" y="260">PK: shipment_id</text>
+                  <text class="svg-label" x="492" y="276">8,267 rows · 0 missing</text>
+                  <text class="svg-label-story" x="492" y="293">FK fault: 70 SUP-6</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="aside-panel" id="schema-inspector" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <p class="source-line">Source: HarborPoint schema (Table 11.1) and pre-join key audit (examples/ch11/key_profile.py).</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FOUR JOINS ON FOUR ROWS (FIGURE 11.1 LIVE LAB) -->
+    <section class="chapter-section" id="sec-four-joins">
+      <div class="prose-col">
+        <span class="kicker">02 · Visual Mechanics &amp; Row Multiplication</span>
+        <h2 class="section-title">Why an Inner Join Silently Drops Records While Still Double-Counting</h2>
+        <p>
+          A join pairs every row on the left with every row on the right that shares its join key. In HarborPoint’s small diagnostic sample, product <code class="inline-code">P017</code> (Waffle Robe) appears twice in the raw product master—once under former supplier <code class="inline-code">SUP02</code> and once under current supplier <code class="inline-code">SUP06</code>. Meanwhile, line <code class="inline-code">L3</code> carries an unmatched code <code class="inline-code">P099</code>, and product <code class="inline-code">P040</code> has no sales line.
+        </p>
+        <p>
+          Switch between join types below before and after retiring the stale <code class="inline-code">P017</code> row. Notice the paradox: colleagues often call an <code class="inline-code">inner</code> join “safer” because it leaves no missing values, yet <span class="hl-1">an inner join silently drops unmatched row L3 while still multiplying every P017 line</span>. Only <code class="inline-code">validate="many_to_one"</code> stops a duplicate lookup key before a single row is emitted.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Interactive Join Lab: Four Sales Lines × Four Product Rows</h3>
+            <p class="chart-sub">Match pairs on product_id, inspect _merge indicators, and watch net sales reconcile to $201.00</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="control-label">Join Type (how=)</span>
+            <div class="btn-row" role="group" aria-label="Select join type">
+              <button type="button" class="fig-btn is-active" data-how="inner" onclick="setSmallJoinHow('inner')">inner</button>
+              <button type="button" class="fig-btn" data-how="left" onclick="setSmallJoinHow('left')">left</button>
+              <button type="button" class="fig-btn" data-how="right" onclick="setSmallJoinHow('right')">right</button>
+              <button type="button" class="fig-btn" data-how="outer" onclick="setSmallJoinHow('outer')">outer</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Lookup Table Repair</span>
+            <button type="button" class="fig-btn" id="btn-retire-p017" aria-pressed="false" onclick="toggleRetireP017()">
+              Raw products (dup P017)
+            </button>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Cardinality Check</span>
+            <button type="button" class="fig-btn" id="btn-validate-m2o" aria-pressed="false" onclick="toggleValidateM2O()">
+              validate="many_to_one": OFF
+            </button>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div class="split-inner">
+            <div>
+              <div class="svg-stage">
+                <svg id="small-join-svg" viewBox="0 0 540 270" role="img" aria-label="Bipartite join matching diagram"></svg>
+              </div>
+              <div id="small-join-stats" class="stats-grid" style="margin-top: var(--space-md);"></div>
+            </div>
+
+            <div id="small-join-output" aria-live="polite">
+              <!-- Table or MergeError rendered here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="aside-panel">
+          <span class="kicker" style="margin-bottom: 0;">Full-Scale Impact (41,401 Sales Lines)</span>
+          <p style="margin: 0; font-size: 0.95rem;">
+            On HarborPoint’s complete transaction file (<code class="inline-code">row_multiplication.py</code>), that single unretired <code class="inline-code">P017</code> row multiplies <strong>651</strong> lines—expanding <strong>41,401</strong> lines into <strong>42,052</strong> rows and inflating company-wide net sales from <strong>$3,071,897.30</strong> to <strong>$3,123,060.80</strong> (<strong>+$51,163.50</strong>). Once retired, the rebuilt join matches <code class="inline-code">sales_export.csv</code> cell for cell.
+          </p>
+        </div>
+        <p class="source-line">Source: Figure 11.1, examples/ch11/join_small.py, and examples/ch11/row_multiplication.py.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CARDINALITY, COMPOUND KEYS & HAND TRACE -->
+    <section class="chapter-section" id="sec-compound">
+      <div class="prose-col">
+        <span class="kicker">03 · Cardinality &amp; Compound Keys</span>
+        <h2 class="section-title">Matching Online Lines to Shipments on Order ID Alone Creates a Cartesian Product</h2>
+        <p>
+          An online order has many product lines and can arrive in multiple drop-shipments—one shipment per supplier. Across HarborPoint’s 5,042 shipped orders, <strong>2,474</strong> arrived in two to five separate shipments. Because both lines and shipments repeat <code class="inline-code">order_id</code>, joining them on <code class="inline-code">order_id</code> alone is a <strong>many-to-many</strong> Cartesian product: <strong>8,863</strong> online lines and <strong>8,267</strong> shipments explode into <strong>17,556</strong> rows, crediting every line to every supplier in the box.
+        </p>
+        <p>
+          The true link is a <strong>compound key</strong>: <code class="inline-code">(order_id, supplier_id)</code>. Yet even with the right key, an outer join with <code class="inline-code">indicator=True</code> catches <strong>77</strong> unmatched lines and <strong>70</strong> unmatched shipments between October 1 and October 20—all caused by one supplier portal writing <code class="inline-code">SUP06</code> as <code class="inline-code">SUP-6</code>. Trace real order <code class="inline-code">W003882</code> below to see both failures at human scale.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Hand Trace of Order W003882 (Placed October 9, 2026)</h3>
+            <p class="chart-sub">3 product lines ($139.00 net sales) × 3 supplier shipments ($21.68 shipping cost), including one SUP-6 shipment</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="control-label">Join Key Strategy</span>
+            <div class="btn-row">
+              <button type="button" class="fig-btn is-active-story" id="btn-trace-order-only" onclick="setTraceMode('order_only')">
+                order_id only (Many-to-Many)
+              </button>
+              <button type="button" class="fig-btn" id="btn-trace-compound" onclick="setTraceMode('compound')">
+                (order_id, supplier_id) Compound Key
+              </button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Portal Code SUP-6 (SH006411)</span>
+            <button type="button" class="fig-btn" id="btn-trace-sup6" aria-pressed="false" onclick="toggleTraceSup6()">
+              Raw: SUP-6 (unrepaired)
+            </button>
+          </div>
+        </div>
+
+        <div id="trace-summary-stats" class="stats-grid"></div>
+
+        <div class="table-wrap" id="trace-result-table" aria-live="polite"></div>
+
+        <div class="aside-panel">
+          <span class="kicker" style="margin-bottom: 0;">Measured Cardinality Across HarborPoint (cardinality.py)</span>
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="stat-label">online receipts : orders</div>
+              <div class="stat-value">5,042</div>
+              <div class="stat-delta compare">one-to-one (190 cancelled orders)</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">orders : shipments</div>
+              <div class="stat-value">8,267</div>
+              <div class="stat-delta compare">one-to-many (1 to 5 shipments/order)</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">online lines : shipments (order_id)</div>
+              <div class="stat-value">17,556</div>
+              <div class="stat-delta">many-to-many (8,863 lines × 8,267 ships)</div>
+            </div>
+          </div>
+        </div>
+        <p class="source-line">Source: examples/ch11/cardinality.py, examples/ch11/compound_key.py, and examples/ch11/trace_order.py.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE AI SHORTCUT AUTOPSY -->
+    <section class="chapter-section" id="sec-ai-autopsy">
+      <div class="prose-col">
+        <span class="kicker">04 · Diagnosing Compounded Join Errors</span>
+        <h2 class="section-title">Four Silent Bugs Turned $677,984 Into $1.35 Million—Step Through Each Repair</h2>
+        <p>
+          When Jordan pasted four table column lists into an AI assistant, the model returned confident code claiming “every record is preserved.” In reality, four distinct errors compounded on top of each other: a duplicate lookup key, a many-to-many join on <code class="inline-code">order_id</code>, an inner join that quietly dropped <code class="inline-code">SUP-6</code>, and summing shipment costs inside a line-level table.
+        </p>
+        <p>
+          Step through the exact repair sequence from <code class="inline-code">ai_errors_measured.py</code> below to watch <span class="hl-1">the AI-reported totals</span> collapse step by step back to <span class="hl-2">verified ground truth</span>.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">AI Shortcut Autopsy: Measuring Each Repair One Error at a Time</h3>
+            <p class="chart-sub">Select a repair stage to compare resulting rows, shipments, shipping cost ($), and online net sales ($)</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group" style="width: 100%;">
+            <span class="control-label">Repair Stage</span>
+            <div class="btn-row" role="group" aria-label="Select repair stage">
+              <button type="button" class="fig-btn is-active-story" data-step="0" onclick="setAiStep(0)">0. As Written (AI)</button>
+              <button type="button" class="fig-btn" data-step="1" onclick="setAiStep(1)">1. Retire P017</button>
+              <button type="button" class="fig-btn" data-step="2" onclick="setAiStep(2)">2. Compound Key</button>
+              <button type="button" class="fig-btn" data-step="3" onclick="setAiStep(3)">3. Repair SUP-6</button>
+              <button type="button" class="fig-btn" data-step="4" onclick="setAiStep(4)">4. Aggregate at Source</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div class="split-inner">
+            <div class="svg-stage">
+              <svg id="ai-autopsy-svg" viewBox="0 0 540 275" role="img" aria-label="Comparison chart of AI reported metrics versus verified ground truth"></svg>
+            </div>
+            <div id="ai-step-detail" class="aside-panel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <details class="fig-details">
+          <summary>Inspect the CRIT-Structured Prompt That Makes Join Code Checkable</summary>
+          <div class="details-body">
+            <p style="margin: 0; font-size: 0.95rem;">
+              Supplying column names alone guarantees guesswork. Jordan’s revised prompt supplies keys, unit of observation, and cardinality constraints upfront—and requires <code class="inline-code">validate</code>, <code class="inline-code">indicator</code>, and pre/post reconciliation prints:
+            </p>
+            <pre class="code-block">Context: Four tables: sales lines (one row per line, key line_id), products (one row per product, key product_id), shipments (one row per shipment; order_id + supplier_id together are unique), suppliers (key supplier_id).
+Role: Act as a reviewer of join logic for a business report.
+Interview: Before writing code, ask me about any relationship you are unsure of, one question at a time.
+Task: Write pandas code that adds supplier IDs to online lines, matches lines to shipments on order_id and supplier_id, and summarizes by supplier, with validate and indicator on every join. Total shipment figures from the shipments table, not from the line table.</pre>
+          </div>
+        </details>
+        <p class="source-line">Source: examples/ch11/ai_supplier_totals.py and examples/ch11/ai_errors_measured.py.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NULL KEYS & AGGREGATION LEVEL -->
+    <section class="chapter-section" id="sec-traps">
+      <div class="prose-col">
+        <span class="kicker">05 · Two Traps That Pass Validation</span>
+        <h2 class="section-title">When Validation Says Pass—Yet 1,305 Guests Become Bronze Members</h2>
+        <p>
+          Even <code class="inline-code">validate="many_to_one"</code> cannot catch every distortion. In SQL, a missing key never matches another missing key. In pandas, however, <strong>null keys match each other</strong>. Because <code class="inline-code">customers_raw.csv</code> contained one placeholder row with <code class="inline-code">customer_id = NaN</code> and <code class="inline-code">loyalty_tier = Bronze</code>, pandas matched all <strong>1,305</strong> guest orders to that single row—passing validation because one null is unique, and reporting <code class="inline-code">_merge = "both"</code> for all <strong>5,232</strong> orders.
+        </p>
+        <p>
+          A second silent trap occurs <em>after</em> a flawless join. Once <code class="inline-code">orders</code> joins to <code class="inline-code">shipments</code> (<code class="inline-code">one_to_many</code>), every row represents a shipment, not an order. Counting rows or averaging <code class="inline-code">shipping_cost</code> on the joined frame answers the wrong business question.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Two Validation-Safe Traps: Blank-Key Matching &amp; Aggregation Level</h3>
+            <p class="chart-sub">Toggle each condition to compare what pandas reports against the real operational unit</p>
+          </div>
+        </div>
+
+        <div class="equal-split">
+          <!-- Trap A: Null keys -->
+          <div style="display: grid; gap: var(--space-md); align-content: start;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <h4 class="chart-title" style="margin: 0; font-size: 1.05rem;">Trap A · Null Keys in Loyalty Tiers</h4>
+              <button type="button" class="fig-btn" id="btn-null-toggle" aria-pressed="false" onclick="toggleNullTrap()">
+                Raw: Keep NaN Placeholder
+              </button>
+            </div>
+            <p class="chart-sub" id="null-trap-sub">5,232 orders · _merge: both = 5,232 | left_only = 0 (FALSE)</p>
+            <div id="null-trap-bars" style="display: grid; gap: var(--space-sm);" aria-live="polite"></div>
+          </div>
+
+          <!-- Trap B: Aggregation Level -->
+          <div style="display: grid; gap: var(--space-md); align-content: start;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <h4 class="chart-title" style="margin: 0; font-size: 1.05rem;">Trap B · Wrong Aggregation Level</h4>
+              <button type="button" class="fig-btn" id="btn-agg-toggle" aria-pressed="false" onclick="toggleAggTrap()">
+                Level: Shipment Rows (8,267)
+              </button>
+            </div>
+            <p class="chart-sub" id="agg-trap-sub">Joined table (5,042 shipped orders × 8,267 shipment rows)</p>
+            <div id="agg-trap-stats" class="stats-grid" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="source-line">Source: examples/ch11/null_keys.py and examples/ch11/double_count.py (pandas 3.1.2 behavior).</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VERIFIED FACT SHEET & RECONCILIATION RECORD -->
+    <section class="chapter-section" id="sec-fact-sheet">
+      <div class="prose-col">
+        <span class="kicker">06 · Reconciled Business Deliverable</span>
+        <h2 class="section-title">The Verified Supplier Fact Sheet: Two Cost Lenses Tell Opposite Stories</h2>
+        <p>
+          With all three source repairs applied once in <code class="inline-code">fix_keys.py</code>—retiring the old <code class="inline-code">P017</code> row, dropping the blank customer placeholder, and relabeling the 70 <code class="inline-code">SUP-6</code> shipments—every figure in the pandas fact sheet reconciles to the cent against an independent pure-Python <code class="inline-code">csv</code> + <code class="inline-code">Decimal</code> verification script.
+        </p>
+        <p>
+          Even with verified numbers, perspective matters. <span class="hl-1">Brightwave Appliances (SUP03)</span> costs the most per shipment at <strong>$16.97</strong>, yet its high-ticket appliances keep shipping at just <strong>$10.99 per $100 of sales</strong>. <span class="hl-2">Coastline Cookware (SUP01)</span> ships cheaply at <strong>$9.77</strong> per box, but lower-priced cookware means shipping consumes <strong>$19.85 of every $100 sold</strong>—the steepest ratio of all eight suppliers.
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">HarborPoint Supplier Fact Sheet (January 1 – December 10, 2026)</h3>
+            <p class="chart-sub">Switch cost lens or click column headers to sort; every total reconciles to source extracts</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="control-label">Analytical Lens</span>
+            <div class="btn-row">
+              <button type="button" class="fig-btn is-active-story" id="lens-per100" onclick="setFactLens('per_100')">
+                Cost per $100 Sales
+              </button>
+              <button type="button" class="fig-btn" id="lens-pership" onclick="setFactLens('per_ship')">
+                Cost per Shipment
+              </button>
+              <button type="button" class="fig-btn" id="lens-sales" onclick="setFactLens('net_sales')">
+                Online Net Sales
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="supplier-chart-svg" viewBox="0 0 760 265" role="img" aria-label="Supplier comparison bar chart"></svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="fig-table" id="supplier-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="th-sort" onclick="sortSuppliers('name')">Supplier</button></th>
+                <th class="num"><button type="button" class="th-sort" onclick="sortSuppliers('shipments')">Shipments</button></th>
+                <th class="num"><button type="button" class="th-sort" onclick="sortSuppliers('shipping_cost')">Shipping Cost</button></th>
+                <th class="num"><button type="button" class="th-sort" onclick="sortSuppliers('net_sales')">Online Net Sales</button></th>
+                <th class="num"><button type="button" class="th-sort" onclick="sortSuppliers('per_ship')">$/Shipment</button></th>
+                <th class="num"><button type="button" class="th-sort is-sorted" onclick="sortSuppliers('per_100')">$/$100 Sales</button></th>
+              </tr>
+            </thead>
+            <tbody id="supplier-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="aside-panel">
+          <span class="kicker" style="margin-bottom: 0;">Self-Join Insight · Split Orders (split_orders.py)</span>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Joining <code class="inline-code">shipments</code> to itself on <code class="inline-code">order_id</code> (yielding <strong>16,439</strong> predicted rows across <strong>2,474</strong> multi-shipment orders and <strong>4,086</strong> distinct supplier pairs) shows that <strong>Coastline Cookware (SUP01)</strong> and <strong>Brightwave Appliances (SUP03)</strong> co-ship parts of the same order most frequently: <strong>323</strong> shared orders, ahead of <code class="inline-code">SUP03 + SUP05</code> (<strong>262</strong>) and <code class="inline-code">SUP03 + SUP07</code> (<strong>235</strong>).
+          </p>
+        </div>
+
+        <details class="fig-details">
+          <summary>View Complete Join Reconciliation Record (Table 11.3)</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="fig-table">
+                <thead>
+                  <tr>
+                    <th>Join Step</th>
+                    <th>Predicted</th>
+                    <th>Rows Before → After</th>
+                    <th>Unmatched</th>
+                    <th>Money Before → After</th>
+                    <th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-story">
+                    <td>lines + products (raw)</td>
+                    <td>many-to-one, 41,401</td>
+                    <td>41,401 → 42,052</td>
+                    <td>0</td>
+                    <td>$3,071,897.30 → $3,123,060.80</td>
+                    <td>Duplicate P017; old SUP02 row retired</td>
+                  </tr>
+                  <tr>
+                    <td>lines + products (clean)</td>
+                    <td>many-to-one, 41,401</td>
+                    <td>41,401 → 41,401</td>
+                    <td>0</td>
+                    <td>unchanged</td>
+                    <td>Matches reporting team export</td>
+                  </tr>
+                  <tr class="row-story">
+                    <td>online lines + shipments (raw)</td>
+                    <td>many-to-one, 8,863</td>
+                    <td>8,863 → 8,933 (outer)</td>
+                    <td>77 lines, 70 ships</td>
+                    <td>unchanged</td>
+                    <td>SUP-6 for SUP06 (Oct 1–20); relabeled</td>
+                  </tr>
+                  <tr>
+                    <td>online lines + shipments (clean)</td>
+                    <td>many-to-one, 8,863</td>
+                    <td>8,863 → 8,863</td>
+                    <td>0</td>
+                    <td>$677,984.35 → $677,984.35</td>
+                    <td>Passed</td>
+                  </tr>
+                  <tr>
+                    <td>shipments + suppliers</td>
+                    <td>many-to-one, 8,267</td>
+                    <td>8,267 → 8,267</td>
+                    <td>0</td>
+                    <td>$93,289.62 → $93,289.62</td>
+                    <td>Passed after relabeling</td>
+                  </tr>
+                  <tr class="row-compare">
+                    <td>orders + customers</td>
+                    <td>many-to-one, 5,232</td>
+                    <td>5,232 → 5,232</td>
+                    <td>1,305</td>
+                    <td>(order count)</td>
+                    <td>Placeholder removed; guests unmatched</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <p class="source-line">Source: Table 11.3, Table 11.5, examples/ch11/supplier_sheet.py, and examples/ch11/verify_outside.py.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING TAKEAWAY: MANAGER'S VERIFICATION CHECKLIST & ETHICS -->
+    <section class="chapter-section" id="sec-closing">
+      <div class="prose-col">
+        <span class="kicker">07 · Analytical Discipline &amp; Ethics</span>
+        <h2 class="section-title">How Any Reviewer Can Audit a Join in Three Questions</h2>
+        <p>
+          You do not need to write pandas code to verify a combined report. Before reading a single supplier ranking or loyalty projection, ask for three numbers from before and after the tables met: <strong>total rows</strong>, <strong>distinct identifying keys</strong>, and <strong>total dollars</strong>. If any of those moved unexpectedly, stop and ask why.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Check 01 · Profile &amp; Predict</div>
+          <div class="stat-value" style="font-size: 1.15rem;">key_report() first</div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            Confirm primary keys have zero duplicates and zero nulls before joining, and write down expected row counts first.
+          </p>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Check 02 · Validate &amp; Indicate</div>
+          <div class="stat-value" style="font-size: 1.15rem;">validate + _merge</div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            Declare cardinality (<code class="inline-code">many_to_one</code>) and inspect <code class="inline-code">left_only</code> / <code class="inline-code">right_only</code> rows instead of trusting silent inner joins.
+          </p>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Check 03 · Minimize &amp; Reconcile</div>
+          <div class="stat-value" style="font-size: 1.15rem;">Bring only needed cols</div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            Joining customer tables re-identifies purchase histories (ACM Code 1.6); carry only the needed attribute, and reconcile sums independently.
+          </p>
+        </div>
+      </div>
+
+      <footer class="source-line" style="border-top: var(--hairline); padding-top: var(--space-md); margin-top: var(--space-md);">
+        Grounded in Chapter 11 “Combining Business Data” from Python for Business in the Age of AI (Markum Reed; HarborPoint Retail Group dataset, Jan 1 – Dec 10, 2026). References: Codd (1970), Wickham (2014), McKinney (2022), pandas 3.1.2 documentation (2026), Watt &amp; Eng (2014), ACM Code of Ethics (2018).
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. SCHEMA INSPECTOR DATA & LOGIC
+       ========================================================================= */
+    const SCHEMA_DATA = {
+      sales: {
+        name: `sales lines (synthetic/sales.csv)`,
+        obs: `One line on a store receipt or online order`,
+        pk: `line_id`,
+        fks: `product_id (products), store_id (stores), customer_id (customers), transaction_id = order_id (orders, WEB only)`,
+        rows: `41,401`,
+        distinct: `41,401`,
+        missing: `0`,
+        valid: true,
+        edges: [`edge-sales-products`, `edge-sales-stores`, `edge-sales-orders`, `edge-sales-customers`],
+        note: `Holds identifiers only—no product category, supplier, or store region. Online lines (store_id == 'WEB') total 8,863 rows and $677,984.35 net sales; store lines total 32,538 rows ($3,071,897.30 overall).`
+      },
+      products: {
+        name: `products (raw/products_raw.csv)`,
+        obs: `One product in the merchandising catalog`,
+        pk: `product_id`,
+        fks: `supplier_id (suppliers)`,
+        rows: `61`,
+        distinct: `60`,
+        missing: `0`,
+        valid: false,
+        edges: [`edge-sales-products`, `edge-products-suppliers`],
+        note: `FAILS ENTITY INTEGRITY: Product P017 (Waffle Robe) appears twice—once under retired supplier SUP02 ($24.00 unit cost) and once under active supplier SUP06 ($22.50). Joining without validation multiplies 651 sales lines.`
+      },
+      stores: {
+        name: `stores (synthetic/stores.csv)`,
+        obs: `One physical store or the website`,
+        pk: `store_id`,
+        fks: `None (distribution_center is an attribute; missing for WEB)`,
+        rows: `9`,
+        distinct: `9`,
+        missing: `0`,
+        valid: true,
+        edges: [`edge-sales-stores`, `edge-customers-stores`],
+        note: `Four stores served by DC-EAST, four by DC-WEST, and one website row ('WEB') whose distribution_center is null.`
+      },
+      customers: {
+        name: `customers (raw/customers_raw.csv)`,
+        obs: `One loyalty program member`,
+        pk: `customer_id`,
+        fks: `home_store_id (stores)`,
+        rows: `3,201`,
+        distinct: `3,200`,
+        missing: `1`,
+        valid: false,
+        edges: [`edge-customers-stores`, `edge-orders-customers`, `edge-sales-customers`],
+        note: `FAILS ENTITY INTEGRITY: Row 3200 is a platform placeholder for guest checkouts with customer_id = NaN and loyalty_tier = 'Bronze'. In pandas, NaN == NaN matches all 1,305 guest orders to Bronze.`
+      },
+      orders: {
+        name: `orders (synthetic/orders.csv)`,
+        obs: `One online order`,
+        pk: `order_id`,
+        fks: `customer_id (customers; missing on 1,305 guest orders)`,
+        rows: `5,232`,
+        distinct: `5,232`,
+        missing: `0`,
+        valid: true,
+        edges: [`edge-sales-orders`, `edge-orders-customers`, `edge-shipments-orders`],
+        note: `5,042 orders generated receipts and shipments; 190 were cancelled (no lines, no shipments). One-to-many relationship with shipments.`
+      },
+      shipments: {
+        name: `shipments (raw/shipments_raw.csv)`,
+        obs: `One supplier drop-shipment for an online order`,
+        pk: `shipment_id (also unique on compound key order_id + supplier_id)`,
+        fks: `order_id (orders), supplier_id (suppliers)`,
+        rows: `8,267`,
+        distinct: `8,267`,
+        missing: `0`,
+        valid: true,
+        edges: [`edge-shipments-orders`, `edge-shipments-suppliers`],
+        note: `PASSES PK, FAILS REFERENTIAL INTEGRITY: 70 shipments sent Oct 1–20 carry supplier_id = 'SUP-6' ($684.75 shipping cost), matching no row in suppliers until relabeled to 'SUP06'. Total shipping cost: $93,289.62.`
+      },
+      suppliers: {
+        name: `suppliers (synthetic/suppliers.csv)`,
+        obs: `One drop-ship supplier`,
+        pk: `supplier_id`,
+        fks: `None`,
+        rows: `8`,
+        distinct: `8`,
+        missing: `0`,
+        valid: true,
+        edges: [`edge-products-suppliers`, `edge-shipments-suppliers`],
+        note: `Master list of the eight suppliers reviewed in January: SUP01 through SUP08.`
+      }
+    };
+
+    let selectedSchemaTable = `sales`;
+    let highlightFaults = true;
+
+    function selectSchemaTable(key) {
+      if (!SCHEMA_DATA[key]) return;
+      selectedSchemaTable = key;
+      renderSchemaView();
+    }
+
+    function handleSchemaKey(event, key) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectSchemaTable(key);
+      }
+    }
+
+    function toggleAuditHighlight() {
+      highlightFaults = !highlightFaults;
+      const btn = document.getElementById(`btn-audit-toggle`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, highlightFaults ? `true` : `false`);
+        btn.textContent = highlightFaults ? `Highlight Failing Keys (2)` : `Show All Keys Neutral`;
+      }
+      renderSchemaView();
+    }
+
+    function renderSchemaView() {
+      const nodes = document.querySelectorAll(`.schema-node`);
+      nodes.forEach((n) => {
+        const t = n.getAttribute(`data-table`);
+        n.classList.toggle(`is-selected`, t === selectedSchemaTable);
+        const isFault = t === `products` || t === `customers`;
+        n.classList.toggle(`has-fault`, highlightFaults && isFault);
+      });
+
+      const activeData = SCHEMA_DATA[selectedSchemaTable];
+      const allEdges = document.querySelectorAll(`#schema-edges path`);
+      allEdges.forEach((edge) => {
+        const isConnected = activeData.edges.indexOf(edge.id) !== -1;
+        edge.setAttribute(`class`, isConnected ? (activeData.valid ? `series-compare` : `series-story`) : `series-context`);
+      });
+
+      const panel = document.getElementById(`schema-inspector`);
+      if (!panel) return;
+      panel.className = activeData.valid ? `aside-panel` : `aside-panel alert`;
+      const badgeClass = activeData.valid ? `mono-chip compare` : `mono-chip story`;
+      const badgeText = activeData.valid ? `primary_key: True` : `primary_key: False`;
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+          <h4 class="chart-title" style="margin:0;">${activeData.name}</h4>
+          <span class="${badgeClass}">${badgeText}</span>
+        </div>
+        <div style="font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);">
+          <div><strong>Unit:</strong> ${activeData.obs}</div>
+          <div><strong>PK:</strong> ${activeData.pk}</div>
+          <div><strong>FKs:</strong> ${activeData.fks}</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-sm); border-top:var(--hairline); padding-top:var(--space-sm);">
+          <div>
+            <div class="stat-label">Rows</div>
+            <div class="stat-value" style="font-size:1.15rem;">${activeData.rows}</div>
+          </div>
+          <div>
+            <div class="stat-label">Distinct</div>
+            <div class="stat-value" style="font-size:1.15rem;">${activeData.distinct}</div>
+          </div>
+          <div>
+            <div class="stat-label">Missing</div>
+            <div class="stat-value" style="font-size:1.15rem;">${activeData.missing}</div>
+          </div>
+        </div>
+        <p style="margin:0; font-size:0.95rem;">${activeData.note}</p>
+      `;
+    }
+
+    /* =========================================================================
+       2. SMALL 4-ROW JOIN LAB (FIGURE 11.1 + JOIN_SMALL.PY)
+       ========================================================================= */
+    const SMALL_SALES = [
+      { line_id: `L1`, product_id: `P005`, quantity: 2, net_sales: 48.0 },
+      { line_id: `L2`, product_id: `P017`, quantity: 1, net_sales: 69.0 },
+      { line_id: `L3`, product_id: `P099`, quantity: 1, net_sales: 15.0 },
+      { line_id: `L4`, product_id: `P017`, quantity: 1, net_sales: 69.0 }
+    ];
+    const SMALL_PRODUCTS_RAW = [
+      { product_id: `P005`, category: `Kitchen`, supplier_id: `SUP01`, stale: false },
+      { product_id: `P017`, category: `Bedding & Bath`, supplier_id: `SUP06`, stale: false },
+      { product_id: `P017`, category: `Bedding & Bath`, supplier_id: `SUP02`, stale: true },
+      { product_id: `P040`, category: `Home Decor`, supplier_id: `SUP08`, stale: false }
+    ];
+
+    let smallJoinHow = `inner`;
+    let smallRetireP017 = false;
+    let smallValidateM2O = false;
+
+    function setSmallJoinHow(how) {
+      smallJoinHow = how;
+      document.querySelectorAll(`[data-how]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-how`) === how);
+      });
+      renderSmallJoin();
+    }
+
+    function toggleRetireP017() {
+      smallRetireP017 = !smallRetireP017;
+      const btn = document.getElementById(`btn-retire-p017`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, smallRetireP017 ? `true` : `false`);
+        btn.textContent = smallRetireP017 ? `Clean products (P017 retired)` : `Raw products (dup P017)`;
+      }
+      renderSmallJoin();
+    }
+
+    function toggleValidateM2O() {
+      smallValidateM2O = !smallValidateM2O;
+      const btn = document.getElementById(`btn-validate-m2o`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, smallValidateM2O ? `true` : `false`);
+        btn.textContent = smallValidateM2O ? `validate="many_to_one": ON` : `validate="many_to_one": OFF`;
+      }
+      renderSmallJoin();
+    }
+
+    function renderSmallJoin() {
+      const products = smallRetireP017
+        ? SMALL_PRODUCTS_RAW.filter((p) => !p.stale)
+        : SMALL_PRODUCTS_RAW;
+
+      const svg = document.getElementById(`small-join-svg`);
+      const outEl = document.getElementById(`small-join-output`);
+      const statsEl = document.getElementById(`small-join-stats`);
+      if (!svg || !outEl || !statsEl) return;
+
+      // Build bipartite SVG
+      const leftY = [46, 102, 158, 214];
+      const rightYAll = [46, 102, 158, 214];
+
+      let svgContent = `
+        <text class="svg-head" x="16" y="22">sales lines (4 rows, $201.00)</text>
+        <text class="svg-head" x="315" y="22">products (${products.length} rows)</text>
+      `;
+
+      // Draw connecting lines first
+      SMALL_SALES.forEach((s, si) => {
+        products.forEach((p, pi) => {
+          if (s.product_id === p.product_id) {
+            const pIdx = SMALL_PRODUCTS_RAW.indexOf(p);
+            const isDup = s.product_id === `P017` && !smallRetireP017;
+            const cls = isDup ? `series-story` : `series-compare`;
+            svgContent += `<line class="${cls}" x1="196" y1="${leftY[si]}" x2="314" y2="${rightYAll[pIdx]}" />`;
+          }
+        });
+      });
+
+      // Left boxes
+      SMALL_SALES.forEach((s, si) => {
+        const y = leftY[si] - 20;
+        const unmatched = !products.some((p) => p.product_id === s.product_id);
+        const kept = smallJoinHow === `left` || smallJoinHow === `outer` || !unmatched;
+        const strokeVar = unmatched && !kept ? `var(--data-context)` : (s.product_id === `P017` && !smallRetireP017 ? `var(--data-1)` : `var(--on-surface)`);
+        const fillVar = kept ? `var(--background)` : `var(--surface-container-low)`;
+        svgContent += `
+          <rect x="16" y="${y}" width="180" height="40" rx="2" fill="${fillVar}" stroke="${strokeVar}" stroke-width="1.5" />
+          <text class="svg-label-ink" x="26" y="${y + 17}">${s.line_id} · ${s.product_id}</text>
+          <text class="svg-label" x="26" y="${y + 32}">qty ${s.quantity} · $${s.net_sales.toFixed(2)}${unmatched ? (kept ? ` · left_only` : ` · DROPPED`) : ``}</text>
+        `;
+      });
+
+      // Right boxes
+      SMALL_PRODUCTS_RAW.forEach((p, pi) => {
+        const y = rightYAll[pi] - 20;
+        if (smallRetireP017 && p.stale) {
+          svgContent += `
+            <rect x="314" y="${y}" width="210" height="40" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1" />
+            <text class="svg-label" x="324" y="${y + 24}">P017 · SUP02 (retired)</text>
+          `;
+          return;
+        }
+        const unmatched = !SMALL_SALES.some((s) => s.product_id === p.product_id);
+        const kept = smallJoinHow === `right` || smallJoinHow === `outer` || !unmatched;
+        const strokeVar = p.stale ? `var(--data-1)` : (unmatched && !kept ? `var(--data-context)` : `var(--on-surface)`);
+        const fillVar = kept ? `var(--background)` : `var(--surface-container-low)`;
+        svgContent += `
+          <rect x="314" y="${y}" width="210" height="40" rx="2" fill="${fillVar}" stroke="${strokeVar}" stroke-width="1.5" />
+          <text class="svg-label-ink" x="324" y="${y + 17}">${p.product_id} · ${p.supplier_id}${p.stale ? ` (STALE)` : ``}</text>
+          <text class="svg-label" x="324" y="${y + 32}">${p.category}${unmatched ? (kept ? ` · right_only` : ` · excluded`) : ``}</text>
+        `;
+      });
+
+      svg.innerHTML = svgContent;
+
+      // Check validation error
+      if (smallValidateM2O && !smallRetireP017) {
+        statsEl.innerHTML = `
+          <div class="stat">
+            <div class="stat-label">Execution Status</div>
+            <div class="stat-value" style="color:var(--error);">MergeError</div>
+            <div class="stat-delta">Halted before producing a single row</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Expected Net Sales</div>
+            <div class="stat-value">$201.00</div>
+            <div class="stat-delta compare">Protected from $324/$339 inflation</div>
+          </div>
+        `;
+        outEl.innerHTML = `
+          <div class="aside-panel alert">
+            <span class="kicker" style="margin-bottom:0;">pd.errors.MergeError Intercepted</span>
+            <p style="margin:0; font-family:var(--font-label); font-size:0.85rem;">
+              MergeError: Merge keys are not unique in right dataset; not a many-to-one merge.
+            </p>
+            <p style="margin:0; font-size:0.95rem;">
+              Because <code class="inline-code">P017</code> appears twice in the right table, <code class="inline-code">validate="many_to_one"</code> blocks the join immediately. Switch to <strong>Clean products (P017 retired)</strong> to let the join proceed.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // Compute join rows
+      const rows = [];
+      const hasFloatPromotion = smallJoinHow === `right` || smallJoinHow === `outer`;
+
+      SMALL_SALES.forEach((s) => {
+        const matches = products.filter((p) => p.product_id === s.product_id);
+        if (matches.length > 0) {
+          matches.forEach((p) => {
+            rows.push({
+              line_id: s.line_id,
+              product_id: s.product_id,
+              quantity: hasFloatPromotion ? s.quantity.toFixed(1) : String(s.quantity),
+              net_sales: s.net_sales,
+              category: p.category,
+              supplier_id: p.supplier_id,
+              _merge: `both`,
+              multiplied: matches.length > 1
+            });
+          });
+        } else if (smallJoinHow === `left` || smallJoinHow === `outer`) {
+          rows.push({
+            line_id: s.line_id,
+            product_id: s.product_id,
+            quantity: hasFloatPromotion ? s.quantity.toFixed(1) : String(s.quantity),
+            net_sales: s.net_sales,
+            category: `NaN`,
+            supplier_id: `NaN`,
+            _merge: `left_only`,
+            multiplied: false
+          });
+        }
+      });
+
+      if (smallJoinHow === `right` || smallJoinHow === `outer`) {
+        products.forEach((p) => {
+          const matches = SMALL_SALES.filter((s) => s.product_id === p.product_id);
+          if (matches.length === 0) {
+            rows.push({
+              line_id: `NaN`,
+              product_id: p.product_id,
+              quantity: `NaN`,
+              net_sales: null,
+              category: p.category,
+              supplier_id: p.supplier_id,
+              _merge: `right_only`,
+              multiplied: false
+            });
+          }
+        });
+      }
+
+      const totalNet = rows.reduce((acc, r) => acc + (r.net_sales || 0), 0);
+      const isCleanLeft = smallRetireP017 && (smallJoinHow === `left` || smallJoinHow === `outer`);
+      const netDelta = totalNet - 201.0;
+      const deltaText = netDelta === 0
+        ? `Reconciles to $201.00 source total`
+        : (netDelta > 0 ? `+$${netDelta.toFixed(2)} double-counted P017` : `-$${Math.abs(netDelta).toFixed(2)} dropped L3`);
+
+      statsEl.innerHTML = `
+        <div class="stat">
+          <div class="stat-label">Output Rows</div>
+          <div class="stat-value">${rows.length}</div>
+          <div class="stat-delta ${rows.length === 4 && smallRetireP017 ? `compare` : ``}">Predicted many-to-one: 4 lines</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Joined Net Sales</div>
+          <div class="stat-value">$${totalNet.toFixed(2)}</div>
+          <div class="stat-delta ${isCleanLeft ? `compare` : ``}">${deltaText}</div>
+        </div>
+      `;
+
+      let trs = rows.map((r) => {
+        const rowCls = r.multiplied ? `row-story` : (r._merge !== `both` ? `row-compare` : ``);
+        const netTxt = r.net_sales === null ? `NaN` : `$${r.net_sales.toFixed(2)}`;
+        return `
+          <tr class="${rowCls}">
+            <td>${r.line_id}</td>
+            <td>${r.product_id}</td>
+            <td class="num">${r.quantity}</td>
+            <td class="num">${netTxt}</td>
+            <td>${r.supplier_id}</td>
+            <td><span class="mono-chip ${r._merge === `both` ? `` : `compare`}">${r._merge}</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      const floatNote = hasFloatPromotion
+        ? `<p class="chart-sub" style="margin-top:var(--space-sm);">Note: quantity printed as float (2.0, 1.0) because adding NaN promotes integer columns to float64.</p>`
+        : ``;
+
+      outEl.innerHTML = `
+        <div class="table-wrap">
+          <table class="fig-table">
+            <thead>
+              <tr>
+                <th>line_id</th>
+                <th>product_id</th>
+                <th class="num">qty</th>
+                <th class="num">net_sales</th>
+                <th>supplier_id</th>
+                <th>_merge</th>
+              </tr>
+            </thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+        ${floatNote}
+      `;
+    }
+
+    /* =========================================================================
+       3. ORDER W003882 TRACE
+       ========================================================================= */
+    const W003882_LINES = [
+      { line_id: `L0031665`, product_id: `P017`, product_name: `Waffle Robe`, supplier_id: `SUP06`, net_sales: 69.0 },
+      { line_id: `L0031666`, product_id: `P053`, product_name: `Pantry Containers (8)`, supplier_id: `SUP05`, net_sales: 48.0 },
+      { line_id: `L0031667`, product_id: `P008`, product_name: `Utensil Set (6)`, supplier_id: `SUP07`, net_sales: 22.0 }
+    ];
+    const W003882_SHIPS = [
+      { shipment_id: `SH006410`, supplier_id: `SUP05`, shipping_cost: 7.86, typo: false },
+      { shipment_id: `SH006411`, supplier_id: `SUP06`, shipping_cost: 6.96, typo: true },
+      { shipment_id: `SH006412`, supplier_id: `SUP07`, shipping_cost: 6.86, typo: false }
+    ];
+
+    let traceMode = `order_only`;
+    let traceSup6Typo = true;
+
+    function setTraceMode(mode) {
+      traceMode = mode;
+      const b1 = document.getElementById(`btn-trace-order-only`);
+      const b2 = document.getElementById(`btn-trace-compound`);
+      if (b1 && b2) {
+        b1.className = mode === `order_only` ? `fig-btn is-active-story` : `fig-btn`;
+        b2.className = mode === `compound` ? `fig-btn is-active-compare` : `fig-btn`;
+      }
+      renderTraceOrder();
+    }
+
+    function toggleTraceSup6() {
+      traceSup6Typo = !traceSup6Typo;
+      const btn = document.getElementById(`btn-trace-sup6`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, traceSup6Typo ? `false` : `true`);
+        btn.textContent = traceSup6Typo ? `Raw: SUP-6 (unrepaired)` : `Clean: SUP06 (repaired)`;
+      }
+      renderTraceOrder();
+    }
+
+    function renderTraceOrder() {
+      const statsEl = document.getElementById(`trace-summary-stats`);
+      const tableEl = document.getElementById(`trace-result-table`);
+      if (!statsEl || !tableEl) return;
+
+      const ships = W003882_SHIPS.map((sh) => ({
+        shipment_id: sh.shipment_id,
+        supplier_id: (traceSup6Typo && sh.typo) ? `SUP-6` : sh.supplier_id,
+        shipping_cost: sh.shipping_cost
+      }));
+
+      const joined = [];
+      if (traceMode === `order_only`) {
+        W003882_LINES.forEach((l) => {
+          ships.forEach((s) => {
+            joined.push({
+              line_id: l.line_id,
+              product: `${l.product_id} ${l.product_name}`,
+              line_sup: l.supplier_id,
+              shipment_id: s.shipment_id,
+              ship_sup: s.supplier_id,
+              net_sales: l.net_sales,
+              shipping_cost: s.shipping_cost,
+              status: l.supplier_id === s.supplier_id ? `valid pair` : `cross-paired`
+            });
+          });
+        });
+      } else {
+        // Outer join on (order_id, supplier_id)
+        W003882_LINES.forEach((l) => {
+          const match = ships.find((s) => s.supplier_id === l.supplier_id);
+          if (match) {
+            joined.push({
+              line_id: l.line_id,
+              product: `${l.product_id} ${l.product_name}`,
+              line_sup: l.supplier_id,
+              shipment_id: match.shipment_id,
+              ship_sup: match.supplier_id,
+              net_sales: l.net_sales,
+              shipping_cost: match.shipping_cost,
+              status: `both`
+            });
+          } else {
+            joined.push({
+              line_id: l.line_id,
+              product: `${l.product_id} ${l.product_name}`,
+              line_sup: l.supplier_id,
+              shipment_id: `NaN`,
+              ship_sup: `NaN`,
+              net_sales: l.net_sales,
+              shipping_cost: null,
+              status: `left_only`
+            });
+          }
+        });
+        ships.forEach((s) => {
+          const match = W003882_LINES.find((l) => l.supplier_id === s.supplier_id);
+          if (!match) {
+            joined.push({
+              line_id: `NaN`,
+              product: `NaN`,
+              line_sup: `NaN`,
+              shipment_id: s.shipment_id,
+              ship_sup: s.supplier_id,
+              net_sales: null,
+              shipping_cost: s.shipping_cost,
+              status: `right_only`
+            });
+          }
+        });
+      }
+
+      const sumNet = joined.reduce((a, r) => a + (r.net_sales || 0), 0);
+      const sumShip = joined.reduce((a, r) => a + (r.shipping_cost || 0), 0);
+      const isCleanCompound = traceMode === `compound` && !traceSup6Typo;
+
+      statsEl.innerHTML = `
+        <div class="stat">
+          <div class="stat-label">Joined Rows (W003882)</div>
+          <div class="stat-value">${joined.length}</div>
+          <div class="stat-delta ${isCleanCompound ? `compare` : ``}">${traceMode === `order_only` ? `3 × 3 Cartesian product` : (traceSup6Typo ? `Unmatched SUP-6 splits row` : `1:1 exact match (3 rows)`)}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Summed Net Sales</div>
+          <div class="stat-value">$${sumNet.toFixed(2)}</div>
+          <div class="stat-delta ${sumNet === 139 ? `compare` : ``}">True order net sales: $139.00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Summed Shipping Cost</div>
+          <div class="stat-value">$${sumShip.toFixed(2)}</div>
+          <div class="stat-delta ${sumShip.toFixed(2) === `21.68` ? `compare` : ``}">True order shipping: $21.68</div>
+        </div>
+      `;
+
+      const trs = joined.map((r) => {
+        const cls = r.status === `cross-paired` || r.status === `left_only` || r.status === `right_only` ? `row-story` : ``;
+        const netStr = r.net_sales === null ? `NaN` : `$${r.net_sales.toFixed(2)}`;
+        const shipStr = r.shipping_cost === null ? `NaN` : `$${r.shipping_cost.toFixed(2)}`;
+        return `
+          <tr class="${cls}">
+            <td>${r.line_id}</td>
+            <td>${r.product}</td>
+            <td>${r.line_sup}</td>
+            <td>${r.shipment_id}</td>
+            <td>${r.ship_sup}</td>
+            <td class="num">${netStr}</td>
+            <td class="num">${shipStr}</td>
+            <td><span class="mono-chip ${cls ? `story` : `compare`}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      tableEl.innerHTML = `
+        <table class="fig-table">
+          <thead>
+            <tr>
+              <th>line_id</th>
+              <th>Product</th>
+              <th>Line Sup</th>
+              <th>shipment_id</th>
+              <th>Ship Sup</th>
+              <th class="num">net_sales</th>
+              <th class="num">shipping_cost</th>
+              <th>Match Status</th>
+            </tr>
+          </thead>
+          <tbody>${trs}</tbody>
+        </table>
+      `;
+    }
+
+    /* =========================================================================
+       4. AI SHORTCUT AUTOPSY STEPPER
+       ========================================================================= */
+    const AI_STEPS = [
+      {
+        title: `0. AI Code As Written`,
+        rows: 17689,
+        shipments: 17689,
+        shipping: 204572.13,
+        net_sales: 1345911.65,
+        deltaNote: `All 4 silent bugs active simultaneously.`,
+        explanation: `The assistant joined raw products on product_id (multiplying P017), joined raw shipments on order_id alone (causing a Cartesian product), used default inner joins (silently dropping 77 SUP-6 lines), and summed shipping inside a line-level table.`
+      },
+      {
+        title: `1. Retire P017’s Old Row`,
+        rows: 17417,
+        shipments: 17417,
+        shipping: 201799.75,
+        net_sales: 1325142.65,
+        deltaNote: `-272 rows | -$20,769.00 net sales | -$2,772.38 shipping`,
+        explanation: `Removing the retired P017/SUP02 row eliminates the duplicate lookup key, but matching lines to shipments on order_id alone still nearly doubles every supplier’s totals.`
+      },
+      {
+        title: `2. Match on (order_id, supplier_id)`,
+        rows: 8786,
+        shipments: 8786,
+        shipping: 100917.41,
+        net_sales: 673796.25,
+        deltaNote: `-8,631 rows | -$651,346.40 net sales | -$100,882.34 shipping`,
+        explanation: `Using the compound key stops the many-to-many explosion. Now the inner join’s hidden loss appears: 77 online lines whose shipment carried SUP-6 are missing ($4,188.10 below true online net sales).`
+      },
+      {
+        title: `3. Repair SUP-6 Portal Typo`,
+        rows: 8863,
+        shipments: 8863,
+        shipping: 101683.92,
+        net_sales: 677984.35,
+        deltaNote: `+77 rows | +$4,188.10 net sales (reconciles!)`,
+        explanation: `Relabeling SUP-6 to SUP06 recovers all 77 October lines—online net sales now reconcile exactly to $677,984.35. Yet shipping is still overstated ($101,683.92 vs $93,289.62) because multi-line shipments are counted once per line.`
+      },
+      {
+        title: `4. Aggregate Shipments in Own Table`,
+        rows: 8267,
+        shipments: 8267,
+        shipping: 93289.62,
+        net_sales: 677984.35,
+        deltaNote: `-596 false shipments | -$8,394.30 shipping (FULLY RECONCILED)`,
+        explanation: `Totaling shipments and shipping cost directly in shipments_clean.csv before joining by supplier_id on the index produces exact, verified figures: 8,267 shipments, $93,289.62 shipping cost, and $677,984.35 online net sales.`
+      }
+    ];
+
+    let currentAiStep = 0;
+
+    function setAiStep(stepIdx) {
+      currentAiStep = stepIdx;
+      document.querySelectorAll(`[data-step]`).forEach((btn) => {
+        const s = Number(btn.getAttribute(`data-step`));
+        btn.className = s === stepIdx ? (stepIdx === 4 ? `fig-btn is-active-compare` : `fig-btn is-active-story`) : `fig-btn`;
+      });
+      renderAiAutopsy();
+    }
+
+    function renderAiAutopsy() {
+      const s = AI_STEPS[currentAiStep];
+      const svg = document.getElementById(`ai-autopsy-svg`);
+      const detail = document.getElementById(`ai-step-detail`);
+      if (!svg || !detail) return;
+
+      const metrics = [
+        { label: `Online Net Sales ($)`, val: s.net_sales, truth: 677984.35, max: 1400000, fmt: (v) => `$${v.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+        { label: `Shipping Cost ($)`, val: s.shipping, truth: 93289.62, max: 215000, fmt: (v) => `$${v.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+        { label: `Shipments Counted`, val: s.shipments, truth: 8267, max: 18500, fmt: (v) => v.toLocaleString(`en-US`) }
+      ];
+
+      let svgHtml = ``;
+      const barX = 165;
+      const barMaxW = 240;
+
+      metrics.forEach((m, idx) => {
+        const y0 = 26 + idx * 82;
+        const wReported = Math.max(4, (m.val / m.max) * barMaxW);
+        const wTruth = Math.max(4, (m.truth / m.max) * barMaxW);
+        const isMatched = Math.abs(m.val - m.truth) < 0.01;
+
+        svgHtml += `
+          <text class="svg-head" x="8" y="${y0 + 18}">${m.label}</text>
+          <!-- Track -->
+          <rect x="${barX}" y="${y0}" width="${barMaxW}" height="16" fill="var(--surface-container-high)" />
+          <rect x="${barX}" y="${y0 + 22}" width="${barMaxW}" height="16" fill="var(--surface-container-high)" />
+          <!-- Current stage bar -->
+          <rect x="${barX}" y="${y0}" width="${wReported}" height="16" fill="${isMatched ? `var(--data-2)` : `var(--data-1)`}" />
+          <text class="${isMatched ? `svg-label-compare` : `svg-label-story`}" x="${barX + wReported + 8}" y="${y0 + 12}">${m.fmt(m.val)} ${isMatched ? `(match)` : `(reported)`}</text>
+          <!-- Ground truth reference bar -->
+          <rect x="${barX}" y="${y0 + 22}" width="${wTruth}" height="16" fill="var(--data-2)" opacity="0.45" />
+          <line x1="${barX + wTruth}" y1="${y0 - 3}" x2="${barX + wTruth}" y2="${y0 + 41}" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="2 2" />
+          <text class="svg-label-compare" x="${barX + wTruth + 8}" y="${y0 + 34}">${m.fmt(m.truth)} (truth)</text>
+        `;
+      });
+
+      svg.innerHTML = svgHtml;
+
+      const isDone = currentAiStep === 4;
+      detail.className = isDone ? `aside-panel` : `aside-panel alert`;
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+          <h4 class="chart-title" style="margin:0;">${s.title}</h4>
+          <span class="mono-chip ${isDone ? `compare` : `story`}">${isDone ? `RECONCILED` : `DISTORTED`}</span>
+        </div>
+        <div class="stat-delta ${isDone ? `compare` : ``}" style="margin:0;">${s.deltaNote}</div>
+        <p style="margin:0; font-size:0.95rem;">${s.explanation}</p>
+      `;
+    }
+
+    /* =========================================================================
+       5. NULL KEYS & AGGREGATION TRAPS
+       ========================================================================= */
+    let cleanNullKeys = false;
+    let cleanAggLevel = false;
+
+    function toggleNullTrap() {
+      cleanNullKeys = !cleanNullKeys;
+      const btn = document.getElementById(`btn-null-toggle`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, cleanNullKeys ? `true` : `false`);
+        btn.textContent = cleanNullKeys ? `Clean: Placeholder Removed` : `Raw: Keep NaN Placeholder`;
+      }
+      renderNullTrap();
+    }
+
+    function renderNullTrap() {
+      const sub = document.getElementById(`null-trap-sub`);
+      const container = document.getElementById(`null-trap-bars`);
+      if (!sub || !container) return;
+
+      const data = cleanNullKeys
+        ? [
+            { tier: `Bronze`, count: 2385, tone: `compare` },
+            { tier: `(no member / guest)`, count: 1305, tone: `compare` },
+            { tier: `Silver`, count: 1156, tone: `` },
+            { tier: `Gold`, count: 386, tone: `` }
+          ]
+        : [
+            { tier: `Bronze`, count: 3690, tone: `story` },
+            { tier: `(no member / guest)`, count: 0, tone: `story` },
+            { tier: `Silver`, count: 1156, tone: `` },
+            { tier: `Gold`, count: 386, tone: `` }
+          ];
+
+      sub.textContent = cleanNullKeys
+        ? `5,232 orders · _merge: both = 3,927 | left_only = 1,305 (CORRECT)`
+        : `5,232 orders · _merge: both = 5,232 | left_only = 0 (FALSE)`;
+
+      container.innerHTML = data.map((d) => {
+        const pct = (d.count / 5232) * 100;
+        return `
+          <div style="display:grid; gap:var(--space-xs);">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-label); font-size:0.85rem;">
+              <span>${d.tier}</span>
+              <span class="${d.tone === `story` ? `stat-delta` : (d.tone === `compare` ? `stat-delta compare` : ``)}" style="margin:0;">${d.count.toLocaleString(`en-US`)} (${pct.toFixed(1)}%)</span>
+            </div>
+            <div class="inline-bar-track">
+              <div class="inline-bar-fill ${d.tone}" style="width:${pct.toFixed(1)}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleAggTrap() {
+      cleanAggLevel = !cleanAggLevel;
+      const btn = document.getElementById(`btn-agg-toggle`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, cleanAggLevel ? `true` : `false`);
+        btn.textContent = cleanAggLevel ? `Level: Distinct Orders (5,042)` : `Level: Shipment Rows (8,267)`;
+      }
+      renderAggTrap();
+    }
+
+    function renderAggTrap() {
+      const sub = document.getElementById(`agg-trap-sub`);
+      const el = document.getElementById(`agg-trap-stats`);
+      if (!sub || !el) return;
+
+      if (cleanAggLevel) {
+        sub.textContent = `Aggregated by distinct order_id (correct unit for order-level metrics)`;
+        el.innerHTML = `
+          <div class="stat">
+            <div class="stat-label">Priority Online Orders</div>
+            <div class="stat-value">1,325</div>
+            <div class="stat-delta compare">Distinct order_id count</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Mean Shipping / Order</div>
+            <div class="stat-value">$18.50</div>
+            <div class="stat-delta compare">Summed per order first ($93,289.62 ÷ 5,042)</div>
+          </div>
+        `;
+      } else {
+        sub.textContent = `Counted directly from joined rows (each row is a shipment, not an order)`;
+        el.innerHTML = `
+          <div class="stat">
+            <div class="stat-label">Priority “Orders” (Rows)</div>
+            <div class="stat-value">2,415</div>
+            <div class="stat-delta">+1,090 phantom orders (+82.3%)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Mean Shipping / Row</div>
+            <div class="stat-value">$11.28</div>
+            <div class="stat-delta">Mean per shipment, not per order</div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. VERIFIED SUPPLIER FACT SHEET (TABLE 11.5)
+       ========================================================================= */
+    const SUPPLIERS = [
+      { id: `SUP01`, name: `Coastline Cookware Co.`, shipments: 1263, shipping_cost: 12339.78, net_sales: 62170.10, per_ship: 9.77, per_100: 19.85 },
+      { id: `SUP02`, name: `Northfield Textiles`, shipments: 900, shipping_cost: 8733.74, net_sales: 89548.00, per_ship: 9.70, per_100: 9.75 },
+      { id: `SUP03`, name: `Brightwave Appliances`, shipments: 1707, shipping_cost: 28972.04, net_sales: 263616.30, per_ship: 16.97, per_100: 10.99 },
+      { id: `SUP04`, name: `Driftwood Decor Studio`, shipments: 613, shipping_cost: 6078.40, net_sales: 37267.40, per_ship: 9.92, per_100: 16.31 },
+      { id: `SUP05`, name: `Keystone Storage Works`, shipments: 1177, shipping_cost: 11570.36, net_sales: 65737.50, per_ship: 9.83, per_100: 17.60 },
+      { id: `SUP06`, name: `Saltmarsh Linens`, shipments: 1085, shipping_cost: 10458.26, net_sales: 61032.80, per_ship: 9.64, per_100: 17.14 },
+      { id: `SUP07`, name: `Copperleaf Kitchen Goods`, shipments: 955, shipping_cost: 9543.74, net_sales: 51300.25, per_ship: 9.99, per_100: 18.60 },
+      { id: `SUP08`, name: `Lumen & Loft`, shipments: 567, shipping_cost: 5593.30, net_sales: 47312.00, per_ship: 9.86, per_100: 11.82 }
+    ];
+
+    let factLens = `per_100`;
+    let sortKey = `per_100`;
+    let sortAsc = false;
+
+    function setFactLens(lens) {
+      factLens = lens;
+      sortKey = lens;
+      sortAsc = false;
+      const b1 = document.getElementById(`lens-per100`);
+      const b2 = document.getElementById(`lens-pership`);
+      const b3 = document.getElementById(`lens-sales`);
+      if (b1 && b2 && b3) {
+        b1.className = lens === `per_100` ? `fig-btn is-active-story` : `fig-btn`;
+        b2.className = lens === `per_ship` ? `fig-btn is-active-story` : `fig-btn`;
+        b3.className = lens === `net_sales` ? `fig-btn is-active-compare` : `fig-btn`;
+      }
+      renderFactSheet();
+    }
+
+    function sortSuppliers(key) {
+      if (sortKey === key) {
+        sortAsc = !sortAsc;
+      } else {
+        sortKey = key;
+        sortAsc = key === `name`;
+      }
+      renderFactSheet();
+    }
+
+    function renderFactSheet() {
+      const svg = document.getElementById(`supplier-chart-svg`);
+      const tbody = document.getElementById(`supplier-tbody`);
+      if (!svg || !tbody) return;
+
+      const sorted = SUPPLIERS.slice().sort((a, b) => {
+        if (sortKey === `name`) {
+          return sortAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+        }
+        return sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey];
+      });
+
+      // Determine chart order (descending by lens)
+      const chartRows = SUPPLIERS.slice().sort((a, b) => b[factLens] - a[factLens]);
+      const maxVal = Math.max(...chartRows.map((r) => r[factLens]));
+      const chartX = 235;
+      const chartW = 415;
+
+      let focalId = `SUP01`;
+      let compareId = `SUP02`;
+      let unitFmt = (v) => `$${v.toFixed(2)}`;
+      let titleNote = `Shipping cost per $100 of online sales`;
+
+      if (factLens === `per_ship`) {
+        focalId = `SUP03`;
+        compareId = `SUP06`;
+        titleNote = `Average shipping cost per shipment`;
+      } else if (factLens === `net_sales`) {
+        focalId = `SUP03`;
+        compareId = `SUP02`;
+        unitFmt = (v) => `$${v.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        titleNote = `Online net sales by supplier`;
+      }
+
+      let svgOut = `<text class="svg-label" x="235" y="16">${titleNote}</text>`;
+      // Gridlines
+      [0.25, 0.5, 0.75, 1].forEach((frac) => {
+        const gx = chartX + chartW * frac;
+        svgOut += `<line class="gridline" x1="${gx}" y1="24" x2="${gx}" y2="250" />`;
+      });
+      svgOut += `<line class="baseline" x1="${chartX}" y1="24" x2="${chartX}" y2="250" />`;
+
+      chartRows.forEach((r, idx) => {
+        const y = 32 + idx * 27;
+        const w = (r[factLens] / maxVal) * chartW;
+        const isFocal = r.id === focalId;
+        const isComp = r.id === compareId;
+        const fill = isFocal ? (factLens === `net_sales` ? `var(--data-2)` : `var(--data-1)`) : (isComp ? `var(--data-2)` : `var(--data-context)`);
+        const lblClass = isFocal ? (factLens === `net_sales` ? `svg-label-compare` : `svg-label-story`) : (isComp ? `svg-label-compare` : `svg-label`);
+
+        svgOut += `
+          <text class="${isFocal || isComp ? `svg-label-ink` : `svg-label`}" x="225" y="${y + 13}" text-anchor="end">${r.name} (${r.id})</text>
+          <rect x="${chartX}" y="${y + 2}" width="${w}" height="14" fill="${fill}" />
+          <text class="${lblClass}" x="${chartX + w + 8}" y="${y + 13}">${unitFmt(r[factLens])}</text>
+        `;
+      });
+      svg.innerHTML = svgOut;
+
+      // Table rows
+      let rowsHtml = sorted.map((r) => {
+        const rowCls = r.id === focalId ? (factLens === `net_sales` ? `row-compare` : `row-story`) : (r.id === compareId && factLens === `per_100` ? `row-compare` : ``);
+        return `
+          <tr class="${rowCls}">
+            <td>${r.name} <span style="color:var(--on-surface-variant);">(${r.id})</span></td>
+            <td class="num">${r.shipments.toLocaleString(`en-US`)}</td>
+            <td class="num">$${r.shipping_cost.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="num">$${r.net_sales.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="num">$${r.per_ship.toFixed(2)}</td>
+            <td class="num">$${r.per_100.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      rowsHtml += `
+        <tr class="row-total">
+          <td>All 8 Suppliers (Reconciled Total)</td>
+          <td class="num">8,267</td>
+          <td class="num">$93,289.62</td>
+          <td class="num">$677,984.35</td>
+          <td class="num">$11.28</td>
+          <td class="num">$13.76</td>
+        </tr>
+      `;
+      tbody.innerHTML = rowsHtml;
+
+      // Update header sort indicators
+      document.querySelectorAll(`#supplier-table button.th-sort`).forEach((b) => {
+        const fnText = b.getAttribute(`onclick`) || ``;
+        b.classList.toggle(`is-sorted`, fnText.indexOf(`'${sortKey}'`) !== -1);
+      });
+    }
+
+    /* =========================================================================
+       7. INITIALIZE ALL MODULES
+       ========================================================================= */
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderSchemaView();
+      renderSmallJoin();
+      renderTraceOrder();
+      renderAiAutopsy();
+      renderNullTrap();
+      renderAggTrap();
+      renderFactSheet();
+    });
+  </script>
+</body>
+</html>

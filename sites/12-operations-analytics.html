@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Why Supplier Rankings Lie — HarborPoint Operations Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reading column vs full-width figure breakouts */
+    .prose-col {
+      max-width: 64ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 var(--space-md);
+      max-width: 34ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-block.first-section {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    /* Ink-ruled stat grid */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.story { color: var(--tertiary); }
+    .stat-delta.compare { color: var(--secondary); }
+    .stat-delta.positive { color: var(--positive); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span {
+      background: var(--data-2);
+    }
+    .stat-bar.neutral > span {
+      background: var(--primary);
+    }
+
+    /* Section Jump Nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+      align-items: center;
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: var(--space-xs);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: 0.45rem 0.7rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Chart / Figure containers */
+    .figure-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-xs) 0;
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    /* Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    button.btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button.btn:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    button.btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn.active:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--background));
+    }
+
+    input[type="range"] {
+      accent-color: var(--data-1);
+      min-height: 44px;
+      width: 210px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+      width: 90px;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-top: var(--ink-rule);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.data-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    table.data-table tbody tr.row-focal {
+      background: color-mix(in srgb, var(--data-1) 7%, var(--background));
+    }
+    table.data-table tbody tr.row-compare {
+      background: color-mix(in srgb, var(--data-2) 6%, var(--background));
+    }
+    table.data-table tbody tr.clickable {
+      cursor: pointer;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .tag.story {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .tag.compare {
+      background: color-mix(in srgb, var(--data-2) 14%, var(--background));
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Aside / Methods / Callout box */
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .aside-panel.story-accent {
+      border-left-color: var(--data-1);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Two-column asymmetric layout for paired prose + small interactive widget */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* SVG chart styling following Figure style */
+    .svg-host {
+      width: 100%;
+      min-height: 280px;
+    }
+    .svg-host svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .promise-line {
+      stroke: var(--tertiary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .axis-label-strong {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-surface);
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+
+    /* Interactive Diagnostic Cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .diag-item {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .diag-symptom {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+    }
+    .diag-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .diag-btn {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.35;
+      padding: 0.6rem 0.75rem;
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .diag-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    .diag-btn.correct {
+      border-color: var(--positive);
+      background: color-mix(in srgb, var(--positive) 10%, var(--background));
+    }
+    .diag-btn.wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+    }
+    .diag-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-left: 2px solid var(--primary);
+      display: none;
+    }
+    .diag-feedback.visible {
+      display: block;
+    }
+
+    details.inline-details {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      max-width: 68ch;
+    }
+    details.inline-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+    details.inline-details .details-body {
+      padding: var(--space-sm) 0 var(--space-xs);
+      font-size: 0.975rem;
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .footer-note {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 78ch;
+    }
+
+    @media (max-width: 760px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      input[type="range"] {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HEADER & OPENING HOOK -->
+    <header>
+      <p class="kicker">HarborPoint Retail Group · Operations Analytics</p>
+      <h1>Why Supplier Rankings Lie—And Where Fulfillment Actually Fails</h1>
+      <p class="deck">
+        Brightwave Appliances placed fifth of eight in HarborPoint’s draft annual scorecard, despite beating every competitor inside both Standard and Priority shipping. Unpacking the numbers reveals how group composition, uncounted deliveries, skewed tails, and missing inventory snapshots distort operational decisions.
+      </p>
+      <div class="meta-strip">
+        <span>REVIEW DATE: DEC 30, 2026</span>
+        <span>RECORDS: 8,267 SHIPMENTS · 8,115 DELIVERED</span>
+        <span>SCOPE: 8 SUPPLIERS · 2 DISTRIBUTION CENTERS</span>
+      </div>
+    </header>
+
+    <nav aria-label="Article sections" class="toc-strip">
+      <span class="toc-label">Jump to:</span>
+      <a class="toc-link" href="#sec-denominator">1. Missing Denominators</a>
+      <a class="toc-link" href="#sec-reversal">2. The Reversal</a>
+      <a class="toc-link" href="#sec-spread">3. Skewed Tails</a>
+      <a class="toc-link" href="#sec-bottleneck">4. Transit Bottleneck</a>
+      <a class="toc-link" href="#sec-split">5. Split Orders</a>
+      <a class="toc-link" href="#sec-stockouts">6. DC-WEST Gaps</a>
+      <a class="toc-link" href="#sec-decision">7. Q1 Decision &amp; Audit</a>
+    </nav>
+
+    <!-- OPENING PROSE & KEY STATS -->
+    <section class="section-block first-section">
+      <div class="prose-col">
+        <p>
+          On December 30, 2026, Tomás Herrera, director of fulfillment operations at HarborPoint Retail Group, sent analyst Jordan Ellis a draft scorecard for January’s supplier reviews. On paper, <span class="hl-2">Saltmarsh Linens (SUP06)</span> ranked dead last at 79.6% on-time delivery, while <span class="hl-1">Brightwave Appliances (SUP03)</span>—which ships more of HarborPoint’s online orders than any other vendor—sat fifth of eight at 88.1%.
+        </p>
+        <p>
+          Tomás had two problems before committing Q1’s budget for two improvement projects. First, Brightwave’s account manager had warned that HarborPoint’s overall numbers penalized them because most of their orders are Priority. Second, Tomás needed to know whether lateness was caused by a supplier’s warehouse, shipping transit, split multi-vendor orders, or inventory shortages at the two distribution centers.
+        </p>
+      </div>
+
+      <div class="stat-row" aria-label="Key operational findings">
+        <div class="stat">
+          <div class="stat-label">Brightwave (SUP03) Rank</div>
+          <div class="stat-value">5th → 1st</div>
+          <div class="stat-delta story">88.1% overall, yet #1 in both Priority (82.1%) and Standard (96.3%)</div>
+          <div class="stat-bar"><span style="width: 92.1%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Saltmarsh (SUP06) 90th Pct</div>
+          <div class="stat-value">9.0 days</div>
+          <div class="stat-delta compare">3 days past Standard promise (all other suppliers: 6.0 days)</div>
+          <div class="stat-bar compare"><span style="width: 81.8%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Late Transit Time</div>
+          <div class="stat-value">6.53 days</div>
+          <div class="stat-delta story">vs. 2.61 days on time; 0 late orders left after promised date</div>
+          <div class="stat-bar"><span style="width: 65.3%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">DC-WEST Stockouts</div>
+          <div class="stat-value">5.65%</div>
+          <div class="stat-delta compare">2.7× DC-EAST (2.09%); spikes to 14.7% in November</div>
+          <div class="stat-bar compare"><span style="width: 56.5%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: DENOMINATORS & IN-TRANSIT BUG -->
+    <section class="section-block" id="sec-denominator">
+      <div class="prose-col">
+        <p class="kicker">Section 1 · Denominators First</p>
+        <h2>152 Packages Were Still in Transit—And Looked Like Failures</h2>
+        <p>
+          Before comparing suppliers, Jordan checked what sat inside the denominator. HarborPoint’s extract contained 8,267 shipments, including 152 orders still marked <em>Shipped</em> with blank delivery dates on December 10. When a colleague’s AI assistant evaluated <code>delivered_date &lt;= promised_date</code> directly on all rows, every missing date (<code>NaT</code>) compared as <code>False</code>.
+        </p>
+        <p>
+          Counting unlanded packages as late dragged HarborPoint’s company-wide on-time rate down from 87.37% to 85.76%, and docked Brightwave more than two full percentage points. Jordan also spotted 43 in-transit records with ship dates after December 10—which data lead Wen Zhao explained were planned ship dates recorded prior to carrier scan.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Draft Supplier Scorecard: Effect of Excluding In-Transit Shipments</h3>
+            <p class="chart-sub">On-time delivery rate (%) and rank across 8 suppliers, 2026</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Denominator selection">
+            <button type="button" class="btn active" id="btn-denom-delivered" onclick="setScorecardMode('delivered')">Delivered Only (N = 8,115)</button>
+            <button type="button" class="btn" id="btn-denom-all" onclick="setScorecardMode('all')">AI Assistant "As Written" (N = 8,267)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="scorecard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Supplier</th>
+                <th>Category</th>
+                <th class="num">Shipments</th>
+                <th class="num">On Time</th>
+                <th class="num">On-Time Rate</th>
+                <th class="num">Delta vs. Delivered</th>
+                <th>Status Note</th>
+              </tr>
+            </thead>
+            <tbody id="scorecard-tbody"></tbody>
+          </table>
+        </div>
+        <p class="source" id="scorecard-source">
+          Source: HarborPoint clean/shipments_clean.csv (8,115 delivered; 152 in transit excluded per data dictionary).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SIMPSON'S PARADOX & MIX ADJUSTMENT -->
+    <section class="section-block" id="sec-reversal">
+      <div class="prose-col">
+        <p class="kicker">Section 2 · Simpson’s Paradox in HarborPoint’s Data</p>
+        <h2>Brightwave Ranks Fifth Overall While Winning Every Service Level</h2>
+        <p>
+          Removing the 152 in-transit shipments still left <span class="hl-1">Brightwave Appliances (SUP03)</span> in fifth place at 88.06%. Yet splitting the data by shipping promise exposes an aggregation reversal—the textbook phenomenon known as Simpson’s paradox.
+        </p>
+        <p>
+          Among Standard orders (six-day promise), Brightwave delivers 96.30% on time—first of eight. Among Priority orders (three-day promise), Brightwave delivers 82.05% on time—again first of eight. Every supplier delivers Priority orders on time less often than Standard orders (77.52% vs. 91.47% company-wide). Because 57.86% of Brightwave’s volume is Priority compared with 19.8%–24.3% for every other vendor, Brightwave’s overall rate is heavily pulled toward its Priority tier.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">On-Time Rate Within Service Levels vs. Mix-Adjusted Rate</h3>
+            <p class="chart-sub">Delivered shipments on time (%), sorted by selected comparison weight</p>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item">
+              <svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--on-surface)" stroke-width="2"/></svg>
+              Standard (6d)
+            </span>
+            <span class="legend-item">
+              <svg width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="none" stroke="var(--on-surface)" stroke-width="2"/></svg>
+              Priority (3d)
+            </span>
+            <span class="legend-item">
+              <svg width="14" height="14" aria-hidden="true"><polygon points="7,1 13,7 7,13 1,7" fill="var(--data-1)"/></svg>
+              Weighted Rate
+            </span>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <label class="control-label" for="mix-slider">Common Priority Mix Weight (%)</label>
+            <div class="btn-row" style="align-items: center;">
+              <input type="range" id="mix-slider" min="0" max="100" step="0.1" value="29.4" oninput="syncMixFromSlider(this.value)">
+              <input type="number" id="mix-number" aria-label="Common Priority Mix Weight percentage" min="0" max="100" step="0.1" value="29.4" oninput="syncMixFromNumber(this.value)">
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Mix Presets</span>
+            <div class="btn-row">
+              <button type="button" class="btn active" id="btn-mix-company" onclick="applyMixPreset('company')">Company Mix (29.4%)</button>
+              <button type="button" class="btn" id="btn-mix-own" onclick="applyMixPreset('own')">Each Supplier's Own Mix</button>
+              <button type="button" class="btn" id="btn-mix-peers" onclick="applyMixPreset('peers')">Other Suppliers (~22%)</button>
+              <button type="button" class="btn" id="btn-mix-brightwave" onclick="applyMixPreset('brightwave')">Brightwave Mix (57.9%)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-host" id="chart-simpson" style="min-height: 360px;"></div>
+
+        <div class="stat-row" id="mix-readout">
+          <div class="stat">
+            <div class="stat-label">Brightwave (SUP03) Rate &amp; Rank</div>
+            <div class="stat-value" id="stat-sup03-val">92.1% (#1)</div>
+            <div class="stat-delta story" id="stat-sup03-note">At 29.4% company Priority mix (up from 5th at own mix)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Saltmarsh (SUP06) Rate &amp; Rank</div>
+            <div class="stat-value" id="stat-sup06-val">77.5% (#8)</div>
+            <div class="stat-delta compare" id="stat-sup06-note">Last under every weighting (Standard 84.0% · Priority 62.1%)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">SUP04 (Home Decor) Rate &amp; Rank</div>
+            <div class="stat-value" id="stat-sup04-val">90.0% (#2)</div>
+            <div class="stat-delta" id="stat-sup04-note">Was #1 unadjusted (90.9%) due to 22.8% Priority share</div>
+          </div>
+        </div>
+
+        <p class="source">
+          Source: HarborPoint delivered shipments (N = 8,115), verified via independent csv recount across all 24 supplier × level cells.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <h3>Why Within-Level Comparison Is Fair Here—And When It Wouldn’t Be</h3>
+          <p>
+            Arithmetic alone cannot tell Tomás which ranking to trust. As Sprenger and Weinberger note, choosing between subgroup and aggregate rates depends on the causal story behind the mix. At HarborPoint, customers select Standard or Priority at checkout. Across 5,042 shipped web orders, 57.4% of orders containing a Small Appliance chose Priority, compared with just 10.3% of orders without one—and Brightwave is HarborPoint’s sole supplier of Small Appliances.
+          </p>
+          <p>
+            Brightwave did not create its Priority mix through operational conduct, so holding service level constant isolates delivery execution from customer preference. Conversely, the AI assistant’s second suggestion—dropping Priority shipping on small appliances to raise on-time scores—confuses loosening the promise with delivering faster.
+          </p>
+        </div>
+
+        <div class="aside-panel story-accent">
+          <p class="aside-title">Master Example · Verify Simpson’s Paradox by Hand</p>
+          <p style="margin:0; font-size:0.95rem;">
+            Two suppliers ship the exact same total orders (1,100 each), yet Supplier A beats Supplier B inside both tiers while losing overall by 31 percentage points.
+          </p>
+          <table class="data-table" style="font-size:0.85rem;">
+            <thead>
+              <tr>
+                <th>Order Type</th>
+                <th class="num">Supplier A</th>
+                <th class="num">Supplier B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Standard</td>
+                <td class="num">90 / 100 (<strong>90.0%</strong>)</td>
+                <td class="num">800 / 1,000 (80.0%)</td>
+              </tr>
+              <tr>
+                <td>Priority</td>
+                <td class="num">400 / 1,000 (<strong>40.0%</strong>)</td>
+                <td class="num">30 / 100 (30.0%)</td>
+              </tr>
+              <tr class="row-focal">
+                <td><strong>Pooled Overall</strong></td>
+                <td class="num">490 / 1,100 (44.5%)</td>
+                <td class="num">830 / 1,100 (<strong>75.5%</strong>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="chart-sub">
+            A’s overall rate is weighted 91% toward hard Priority orders; B’s is weighted 91% toward Standard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VARIABILITY & SKEWED TAILS -->
+    <section class="section-block" id="sec-spread">
+      <div class="prose-col">
+        <p class="kicker">Section 3 · Center vs. Spread</p>
+        <h2>Means Hide the Nine-Day Wait for Linens</h2>
+        <p>
+          An on-time rate counts missed promises, not how badly a delivery missed or how predictable a vendor is. Looking only at Standard-shipping averages, <span class="hl-2">Copperleaf Kitchen Goods (SUP07)</span> looks slowest at 4.88 days (median 5 days), ahead of <span class="hl-1">Saltmarsh Linens (SUP06)</span> at 4.79 days (median 4 days).
+        </p>
+        <p>
+          Spread flips that judgment. Copperleaf is consistently slightly slow (SD 1.85 days, 90th percentile 6.0 days). Saltmarsh has the largest standard deviation (2.43 days) and a 90th percentile of 9.0 days—three full days past HarborPoint’s six-day promise, while every other supplier delivers 90% of Standard shipments within six days.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Standard Fulfillment Time Distribution by Supplier (Order to Delivery)</h3>
+            <p class="chart-sub">Q1–Q3 interquartile box, median, mean, 90th percentile, and max (days) · click any row to inspect</p>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item">
+              <svg width="20" height="12" aria-hidden="true"><rect x="1" y="2" width="18" height="8" fill="var(--data-context)"/><line x1="8" y1="0" x2="8" y2="12" stroke="var(--on-surface)" stroke-width="2"/></svg>
+              Q1–Q3 &amp; Median
+            </span>
+            <span class="legend-item">
+              <svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/></svg>
+              Mean
+            </span>
+            <span class="legend-item">
+              <svg width="12" height="12" aria-hidden="true"><polygon points="6,1 11,6 6,11 1,6" fill="var(--data-1)"/></svg>
+              90th Percentile
+            </span>
+          </div>
+        </div>
+
+        <div class="svg-host" id="chart-spread" style="min-height: 340px;"></div>
+
+        <div class="control-bar" id="spread-detail-bar">
+          <div class="control-group" style="flex: 1;">
+            <span class="control-label">Selected Supplier Spread Detail (Standard Shipments)</span>
+            <div id="spread-detail-text" style="font-family: var(--font-label); font-size: 0.9rem;">
+              SUP06 (Saltmarsh Linens · n = 854): Median 4.0d | Mean 4.79d | SD 2.43d | IQR 3.0–6.0d | p90 9.0d | Max 11.0d
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn active" id="btn-sp-SUP06" onclick="selectSpreadSupplier('SUP06')">SUP06 Saltmarsh</button>
+            <button type="button" class="btn" id="btn-sp-SUP07" onclick="selectSpreadSupplier('SUP07')">SUP07 Copperleaf</button>
+            <button type="button" class="btn" id="btn-sp-SUP03" onclick="selectSpreadSupplier('SUP03')">SUP03 Brightwave</button>
+          </div>
+        </div>
+
+        <p class="source">
+          Source: HarborPoint Standard delivered shipments (n = 5,731; overall all-levels mean 4.08d, median 4d, SD 2.03d; Priority n = 2,384: median 3d, IQR 2–3d, p90 6d, max 8d).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BOTTLENECK STAGES -->
+    <section class="section-block" id="sec-bottleneck">
+      <div class="prose-col">
+        <p class="kicker">Section 4 · Locating the Bottleneck</p>
+        <h2>Lateness Happens on the Road, Not in Suppliers’ Warehouses</h2>
+        <p>
+          Fulfillment time splits into two stages: <strong>processing</strong> (order placed to shipment) and <strong>transit</strong> (shipment to delivery). Comparing HarborPoint’s 1,025 late shipments against its 7,090 on-time shipments pinpoints the bottleneck immediately.
+        </p>
+        <p>
+          Late shipments were not held up in packing: they averaged 0.90 days in processing—slightly faster than on-time shipments (0.99 days)—and zero late shipments left after their promised delivery date. Instead, late shipments averaged <span class="hl-1">6.53 days in transit</span> versus <span class="hl-2">2.61 days</span> for on-time deliveries. Saltmarsh’s late shipments spent 7.29 days in transit, while Brightwave’s spent 5.20 days—the shortest of any vendor, directly disproving an AI assistant’s ungrounded guess about “longer international routes.”
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Processing vs. Transit Days for Late and On-Time Shipments</h3>
+            <p class="chart-sub">Mean days per stage by supplier · toggle outcome group to compare bottlenecks</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Stage view">
+            <button type="button" class="btn active" id="btn-stage-both" onclick="setStageMode('both')">Side-by-Side (Late vs. On Time)</button>
+            <button type="button" class="btn" id="btn-stage-late" onclick="setStageMode('late')">Late Shipments Only (n = 1,025)</button>
+            <button type="button" class="btn" id="btn-stage-ontime" onclick="setStageMode('ontime')">On-Time Shipments Only (n = 7,090)</button>
+          </div>
+        </div>
+
+        <div class="svg-host" id="chart-stages" style="min-height: 360px;"></div>
+
+        <details class="inline-details">
+          <summary>What about shipping cost per unit? (Brightwave $11.59 vs. $6.92–$7.64)</summary>
+          <div class="details-body">
+            <p style="margin:0 0 var(--space-sm);">
+              Dividing shipping cost by units shipped across all 8,267 shipments ($93,289.62 over 11,457 units) shows Brightwave costs $11.59 per unit ($16.97 per shipment) compared with $6.92 at Saltmarsh and $7.06–$7.64 elsewhere. Here too, composition matters: Priority shipments average $18.13 per shipment versus $8.46 for Standard. Because the extracts omit carrier names, routes, and item weights, a within-level cost comparison is the required next check before renegotiating rates.
+            </p>
+          </div>
+        </details>
+
+        <p class="source">
+          Source: HarborPoint delivered shipments (N = 8,115). Late shipments arrived 1 to 5 days past promise (median 3 days late). Carrier and route fields are not recorded.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SPLIT ORDERS -->
+    <section class="section-block" id="sec-split">
+      <div class="prose-col">
+        <p class="kicker">Section 5 · Process Bottleneck</p>
+        <h2>Splitting Orders Across Suppliers Multiplies Late Arrivals</h2>
+        <p>
+          Customers judge an order as complete and on time only when every piece arrives by the promised date. Across 4,932 delivered orders, 80.92% arrived completely on time. Because multi-shipment orders are also more likely to choose Priority (rising from 20.4% at one shipment to 39.8% at four), Jordan tested the split-order penalty inside each service level.
+        </p>
+        <p>
+          The decline holds cleanly inside both tiers. Among <span class="hl-2">Standard orders</span>, complete on-time arrival drops from 91.1% (1 shipment) to 69.6% (4 shipments). Among <span class="hl-1">Priority orders</span>, it plunges from 81.8% to 24.3%. Even if each package arrives on time 91% of the time independently, two packages clear both promises only 0.91 × 0.91 ≈ 83% of the time—and HarborPoint’s empirical drop closely tracks that compounding risk.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Orders Arriving Complete and On Time by Shipment Count</h3>
+            <p class="chart-sub">Share of delivered orders fully on time (%), 1 to 4 shipments (5-shipment orders excluded, n = 5)</p>
+          </div>
+          <div class="control-bar" style="padding: var(--space-sm) var(--space-md); border-top: none;">
+            <span class="control-label" style="margin-right: var(--space-xs);">Inspect Shipment Count:</span>
+            <div class="btn-row">
+              <button type="button" class="btn active" id="btn-split-1" onclick="selectSplitCount(1)">1 Ship</button>
+              <button type="button" class="btn" id="btn-split-2" onclick="selectSplitCount(2)">2 Ships</button>
+              <button type="button" class="btn" id="btn-split-3" onclick="selectSplitCount(3)">3 Ships</button>
+              <button type="button" class="btn" id="btn-split-4" onclick="selectSplitCount(4)">4 Ships</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-host" id="chart-split" style="min-height: 300px;"></div>
+
+        <div class="stat-row" id="split-readout">
+          <div class="stat">
+            <div class="stat-label" id="split-stat-title">1-Shipment Orders</div>
+            <div class="stat-value" id="split-stat-std">91.1% Standard</div>
+            <div class="stat-delta compare" id="split-stat-std-n">1,997 Standard orders delivered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Priority Complete On-Time</div>
+            <div class="stat-value" id="split-stat-pri">81.8% Priority</div>
+            <div class="stat-delta story" id="split-stat-pri-n">511 Priority orders (20.4% Priority share)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Compounding Penalty</div>
+            <div class="stat-value" id="split-stat-gap">Baseline</div>
+            <div class="stat-delta" id="split-stat-gap-note">Single-supplier fulfillment avoids multi-leg failure odds</div>
+          </div>
+        </div>
+
+        <p class="source">
+          Source: HarborPoint order-level join over 4,932 delivered orders (80.92% complete on time overall).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DC-WEST STOCKOUTS & MISSING SNAPSHOTS -->
+    <section class="section-block" id="sec-stockouts">
+      <div class="prose-col">
+        <p class="kicker">Section 6 · Location Comparison &amp; Data Gaps</p>
+        <h2>Two Uncounted Weeks at DC-WEST—and a November Surge</h2>
+        <p>
+          To evaluate HarborPoint’s two distribution centers, Jordan examined Monday inventory snapshots across 49 weeks (Jan 5 to Dec 7, 2026). Each week recorded 57 products (rising to 60 in October after three launches)—except on September 14 and September 21, when <span class="hl-1">DC-WEST</span> exported zero counts during a warehouse system migration.
+        </p>
+        <p>
+          How those 114 missing snapshots enter the denominator changes the apparent severity. Treating missing rows as stock-on-hand (“per product-week”) dilutes DC-WEST to 5.20%. Treating missing rows as zero stock inflates it to 9.46%. Using the honest denominator—snapshots actually taken—DC-WEST ran out of stock 5.65% of the time (153 of 2,709 snapshots), 2.7 times <span class="hl-2">DC-EAST’s</span> 2.09% (59 of 2,823), climbing sharply to 14.7% in November and 16.7% on December 7.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">Distribution Center Stockout Rates: Denominator Effect &amp; Late-Year Surge</h3>
+            <p class="chart-sub">Share of inventory snapshots with zero units on hand (%), 2026</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Stockout denominator choice">
+            <button type="button" class="btn active" id="btn-dc-taken" onclick="setDcDenominator('taken')">Per Snapshot Taken (Honest)</button>
+            <button type="button" class="btn" id="btn-dc-pweek" onclick="setDcDenominator('pweek')">Per Product-Week (Diluted)</button>
+            <button type="button" class="btn" id="btn-dc-gaps" onclick="setDcDenominator('gaps')">Gaps as Stockouts (Inflated)</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="svg-host" id="chart-dc-monthly" style="min-height: 300px;"></div>
+          </div>
+          <div class="aside-panel">
+            <p class="aside-title" id="dc-denom-title">Denominator: Per Snapshot Taken (Data Dictionary)</p>
+            <div class="stat-row" style="grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+              <div class="stat">
+                <div class="stat-label">DC-WEST Rate</div>
+                <div class="stat-value" id="dc-west-rate">5.65%</div>
+                <div class="stat-delta story" id="dc-west-formula">153 / 2,709 snapshots</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">DC-EAST Rate</div>
+                <div class="stat-value" id="dc-east-rate">2.09%</div>
+                <div class="stat-delta compare" id="dc-east-formula">59 / 2,823 snapshots</div>
+              </div>
+            </div>
+            <p id="dc-denom-explain" style="margin:0; font-size:0.95rem;">
+              Counts only observed Monday snapshots. Excludes the 114 uncounted DC-WEST rows from Sep 14 and Sep 21 because unobserved stock is neither in stock nor out of stock.
+            </p>
+            <p class="chart-sub" style="margin:0;">
+              Sept DC-WEST monthly rate (7.9%) rests on 114 snapshots instead of 228. Nov (14.7%) and Dec 7 (16.7%) had complete 300- and 60-snapshot counts.
+            </p>
+          </div>
+        </div>
+
+        <p class="source">
+          Source: HarborPoint raw/inventory_raw.csv (49 Mondays, Jan 5 – Dec 7, 2026; 2,823 DC-EAST snapshots, 2,709 DC-WEST snapshots, 114 missing at DC-WEST).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Q1 DECISION RECORD & INTERACTIVE DIAGNOSTIC -->
+    <section class="section-block" id="sec-decision">
+      <div class="prose-col">
+        <p class="kicker">Section 7 · The Q1 Decision &amp; Analytical Audit</p>
+        <h2>Two Projects Worth Funding—and Four Traps to Catch Next Time</h2>
+        <p>
+          Because HarborPoint’s data are descriptive—one year of records with no carrier IDs, demand logs, picking errors, or controlled experiments—Jordan paired every recommendation with what the figures cannot prove. Only measuring before and after an operational change establishes whether a fix worked.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Verified Evidence</th>
+              <th>Recommendation</th>
+              <th>Explicit Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-compare">
+              <td><strong>Saltmarsh Linens (SUP06)</strong><br><span class="tag compare">Priority Project 1</span></td>
+              <td>Lowest on-time rate in both levels (83.96% Std, 62.09% Pri); 90th pct 9.0 days; late transit averages 7.29 days.</td>
+              <td>Launch carrier &amp; transit review (not warehouse processing, which is 0.70d).</td>
+              <td>Carrier names and shipping routes are not recorded in extracts.</td>
+            </tr>
+            <tr>
+              <td><strong>Split Orders (Process)</strong><br><span class="tag">Priority Project 2</span></td>
+              <td>Complete on-time drops from 91.1% → 69.6% (Std) and 81.8% → 24.3% (Pri) from 1 to 4 shipments.</td>
+              <td>Test order consolidation or split-shipment promise adjustments.</td>
+              <td>One year of records; few orders with 4+ shipments (n = 93 at 4, n = 5 at 5).</td>
+            </tr>
+            <tr>
+              <td><strong>DC-WEST (Location)</strong><br><span class="tag">Seasonal Watchlist</span></td>
+              <td>5.65% stockout rate vs. 2.09% at DC-EAST; reaches 14.7% in Nov and 16.7% on Dec 7.</td>
+              <td>Audit reorder points ahead of next Q4 holiday season.</td>
+              <td>Two Sept weeks uncounted (114 snapshots); no demand or lead-time data.</td>
+            </tr>
+            <tr class="row-focal">
+              <td><strong>Brightwave (SUP03)</strong><br><span class="tag story">Cleared — #1 Vendor</span></td>
+              <td>#1 within both levels (96.3% Std, 82.1% Pri); #1 mix-adjusted (92.1%); fastest late transit (5.20d).</td>
+              <td>Do not put on an improvement plan; use within-level or mix-adjusted review.</td>
+              <td>Extracts cannot explain why appliance buyers choose Priority (57.4%).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-col" style="margin-top: var(--space-md);">
+        <h3>Test Your Comparison Instincts: Four Real Misleading Numbers</h3>
+        <p>
+          Before sharing any operational scorecard, check each warning symptom against HarborPoint’s verified figures. Select the root flaw in each scenario below.
+        </p>
+      </div>
+
+      <div class="quiz-grid" id="diagnostic-grid">
+        <div class="diag-item">
+          <div class="diag-symptom">1. Slicing supplier × level × month surfaces a 45.0% rate at Saltmarsh in June.</div>
+          <div class="diag-options">
+            <button type="button" class="diag-btn" onclick="answerDiag(0, false, this)">June weather caused severe carrier failures.</button>
+            <button type="button" class="diag-btn" onclick="answerDiag(0, true, this)">192 tiny subgroups create extreme noise (n = 20 here; n = 4 at SUP01 Dec).</button>
+          </div>
+          <div class="diag-feedback" id="diag-fb-0" data-explain="Among HarborPoint’s 192 supplier × level × month cells (sizes 3 to 156), the 91 cells with fewer than 30 shipments span 45.0% to 100.0%, while cells with 100+ span 77.2% to 93.3%. Always print counts beside rates."></div>
+        </div>
+
+        <div class="diag-item">
+          <div class="diag-symptom">2. Averaging Priority (77.52%) and Standard (91.47%) reports an 84.49% company rate.</div>
+          <div class="diag-options">
+            <button type="button" class="diag-btn" onclick="answerDiag(1, true, this)">Mean of rates weights 2,384 Priority orders equally with 5,731 Standard orders.</button>
+            <button type="button" class="diag-btn" onclick="answerDiag(1, false, this)">In-transit orders were accidentally dropped from the average.</button>
+          </div>
+          <div class="diag-feedback" id="diag-fb-1" data-explain="The pooled rate is 7,090 / 8,115 = 87.37%. Taking the unweighted mean of supplier rates (87.63%) or service-level rates (84.49%) hides unequal group sizes."></div>
+        </div>
+
+        <div class="diag-item">
+          <div class="diag-symptom">3. An assistant recommends dropping Priority on appliances to raise on-time rates.</div>
+          <div class="diag-options">
+            <button type="button" class="diag-btn" onclick="answerDiag(2, false, this)">Priority shipping physically slows down carrier trucks.</button>
+            <button type="button" class="diag-btn" onclick="answerDiag(2, true, this)">It improves the metric by loosening the promise (3d → 6d), not faster delivery.</button>
+          </div>
+          <div class="diag-feedback" id="diag-fb-2" data-explain="A shipment arriving in 4 days is late under Priority (3-day promise) and on time under Standard (6-day promise). Customers paying for speed would get slower promises without faster trucks."></div>
+        </div>
+
+        <div class="diag-item">
+          <div class="diag-symptom">4. Friday’s picking shift had 6 errors on 120 orders (5.0%), dragging the 5-day mean to 2.14%.</div>
+          <div class="diag-options">
+            <button type="button" class="diag-btn" onclick="answerDiag(3, true, this)">Divide total errors by total orders (30 / 1,772 = 1.69%), not mean of daily rates.</button>
+            <button type="button" class="diag-btn" onclick="answerDiag(3, false, this)">Exclude Friday as an outlier day from weekly reporting.</button>
+          </div>
+          <div class="diag-feedback" id="diag-fb-3" data-explain="Averaging daily rates gives short Friday (120 orders) the same weight as Thursday (455 orders). In operations, ratios of totals require summed numerators over summed denominators."></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div><strong>Sources &amp; Grounding:</strong> All figures, supplier metrics, fulfillment quantiles, split-order rates, and distribution center snapshot counts come from Chapter 12 (“Operations Analytics and the Danger of Misleading Comparisons,” HarborPoint Retail Group dataset, 2026). Conceptual framework grounded in Simpson (1951), Sprenger &amp; Weinberger (2021, Stanford Encyclopedia of Philosophy), NIST/SEMATECH e-Handbook of Statistical Methods, Tukey (1977), and Wilke (2019).</div>
+      <div><strong>Scope &amp; Verification:</strong> All 24 supplier × service-level counts independently reconciled outside pandas; descriptive data only—post-intervention measurement is required to confirm causal impact.</div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Verified Chapter 12 dataset (100% grounded in source outputs)
+    const SUPPLIERS = [
+      {
+        id: `SUP03`,
+        name: `Brightwave Appliances`,
+        category: `Small Appliances`,
+        delivered: 1666,
+        onTime: 1467,
+        totalShip: 1707,
+        aiWrittenRate: 85.9,
+        overallRate: 88.06,
+        priRate: 82.05,
+        stdRate: 96.30,
+        priShare: 57.86,
+        coMixRate: 92.11,
+        stdN: 702,
+        stdMean: 4.58,
+        stdMed: 4.0,
+        stdSd: 1.53,
+        stdQ1: 4.0,
+        stdQ3: 6.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 1.10,
+        procOnTime: 1.37,
+        transLate: 5.20,
+        transOnTime: 2.01,
+        costPerUnit: 11.59,
+        note: `Simpson reversal: #1 in both tiers, #5 overall`
+      },
+      {
+        id: `SUP04`,
+        name: `SUP04`,
+        category: `Home Decor`,
+        delivered: 605,
+        onTime: 550,
+        totalShip: 613,
+        aiWrittenRate: 89.7,
+        overallRate: 90.91,
+        priRate: 79.71,
+        stdRate: 94.22,
+        priShare: 22.81,
+        coMixRate: 89.96,
+        stdN: 467,
+        stdMean: 4.19,
+        stdMed: 4.0,
+        stdSd: 1.98,
+        stdQ1: 3.0,
+        stdQ3: 5.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 0.78,
+        procOnTime: 0.77,
+        transLate: 6.69,
+        transOnTime: 2.80,
+        costPerUnit: 7.31,
+        note: `Ranked #1 unadjusted due to low Priority share`
+      },
+      {
+        id: `SUP01`,
+        name: `SUP01`,
+        category: `Kitchen`,
+        delivered: 1241,
+        onTime: 1119,
+        totalShip: 1263,
+        aiWrittenRate: 88.6,
+        overallRate: 90.17,
+        priRate: 79.78,
+        stdRate: 93.02,
+        priShare: 21.51,
+        coMixRate: 89.13,
+        stdN: 974,
+        stdMean: 4.32,
+        stdMed: 4.0,
+        stdSd: 1.97,
+        stdQ1: 3.0,
+        stdQ3: 6.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 0.71,
+        procOnTime: 0.79,
+        transLate: 6.96,
+        transOnTime: 2.86,
+        costPerUnit: 7.06,
+        note: `Consistent #2 Priority, #4 Standard`
+      },
+      {
+        id: `SUP08`,
+        name: `SUP08`,
+        category: `Home Decor`,
+        delivered: 559,
+        onTime: 501,
+        totalShip: 567,
+        aiWrittenRate: 88.4,
+        overallRate: 89.62,
+        priRate: 77.86,
+        stdRate: 93.22,
+        priShare: 23.43,
+        coMixRate: 88.71,
+        stdN: 428,
+        stdMean: 4.15,
+        stdMed: 4.0,
+        stdSd: 2.02,
+        stdQ1: 3.0,
+        stdQ3: 5.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 0.71,
+        procOnTime: 0.79,
+        transLate: 6.69,
+        transOnTime: 2.68,
+        costPerUnit: 7.64,
+        note: `Smallest shipment volume (559 delivered)`
+      },
+      {
+        id: `SUP02`,
+        name: `SUP02`,
+        category: `Bedding & Bath`,
+        delivered: 886,
+        onTime: 794,
+        totalShip: 900,
+        aiWrittenRate: 88.2,
+        overallRate: 89.62,
+        priRate: 78.76,
+        stdRate: 92.64,
+        priShare: 21.78,
+        coMixRate: 88.56,
+        stdN: 693,
+        stdMean: 4.30,
+        stdMed: 4.0,
+        stdSd: 1.99,
+        stdQ1: 3.0,
+        stdQ3: 6.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 0.78,
+        procOnTime: 0.74,
+        transLate: 6.87,
+        transOnTime: 2.89,
+        costPerUnit: 7.33,
+        note: `Tied overall with SUP08 at 89.62%`
+      },
+      {
+        id: `SUP07`,
+        name: `Copperleaf Kitchen Goods`,
+        category: `Kitchen`,
+        delivered: 938,
+        onTime: 813,
+        totalShip: 955,
+        aiWrittenRate: 85.1,
+        overallRate: 86.67,
+        priRate: 75.88,
+        stdRate: 90.14,
+        priShare: 24.31,
+        coMixRate: 85.95,
+        stdN: 710,
+        stdMean: 4.88,
+        stdMed: 5.0,
+        stdSd: 1.85,
+        stdQ1: 4.0,
+        stdQ3: 6.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 1.50,
+        procOnTime: 1.64,
+        transLate: 6.31,
+        transOnTime: 2.38,
+        costPerUnit: 7.30,
+        note: `Slowest mean (4.88d) & median (5d), tight p90 (6d)`
+      },
+      {
+        id: `SUP05`,
+        name: `Keystone Storage Works`,
+        category: `Storage`,
+        delivered: 1155,
+        onTime: 998,
+        totalShip: 1177,
+        aiWrittenRate: 84.8,
+        overallRate: 86.41,
+        priRate: 69.84,
+        stdRate: 91.03,
+        priShare: 21.82,
+        coMixRate: 84.81,
+        stdN: 903,
+        stdMean: 4.25,
+        stdMed: 4.0,
+        stdSd: 2.09,
+        stdQ1: 3.0,
+        stdQ3: 5.0,
+        stdP90: 6.0,
+        stdMax: 11.0,
+        procLate: 0.76,
+        procOnTime: 0.74,
+        transLate: 6.72,
+        transOnTime: 2.78,
+        costPerUnit: 7.07,
+        note: `Weak Priority rate (69.8%) pulls rank to 7th`
+      },
+      {
+        id: `SUP06`,
+        name: `Saltmarsh Linens`,
+        category: `Bedding & Bath`,
+        delivered: 1065,
+        onTime: 848,
+        totalShip: 1085,
+        aiWrittenRate: 78.2,
+        overallRate: 79.62,
+        priRate: 62.09,
+        stdRate: 83.96,
+        priShare: 19.81,
+        coMixRate: 77.53,
+        stdN: 854,
+        stdMean: 4.79,
+        stdMed: 4.0,
+        stdSd: 2.43,
+        stdQ1: 3.0,
+        stdQ3: 6.0,
+        stdP90: 9.0,
+        stdMax: 11.0,
+        procLate: 0.70,
+        procOnTime: 0.78,
+        transLate: 7.29,
+        transOnTime: 2.90,
+        costPerUnit: 6.92,
+        note: `Last in both tiers; 9d p90; 7.29d late transit`
+      }
+    ];
+
+    const SPLIT_DATA = [
+      { count: 1, stdRate: 91.1, stdOrders: 1997, priRate: 81.8, priOrders: 511, priShare: 20.4 },
+      { count: 2, stdRate: 83.2, stdOrders: 1241, priRate: 58.4, priOrders: 553, priShare: 30.8 },
+      { count: 3, stdRate: 77.9, stdOrders: 331,  priRate: 44.3, priOrders: 201, priShare: 37.8 },
+      { count: 4, stdRate: 69.6, stdOrders: 56,   priRate: 24.3, priOrders: 37,  priShare: 39.8 }
+    ];
+
+    const DC_MONTHLY = [
+      { month: `Aug`, east: 2.5, west: 6.0, eastN: 285, westN: 285, gap: false },
+      { month: `Sep`, east: 1.3, west: 7.9, eastN: 228, westN: 114, gap: true },
+      { month: `Oct`, east: 1.2, west: 8.3, eastN: 240, westN: 240, gap: false },
+      { month: `Nov`, east: 5.0, west: 14.7, eastN: 300, westN: 300, gap: false },
+      { month: `Dec 7`, east: 6.7, west: 16.7, eastN: 60, westN: 60, gap: false }
+    ];
+
+    let scorecardMode = `delivered`;
+    let mixMode = `common`;
+    let commonPriPct = 29.4;
+    let selectedSpreadId = `SUP06`;
+    let stageMode = `both`;
+    let selectedSplitCount = 1;
+    let dcDenomMode = `taken`;
+
+    // Helper: create SVG elements cleanly
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+      return el;
+    }
+
+    // SECTION 1: Scorecard Table
+    function setScorecardMode(mode) {
+      scorecardMode = mode;
+      const bDel = document.getElementById(`btn-denom-delivered`);
+      const bAll = document.getElementById(`btn-denom-all`);
+      if (bDel) bDel.classList.toggle(`active`, mode === `delivered`);
+      if (bAll) bAll.classList.toggle(`active`, mode === `all`);
+      renderScorecardTable();
+    }
+
+    function renderScorecardTable() {
+      const tbody = document.getElementById(`scorecard-tbody`);
+      const src = document.getElementById(`scorecard-source`);
+      if (!tbody) return;
+
+      const rows = SUPPLIERS.map(s => {
+        const rate = scorecardMode === `delivered` ? s.overallRate : s.aiWrittenRate;
+        const denom = scorecardMode === `delivered` ? s.delivered : s.totalShip;
+        const delta = scorecardMode === `delivered` ? 0 : +(s.aiWrittenRate - s.overallRate).toFixed(2);
+        return { ...s, activeRate: rate, activeDenom: denom, delta };
+      }).sort((a, b) => b.activeRate - a.activeRate);
+
+      tbody.innerHTML = ``;
+      rows.forEach((r, idx) => {
+        const tr = document.createElement(`tr`);
+        if (r.id === `SUP03`) tr.className = `row-focal`;
+        if (r.id === `SUP06`) tr.className = `row-compare`;
+
+        const displayName = r.name === r.id ? r.id : `${r.name} (${r.id})`;
+        const deltaText = scorecardMode === `delivered`
+          ? `—`
+          : `${r.delta.toFixed(1)} pp`;
+        const tagHtml = r.id === `SUP03`
+          ? `<span class="tag story">${r.note}</span>`
+          : r.id === `SUP06`
+            ? `<span class="tag compare">${r.note}</span>`
+            : `<span class="tag">${r.note}</span>`;
+
+        tr.innerHTML = `
+          <td class="num">${idx + 1}</td>
+          <td><strong>${displayName}</strong></td>
+          <td>${r.category}</td>
+          <td class="num">${r.activeDenom.toLocaleString()}</td>
+          <td class="num">${r.onTime.toLocaleString()}</td>
+          <td class="num"><strong>${r.activeRate.toFixed(1)}%</strong></td>
+          <td class="num">${deltaText}</td>
+          <td>${tagHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (src) {
+        src.textContent = scorecardMode === `delivered`
+          ? `Source: HarborPoint clean/shipments_clean.csv (8,115 delivered; 152 in transit excluded per data dictionary; company pooled rate 87.37%).`
+          : `Simulated AI Assistant bug: includes all 8,267 rows so 152 NaT in-transit shipments evaluate as False (company rate drops to 85.76%).`;
+      }
+    }
+
+    // SECTION 2: Simpson's Paradox Dot Plot & Mix Explorer
+    function syncMixFromSlider(val) {
+      const num = document.getElementById(`mix-number`);
+      if (num) num.value = val;
+      mixMode = `common`;
+      commonPriPct = parseFloat(val);
+      clearMixPresetButtons();
+      renderSimpsonChart();
+    }
+
+    function syncMixFromNumber(val) {
+      let parsed = parseFloat(val);
+      if (Number.isNaN(parsed)) return;
+      if (parsed < 0) parsed = 0;
+      if (parsed > 100) parsed = 100;
+      const slider = document.getElementById(`mix-slider`);
+      if (slider) slider.value = String(parsed);
+      mixMode = `common`;
+      commonPriPct = parsed;
+      clearMixPresetButtons();
+      renderSimpsonChart();
+    }
+
+    function clearMixPresetButtons() {
+      [`btn-mix-company`, `btn-mix-own`, `btn-mix-peers`, `btn-mix-brightwave`].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`active`);
+      });
+    }
+
+    function applyMixPreset(preset) {
+      clearMixPresetButtons();
+      const slider = document.getElementById(`mix-slider`);
+      const num = document.getElementById(`mix-number`);
+      if (preset === `own`) {
+        mixMode = `own`;
+        const b = document.getElementById(`btn-mix-own`);
+        if (b) b.classList.add(`active`);
+      } else {
+        mixMode = `common`;
+        if (preset === `company`) {
+          commonPriPct = 29.4;
+          const b = document.getElementById(`btn-mix-company`);
+          if (b) b.classList.add(`active`);
+        } else if (preset === `peers`) {
+          commonPriPct = 22.0;
+          const b = document.getElementById(`btn-mix-peers`);
+          if (b) b.classList.add(`active`);
+        } else if (preset === `brightwave`) {
+          commonPriPct = 57.9;
+          const b = document.getElementById(`btn-mix-brightwave`);
+          if (b) b.classList.add(`active`);
+        }
+        if (slider) slider.value = String(commonPriPct);
+        if (num) num.value = String(commonPriPct);
+      }
+      renderSimpsonChart();
+    }
+
+    function renderSimpsonChart() {
+      const host = document.getElementById(`chart-simpson`);
+      if (!host) return;
+
+      const computed = SUPPLIERS.map(s => {
+        const pW = mixMode === `own` ? s.priShare / 100 : commonPriPct / 100;
+        const weighted = s.priRate * pW + s.stdRate * (1 - pW);
+        return { ...s, weighted, pW };
+      }).sort((a, b) => b.weighted - a.weighted);
+
+      const width = 880;
+      const margin = { top: 28, right: 110, bottom: 38, left: 215 };
+      const rowH = 38;
+      const innerW = width - margin.left - margin.right;
+      const innerH = computed.length * rowH;
+      const height = margin.top + innerH + margin.bottom;
+
+      const xMin = 55;
+      const xMax = 100;
+      const xScale = v => margin.left + ((v - xMin) / (xMax - xMin)) * innerW;
+
+      const svg = svgEl(`svg`, { viewBox: `0 0 ${width} ${height}`, role: `img`, "aria-label": `Supplier on-time rates within Standard and Priority levels plus weighted rate` });
+
+      // Vertical gridlines
+      [60, 70, 80, 90, 100].forEach(tick => {
+        const x = xScale(tick);
+        svg.appendChild(svgEl(`line`, {
+          x1: x, x2: x, y1: margin.top - 8, y2: margin.top + innerH,
+          class: tick === 100 ? `baseline` : `gridline`
+        }));
+        const lbl = svgEl(`text`, { x, y: margin.top + innerH + 20, "text-anchor": `middle`, class: `axis-tick` });
+        lbl.textContent = `${tick}%`;
+        svg.appendChild(lbl);
+      });
+
+      // Baseline horizontal rule
+      svg.appendChild(svgEl(`line`, {
+        x1: margin.left, x2: margin.left + innerW,
+        y1: margin.top + innerH, y2: margin.top + innerH,
+        class: `baseline`
+      }));
+
+      // Rows
+      computed.forEach((s, i) => {
+        const cy = margin.top + i * rowH + rowH / 2;
+        const isStory = s.id === `SUP03`;
+        const isCompare = s.id === `SUP06`;
+        const strokeColor = isStory ? `var(--data-1)` : isCompare ? `var(--data-2)` : `var(--data-context)`;
+        const labelClass = isStory ? `label-story` : isCompare ? `label-compare` : `label-context`;
+
+        // Row label (left)
+        const nameText = svgEl(`text`, {
+          x: margin.left - 14, y: cy + 4,
+          "text-anchor": `end`,
+          class: isStory || isCompare ? labelClass : `axis-label-strong`
+        });
+        const shortName = s.id === `SUP03` ? `#${i + 1} Brightwave (SUP03)`
+          : s.id === `SUP06` ? `#${i + 1} Saltmarsh (SUP06)`
+          : s.id === `SUP05` ? `#${i + 1} Keystone (SUP05)`
+          : s.id === `SUP07` ? `#${i + 1} Copperleaf (SUP07)`
+          : `#${i + 1} ${s.id} (${s.category})`;
+        nameText.textContent = shortName;
+        svg.appendChild(nameText);
+
+        // Connector line from Priority to Standard
+        const xPri = xScale(s.priRate);
+        const xStd = xScale(s.stdRate);
+        const xW = xScale(s.weighted);
+
+        svg.appendChild(svgEl(`line`, {
+          x1: xPri, x2: xStd, y1: cy, y2: cy,
+          stroke: strokeColor,
+          "stroke-width": isStory ? 2.5 : isCompare ? 2 : 1.4
+        }));
+
+        // Priority square
+        svg.appendChild(svgEl(`rect`, {
+          x: xPri - 4.5, y: cy - 4.5, width: 9, height: 9,
+          fill: `var(--background)`,
+          stroke: isStory ? `var(--data-1)` : isCompare ? `var(--data-2)` : `var(--on-surface-variant)`,
+          "stroke-width": isStory || isCompare ? 2 : 1.5
+        }));
+
+        // Standard circle
+        svg.appendChild(svgEl(`circle`, {
+          cx: xStd, cy, r: 5,
+          fill: `var(--background)`,
+          stroke: isStory ? `var(--data-1)` : isCompare ? `var(--data-2)` : `var(--on-surface-variant)`,
+          "stroke-width": isStory || isCompare ? 2 : 1.5
+        }));
+
+        // Weighted diamond
+        const dSize = isStory || isCompare ? 6.5 : 5.5;
+        svg.appendChild(svgEl(`polygon`, {
+          points: `${xW},${cy - dSize} ${xW + dSize},${cy} ${xW},${cy + dSize} ${xW - dSize},${cy}`,
+          fill: isStory ? `var(--data-1)` : isCompare ? `var(--data-2)` : `var(--on-surface)`
+        }));
+
+        // Direct right-side readout
+        const rightLbl = svgEl(`text`, {
+          x: margin.left + innerW + 12, y: cy + 4,
+          class: isStory ? `label-story` : isCompare ? `label-compare` : `axis-tick`
+        });
+        rightLbl.textContent = `${s.weighted.toFixed(1)}% (${s.priShare.toFixed(0)}% Pri)`;
+        svg.appendChild(rightLbl);
+      });
+
+      host.innerHTML = ``;
+      host.appendChild(svg);
+
+      // Update readout stat cards
+      const rankOf = id => computed.findIndex(item => item.id === id) + 1;
+      const getItem = id => computed.find(item => item.id === id);
+
+      const s03 = getItem(`SUP03`);
+      const s06 = getItem(`SUP06`);
+      const s04 = getItem(`SUP04`);
+
+      const el03v = document.getElementById(`stat-sup03-val`);
+      const el03n = document.getElementById(`stat-sup03-note`);
+      const el06v = document.getElementById(`stat-sup06-val`);
+      const el06n = document.getElementById(`stat-sup06-note`);
+      const el04v = document.getElementById(`stat-sup04-val`);
+      const el04n = document.getElementById(`stat-sup04-note`);
+
+      if (el03v && s03) el03v.textContent = `${s03.weighted.toFixed(1)}% (#${rankOf(`SUP03`)})`;
+      if (el03n && s03) {
+        el03n.textContent = mixMode === `own`
+          ? `Own mix (57.9% Priority) drops Brightwave to #5 despite winning both tiers`
+          : `At ${commonPriPct.toFixed(1)}% common Priority mix, Brightwave ranks #${rankOf(`SUP03`)}`;
+      }
+      if (el06v && s06) el06v.textContent = `${s06.weighted.toFixed(1)}% (#${rankOf(`SUP06`)})`;
+      if (el06n) el06n.textContent = `Last (#8) under every mix (Standard 84.0% · Priority 62.1%)`;
+      if (el04v && s04) el04v.textContent = `${s04.weighted.toFixed(1)}% (#${rankOf(`SUP04`)})`;
+      if (el04n && s04) {
+        el04n.textContent = mixMode === `own`
+          ? `Own mix (22.8% Priority) places SUP04 #1 unadjusted`
+          : `At ${commonPriPct.toFixed(1)}% Priority mix, SUP04 ranks #${rankOf(`SUP04`)}`;
+      }
+    }
+
+    // SECTION 3: Fulfillment Spread Chart
+    function selectSpreadSupplier(id) {
+      selectedSpreadId = id;
+      [`SUP06`, `SUP07`, `SUP03`].forEach(sid => {
+        const b = document.getElementById(`btn-sp-${sid}`);
+        if (b) b.classList.toggle(`active`, sid === id);
+      });
+      renderSpreadChart();
+    }
+
+    function renderSpreadChart() {
+      const host = document.getElementById(`chart-spread`);
+      const detail = document.getElementById(`spread-detail-text`);
+      if (!host) return;
+
+      const sorted = [...SUPPLIERS].sort((a, b) => b.stdP90 - a.stdP90 || b.stdMean - a.stdMean);
+      const width = 880;
+      const margin = { top: 32, right: 90, bottom: 38, left: 205 };
+      const rowH = 38;
+      const innerW = width - margin.left - margin.right;
+      const innerH = sorted.length * rowH;
+      const height = margin.top + innerH + margin.bottom;
+
+      const xMin = 0;
+      const xMax = 12;
+      const xScale = d => margin.left + ((d - xMin) / (xMax - xMin)) * innerW;
+
+      const svg = svgEl(`svg`, { viewBox: `0 0 ${width} ${height}`, role: `img`, "aria-label": `Standard fulfillment time quartiles, mean, and 90th percentile by supplier` });
+
+      // Gridlines 0..12
+      [0, 2, 4, 6, 8, 10, 12].forEach(day => {
+        const x = xScale(day);
+        svg.appendChild(svgEl(`line`, {
+          x1: x, x2: x, y1: margin.top - 8, y2: margin.top + innerH,
+          class: day === 0 ? `baseline` : day === 6 ? `promise-line` : `gridline`
+        }));
+        const lbl = svgEl(`text`, { x, y: margin.top + innerH + 20, "text-anchor": `middle`, class: day === 6 ? `label-story` : `axis-tick` });
+        lbl.textContent = day === 6 ? `6d promise` : `${day}d`;
+        svg.appendChild(lbl);
+      });
+
+      // Baseline
+      svg.appendChild(svgEl(`line`, {
+        x1: margin.left, x2: margin.left + innerW,
+        y1: margin.top + innerH, y2: margin.top + innerH,
+        class: `baseline`
+      }));
+
+      sorted.forEach((s, i) => {
+        const cy = margin.top + i * rowH + rowH / 2;
+        const isSel = s.id === selectedSpreadId;
+        const isSalt = s.id === `SUP06`;
+        const isCop = s.id === `SUP07`;
+
+        const g = svgEl(`g`, {
+          style: `cursor: pointer;`,
+          tabindex: `0`,
+          role: `button`,
+          "aria-label": `Inspect ${s.name === s.id ? s.id : s.name} Standard fulfillment distribution`
+        });
+        g.addEventListener(`click`, () => selectSpreadSupplier(s.id));
+        g.addEventListener(`keydown`, e => {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectSpreadSupplier(s.id);
+          }
+        });
+
+        // Invisible hit rect
+        g.appendChild(svgEl(`rect`, {
+          x: 0, y: cy - rowH / 2, width, height: rowH,
+          fill: isSel ? `var(--surface-container-low)` : `transparent`
+        }));
+
+        const lbl = svgEl(`text`, {
+          x: margin.left - 12, y: cy + 4,
+          "text-anchor": `end`,
+          class: isSalt ? `label-story` : isCop ? `label-compare` : `axis-label-strong`
+        });
+        lbl.textContent = s.name === s.id ? `${s.id} (${s.category})` : `${s.name} (${s.id})`;
+        g.appendChild(lbl);
+
+        // Line to Max (11d)
+        g.appendChild(svgEl(`line`, {
+          x1: xScale(s.stdQ1), x2: xScale(s.stdMax), y1: cy, y2: cy,
+          stroke: `var(--data-context)`, "stroke-width": 1.4
+        }));
+
+        // Max tick
+        g.appendChild(svgEl(`line`, {
+          x1: xScale(s.stdMax), x2: xScale(s.stdMax), y1: cy - 4, y2: cy + 4,
+          stroke: `var(--on-surface-variant)`, "stroke-width": 1.5
+        }));
+
+        // Q1-Q3 IQR bar
+        const xQ1 = xScale(s.stdQ1);
+        const xQ3 = xScale(s.stdQ3);
+        g.appendChild(svgEl(`rect`, {
+          x: xQ1, y: cy - 7, width: Math.max(4, xQ3 - xQ1), height: 14,
+          fill: isSalt ? `color-mix(in srgb, var(--data-1) 25%, var(--background))`
+            : isCop ? `color-mix(in srgb, var(--data-2) 25%, var(--background))`
+            : `var(--surface-container-high)`,
+          stroke: isSalt ? `var(--data-1)` : isCop ? `var(--data-2)` : `var(--on-surface-variant)`,
+          "stroke-width": isSel ? 2 : 1.2
+        }));
+
+        // Median tick
+        const xMed = xScale(s.stdMed);
+        g.appendChild(svgEl(`line`, {
+          x1: xMed, x2: xMed, y1: cy - 8, y2: cy + 8,
+          stroke: `var(--on-surface)`, "stroke-width": 2.5
+        }));
+
+        // Mean circle
+        g.appendChild(svgEl(`circle`, {
+          cx: xScale(s.stdMean), cy, r: 4,
+          fill: `var(--background)`, stroke: `var(--on-surface)`, "stroke-width": 1.8
+        }));
+
+        // p90 diamond
+        const xp90 = xScale(s.stdP90);
+        g.appendChild(svgEl(`polygon`, {
+          points: `${xp90},${cy - 6} ${xp90 + 6},${cy} ${xp90},${cy + 6} ${xp90 - 6},${cy}`,
+          fill: s.stdP90 > 6 ? `var(--data-1)` : `var(--data-2)`
+        }));
+
+        // Direct right text
+        const rTxt = svgEl(`text`, {
+          x: margin.left + innerW + 12, y: cy + 4,
+          class: s.stdP90 > 6 ? `label-story` : `axis-tick`
+        });
+        rTxt.textContent = `p90: ${s.stdP90.toFixed(0)}d · μ ${s.stdMean.toFixed(2)}d`;
+        g.appendChild(rTxt);
+
+        svg.appendChild(g);
+      });
+
+      host.innerHTML = ``;
+      host.appendChild(svg);
+
+      const sel = SUPPLIERS.find(item => item.id === selectedSpreadId);
+      if (detail && sel) {
+        const displayName = sel.name === sel.id ? sel.id : `${sel.name} (${sel.id})`;
+        detail.textContent = `${displayName} · n = ${sel.stdN} Standard shipments: Median ${sel.stdMed.toFixed(1)}d | Mean ${sel.stdMean.toFixed(2)}d | SD ${sel.stdSd.toFixed(2)}d | IQR ${sel.stdQ1.toFixed(0)}–${sel.stdQ3.toFixed(0)}d | p90 ${sel.stdP90.toFixed(1)}d | Max ${sel.stdMax.toFixed(0)}d`;
+      }
+    }
+
+    // SECTION 4: Processing vs Transit Bottleneck
+    function setStageMode(mode) {
+      stageMode = mode;
+      [`both`, `late`, `ontime`].forEach(m => {
+        const b = document.getElementById(`btn-stage-${m}`);
+        if (b) b.classList.toggle(`active`, m === mode);
+      });
+      renderStagesChart();
+    }
+
+    function renderStagesChart() {
+      const host = document.getElementById(`chart-stages`);
+      if (!host) return;
+
+      const sorted = [...SUPPLIERS].sort((a, b) => (b.procLate + b.transLate) - (a.procLate + a.transLate));
+      const width = 880;
+      const margin = { top: 34, right: 110, bottom: 38, left: 205 };
+      const rowH = stageMode === `both` ? 44 : 34;
+      const innerW = width - margin.left - margin.right;
+      const innerH = sorted.length * rowH;
+      const height = margin.top + innerH + margin.bottom;
+
+      const xScale = d => margin.left + (d / 9) * innerW;
+      const svg = svgEl(`svg`, { viewBox: `0 0 ${width} ${height}`, role: `img`, "aria-label": `Processing vs transit days for late and on-time shipments` });
+
+      // Legend at top of chart
+      const legY = 12;
+      svg.appendChild(svgEl(`rect`, { x: margin.left, y: legY - 8, width: 14, height: 8, fill: `var(--on-surface)` }));
+      const l1 = svgEl(`text`, { x: margin.left + 20, y: legY, class: `axis-tick` });
+      l1.textContent = `Processing (order → ship)`;
+      svg.appendChild(l1);
+
+      svg.appendChild(svgEl(`rect`, { x: margin.left + 200, y: legY - 8, width: 14, height: 8, fill: `var(--data-1)` }));
+      const l2 = svgEl(`text`, { x: margin.left + 220, y: legY, class: `label-story` });
+      l2.textContent = `Late transit (avg 6.53d)`;
+      svg.appendChild(l2);
+
+      svg.appendChild(svgEl(`rect`, { x: margin.left + 390, y: legY - 8, width: 14, height: 8, fill: `var(--data-2)` }));
+      const l3 = svgEl(`text`, { x: margin.left + 410, y: legY, class: `label-compare` });
+      l3.textContent = `On-time transit (avg 2.61d)`;
+      svg.appendChild(l3);
+
+      // Gridlines 0..9
+      [0, 2, 4, 6, 8].forEach(d => {
+        const x = xScale(d);
+        svg.appendChild(svgEl(`line`, {
+          x1: x, x2: x, y1: margin.top - 4, y2: margin.top + innerH,
+          class: d === 0 ? `baseline` : `gridline`
+        }));
+        const t = svgEl(`text`, { x, y: margin.top + innerH + 20, "text-anchor": `middle`, class: `axis-tick` });
+        t.textContent = `${d}d`;
+        svg.appendChild(t);
+      });
+
+      svg.appendChild(svgEl(`line`, {
+        x1: margin.left, x2: margin.left + innerW,
+        y1: margin.top + innerH, y2: margin.top + innerH,
+        class: `baseline`
+      }));
+
+      sorted.forEach((s, i) => {
+        const yTop = margin.top + i * rowH;
+        const midY = yTop + rowH / 2;
+
+        const lbl = svgEl(`text`, {
+          x: margin.left - 12, y: midY + 4, "text-anchor": `end`,
+          class: s.id === `SUP06` ? `label-story` : s.id === `SUP03` ? `label-compare` : `axis-label-strong`
+        });
+        lbl.textContent = s.name === s.id ? `${s.id} (${s.category})` : `${s.name} (${s.id})`;
+        svg.appendChild(lbl);
+
+        if (stageMode === `both` || stageMode === `late`) {
+          const barY = stageMode === `both` ? midY - 12 : midY - 6;
+          const pW = xScale(s.procLate) - margin.left;
+          const tW = xScale(s.procLate + s.transLate) - xScale(s.procLate);
+
+          svg.appendChild(svgEl(`rect`, {
+            x: margin.left, y: barY, width: pW, height: 10, fill: `var(--on-surface)`
+          }));
+          svg.appendChild(svgEl(`rect`, {
+            x: margin.left + pW, y: barY, width: tW, height: 10, fill: `var(--data-1)`
+          }));
+          const endLbl = svgEl(`text`, {
+            x: margin.left + pW + tW + 8, y: barY + 9, class: `label-story`
+          });
+          endLbl.textContent = `${s.procLate.toFixed(2)} + ${s.transLate.toFixed(2)}d`;
+          svg.appendChild(endLbl);
+        }
+
+        if (stageMode === `both` || stageMode === `ontime`) {
+          const barY = stageMode === `both` ? midY + 2 : midY - 6;
+          const pW = xScale(s.procOnTime) - margin.left;
+          const tW = xScale(s.procOnTime + s.transOnTime) - xScale(s.procOnTime);
+
+          svg.appendChild(svgEl(`rect`, {
+            x: margin.left, y: barY, width: pW, height: 10, fill: `var(--on-surface-variant)`
+          }));
+          svg.appendChild(svgEl(`rect`, {
+            x: margin.left + pW, y: barY, width: tW, height: 10, fill: `var(--data-2)`
+          }));
+          const endLbl = svgEl(`text`, {
+            x: margin.left + pW + tW + 8, y: barY + 9, class: `label-compare`
+          });
+          endLbl.textContent = `${s.procOnTime.toFixed(2)} + ${s.transOnTime.toFixed(2)}d`;
+          svg.appendChild(endLbl);
+        }
+      });
+
+      host.innerHTML = ``;
+      host.appendChild(svg);
+    }
+
+    // SECTION 5: Split Orders
+    function selectSplitCount(count) {
+      selectedSplitCount = count;
+      [1, 2, 3, 4].forEach(c => {
+        const b = document.getElementById(`btn-split-${c}`);
+        if (b) b.classList.toggle(`active`, c === count);
+      });
+      renderSplitChart();
+    }
+
+    function renderSplitChart() {
+      const host = document.getElementById(`chart-split`);
+      if (!host) return;
+
+      const width = 880;
+      const margin = { top: 28, right: 120, bottom: 42, left: 72 };
+      const innerW = width - margin.left - margin.right;
+      const innerH = 220;
+      const height = margin.top + innerH + margin.bottom;
+
+      const xScale = c => margin.left + ((c - 1) / 3) * innerW;
+      const yScale = pct => margin.top + ((100 - pct) / 100) * innerH;
+
+      const svg = svgEl(`svg`, { viewBox: `0 0 ${width} ${height}`, role: `img`, "aria-label": `Share of orders completely on time by shipments per order` });
+
+      // Horizontal gridlines
+      [0, 25, 50, 75, 100].forEach(p => {
+        const y = yScale(p);
+        svg.appendChild(svgEl(`line`, {
+          x1: margin.left, x2: margin.left + innerW, y1: y, y2: y,
+          class: p === 0 ? `baseline` : `gridline`
+        }));
+        const lbl = svgEl(`text`, { x: margin.left - 12, y: y + 4, "text-anchor": `end`, class: `axis-tick` });
+        lbl.textContent = `${p}%`;
+        svg.appendChild(lbl);
+      });
+
+      // X ticks
+      SPLIT_DATA.forEach(d => {
+        const x = xScale(d.count);
+        const lbl = svgEl(`text`, { x, y: margin.top + innerH + 22, "text-anchor": `middle`, class: d.count === selectedSplitCount ? `label-story` : `axis-label-strong` });
+        lbl.textContent = `${d.count} ${d.count === 1 ? `shipment` : `shipments`}`;
+        svg.appendChild(lbl);
+      });
+
+      // Polylines
+      const stdPts = SPLIT_DATA.map(d => `${xScale(d.count)},${yScale(d.stdRate)}`).join(` `);
+      const priPts = SPLIT_DATA.map(d => `${xScale(d.count)},${yScale(d.priRate)}`).join(` `);
+
+      svg.appendChild(svgEl(`polyline`, { points: stdPts, class: `series-compare` }));
+      svg.appendChild(svgEl(`polyline`, { points: priPts, class: `series-story` }));
+
+      // Nodes & labels
+      SPLIT_DATA.forEach(d => {
+        const x = xScale(d.count);
+        const yS = yScale(d.stdRate);
+        const yP = yScale(d.priRate);
+        const isSel = d.count === selectedSplitCount;
+
+        if (isSel) {
+          svg.appendChild(svgEl(`line`, {
+            x1: x, x2: x, y1: margin.top, y2: margin.top + innerH,
+            stroke: `var(--on-surface)`, "stroke-width": 1, "stroke-dasharray": `2 2`
+          }));
+        }
+
+        const cS = svgEl(`circle`, {
+          cx: x, cy: yS, r: isSel ? 7 : 5,
+          fill: `var(--data-2)`, stroke: `var(--background)`, "stroke-width": 2,
+          style: `cursor:pointer;`
+        });
+        cS.addEventListener(`click`, () => selectSplitCount(d.count));
+        svg.appendChild(cS);
+
+        const cP = svgEl(`circle`, {
+          cx: x, cy: yP, r: isSel ? 7 : 5,
+          fill: `var(--data-1)`, stroke: `var(--background)`, "stroke-width": 2,
+          style: `cursor:pointer;`
+        });
+        cP.addEventListener(`click`, () => selectSplitCount(d.count));
+        svg.appendChild(cP);
+
+        const tS = svgEl(`text`, { x, y: yS - 12, "text-anchor": `middle`, class: `label-compare` });
+        tS.textContent = `${d.stdRate.toFixed(1)}%`;
+        svg.appendChild(tS);
+
+        const tP = svgEl(`text`, { x, y: yP + 18, "text-anchor": `middle`, class: `label-story` });
+        tP.textContent = `${d.priRate.toFixed(1)}%`;
+        svg.appendChild(tP);
+      });
+
+      // Direct end labels
+      const last = SPLIT_DATA[SPLIT_DATA.length - 1];
+      const endStd = svgEl(`text`, { x: xScale(4) + 14, y: yScale(last.stdRate) + 4, class: `label-compare` });
+      endStd.textContent = `Standard orders`;
+      svg.appendChild(endStd);
+
+      const endPri = svgEl(`text`, { x: xScale(4) + 14, y: yScale(last.priRate) + 4, class: `label-story` });
+      endPri.textContent = `Priority orders`;
+      svg.appendChild(endPri);
+
+      host.innerHTML = ``;
+      host.appendChild(svg);
+
+      const item = SPLIT_DATA.find(d => d.count === selectedSplitCount);
+      if (item) {
+        const elT = document.getElementById(`split-stat-title`);
+        const elS = document.getElementById(`split-stat-std`);
+        const elSn = document.getElementById(`split-stat-std-n`);
+        const elP = document.getElementById(`split-stat-pri`);
+        const elPn = document.getElementById(`split-stat-pri-n`);
+        const elG = document.getElementById(`split-stat-gap`);
+        const elGn = document.getElementById(`split-stat-gap-note`);
+
+        if (elT) elT.textContent = `${item.count}-${item.count === 1 ? `Shipment` : `Shipments`} Orders`;
+        if (elS) elS.textContent = `${item.stdRate.toFixed(1)}% Standard`;
+        if (elSn) elSn.textContent = `${item.stdOrders.toLocaleString()} Standard orders delivered`;
+        if (elP) elP.textContent = `${item.priRate.toFixed(1)}% Priority`;
+        if (elPn) elPn.textContent = `${item.priOrders.toLocaleString()} Priority orders (${item.priShare.toFixed(1)}% Priority share)`;
+        if (elG) elG.textContent = item.count === 1 ? `Baseline` : `−${(91.1 - item.stdRate).toFixed(1)} pp Std / −${(81.8 - item.priRate).toFixed(1)} pp Pri`;
+        if (elGn) elGn.textContent = item.count === 1
+          ? `Single-shipment fulfillment avoids multi-leg failure odds`
+          : `Drop vs. 1-shipment orders within the exact same service tier`;
+      }
+    }
+
+    // SECTION 6: DC-WEST Stockouts
+    function setDcDenominator(mode) {
+      dcDenomMode = mode;
+      [`taken`, `pweek`, `gaps`].forEach(m => {
+        const b = document.getElementById(`btn-dc-${m}`);
+        if (b) b.classList.toggle(`active`, m === mode);
+      });
+
+      const title = document.getElementById(`dc-denom-title`);
+      const wRate = document.getElementById(`dc-west-rate`);
+      const wForm = document.getElementById(`dc-west-formula`);
+      const eRate = document.getElementById(`dc-east-rate`);
+      const eForm = document.getElementById(`dc-east-formula`);
+      const exp = document.getElementById(`dc-denom-explain`);
+
+      if (mode === `taken`) {
+        if (title) title.textContent = `Denominator: Per Snapshot Taken (Data Dictionary)`;
+        if (wRate) wRate.textContent = `5.65%`;
+        if (wForm) wForm.textContent = `153 / 2,709 observed snapshots`;
+        if (eRate) eRate.textContent = `2.09%`;
+        if (eForm) eForm.textContent = `59 / 2,823 observed snapshots`;
+        if (exp) exp.textContent = `Counts only observed Monday snapshots. Excludes the 114 uncounted DC-WEST rows from Sep 14 and Sep 21 because unobserved stock is neither in stock nor out of stock.`;
+      } else if (mode === `pweek`) {
+        if (title) title.textContent = `Denominator: Per Product-Week (60 products × 49 weeks)`;
+        if (wRate) wRate.textContent = `5.20%`;
+        if (wForm) wForm.textContent = `153 / 2,940 product-weeks`;
+        if (eRate) eRate.textContent = `2.01%`;
+        if (eForm) eForm.textContent = `59 / 2,940 product-weeks`;
+        if (exp) exp.textContent = `Wrongly treats unlaunched products (pre-October) and DC-WEST’s two uncounted migration weeks as fully stocked, diluting both centers’ stockout rates.`;
+      } else {
+        if (title) title.textContent = `Denominator: Gaps Counted as Stockouts`;
+        if (wRate) wRate.textContent = `9.46%`;
+        if (wForm) wForm.textContent = `(153 + 114) / (2,709 + 114)`;
+        if (eRate) eRate.textContent = `2.09%`;
+        if (eForm) eForm.textContent = `59 / 2,823 (0 missing)`;
+        if (exp) exp.textContent = `Wrongly counts all 114 missing snapshots from the Sep 14 & Sep 21 system migration as zero stock on hand, nearly doubling DC-WEST’s reported stockout rate.`;
+      }
+      renderDcChart();
+    }
+
+    function renderDcChart() {
+      const host = document.getElementById(`chart-dc-monthly`);
+      if (!host) return;
+
+      const width = 540;
+      const margin = { top: 28, right: 86, bottom: 42, left: 48 };
+      const innerW = width - margin.left - margin.right;
+      const innerH = 210;
+      const height = margin.top + innerH + margin.bottom;
+
+      const xScale = i => margin.left + (i / (DC_MONTHLY.length - 1)) * innerW;
+      const yScale = v => margin.top + ((20 - v) / 20) * innerH;
+
+      const svg = svgEl(`svg`, { viewBox: `0 0 ${width} ${height}`, role: `img`, "aria-label": `Monthly stockout rates August to December 2026 at DC-WEST and DC-EAST` });
+
+      [0, 5, 10, 15, 20].forEach(p => {
+        const y = yScale(p);
+        svg.appendChild(svgEl(`line`, {
+          x1: margin.left, x2: margin.left + innerW, y1: y, y2: y,
+          class: p === 0 ? `baseline` : `gridline`
+        }));
+        const lbl = svgEl(`text`, { x: margin.left - 8, y: y + 4, "text-anchor": `end`, class: `axis-tick` });
+        lbl.textContent = `${p}%`;
+        svg.appendChild(lbl);
+      });
+
+      // September migration note
+      const sepX = xScale(1);
+      svg.appendChild(svgEl(`line`, {
+        x1: sepX, x2: sepX, y1: margin.top, y2: margin.top + innerH,
+        stroke: `var(--outline)`, "stroke-width": 1, "stroke-dasharray": `2 2`
+      }));
+      const sepNote = svgEl(`text`, { x: sepX + 4, y: margin.top + 12, class: `axis-tick` });
+      sepNote.textContent = `Sep: 114 missing at DC-WEST`;
+      svg.appendChild(sepNote);
+
+      const westPts = DC_MONTHLY.map((d, i) => `${xScale(i)},${yScale(d.west)}`).join(` `);
+      const eastPts = DC_MONTHLY.map((d, i) => `${xScale(i)},${yScale(d.east)}`).join(` `);
+
+      svg.appendChild(svgEl(`polyline`, { points: eastPts, class: `series-compare` }));
+      svg.appendChild(svgEl(`polyline`, { points: westPts, class: `series-story` }));
+
+      DC_MONTHLY.forEach((d, i) => {
+        const x = xScale(i);
+        const yW = yScale(d.west);
+        const yE = yScale(d.east);
+
+        svg.appendChild(svgEl(`circle`, { cx: x, cy: yW, r: 4.5, fill: `var(--data-1)`, stroke: `var(--background)`, "stroke-width": 1.5 }));
+        svg.appendChild(svgEl(`circle`, { cx: x, cy: yE, r: 4, fill: `var(--data-2)`, stroke: `var(--background)`, "stroke-width": 1.5 }));
+
+        const tW = svgEl(`text`, { x, y: yW - 9, "text-anchor": `middle`, class: `label-story` });
+        tW.textContent = `${d.west.toFixed(1)}%`;
+        svg.appendChild(tW);
+
+        const tE = svgEl(`text`, { x, y: yE + 15, "text-anchor": `middle`, class: `label-compare` });
+        tE.textContent = `${d.east.toFixed(1)}%`;
+        svg.appendChild(tE);
+
+        const xLbl = svgEl(`text`, { x, y: margin.top + innerH + 22, "text-anchor": `middle`, class: `axis-label-strong` });
+        xLbl.textContent = d.month;
+        svg.appendChild(xLbl);
+      });
+
+      const last = DC_MONTHLY[DC_MONTHLY.length - 1];
+      const lblW = svgEl(`text`, { x: xScale(4) + 10, y: yScale(last.west) + 4, class: `label-story` });
+      lblW.textContent = `DC-WEST`;
+      svg.appendChild(lblW);
+
+      const lblE = svgEl(`text`, { x: xScale(4) + 10, y: yScale(last.east) + 4, class: `label-compare` });
+      lblE.textContent = `DC-EAST`;
+      svg.appendChild(lblE);
+
+      host.innerHTML = ``;
+      host.appendChild(svg);
+    }
+
+    // SECTION 7: Interactive Comparison Audit
+    function answerDiag(idx, isCorrect, btn) {
+      const parent = btn.closest(`.diag-item`);
+      if (parent) {
+        parent.querySelectorAll(`.diag-btn`).forEach(b => {
+          b.classList.remove(`correct`, `wrong`);
+        });
+      }
+      btn.classList.add(isCorrect ? `correct` : `wrong`);
+      const fb = document.getElementById(`diag-fb-${idx}`);
+      if (fb) {
+        const explain = fb.getAttribute(`data-explain`) || ``;
+        fb.textContent = `${isCorrect ? `Correct.` : `Not quite.`} ${explain}`;
+        fb.style.borderLeftColor = isCorrect ? `var(--positive)` : `var(--error)`;
+        fb.classList.add(`visible`);
+      }
+    }
+
+    // Initial render
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderScorecardTable();
+      renderSimpsonChart();
+      renderSpreadChart();
+      renderStagesChart();
+      renderSplitChart();
+      renderDcChart();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Why Python Lost a Penny — Representing Business Information at HarborPoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Figure style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-thick: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --outline-border: 1px solid var(--outline);
+      --error-border: 1px solid var(--error);
+      --positive-border: 1px solid var(--positive);
+      --secondary-border: 1px solid var(--secondary);
+      --tertiary-border: 1px solid var(--tertiary);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --error-tint: color-mix(in srgb, var(--error) 8%, var(--background));
+      --positive-tint: color-mix(in srgb, var(--positive) 8%, var(--background));
+      --secondary-tint: color-mix(in srgb, var(--secondary) 8%, var(--background));
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: #121212;
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.35rem, 1.45rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --stat-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: calc(var(--body-size) * 1.12);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--ink-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-2xl);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 28ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+    }
+
+    /* Color-keyed text highlights (matches plotted series) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    /* Section spacing & rhythm */
+    .story-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .story-section:first-of-type {
+      margin-top: var(--space-xl);
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Stat blocks (Figure style: 1px ink rule, no boxes) */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--stat-size);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta.story { color: var(--tertiary); font-weight: 500; }
+    .stat-delta.compare { color: var(--secondary); font-weight: 500; }
+    .stat-delta.good { color: var(--positive); font-weight: 500; }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transform-origin: left center;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    .stat-bar > span.compare {
+      background: var(--data-2);
+    }
+
+    /* Exhibit breakout wrapper */
+    .exhibit {
+      margin: var(--space-xl) 0;
+    }
+
+    .exhibit-panel {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule-thick);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .exhibit-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .source {
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons & controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: var(--outline-border);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn[aria-pressed="true"], .btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.story-active[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .btn.compare-active[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tables (Figure style: no vertical lines, no zebra fills) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    th {
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      font-variant-numeric: tabular-nums;
+      vertical-align: top;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    tr.interactive-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    tr.interactive-row:hover {
+      background: var(--surface-container-high);
+    }
+
+    tr.interactive-row.selected {
+      background: var(--primary-container);
+    }
+
+    tr.total-row td {
+      font-weight: 500;
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule-thick);
+      color: var(--on-surface);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .tag.story {
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+
+    .tag.compare {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .tag.good {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .tag.err {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Drawer / inspection detail strip */
+    .detail-strip {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .detail-strip-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Two-column exhibit layouts via container query */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 720px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+      .split-grid.equal {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Code blocks */
+    .code-box {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .code-box.story-border {
+      border-left: 3px solid var(--data-1);
+    }
+
+    .code-box.compare-border {
+      border-left: 3px solid var(--data-2);
+    }
+
+    .output-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+    }
+
+    .output-box.is-error {
+      background: var(--error-tint);
+      border-left: 3px solid var(--error);
+      color: var(--error);
+    }
+
+    .output-box.is-silent {
+      background: var(--tertiary-tint);
+      border-left: 3px solid var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .output-box.is-exact {
+      background: var(--secondary-tint);
+      border-left: 3px solid var(--secondary);
+      color: var(--on-surface);
+    }
+
+    /* Lab 1: Predict cards */
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .prediction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .choice-btn {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .choice-btn.picked-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .choice-btn.picked-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* SVG Chart styles (Figure treatment) */
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .bar-context { fill: var(--data-context); }
+    .bar-compare { fill: var(--data-2); }
+    .bar-story { fill: var(--data-1); }
+
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-label-ink {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .leader-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+      fill: none;
+    }
+
+    /* Callout / Note blocks */
+    .note-rule {
+      border-left: 3px solid var(--on-surface);
+      padding-left: var(--space-md);
+      margin: var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    .note-rule.story {
+      border-left-color: var(--tertiary);
+    }
+
+    .note-rule .note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .note-rule.story .note-label {
+      color: var(--tertiary);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Aliasing SVG diagram */
+    .alias-node-rect {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+    }
+
+    .alias-node-rect.story {
+      stroke: var(--data-1);
+      stroke-width: 2;
+    }
+
+    .alias-node-rect.compare {
+      stroke: var(--data-2);
+      stroke-width: 2;
+    }
+
+    .alias-arrow {
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .alias-arrow.story {
+      stroke: var(--data-1);
+      stroke-width: 2.2;
+    }
+
+    .alias-arrow.compare {
+      stroke: var(--data-2);
+      stroke-width: 2.2;
+    }
+
+    /* Progressive disclosure */
+    details.inline-details {
+      margin: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      max-width: 65ch;
+    }
+
+    details.inline-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      list-style: none;
+    }
+
+    details.inline-details summary::before {
+      content: "+ ";
+      font-family: var(--font-label);
+      color: var(--tertiary);
+    }
+
+    details.inline-details[open] summary::before {
+      content: "− ";
+    }
+
+    .details-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .exhibit-panel {
+        padding: var(--space-md);
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header>
+      <p class="kicker">HarborPoint Retail Group · Audit Case Study</p>
+      <h1>Why Python Lost a Penny — and How Representation Fixes It</h1>
+      <p class="deck">
+        CFO Adaeze Okonkwo asked analyst Jordan Ellis to audit five March register transactions in Python and explain every cent. The arithmetic was easy. Representing prices, missing customers, and records without silent drift was the real test.
+      </p>
+      <div class="meta-strip">
+        <span>Store: Riverside (S02)</span>
+        <span>Period: March 1–3, 2026</span>
+        <span>Scope: 5 Transactions · 14 Lines</span>
+        <span>Benchmark: Manual Calculator Audit</span>
+      </div>
+    </header>
+
+    <!-- OPENING: HAND AUDIT BASELINE -->
+    <section class="story-section" aria-labelledby="sec-baseline">
+      <div class="prose">
+        <p class="kicker">01 · The Audit Mandate</p>
+        <h2 id="sec-baseline">Five receipts, fourteen lines, and a strict cent-for-cent bar</h2>
+        <p>
+          Every month, HarborPoint Retail Group’s finance team audits register receipts by hand against sales records maintained by Wen Zhao’s data platform team. In early March 2026, CFO Adaeze Okonkwo asked Jordan Ellis to test whether the audit could move to Python so it could be rerun and reviewed by someone else.
+        </p>
+        <p>
+          Her condition was blunt: if Python produces a different number from the calculator, finance needs to know why before relying on it. A program that misreads text as a price, loses a fraction of a cent in binary arithmetic, or divides by lines instead of transactions can output numbers that look plausible—and a method trusted for five receipts will soon be trusted for five thousand.
+        </p>
+      </div>
+
+      <div class="stat-grid" aria-label="Hand-calculated baseline figures">
+        <div class="stat">
+          <div class="stat-label">Net Sales (5 txns)</div>
+          <div class="figure-value">$937.40</div>
+          <div class="stat-delta">Exact calculator sum</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Cost</div>
+          <div class="figure-value">$439.60</div>
+          <div class="stat-delta">14 lines · 0 returns</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Gross Profit</div>
+          <div class="figure-value">$497.80</div>
+          <div class="stat-delta story">Python float gave 497.79999999999995</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 53.1%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Gross Margin</div>
+          <div class="figure-value">53.1%</div>
+          <div class="stat-delta compare">$497.80 ÷ $937.40</div>
+          <div class="stat-bar" aria-hidden="true"><span class="compare" style="width: 53.1%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Avg Transaction</div>
+          <div class="figure-value">$187.48</div>
+          <div class="stat-delta">$937.40 ÷ 5 (not ÷ 14 lines)</div>
+        </div>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Jordan’s Hand-Calculated Audit of the Five Riverside Transactions</h3>
+              <p class="chart-sub">Select any transaction row to inspect its underlying line items and representation traps</p>
+            </div>
+            <span class="tag">March 1–3, 2026</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th class="num">Lines</th>
+                  <th class="num">Net Sales</th>
+                  <th class="num">Cost</th>
+                  <th class="num">Gross Profit</th>
+                  <th>Audit Note</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody">
+                <tr class="interactive-row selected" data-tx="T0002457" onclick="selectAuditTx('T0002457')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAuditTx('T0002457');}">
+                  <td>T0002457</td>
+                  <td>Mar 1</td>
+                  <td>C02631</td>
+                  <td class="num">2</td>
+                  <td class="num">$141.00</td>
+                  <td class="num">$90.80</td>
+                  <td class="num">$50.20</td>
+                  <td><span class="tag">Loyalty member</span></td>
+                </tr>
+                <tr class="interactive-row" data-tx="T0002458" onclick="selectAuditTx('T0002458')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAuditTx('T0002458');}">
+                  <td>T0002458</td>
+                  <td>Mar 1</td>
+                  <td>(guest)</td>
+                  <td class="num">3</td>
+                  <td class="num">$188.00</td>
+                  <td class="num">$106.90</td>
+                  <td class="num">$81.10</td>
+                  <td><span class="tag compare">None customer_id</span></td>
+                </tr>
+                <tr class="interactive-row" data-tx="T0002460" onclick="selectAuditTx('T0002460')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAuditTx('T0002460');}">
+                  <td>T0002460</td>
+                  <td>Mar 1</td>
+                  <td>(guest)</td>
+                  <td class="num">3</td>
+                  <td class="num">$107.00</td>
+                  <td class="num">$35.00</td>
+                  <td class="num">$72.00</td>
+                  <td><span class="tag compare">None customer_id</span></td>
+                </tr>
+                <tr class="interactive-row" data-tx="T0002504" onclick="selectAuditTx('T0002504')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAuditTx('T0002504');}">
+                  <td>T0002504</td>
+                  <td>Mar 2</td>
+                  <td>C02357</td>
+                  <td class="num">2</td>
+                  <td class="num">$178.40</td>
+                  <td class="num">$66.40</td>
+                  <td class="num">$112.00</td>
+                  <td><span class="tag story">$6.60 line markdown</span></td>
+                </tr>
+                <tr class="interactive-row" data-tx="T0002537" onclick="selectAuditTx('T0002537')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAuditTx('T0002537');}">
+                  <td>T0002537</td>
+                  <td>Mar 3</td>
+                  <td>C01723</td>
+                  <td class="num">4</td>
+                  <td class="num">$323.00</td>
+                  <td class="num">$140.50</td>
+                  <td class="num">$182.50</td>
+                  <td><span class="tag">4-line nested record</span></td>
+                </tr>
+                <tr class="total-row">
+                  <td>Total</td>
+                  <td>Mar 1–3</td>
+                  <td>3 IDs + 2 guests</td>
+                  <td class="num">14</td>
+                  <td class="num">$937.40</td>
+                  <td class="num">$439.60</td>
+                  <td class="num">$497.80</td>
+                  <td>53.1% gross margin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="detail-strip" id="audit-detail" aria-live="polite"></div>
+          <p class="source">Source: HarborPoint Retail Group Riverside (S02) receipt printout, March 1–3, 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TYPES, SILENT BUGS, AND OPERATOR PRECEDENCE -->
+    <section class="story-section" aria-labelledby="sec-types">
+      <div class="prose">
+        <p class="kicker">02 · Types &amp; Operator Precedence</p>
+        <h2 id="sec-types">Silent successes hurt audits far more than crashes</h2>
+        <p>
+          Every value in Python carries a type—<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, or <code>NoneType</code>—and the type decides what an operator means. Data read from a spreadsheet, form, or CSV file arrives as text (<code>str</code>) until explicitly converted. Add <code>1</code> to <code>"119.00"</code> and Python stops immediately with a <code>TypeError</code>. Multiply <code>"22.00"</code> by <code>3</code>, however, and Python obeys without a murmur: it repeats the text into <code>"22.0022.0022.00"</code>.
+        </p>
+        <p>
+          Missing values carry a similar trap. A guest purchase has no loyalty ID, so recording <code>customer_id = None</code> states that there is no value. Recording <code>0</code> or <code>""</code> instead falsely claims a customer exists whose ID is zero or blank. And when writing business formulas like gross margin, forgetting parentheses around <code>(net_sales - cost) / net_sales</code> tells Python to divide first—turning a <code>65.7%</code> margin into <code>59.06</code> with no warning at all.
+        </p>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Predict Before Python Runs: Six Representation Traps</h3>
+              <p class="chart-sub">Choose what you expect Python to output, then inspect the actual result and failure mode</p>
+            </div>
+            <span class="tag" id="predict-score-badge">0 / 6 tested</span>
+          </div>
+
+          <div class="case-tabs" role="tablist" aria-label="Python expression traps">
+            <button type="button" class="btn active" role="tab" aria-selected="true" onclick="loadPredictCase(0)">1. 3 * "22.00"</button>
+            <button type="button" class="btn" role="tab" aria-selected="false" onclick="loadPredictCase(1)">2. "119.00" + 1</button>
+            <button type="button" class="btn" role="tab" aria-selected="false" onclick="loadPredictCase(2)">3. int(22.75)</button>
+            <button type="button" class="btn" role="tab" aria-selected="false" onclick="loadPredictCase(3)">4. float("1,234.50")</button>
+            <button type="button" class="btn" role="tab" aria-selected="false" onclick="loadPredictCase(4)">5. Margin precedence</button>
+            <button type="button" class="btn" role="tab" aria-selected="false" onclick="loadPredictCase(5)">6. 100 == "100"</button>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <pre class="code-box" id="predict-code"></pre>
+              <div class="prediction-grid" id="predict-choices"></div>
+            </div>
+            <div>
+              <div class="output-box" id="predict-outcome" aria-live="polite">
+                Select a prediction on the left to test your intuition against Python 3.12.
+              </div>
+              <div class="note-rule story" id="predict-why" style="margin-top: var(--space-md);">
+                <div class="note-label">Audit Lesson</div>
+                <p id="predict-lesson" style="margin: 0;">Predicting first exposes assumptions before a silent bug reaches the ledger.</p>
+              </div>
+            </div>
+          </div>
+          <p class="source">Source: examples/ch02/types_and_values.py, margin_precedence.py, text_plus_number.py, conversions.py, bad_number_text.py.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BINARY FLOAT VS DECIMAL / INTEGER CENTS -->
+    <section class="story-section" aria-labelledby="sec-money">
+      <div class="prose">
+        <p class="kicker">03 · Money &amp; Binary Fractions</p>
+        <h2 id="sec-money">Why 937.40 minus 439.60 became 497.79999999999995</h2>
+        <p>
+          When Jordan totaled all five Riverside transactions in <code>five_transactions.py</code> using ordinary floating-point numbers, net sales (<code>937.4</code>), cost (<code>439.6</code>), and gross margin (<code>53.1%</code>) matched the hand calculation. Formatted to two decimals, gross profit even displayed <code>$497.80</code>. Yet the stored value was <span class="hl-1">497.79999999999995 in binary float</span>, and Python’s equality test <code>gross_profit == 497.80</code> returned <code>False</code>.
+        </p>
+        <p>
+          The culprit is hardware binary fractions. Ordinary decimals such as <code>6.60</code> or <code>0.10</code> cannot be written exactly in base 2, so Python stores the nearest 53-bit binary approximation. When Jordan switched to <span class="hl-2">Decimal built from text strings</span> (or integer cents), every sum and comparison agreed to the exact cent.
+        </p>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Audit Reconciliation by Numeric Representation</h3>
+              <p class="chart-sub">Switch how HarborPoint stores money to compare exact stored values, equality checks, and margin display</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Select money representation">
+              <button type="button" class="btn story-active" id="rep-btn-float" aria-pressed="true" onclick="setMoneyRep('float')">Binary float</button>
+              <button type="button" class="btn compare-active" id="rep-btn-decimal" aria-pressed="false" onclick="setMoneyRep('decimal')">Decimal("...") from str</button>
+              <button type="button" class="btn compare-active" id="rep-btn-cents" aria-pressed="false" onclick="setMoneyRep('cents')">Integer cents (int)</button>
+              <button type="button" class="btn story-active" id="rep-btn-decfloat" aria-pressed="false" onclick="setMoneyRep('decfloat')">Trap: Decimal(float)</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <pre class="code-box" id="money-code"></pre>
+              <div class="output-box" id="money-output" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <h4 class="chart-title" style="font-size: var(--body-size); margin-bottom: var(--space-xs);">Deviation From Exact $497.80 Gross Profit (in 10⁻¹⁴ dollars)</h4>
+              <p class="chart-sub" style="margin-bottom: var(--space-md);">0 means exact reconciliation; non-zero fails <code>==</code> check</p>
+              <svg class="chart-svg" viewBox="0 0 460 220" role="img" aria-label="Bar chart comparing reconciliation deviation of float, Decimal from string, Integer cents, and Decimal from float">
+                <line x1="150" y1="20" x2="150" y2="185" class="baseline"></line>
+                <line x1="250" y1="20" x2="250" y2="185" class="gridline"></line>
+                <line x1="350" y1="20" x2="350" y2="185" class="gridline"></line>
+                <line x1="430" y1="20" x2="430" y2="185" class="gridline"></line>
+
+                <text x="150" y="202" text-anchor="middle" class="svg-label">0 (Exact)</text>
+                <text x="250" y="202" text-anchor="middle" class="svg-label">-2.8e-14</text>
+                <text x="350" y="202" text-anchor="middle" class="svg-label">-5.7e-14</text>
+                <text x="430" y="202" text-anchor="middle" class="svg-label">-8.0e-14</text>
+
+                <!-- Row 1: Binary float (-5.684e-14) -->
+                <text x="142" y="46" text-anchor="end" class="svg-label-ink">Binary float</text>
+                <rect x="150" y="32" width="200" height="20" class="bar-story" id="bar-float"></rect>
+                <text x="358" y="46" class="label-story">...79999999999995 (False)</text>
+
+                <!-- Row 2: Decimal("...") (0) -->
+                <text x="142" y="88" text-anchor="end" class="svg-label-ink">Decimal("...")</text>
+                <rect x="150" y="74" width="3" height="20" class="bar-compare"></rect>
+                <text x="161" y="88" class="label-compare">497.80 exact (True)</text>
+
+                <!-- Row 3: Integer cents (0) -->
+                <text x="142" y="130" text-anchor="end" class="svg-label-ink">Integer cents</text>
+                <rect x="150" y="116" width="3" height="20" class="bar-compare"></rect>
+                <text x="161" y="130" class="label-compare">49780¢ exact (True)</text>
+
+                <!-- Row 4: Decimal(6.60) trap -->
+                <text x="142" y="172" text-anchor="end" class="svg-label-ink">Decimal(float)</text>
+                <rect x="150" y="158" width="265" height="20" class="bar-context" id="bar-decfloat"></rect>
+                <text x="158" y="152" class="svg-label">Inherits 6.59999999999999964... from float</text>
+              </svg>
+
+              <div class="stat-grid" style="margin-top: var(--space-md); margin-bottom: 0;">
+                <div class="stat">
+                  <div class="stat-label">Stored Gross Profit</div>
+                  <div class="figure-value" id="money-stat-gp" style="font-size: var(--subhead-size);">497.79999999999995</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Reconciles Exactly?</div>
+                  <div class="figure-value" id="money-stat-eq" style="font-size: var(--subhead-size);">False</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="inline-details" style="max-width: none; margin-top: var(--space-lg);">
+            <summary>Rule of thumb: when binary float is acceptable vs. when Decimal or integer cents is required</summary>
+            <div class="table-wrap details-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Business Situation</th>
+                    <th>Suitable Type</th>
+                    <th>Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ratios or rates shown to 1–2 decimals (gross margin 53.1%)</td>
+                    <td><code>float</code></td>
+                    <td>Tiny binary error sits far below display precision</td>
+                  </tr>
+                  <tr>
+                    <td>Totals that must agree to the cent with a register</td>
+                    <td><code>Decimal</code> from strings or integer cents</td>
+                    <td>Sums and differences stay exact across thousands of rows</td>
+                  </tr>
+                  <tr>
+                    <td>Comparing two money amounts for equality (<code>==</code>)</td>
+                    <td><code>Decimal</code> or integer cents; never <code>float</code></td>
+                    <td>Floats may differ in their lowest binary bits</td>
+                  </tr>
+                  <tr>
+                    <td>Quantities, line counts, transaction counts</td>
+                    <td><code>int</code></td>
+                    <td>Integers have unlimited exact precision</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="source">Source: examples/ch02/five_transactions.py, five_transactions_decimal.py, Table 2.2.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LISTS, DICTIONARIES, SETS, AND NESTED STRUCTURES -->
+    <section class="story-section" aria-labelledby="sec-structures">
+      <div class="prose">
+        <p class="kicker">04 · Records, Sets &amp; Nested Structures</p>
+        <h2 id="sec-structures">Positions shift silently; named keys and sets protect the audit</h2>
+        <p>
+          Line <code>L0005768</code> (three Utensil Sets at $22.00 with a $6.60 markdown) carries seven facts. Stored as a list, the net sales expression <code>line[4] * line[5] - line[6]</code> depends entirely on memory: if someone inserts a product category at index 3, every subsequent index shifts and the formula silently multiplies the wrong numbers. Stored as a dictionary, <code>line["quantity"] * line["unit_price"] - line["discount"]</code> documents the business rule and survives schema additions.
+        </p>
+        <p>
+          Counting entities poses an equally subtle trap. The printout has <code>14</code> lines, but a Python <code>set</code> reveals only <code>5</code> distinct transactions—making the average transaction value <code>$187.48</code>, not the per-line figure of <code>$66.96</code>. And while <code>set(customer_ids)</code> has <code>4</code> distinct items, one of them is <code>None</code>: only <code>3</code> loyalty members are identified, while the two guest purchases could represent one person, two people, or an existing member shopping without a card.
+        </p>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Schema Shift Simulation: List by Position vs. Dictionary by Key</h3>
+              <p class="chart-sub">Simulate inserting <code>"Kitchen"</code> at position 3 of line L0005768 and compare how both formulas behave</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="schema-toggle-btn" onclick="toggleSchemaShift()">Insert "Kitchen" at index 3</button>
+              <button type="button" class="btn" onclick="resetSchemaShift()">Reset original 7 fields</button>
+            </div>
+          </div>
+
+          <div class="split-grid equal">
+            <div>
+              <h4 class="chart-title" style="font-size: var(--body-size);">As a List (Found by Position)</h4>
+              <pre class="code-box story-border" id="schema-list-code"></pre>
+              <div class="output-box" id="schema-list-out" aria-live="polite"></div>
+            </div>
+            <div>
+              <h4 class="chart-title" style="font-size: var(--body-size);">As a Dictionary (Found by Key)</h4>
+              <pre class="code-box compare-border" id="schema-dict-code"></pre>
+              <div class="output-box" id="schema-dict-out" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Nested record + Set counts -->
+          <div class="split-grid equal" style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--hairline);">
+            <div>
+              <h4 class="chart-title" style="font-size: var(--body-size);">Nested Transaction Tracer: T0002537</h4>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm);">Click any path to step from the outer dictionary into a specific line field</p>
+              <div class="btn-row" style="margin-bottom: var(--space-sm);">
+                <button type="button" class="btn active" id="nest-btn-0" onclick="traceNested(0)">lines[0]["product"]</button>
+                <button type="button" class="btn" id="nest-btn-1" onclick="traceNested(1)">lines[1]["unit_cost"]</button>
+                <button type="button" class="btn" id="nest-btn-2" onclick="traceNested(2)">lines[2]["unit_price"]</button>
+                <button type="button" class="btn" id="nest-btn-3" onclick="traceNested(3)">len(transaction)</button>
+              </div>
+              <pre class="code-box" id="nested-trace-out" aria-live="polite"></pre>
+            </div>
+
+            <div>
+              <h4 class="chart-title" style="font-size: var(--body-size);">Why "5 Transactions Served 4 Customers" Is False</h4>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm);">Comparing raw row counts against Python <code>set()</code> distinct counts</p>
+              <svg class="chart-svg" viewBox="0 0 430 165" role="img" aria-label="Horizontal bar chart comparing 14 lines, 5 distinct transactions, 4 distinct customer column values including None, and 3 identified loyalty members">
+                <line x1="165" y1="10" x2="165" y2="140" class="baseline"></line>
+                <line x1="255" y1="10" x2="255" y2="140" class="gridline"></line>
+                <line x1="345" y1="10" x2="345" y2="140" class="gridline"></line>
+
+                <text x="157" y="34" text-anchor="end" class="svg-label-ink">Lines (len)</text>
+                <rect x="165" y="21" width="210" height="18" class="bar-context"></rect>
+                <text x="382" y="34" class="svg-label-ink">14 ($66.96/line)</text>
+
+                <text x="157" y="68" text-anchor="end" class="svg-label-ink">Transactions (set)</text>
+                <rect x="165" y="55" width="75" height="18" class="bar-compare"></rect>
+                <text x="247" y="68" class="label-compare">5 ($187.48/txn)</text>
+
+                <text x="157" y="102" text-anchor="end" class="svg-label-ink">Customer values</text>
+                <rect x="165" y="89" width="60" height="18" class="bar-story"></rect>
+                <text x="232" y="102" class="label-story">4 (includes None!)</text>
+
+                <text x="157" y="136" text-anchor="end" class="svg-label-ink">Loyalty members</text>
+                <rect x="165" y="123" width="45" height="18" class="bar-compare"></rect>
+                <text x="217" y="136" class="label-compare">3 + 2 unknown guests</text>
+              </svg>
+            </div>
+          </div>
+          <p class="source">Source: examples/ch02/line_as_list_and_dict.py, transaction_nested.py, distinct_counts.py.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MUTABILITY & ALIASING -->
+    <section class="story-section" aria-labelledby="sec-aliasing">
+      <div class="prose">
+        <p class="kicker">05 · Mutability &amp; Shared References</p>
+        <h2 id="sec-aliasing">Assignment never copies a list; it creates an alias</h2>
+        <p>
+          Lists and dictionaries are mutable. When Jordan wanted a second list of full-price lines without discounted line <code>"L0005768"</code> and wrote <code>full_price_lines = march_lines</code>, Python did not duplicate the 14 items. Both variable names pointed to the exact same list object in memory. Removing <code>"L0005768"</code> from <code>full_price_lines</code> silently deleted it from <code>march_lines</code> too, leaving any later audit total one line short without raising an error.
+        </p>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Memory Reference Simulator: Alias (<code>=</code>) vs. <code>.copy()</code></h3>
+              <p class="chart-sub">Choose how <code>full_price_lines</code> is created, then remove discounted line <code>"L0005768"</code></p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn story-active" id="alias-mode-assign" aria-pressed="true" onclick="setAliasMode('assign')">= Assignment (Alias)</button>
+              <button type="button" class="btn compare-active" id="alias-mode-copy" aria-pressed="false" onclick="setAliasMode('copy')">.copy() (New List)</button>
+              <button type="button" class="btn primary" id="alias-action-btn" onclick="toggleRemoveLine()">Remove "L0005768"</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <svg class="chart-svg" viewBox="0 0 480 205" role="img" aria-label="Memory reference diagram showing variable names pointing to list objects in memory">
+                <!-- Left: variable names -->
+                <rect x="12" y="26" width="145" height="36" class="alias-node-rect"></rect>
+                <text x="84" y="49" text-anchor="middle" class="svg-label-ink">march_lines</text>
+
+                <rect x="12" y="128" width="145" height="36" class="alias-node-rect" id="alias-var2-rect"></rect>
+                <text x="84" y="151" text-anchor="middle" class="svg-label-ink">full_price_lines</text>
+
+                <!-- Arrow from march_lines -->
+                <path d="M 157 44 L 228 44" class="alias-arrow"></path>
+                <polygon points="228,39 238,44 228,49" fill="var(--on-surface)"></polygon>
+
+                <!-- Arrow from full_price_lines (updates dynamically) -->
+                <path id="alias-arrow-2" d="M 157 146 C 195 146, 195 62, 228 62" class="alias-arrow story"></path>
+                <polygon id="alias-arrowhead-2" points="228,57 238,62 228,67" fill="var(--data-1)"></polygon>
+
+                <!-- Box 1: march_lines object -->
+                <rect x="240" y="16" width="226" height="72" class="alias-node-rect" id="alias-box-1"></rect>
+                <text x="252" y="36" class="svg-label-ink" id="alias-box1-title">List Object #1 (14 items)</text>
+                <text x="252" y="54" class="svg-label">["L0005655", ..., "L0005768", ...]</text>
+                <text x="252" y="74" class="label-story" id="alias-box1-status">Includes L0005768</text>
+
+                <!-- Box 2: copied object (hidden in alias mode) -->
+                <g id="alias-box-2-group" style="opacity: 0.25;">
+                  <rect x="240" y="114" width="226" height="72" class="alias-node-rect compare"></rect>
+                  <text x="252" y="134" class="svg-label-ink" id="alias-box2-title">List Object #2 (not created)</text>
+                  <text x="252" y="152" class="svg-label" id="alias-box2-items">Alias mode shares Object #1</text>
+                  <text x="252" y="172" class="label-compare" id="alias-box2-status">—</text>
+                </g>
+              </svg>
+            </div>
+
+            <div>
+              <pre class="code-box" id="alias-code"></pre>
+              <div class="output-box" id="alias-output" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="source">Source: examples/ch02/shared_list.py. Note: .copy() creates a new outer list; nested dictionaries inside a list are still shared.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: WORKING WITH AI & VERIFYING EVIDENCE -->
+    <section class="story-section" aria-labelledby="sec-ai">
+      <div class="prose">
+        <p class="kicker">06 · Working With AI &amp; Decisive Tests</p>
+        <h2 id="sec-ai">When an AI explanation sounds right, test the claim that could fail</h2>
+        <p>
+          To reprice a single returned unit on a line with a $2.25 discount across two units ($1.125 each), Jordan predicted <code>round(1.125, 2)</code> would match HarborPoint’s register rule (half-cent rounded up to <code>1.13</code>). Instead, Python returned <code>1.12</code>. Using the CRIT prompting pattern, Jordan asked an AI tutor to explain why without rewriting the code.
+        </p>
+        <p>
+          The assistant replied fluently: <em>“1.125 cannot be stored exactly in binary, so Python stores ~1.124999999… and rounds down. Check <code>round(2.675, 2)</code>, which gives <code>2.67</code> for the same reason.”</em> That test passed—and it was completely misleading. Why? Because <code>1.125</code> is <code>9 ÷ 8</code>, an exact binary fraction. The assistant reused a true fact about most decimals to explain a case where it does not apply. Only a test that distinguishes the two claims—checking <code>Decimal(1.125)</code> and tie cases like <code>round(0.5)</code> and <code>round(2.5)</code>—proves that Python uses <strong>round-half-to-even</strong>, while HarborPoint’s register requires <code>Decimal</code> with <code>ROUND_HALF_UP</code>.
+        </p>
+      </div>
+
+      <div class="exhibit">
+        <div class="exhibit-panel">
+          <div class="exhibit-head">
+            <div>
+              <h3 class="chart-title">Evidence Bench: Testing the AI’s Two Claims</h3>
+              <p class="chart-sub">Run the assistant’s suggested check alongside the decisive falsification tests</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn story-active" id="ai-btn-mislead" aria-pressed="true" onclick="selectAiTest('mislead')">1. AI’s Suggested Test: 2.675</button>
+              <button type="button" class="btn compare-active" id="ai-btn-exact" aria-pressed="false" onclick="selectAiTest('exact')">2. Decisive Claim A: Decimal(1.125)</button>
+              <button type="button" class="btn compare-active" id="ai-btn-ties" aria-pressed="false" onclick="selectAiTest('ties')">3. Decisive Claim B: Tie Cases</button>
+              <button type="button" class="btn compare-active" id="ai-btn-register" aria-pressed="false" onclick="selectAiTest('register')">4. Register Fix: ROUND_HALF_UP</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <pre class="code-box" id="ai-test-code"></pre>
+              <div class="output-box" id="ai-test-output" aria-live="polite"></div>
+            </div>
+            <div class="note-rule" id="ai-verdict-box" style="margin: 0;">
+              <div class="note-label" id="ai-verdict-label">Evidence Verdict</div>
+              <p id="ai-verdict-text" style="margin: 0;"></p>
+            </div>
+          </div>
+
+          <!-- Interactive mini calculator for register vs Python round() -->
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+            <h4 class="chart-title" style="font-size: var(--body-size); margin-bottom: var(--space-xs);">Compare Python <code>round()</code> vs. HarborPoint Register Rounding</h4>
+            <div class="input-row" style="margin-top: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="discount-input">Line Discount ($)</label>
+                <input type="number" id="discount-input" value="2.25" step="0.01" min="0" max="500" oninput="updateRoundingCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="qty-input">Units on Line</label>
+                <input type="number" id="qty-input" value="2" step="1" min="1" max="20" oninput="updateRoundingCalc()">
+              </div>
+              <div class="stat" style="min-width: 150px;">
+                <div class="stat-label">Exact Per-Unit</div>
+                <div class="figure-value" id="calc-exact" style="font-size: var(--subhead-size);">$1.125</div>
+              </div>
+              <div class="stat" style="min-width: 150px;">
+                <div class="stat-label">Python round(x, 2)</div>
+                <div class="figure-value" id="calc-pyround" style="font-size: var(--subhead-size);">$1.12</div>
+              </div>
+              <div class="stat" style="min-width: 170px;">
+                <div class="stat-label">Register ROUND_HALF_UP</div>
+                <div class="figure-value" id="calc-register" style="font-size: var(--subhead-size);">$1.13</div>
+              </div>
+            </div>
+          </div>
+          <p class="source">Source: examples/ch02/rounding_check.py; Bastani et al. (2025) on tutor guardrails vs. direct answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING: BUSINESS DECISION & GOVERNANCE RULES -->
+    <section class="story-section" aria-labelledby="sec-decision">
+      <div class="prose">
+        <p class="kicker">07 · The Audit Decision</p>
+        <h2 id="sec-decision">Python passes the Riverside audit—under four representation rules</h2>
+        <p>
+          Jordan’s recommendation to CFO Adaeze Okonkwo is clear: finance can move its monthly receipt audit from hand calculators to Python, provided every script obeys four discipline rules. Text inputs must be converted explicitly; money that reconciles must use <code>Decimal</code> built from strings (or integer cents) and round with <code>ROUND_HALF_UP</code>; records must be dictionaries with documented keys; and distinct sets must separate transaction and customer counts from line counts.
+        </p>
+        <p>
+          One caveat remains open for next month’s audit: all five Riverside transactions of March 1–3 had zero returns and only one discount, leaving HarborPoint’s return rule untested until a Lakeshore sample containing a returned line is audited.
+        </p>
+      </div>
+
+      <div class="note-rule story" style="margin-top: var(--space-lg);">
+        <div class="note-label">Jordan’s Decision Checkpoint Memo to Adaeze Okonkwo</div>
+        <p style="margin: 0;">
+          “The five Riverside transactions total $937.40 in net sales, $439.60 in cost, and $497.80 in gross profit (53.1% margin), matching my hand calculation to the cent. Python matches exactly when money is stored as exact decimals; ordinary floating-point arithmetic was off in the last digits of gross profit, which would show up in reconciliation. I recommend we use Python for the audit with exact decimals, and that next month’s sample include a returned line so the return rule is tested too.”
+        </p>
+      </div>
+
+      <footer style="margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--ink-rule);">
+        <p class="source">
+          Sources: Chapter 2, “Representing Business Information with Python,” from <em>Python for Business in the Age of AI</em> (HarborPoint Retail Group case study, Riverside S02, March 1–3, 2026); Python 3.12 Documentation (Informal Introduction, Built-in Functions, Built-in Types, Data Structures, Decimal Fixed-Point Arithmetic, Floating-Point Arithmetic); Bastani et al. (2025) on AI tutoring guardrails; Guo (2013) on Online Python Tutor program visualization.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Data grounded strictly in Chapter 2 source material
+    const AUDIT_TXS = {
+      T0002457: {
+        title: `Transaction T0002457 · March 1, 2026 · Loyalty Member C02631`,
+        formula: `Net sales: 1 * 119.00 + 1 * 22.00 = $141.00 | Cost: 1 * 84.00 + 1 * 6.80 = $90.80`,
+        insight: `2 lines. Includes an Air Fryer ($119.00 price, $84.00 cost), whose lower margin pulls down the five-transaction average.`
+      },
+      T0002458: {
+        title: `Transaction T0002458 · March 1, 2026 · Guest Purchase (customer_id = None)`,
+        formula: `Net sales: 1 * 24.00 + 1 * 45.00 + 1 * 119.00 = $188.00 | Cost: 1 * 8.10 + 1 * 14.80 + 1 * 84.00 = $106.90`,
+        insight: `3 lines, all marked customer_id = None. Recording 0 or "" instead of None would falsely assert a customer ID exists.`
+      },
+      T0002460: {
+        title: `Transaction T0002460 · March 1, 2026 · Guest Purchase (customer_id = None)`,
+        formula: `Net sales: 1 * 34.00 + 1 * 44.00 + 1 * 29.00 = $107.00 | Cost: 1 * 12.90 + 1 * 14.20 + 1 * 7.90 = $35.00`,
+        insight: `3 guest lines. Together with T0002458, this makes 6 guest lines—yet we cannot tell whether 1 or 2 people made them.`
+      },
+      T0002504: {
+        title: `Transaction T0002504 · March 2, 2026 · Loyalty Member C02357`,
+        formula: `Net sales: (3 * 22.00 - 6.60) + (1 * 119.00) = $178.40 | Cost: 3 * 6.80 + 1 * 46.00 = $66.40`,
+        insight: `Contains line L0005768 (3 Utensil Sets at $22.00 with a $6.60 line-level markdown = $59.40, 65.7% margin) plus Weighted Blanket 15 lb ($119.00, $46.00 cost).`
+      },
+      T0002537: {
+        title: `Transaction T0002537 · March 3, 2026 · Loyalty Member C01723`,
+        formula: `Net sales: 149.00 + 36.00 + 89.00 + 49.00 = $323.00 | Cost: 52.00 + 17.50 + 38.00 + 33.00 = $140.50`,
+        insight: `4 lines stored as a nested dictionary containing a list of 4 line dictionaries: Linen Duvet Cover Queen, Fabric Bins (6), Dutch Oven 5.5 qt, and Electric Kettle.`
+      }
+    };
+
+    function selectAuditTx(txId) {
+      const data = AUDIT_TXS[txId];
+      const detailEl = document.getElementById('audit-detail');
+      if (!data || !detailEl) return;
+
+      const rows = document.querySelectorAll('#audit-tbody tr.interactive-row');
+      rows.forEach(function (row) {
+        if (row.getAttribute('data-tx') === txId) {
+          row.classList.add('selected');
+        } else {
+          row.classList.remove('selected');
+        }
+      });
+
+      detailEl.innerHTML = `<div class="detail-strip-title">${data.title}</div>` +
+        `<div><strong>Calculation:</strong> ${data.formula}</div>` +
+        `<div style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${data.insight}</div>`;
+    }
+
+    // Lab 1: Predict Before Python Runs
+    const PREDICT_CASES = [
+      {
+        code: `unit_price = "22.00"\nquantity = 3\nprint(quantity * unit_price)`,
+        choices: [`66.0`, `"22.0022.0022.00"`, `TypeError`],
+        correct: 1,
+        kind: `is-silent`,
+        output: `Output: 22.0022.0022.00   (type: str)`,
+        lesson: `Silent failure! Multiplying a string by an integer is legal in Python and repeats the text instead of computing $66.00.`
+      },
+      {
+        code: `price_text = "119.00"\nquantity = 1\ntotal = price_text + quantity`,
+        choices: [`120.0`, `"119.001"`, `TypeError`],
+        correct: 2,
+        kind: `is-error`,
+        output: `TypeError: can only concatenate str (not "int") to str`,
+        lesson: `Python refuses to guess whether "+" means arithmetic or joining text. Stopping loudly is safer than returning wrong numbers.`
+      },
+      {
+        code: `amount = 22.75\nprint(int(amount))`,
+        choices: [`23`, `22`, `ValueError`],
+        correct: 1,
+        kind: `is-silent`,
+        output: `Output: 22   (type: int)`,
+        lesson: `int() drops the fractional part rather than rounding—silently discarding up to 99 cents per dollar amount. Use round() or Decimal.`
+      },
+      {
+        code: `revenue_text = "1,234.50"\nrevenue = float(revenue_text)`,
+        choices: [`1234.5`, `"1234.50"`, `ValueError`],
+        correct: 2,
+        kind: `is-error`,
+        output: `ValueError: could not convert string to float: '1,234.50'`,
+        lesson: `Spreadsheets export thousands separators that float() rejects. Clean first with revenue_text.replace(",", "").`
+      },
+      {
+        code: `net_sales = 59.40\ncost = 20.40\nmargin = net_sales - cost / net_sales\nprint(margin)`,
+        choices: [`0.6565656565656566`, `59.05656565656565`, `ZeroDivisionError`],
+        correct: 1,
+        kind: `is-silent`,
+        output: `Output: 59.05656565656565   (not a margin!)`,
+        lesson: `Division binds tighter than subtraction, so Python divided 20.40 / 59.40 first. Always write (net_sales - cost) / net_sales.`
+      },
+      {
+        code: `print(100 == "100")`,
+        choices: [`True`, `False`, `TypeError`],
+        correct: 1,
+        kind: `is-exact`,
+        output: `Output: False   (int vs str)`,
+        lesson: `An integer and a string are different types and are never equal. Unconverted IDs or quantities fail lookups silently.`
+      }
+    ];
+
+    const testedPredictCases = new Set();
+
+    function loadPredictCase(idx) {
+      const c = PREDICT_CASES[idx];
+      if (!c) return;
+      const codeEl = document.getElementById('predict-code');
+      const choicesEl = document.getElementById('predict-choices');
+      const outcomeEl = document.getElementById('predict-outcome');
+      const lessonEl = document.getElementById('predict-lesson');
+      if (!codeEl || !choicesEl || !outcomeEl || !lessonEl) return;
+
+      const tabs = document.querySelectorAll('.case-tabs button');
+      tabs.forEach(function (btn, i) {
+        const active = i === idx;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      codeEl.textContent = c.code;
+      outcomeEl.className = 'output-box';
+      outcomeEl.textContent = `Choose your prediction below before running Python.`;
+      lessonEl.textContent = `Predict first to check your mental model of Python's types and precedence.`;
+
+      choicesEl.innerHTML = '';
+      c.choices.forEach(function (label, choiceIdx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = label;
+        btn.onclick = function () { revealPredictCase(idx, choiceIdx); };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function revealPredictCase(caseIdx, choiceIdx) {
+      const c = PREDICT_CASES[caseIdx];
+      const choicesEl = document.getElementById('predict-choices');
+      const outcomeEl = document.getElementById('predict-outcome');
+      const lessonEl = document.getElementById('predict-lesson');
+      const badgeEl = document.getElementById('predict-score-badge');
+      if (!c || !choicesEl || !outcomeEl || !lessonEl) return;
+
+      const buttons = choicesEl.querySelectorAll('button');
+      buttons.forEach(function (btn, i) {
+        btn.classList.remove('picked-correct', 'picked-wrong');
+        if (i === c.correct) {
+          btn.classList.add('picked-correct');
+        } else if (i === choiceIdx) {
+          btn.classList.add('picked-wrong');
+        }
+      });
+
+      const verdict = choiceIdx === c.correct ? `Prediction matched.` : `Prediction differed.`;
+      outcomeEl.className = `output-box ${c.kind}`;
+      outcomeEl.textContent = `${verdict} ${c.output}`;
+      lessonEl.textContent = c.lesson;
+
+      testedPredictCases.add(caseIdx);
+      if (badgeEl) {
+        badgeEl.textContent = `${testedPredictCases.size} / ${PREDICT_CASES.length} tested`;
+      }
+    }
+
+    // Lab 2: Money Representation Switcher
+    const MONEY_REPS = {
+      float: {
+        code: `# five_transactions.py (binary floating-point)\nnet_sales = 937.4   # sum of 5 transactions\ncost = 439.6\ngross_profit = net_sales - cost\nprint("Gross profit:", gross_profit)\nprint("Equals 497.80:", gross_profit == 497.80)\nprint(f"Display: \${gross_profit:.2f} | Margin: {gross_profit / net_sales:.1%}")`,
+        output: `Gross profit: 497.79999999999995\nEquals 497.80: False\nDisplay: $497.80 | Margin: 53.1%`,
+        kind: `is-silent`,
+        gp: `497.79999999999995`,
+        eq: `False`
+      },
+      decimal: {
+        code: `# five_transactions_decimal.py (exact base-10 from strings)\nfrom decimal import Decimal\nnet_sales = Decimal("937.40")\ncost = Decimal("439.60")\ngross_profit = net_sales - cost\nprint("Gross profit:", gross_profit)\nprint("Equals 497.80:", gross_profit == Decimal("497.80"))`,
+        output: `Gross profit: 497.80\nEquals 497.80: True`,
+        kind: `is-exact`,
+        gp: `497.80`,
+        eq: `True`
+      },
+      cents: {
+        code: `# Integer cents: unlimited exact integer precision\nnet_sales_cents = 93740\ncost_cents = 43960\ngross_profit_cents = net_sales_cents - cost_cents\nprint("Cents:", gross_profit_cents)\nprint("Equals 49780:", gross_profit_cents == 49780)\nprint(f"Dollars: \${gross_profit_cents / 100:.2f}")`,
+        output: `Cents: 49780\nEquals 49780: True\nDollars: $497.80`,
+        kind: `is-exact`,
+        gp: `49780¢ ($497.80)`,
+        eq: `True`
+      },
+      decfloat: {
+        code: `# Trap: passing a binary float into Decimal()\nfrom decimal import Decimal\ndiscount = Decimal(6.60)\nprint("Decimal(6.60) =", discount)\n# Exact representation requires a string: Decimal("6.60")`,
+        output: `Decimal(6.60) = 6.5999999999999996447286321199499070644378662109375`,
+        kind: `is-error`,
+        gp: `Inherits float error`,
+        eq: `False`
+      }
+    };
+
+    function setMoneyRep(repKey) {
+      const rep = MONEY_REPS[repKey];
+      if (!rep) return;
+
+      const btnIds = {
+        float: 'rep-btn-float',
+        decimal: 'rep-btn-decimal',
+        cents: 'rep-btn-cents',
+        decfloat: 'rep-btn-decfloat'
+      };
+      Object.keys(btnIds).forEach(function (k) {
+        const b = document.getElementById(btnIds[k]);
+        if (b) b.setAttribute('aria-pressed', k === repKey ? 'true' : 'false');
+      });
+
+      const codeEl = document.getElementById('money-code');
+      const outEl = document.getElementById('money-output');
+      const gpEl = document.getElementById('money-stat-gp');
+      const eqEl = document.getElementById('money-stat-eq');
+      if (codeEl) codeEl.textContent = rep.code;
+      if (outEl) {
+        outEl.className = `output-box ${rep.kind}`;
+        outEl.textContent = rep.output;
+      }
+      if (gpEl) gpEl.textContent = rep.gp;
+      if (eqEl) eqEl.textContent = rep.eq;
+    }
+
+    // Lab 3: Schema Shift (List vs Dict) + Nested Trace
+    let schemaShifted = false;
+
+    function renderSchemaComparison() {
+      const listCode = document.getElementById('schema-list-code');
+      const listOut = document.getElementById('schema-list-out');
+      const dictCode = document.getElementById('schema-dict-code');
+      const dictOut = document.getElementById('schema-dict-out');
+      const toggleBtn = document.getElementById('schema-toggle-btn');
+      if (!listCode || !listOut || !dictCode || !dictOut) return;
+
+      if (!schemaShifted) {
+        listCode.textContent = `line_as_list = [\n  "L0005768", "T0002504", "P008",\n  "Utensil Set (6)",\n  3, 22.00, 6.60\n]\nnet = line_as_list[4] * line_as_list[5] - line_as_list[6]`;
+        listOut.className = `output-box is-exact`;
+        listOut.textContent = `Result: 59.4   (3 * 22.00 - 6.60)\nFragile: relies on memorized indices 4, 5, and 6.`;
+
+        dictCode.textContent = `line_as_dict = {\n  "line_id": "L0005768", "transaction_id": "T0002504",\n  "product_id": "P008", "product": "Utensil Set (6)",\n  "quantity": 3, "unit_price": 22.00, "discount": 6.60\n}\nnet = line_as_dict["quantity"] * line_as_dict["unit_price"] - line_as_dict["discount"]`;
+        dictOut.className = `output-box is-exact`;
+        dictOut.textContent = `Result: 59.4   (3 * 22.00 - 6.60)\nSelf-documenting: field names state the business formula.`;
+        if (toggleBtn) toggleBtn.textContent = `Insert "Kitchen" at index 3`;
+      } else {
+        listCode.textContent = `line_as_list = [\n  "L0005768", "T0002504", "P008",\n  "Kitchen",          # <-- inserted at [3]!\n  "Utensil Set (6)",  # now [4]!\n  3, 22.00, 6.60      # shifted to [5], [6], [7]!\n]\nnet = line_as_list[4] * line_as_list[5] - line_as_list[6]`;
+        listOut.className = `output-box is-silent`;
+        listOut.textContent = `Silent corruption! Python runs:\n"Utensil Set (6)" * 3 - 22.00\n-> TypeError: unsupported operand type(s) for -: 'str' and 'float'`;
+
+        dictCode.textContent = `line_as_dict = {\n  "line_id": "L0005768", "transaction_id": "T0002504",\n  "product_id": "P008", "category": "Kitchen", # added key\n  "product": "Utensil Set (6)",\n  "quantity": 3, "unit_price": 22.00, "discount": 6.60\n}\nnet = line_as_dict["quantity"] * line_as_dict["unit_price"] - line_as_dict["discount"]`;
+        dictOut.className = `output-box is-exact`;
+        dictOut.textContent = `Result: 59.4   (still 3 * 22.00 - 6.60)\nUnaffected: adding "category" does not shift any existing key.`;
+        if (toggleBtn) toggleBtn.textContent = `Category "Kitchen" inserted`;
+      }
+    }
+
+    function toggleSchemaShift() {
+      schemaShifted = true;
+      renderSchemaComparison();
+    }
+
+    function resetSchemaShift() {
+      schemaShifted = false;
+      renderSchemaComparison();
+    }
+
+    const NESTED_TRACES = [
+      `Step 1: transaction["lines"] -> list of 4 line dicts\nStep 2: [0] -> first line dictionary\nStep 3: ["product"] -> "Linen Duvet Cover Queen" (str)`,
+      `Step 1: transaction["lines"] -> list of 4 line dicts\nStep 2: [1] -> second line dictionary (Fabric Bins (6))\nStep 3: ["unit_cost"] -> 17.5 (float)`,
+      `Step 1: transaction["lines"] -> list of 4 line dicts\nStep 2: [2] -> third line dictionary (Dutch Oven 5.5 qt)\nStep 3: ["unit_price"] -> 89.0 (float)`,
+      `Step 1: transaction is the outer dictionary\nKeys: "transaction_id", "date", "store_id", "customer_id", "lines"\nResult: len(transaction) -> 5 (outer keys, not 4 lines!)`
+    ];
+
+    function traceNested(idx) {
+      const outEl = document.getElementById('nested-trace-out');
+      if (!outEl || !NESTED_TRACES[idx]) return;
+      [0, 1, 2, 3].forEach(function (i) {
+        const b = document.getElementById('nest-btn-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      });
+      outEl.textContent = NESTED_TRACES[idx];
+    }
+
+    // Lab 4: Aliasing Simulator
+    let aliasMode = 'assign';
+    let lineRemoved = false;
+
+    function renderAliasLab() {
+      const assignBtn = document.getElementById('alias-mode-assign');
+      const copyBtn = document.getElementById('alias-mode-copy');
+      const actionBtn = document.getElementById('alias-action-btn');
+      const arrow2 = document.getElementById('alias-arrow-2');
+      const head2 = document.getElementById('alias-arrowhead-2');
+      const box1Title = document.getElementById('alias-box1-title');
+      const box1Status = document.getElementById('alias-box1-status');
+      const box2Group = document.getElementById('alias-box-2-group');
+      const box2Title = document.getElementById('alias-box2-title');
+      const box2Items = document.getElementById('alias-box2-items');
+      const box2Status = document.getElementById('alias-box2-status');
+      const codeEl = document.getElementById('alias-code');
+      const outEl = document.getElementById('alias-output');
+
+      if (assignBtn) assignBtn.setAttribute('aria-pressed', aliasMode === 'assign' ? 'true' : 'false');
+      if (copyBtn) copyBtn.setAttribute('aria-pressed', aliasMode === 'copy' ? 'true' : 'false');
+      if (actionBtn) actionBtn.textContent = lineRemoved ? `Restore "L0005768"` : `Remove "L0005768"`;
+
+      if (aliasMode === 'assign') {
+        const len1 = lineRemoved ? 13 : 14;
+        if (arrow2) {
+          arrow2.setAttribute('d', 'M 157 146 C 195 146, 195 62, 228 62');
+          arrow2.setAttribute('class', 'alias-arrow story');
+        }
+        if (head2) {
+          head2.setAttribute('points', '228,57 238,62 228,67');
+          head2.setAttribute('fill', 'var(--data-1)');
+        }
+        if (box1Title) box1Title.textContent = `List Object #1 (${len1} items)`;
+        if (box1Status) box1Status.textContent = lineRemoved ? `L0005768 REMOVED from BOTH names!` : `Shared by march_lines & full_price_lines`;
+        if (box2Group) box2Group.style.opacity = '0.25';
+        if (box2Title) box2Title.textContent = `List Object #2 (not created)`;
+        if (box2Items) box2Items.textContent = `Assignment created an alias only`;
+        if (box2Status) box2Status.textContent = `—`;
+
+        if (codeEl) {
+          codeEl.textContent = `march_lines = ["L0005655", ..., "L0005768", ...]  # 14 lines\nfull_price_lines = march_lines  # alias: same list!\n` +
+            (lineRemoved ? `full_price_lines.remove("L0005768")\nprint(len(full_price_lines), len(march_lines))` : `# Click "Remove L0005768" to mutate full_price_lines`);
+        }
+        if (outEl) {
+          outEl.className = lineRemoved ? `output-box is-silent` : `output-box`;
+          outEl.textContent = lineRemoved
+            ? `Output: 13 13\nSilent audit bug! Removing L0005768 from full_price_lines shrank march_lines too.`
+            : `Both names refer to List Object #1 (length 14).`;
+        }
+      } else {
+        const len2 = lineRemoved ? 13 : 14;
+        if (arrow2) {
+          arrow2.setAttribute('d', 'M 157 146 L 228 146');
+          arrow2.setAttribute('class', 'alias-arrow compare');
+        }
+        if (head2) {
+          head2.setAttribute('points', '228,141 238,146 228,151');
+          head2.setAttribute('fill', 'var(--data-2)');
+        }
+        if (box1Title) box1Title.textContent = `List Object #1 (14 items)`;
+        if (box1Status) box1Status.textContent = `march_lines stays intact (14 lines)`;
+        if (box2Group) box2Group.style.opacity = '1';
+        if (box2Title) box2Title.textContent = `List Object #2 (${len2} items)`;
+        if (box2Items) box2Items.textContent = lineRemoved ? `["L0005655", ..., "L0005769", ...]` : `["L0005655", ..., "L0005768", ...]`;
+        if (box2Status) box2Status.textContent = lineRemoved ? `Only full_price_lines changed (13)` : `Independent copy ready (14)`;
+
+        if (codeEl) {
+          codeEl.textContent = `march_lines = ["L0005655", ..., "L0005768", ...]  # 14 lines\nfull_price_lines = march_lines.copy()  # separate list\n` +
+            (lineRemoved ? `full_price_lines.remove("L0005768")\nprint(len(full_price_lines), len(march_lines))` : `# Click "Remove L0005768" to mutate only the copy`);
+        }
+        if (outEl) {
+          outEl.className = `output-box is-exact`;
+          outEl.textContent = lineRemoved
+            ? `Output: 13 14\nmarch_lines still contains all 14 lines for the audit.`
+            : `Two separate lists exist in memory (both length 14).`;
+        }
+      }
+    }
+
+    function setAliasMode(mode) {
+      aliasMode = mode;
+      renderAliasLab();
+    }
+
+    function toggleRemoveLine() {
+      lineRemoved = !lineRemoved;
+      renderAliasLab();
+    }
+
+    // Lab 5: AI Explanation Verification Bench
+    const AI_TESTS = {
+      mislead: {
+        code: `# Assistant's suggested test:\nprint(round(2.675, 2))\nprint("Stored value:", Decimal(2.675))`,
+        output: `2.67\nStored value: 2.67499999999999982236431605997495353221893310546875`,
+        kind: `is-silent`,
+        verdictLabel: `Misleading Test — Passes for an Unrelated Reason`,
+        verdictText: `2.675 really IS stored slightly below 2.675, so round(2.675, 2) gives 2.67. But testing 2.675 tells us nothing about 1.125! A valid test must isolate the claim about 1.125.`
+      },
+      exact: {
+        code: `# Decisive Test A: Is 1.125 stored inexactly in binary?\nfrom decimal import Decimal\nprint(Decimal(1.125))`,
+        output: `1.125`,
+        kind: `is-exact`,
+        verdictLabel: `Claim A Refuted — 1.125 Is Exact in Binary`,
+        verdictText: `1.125 equals 9 / 8, a pure power-of-two fraction. Python stores 1.125 with zero approximation error, so binary representation cannot explain why round(1.125, 2) gave 1.12.`
+      },
+      ties: {
+        code: `# Decisive Test B: Does Python round halves up?\nprint(round(0.5), round(1.5), round(2.5), round(3.5))\nprint(round(0.125, 2), round(0.375, 2))`,
+        output: `0 2 2 4\n0.12 0.38`,
+        kind: `is-exact`,
+        verdictLabel: `Claim B Refuted — Python Uses Round-Half-to-Even`,
+        verdictText: `If halves rounded up, the first line would print 1 2 3 4. Instead it prints 0 2 2 4 (toward the even digit). 1.125 is a genuine tie between 1.12 and 1.13, and 2 is even.`
+      },
+      register: {
+        code: `# HarborPoint's register rule: Decimal + ROUND_HALF_UP\nfrom decimal import Decimal, ROUND_HALF_UP\nper_unit = Decimal("2.25") / 2\nprint(per_unit, "->", per_unit.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))`,
+        output: `1.125 -> 1.13`,
+        kind: `is-exact`,
+        verdictLabel: `Assistant's Fix Was Right, Even Though Its Explanation Was Wrong`,
+        verdictText: `Using Decimal("2.25") / 2 with quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) matches the HarborPoint register rule to the cent.`
+      }
+    };
+
+    function selectAiTest(key) {
+      const t = AI_TESTS[key];
+      if (!t) return;
+      const ids = {
+        mislead: 'ai-btn-mislead',
+        exact: 'ai-btn-exact',
+        ties: 'ai-btn-ties',
+        register: 'ai-btn-register'
+      };
+      Object.keys(ids).forEach(function (k) {
+        const b = document.getElementById(ids[k]);
+        if (b) b.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+
+      const codeEl = document.getElementById('ai-test-code');
+      const outEl = document.getElementById('ai-test-output');
+      const vBox = document.getElementById('ai-verdict-box');
+      const vLabel = document.getElementById('ai-verdict-label');
+      const vText = document.getElementById('ai-verdict-text');
+
+      if (codeEl) codeEl.textContent = t.code;
+      if (outEl) {
+        outEl.className = `output-box ${t.kind}`;
+        outEl.textContent = t.output;
+      }
+      if (vBox) {
+        vBox.className = key === 'mislead' ? 'note-rule story' : 'note-rule';
+      }
+      if (vLabel) vLabel.textContent = t.verdictLabel;
+      if (vText) vText.textContent = t.verdictText;
+    }
+
+    // Exact decimal arithmetic in JS using integer scaling to mirror Python's round() vs ROUND_HALF_UP
+    function updateRoundingCalc() {
+      const discEl = document.getElementById('discount-input');
+      const qtyEl = document.getElementById('qty-input');
+      const exactEl = document.getElementById('calc-exact');
+      const pyEl = document.getElementById('calc-pyround');
+      const regEl = document.getElementById('calc-register');
+      if (!discEl || !qtyEl || !exactEl || !pyEl || !regEl) return;
+
+      const disc = Math.max(0, parseFloat(discEl.value) || 0);
+      const qty = Math.max(1, Math.round(parseFloat(qtyEl.value) || 1));
+      const perUnit = disc / qty;
+
+      // Python round-half-to-even on exact binary float representation
+      const scaled = perUnit * 100;
+      const floorVal = Math.floor(scaled);
+      const frac = scaled - floorVal;
+      let pyCents;
+      if (Math.abs(frac - 0.5) < 1e-12) {
+        pyCents = floorVal % 2 === 0 ? floorVal : floorVal + 1;
+      } else {
+        pyCents = Math.round(scaled);
+      }
+
+      // Exact decimal ROUND_HALF_UP using integer arithmetic (avoids float half-tie drift)
+      const discCents = Math.round(disc * 100);
+      const regCents = Math.floor((2 * discCents + qty) / (2 * qty));
+
+      let exactStr = perUnit.toFixed(4).replace(/0+$/, '');
+      if (exactStr.endsWith('.')) {
+        exactStr += '00';
+      } else if (exactStr.split('.')[1].length === 1) {
+        exactStr += '0';
+      }
+      exactEl.textContent = `$${exactStr}`;
+      pyEl.textContent = `$${(pyCents / 100).toFixed(2)}`;
+      regEl.textContent = `$${(regCents / 100).toFixed(2)}`;
+    }
+
+    // Initialize interactive sections on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectAuditTx('T0002457');
+      loadPredictCase(0);
+      setMoneyRep('float');
+      renderSchemaComparison();
+      traceNested(0);
+      renderAliasLab();
+      selectAiTest('mislead');
+      updateRoundingCalc();
+
+      // IntersectionObserver for smooth once-per-section reveal
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.story-section');
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function (sec) {
+          sec.classList.add('reveal-on-scroll');
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

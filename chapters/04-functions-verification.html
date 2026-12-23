@@ -146,7 +146,11 @@ div.csl-indent {
 <link rel="stylesheet" href="../web/web.css">
 <meta property="og:title" content="4&nbsp; Functions, Debugging, and Verification – Python for Business in the Age of AI">
 <meta property="og:description" content="A free, open textbook on Python, data analysis, and AI-assisted work for business students, by Markum Reed, Ph.D.">
+<meta property="og:image" content="https://markumreed.github.io/python-for-business/images/infographics/04-functions-verification.jpg">
 <meta property="og:site_name" content="Python for Business in the Age of AI">
+<meta property="og:image:alt" content="Infographic titled From Discrepancy to Truth. Left, the problem: averaging line margins gave 56.8 percent where the ratio of sums is 48.6 percent, mixing proportions with percentages changed a rate 100-fold, and an AI fix hid a division by zero. A table compares team reports with the shared functions: margin 56.8 against 48.6 percent, affiliate cost $1,994.02 against $1,594.02, and on-time rate 0.0 percent against not available. Right, the solution: put the logic in one file, write expected results before the code, and test AI fixes against them.">
+<meta property="og:image:height" content="1530">
+<meta property="og:image:width" content="2720">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -721,6 +725,22 @@ div.csl-indent {
 </header>
 
 
+<!-- chapter-media: tools/place_chapter_media.py -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explore This Chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../sites/04-functions-verification.html">Interactive chapter site</a></p>
+<p>These companions were generated with AI from the chapter. If the two ever differ, follow the chapter.</p>
+</div>
+</div>
+<!-- /chapter-media -->
 <p>On Monday, April 6, 2026, Adaeze Okonkwo, the chief financial officer of HarborPoint Retail Group (a fictional home-goods retailer), read the March results before Thursday’s business review and found four figures reported two ways. First, merchandising put Riverside’s March gross margin at 56.8 percent, while finance, from the same transactions, put it at 48.6 percent. Second, a marketing table listed the email campaign’s conversion rate as 2.23 and search’s as 0.0191, which made email look a hundred times as effective. Third, marketing’s and finance’s prices for the affiliate partner network’s proposed commission were $400 apart. Finally, the operations scorecard for the week of March 23 ranked one supplier’s priority shipments last of all, at 0.0 percent on time.</p>
 <p>Every figure came from a program that ran without an error. The figures disagreed because each team had written its own version of each calculation. However, the scorecard had not always run cleanly. On March 30 it stopped with <code>ZeroDivisionError: division by zero</code>. An analyst on Tomás Herrera’s fulfillment team pasted the message into an AI assistant and applied the suggested fix. The error disappeared, and the 0.0 percent appeared.</p>
 <p>Adaeze asked Jordan Ellis for one thing: “Write each calculation once, test it, and give every team the same version. I need to know which March numbers to put in front of the leadership team on Thursday.”</p>
@@ -2332,6 +2352,18 @@ Table&nbsp;4.5: Symptoms, likely causes, and first checks
 <li>Ask an assistant to explain the cause before proposing a fix, and test the fix against your expected results.</li>
 <li>A test proves nothing if its expected value repeats the formula.</li>
 </ul>
+<p><a href="#fig-ch04-infographic" class="quarto-xref">Figure&nbsp;<span>4.2</span></a> brings the main ideas of the chapter together on one page.</p>
+<div id="fig-ch04-infographic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infographic titled From Discrepancy to Truth. Left, the problem: averaging line margins gave 56.8 percent where the ratio of sums is 48.6 percent, mixing proportions with percentages changed a rate 100-fold, and an AI fix hid a division by zero. A table compares team reports with the shared functions: margin 56.8 against 48.6 percent, affiliate cost $1,994.02 against $1,594.02, and on-time rate 0.0 percent against not available. Right, the solution: put the logic in one file, write expected results before the code, and test AI fixes against them.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch04-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/infographics/04-functions-verification.jpg" class="img-fluid figure-img" alt="Infographic titled From Discrepancy to Truth. Left, the problem: averaging line margins gave 56.8 percent where the ratio of sums is 48.6 percent, mixing proportions with percentages changed a rate 100-fold, and an AI fix hid a division by zero. A table compares team reports with the shared functions: margin 56.8 against 48.6 percent, affiliate cost $1,994.02 against $1,594.02, and on-time rate 0.0 percent against not available. Right, the solution: put the logic in one file, write expected results before the code, and test AI fixes against them.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch04-infographic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Chapter 4 on one page: shared, tested functions in place of separate calculations. This infographic was generated with AI from the chapter.
+</figcaption>
+</figure>
+</div>
+<p>The infographic needs one correction. Its small table of known inputs pairs <code class="nobreak">None</code> with 0.0%, and its other rows are not this chapter’s tests either. As the larger table beside it says, a rate with no denominator returns <code class="nobreak">None</code> and is reported as n/a. The code window is decoration and not working Python.</p>
 </section>
 <section id="sec-ch04-terms" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sec-ch04-terms">Key Terms</h2>

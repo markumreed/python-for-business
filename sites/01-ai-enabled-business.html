@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>The Right Answer for the Wrong Reason — AI-Enabled Business Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Semantic tokens (WCAG AA compliant on white and #f7f7f7) */
+      --positive: #146c53;
+      --positive-tint: color-mix(in srgb, var(--positive) 10%, var(--background));
+      --warning: #8f4700;
+      --warning-tint: color-mix(in srgb, var(--warning) 10%, var(--background));
+      --error-tint: color-mix(in srgb, var(--error) 8%, var(--background));
+      --secondary-tint: color-mix(in srgb, var(--secondary) 8%, var(--background));
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+
+      /* Focus ring */
+      --focus: #1f5fa8;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reading column vs breakout figure width */
+    .prose-col {
+      max-width: 65ch;
+      width: 100%;
+    }
+
+    .breakout {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      max-width: 18ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .byline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .prose-col p + p {
+      margin-top: var(--space-md);
+    }
+
+    /* Color-keyed inline prose highlights (Style Treatment #2) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Ink-ruled Stat Blocks (Style Treatment #4) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .stat-bar.compare > span {
+      background: var(--data-2);
+    }
+
+    /* Quote / Callout from source */
+    .message-quote {
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      max-width: 60ch;
+    }
+
+    .message-quote blockquote {
+      margin: 0;
+      font-style: italic;
+      font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .message-quote figcaption {
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons and Interactive Tabs */
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--background));
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--on-surface-variant);
+    }
+
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Chips / Tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .tag.story {
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+
+    .tag.compare {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .tag.positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .tag.error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Newsroom Figure / Chart Container (Treatment #5) */
+    .figure-frame {
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .chart-sub,
+    .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .source {
+      margin-top: var(--space-xs);
+    }
+
+    /* Aside / Methods Panel */
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Socio-technical interactive schematic */
+    .socio-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .socio-nodes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .socio-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 84px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .socio-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .socio-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      box-shadow: inset 0 3px 0 0 var(--data-1);
+    }
+
+    .socio-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .socio-btn-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .socio-detail {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Analytics 3-kind strip */
+    .analytics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .analytics-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .analytics-item.active {
+      border-top: 2px solid var(--data-1);
+    }
+
+    /* Computational Thinking 4-row grid */
+    .ct-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .ct-step {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tables (Newsroom style: no vertical lines, no zebra fills) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.newsroom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.newsroom-table thead th {
+      text-align: left;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+
+    table.newsroom-table thead th.num,
+    table.newsroom-table tbody td.num {
+      text-align: right;
+      padding-right: 0;
+      padding-left: var(--space-md);
+    }
+
+    table.newsroom-table tbody td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    table.newsroom-table tbody tr.row-returned td {
+      color: var(--on-surface-variant);
+    }
+
+    table.newsroom-table tbody tr.row-highlight td {
+      background: var(--tertiary-tint);
+    }
+
+    /* Notebook Simulator */
+    .notebook-shell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .nb-cells {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .nb-cell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .nb-cell.ran-last {
+      border-color: var(--on-surface);
+      box-shadow: inset 3px 0 0 0 var(--data-1);
+    }
+
+    .nb-prompt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 3.5ch;
+    }
+
+    .nb-code {
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .nb-state-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+
+    .nb-output-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nb-output-box.is-error {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* SVG Chart container */
+    .chart-box {
+      width: 100%;
+      min-height: 280px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    .bar-net {
+      fill: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .bar-gross {
+      fill: var(--data-2);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .bar-context {
+      fill: var(--data-context);
+    }
+
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .label-product {
+      fill: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Code Diff Comparison */
+    .code-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .code-panel {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .code-panel.buggy {
+      border-top-color: var(--data-2);
+    }
+
+    .code-panel.fixed {
+      border-top-color: var(--data-1);
+    }
+
+    pre.code-block {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--on-surface);
+    }
+
+    .code-line-highlight-bad {
+      display: block;
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    .code-line-highlight-good {
+      display: block;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* CRIT Prompt Inspector */
+    .crit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .crit-part {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .crit-part.alert {
+      border-top: 2px solid var(--data-1);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+    }
+
+    /* Research Evidence Chart & Strip */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .study-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Verification Predict -> Reveal Cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      height: auto;
+      min-height: 44px;
+    }
+
+    .quiz-feedback {
+      font-size: 0.93rem;
+      line-height: 1.48;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      border-left-color: var(--positive);
+      background: var(--positive-tint);
+    }
+
+    .quiz-feedback.wrong {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Nine-stage timeline strip */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stage-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-item.highlight {
+      border-top: 2px solid var(--data-1);
+    }
+
+    /* Audience Message Panel */
+    .audience-box {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Container query adaptation for card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .socio-nodes { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .socio-wrap,
+      .notebook-shell,
+      .code-compare,
+      .crit-grid,
+      .study-grid,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .stat-row,
+      .analytics-strip,
+      .ct-grid,
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
+      .nb-cell {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING HOOK -->
+    <header>
+      <div class="kicker">HarborPoint Retail Group · Riverside Store Case · February 2026</div>
+      <h1 class="hero-title">The Right Answer for the Wrong Reason</h1>
+      <p class="deck">
+        An AI assistant wrote a Python program that matched an analyst’s napkin math to the cent—yet ranked the wrong product first as soon as discounts and returns appeared.
+      </p>
+      <div class="byline-strip">
+        <span>Case Study: Python for Business in the Age of AI</span>
+        <span>·</span>
+        <span>3 Products · 27 Transaction Lines Across 3 Weeks</span>
+        <span>·</span>
+        <span>Interactive Verification Essay</span>
+      </div>
+    </header>
+
+    <section class="prose-col">
+      <p>
+        On a Monday morning in February 2026, Ravi Mehta, vice president of merchandising at HarborPoint Retail Group, needed to pick one product for the front display table at the Riverside store in March. Three items were in contention: the <strong>Cotton Sheet Set Queen</strong>, the <strong>Ceramic Mug Set (4)</strong>, and the <strong>Scented Candle Trio</strong>. Ravi sent junior business analyst Jordan Ellis a short message:
+      </p>
+    </section>
+
+    <figure class="message-quote">
+      <blockquote>
+        “Which of these three products brought in the most sales revenue at Riverside last week? I’d like the answer before the planning meeting tomorrow, and I’d like to know how sure we are.”
+      </blockquote>
+      <figcaption>— Ravi Mehta, VP of Merchandising, to Jordan Ellis</figcaption>
+    </figure>
+
+    <section class="prose-col">
+      <p>
+        Riverside sold only eight transaction lines of those three products during February 2–8, 2026. The arithmetic fits on a napkin, and an AI assistant can generate Python code for it in seconds. Yet Ravi’s second clause—<em>how sure are we</em>—exposes the central trap of AI-assisted analysis. A program can run cleanly, match your first hand calculation dollar for dollar, and still embed a silent error that reverses a ranking the moment the data changes.
+      </p>
+    </section>
+
+    <!-- Opening 3 Ink-Ruled Stat Strip -->
+    <div class="stat-row breakout" aria-label="Case headline figures">
+      <div class="stat">
+        <span class="stat-label">Feb 2–8 Leader (Net Sales)</span>
+        <span class="figure-value">$356.00</span>
+        <span class="stat-delta">Cotton Sheet Set Queen · 4 units</span>
+        <div class="stat-bar" aria-hidden="true"><span style="width: 63.2%"></span></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Jan 12–18 AI Error Gap</span>
+        <span class="figure-value">$106.80</span>
+        <span class="stat-delta compare">Gross vs. net on Sheet Set alone</span>
+        <div class="stat-bar compare" aria-hidden="true"><span style="width: 60%"></span></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Jan 12–18 Rank Reversal</span>
+        <span class="figure-value">#1 → #3</span>
+        <span class="stat-delta">Sheet Set drops from first to last</span>
+        <div class="stat-bar" aria-hidden="true"><span style="width: 33.3%"></span></div>
+      </div>
+    </div>
+
+    <!-- SECTION 01: SOCIO-TECHNICAL SYSTEM & DEFINITIONS -->
+    <section class="section-block reveal" id="sec-01">
+      <div class="section-head">
+        <span class="section-index">01 · Frame &amp; Systems Thinking</span>
+        <h2 class="section-title">“Sales revenue” is not a number until the organization defines it</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Ravi’s message arrives the way real business questions arrive: short, urgent, and deceptively clear. Before writing a single line of Python, Jordan must establish what the data represents and what “sales revenue” means inside HarborPoint. Each row in the point-of-sale export is a <strong>transaction line</strong>—one product on one customer’s receipt, not a whole receipt, customer, or store summary. A customer buying three mug sets on one receipt creates one line with quantity 3; two different products on the same receipt (like lines <code class="inline-code">L0001523</code> and <code class="inline-code">L0001525</code> in January) share one transaction ID.
+        </p>
+        <p>
+          Nor is software the whole system. Following the socio-technical perspective (Bostrom &amp; Heinen, 1977), HarborPoint’s sales reporting depends on <strong>people, processes, data, and technology</strong> working together. Each layer can break independently, and the analyst sits where all four meet.
+        </p>
+      </div>
+
+      <!-- Interactive Socio-Technical Explorer -->
+      <div class="figure-frame breakout card-wrapper">
+        <div class="figure-header">
+          <div>
+            <div class="chart-title">HarborPoint’s Sales Reporting as a Socio-Technical System</div>
+            <div class="chart-sub">Select a system layer to inspect what it owns and how it can fail silently</div>
+          </div>
+          <span class="tag">Interactive schematic</span>
+        </div>
+
+        <div class="socio-wrap">
+          <div class="socio-nodes" role="group" aria-label="Socio-technical system layers">
+            <button type="button" class="socio-btn" id="socio-btn-people" aria-pressed="true" onclick="selectSocio('people')">
+              <span class="socio-btn-title">01 · People</span>
+              <span class="socio-btn-sub">Ravi · Store staff · Wen Zhao · Jordan</span>
+            </button>
+            <button type="button" class="socio-btn" id="socio-btn-processes" aria-pressed="false" onclick="selectSocio('processes')">
+              <span class="socio-btn-title">02 · Processes</span>
+              <span class="socio-btn-sub">Checkout · Returns · Promos · Weekly close</span>
+            </button>
+            <button type="button" class="socio-btn" id="socio-btn-data" aria-pressed="false" onclick="selectSocio('data')">
+              <span class="socio-btn-title">03 · Data</span>
+              <span class="socio-btn-sub">Transaction lines · Net sales definition</span>
+            </button>
+            <button type="button" class="socio-btn" id="socio-btn-technology" aria-pressed="false" onclick="selectSocio('technology')">
+              <span class="socio-btn-title">04 · Technology</span>
+              <span class="socio-btn-sub">POS system · Extracts · Colab · AI assistant</span>
+            </button>
+          </div>
+
+          <div class="socio-detail" id="socio-detail-panel" aria-live="polite">
+            <span class="tag story" id="socio-detail-tag">Layer 01 · People</span>
+            <h3 class="subhead" id="socio-detail-title">Decision makers, data owners, and analysts</h3>
+            <p id="socio-detail-body">
+              Ravi owns the March display decision, Riverside staff build the table, Wen Zhao governs HarborPoint’s data definitions, and Jordan is accountable for the analysis.
+            </p>
+            <p class="chart-sub" id="socio-detail-failure">
+              <strong>How this layer fails:</strong> A cashier rings up a promotion incorrectly, or an analyst assumes a metric definition instead of asking the data platform manager.
+            </p>
+          </div>
+        </div>
+        <div class="source">Source: Adapted from Chapter 1, Figure 1.1 (Bostrom &amp; Heinen, 1977; HarborPoint Retail Group case).</div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Asking data platform manager Wen Zhao resolves the two ambiguities Ravi left open. First, HarborPoint’s reporting week runs Monday through Sunday (February 2–8, 2026). Second, “sales revenue” means <span class="hl-1">net sales</span>—the revenue HarborPoint keeps after subtracting line discounts and excluding returned lines—rather than <span class="hl-2">gross sales</span> at list price. Notably, HarborPoint’s POS records a return directly on the original transaction line, meaning a week’s net sales can still fall after the week closes if a customer returns an item later.
+        </p>
+      </div>
+
+      <!-- 3 Kinds of Analytics Strip -->
+      <div class="aside-panel breakout">
+        <div class="chart-title">Where Ravi’s question sits among the three kinds of analytics (INFORMS)</div>
+        <div class="analytics-strip">
+          <div class="analytics-item active">
+            <span class="tag story">Descriptive · This Case</span>
+            <strong>What happened last week?</strong>
+            <span class="chart-sub">“Which product brought in the most net sales during Feb 2–8?” Even descriptive work fails if we use the wrong records or wrong definition.</span>
+          </div>
+          <div class="analytics-item">
+            <span class="tag">Predictive</span>
+            <strong>What will happen next?</strong>
+            <span class="chart-sub">“Will the Cotton Sheet Set outsell the Ceramic Mug Set in March?” Requires forecasting beyond historical counts alone.</span>
+          </div>
+          <div class="analytics-item">
+            <span class="tag">Prescriptive</span>
+            <strong>What should we do?</strong>
+            <span class="chart-sub">“Which product should go on the front table?” Combines descriptive evidence with margins, display goals, and explicit judgment.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPUTATIONAL THINKING & HAND CALCULATION -->
+    <section class="section-block reveal" id="sec-02">
+      <div class="section-head">
+        <span class="section-index">02 · Think Before You Code</span>
+        <h2 class="section-title">February’s clean week hides why units sold and net sales diverge—and why discounts stay invisible</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Before touching Python or an AI assistant, computational thinking (Wing, 2006) turns Ravi’s question into an auditable procedure. Decomposition breaks it into sub-tasks; pattern recognition spots the repeating line calculation; abstraction strips out receipt timestamps and cashier IDs; and algorithmic reasoning writes the exact rule: <em>for each line not returned, compute quantity × unit price − discount, sum by product, and rank</em>.
+        </p>
+      </div>
+
+      <!-- 4 Practices Grid -->
+      <div class="ct-grid breakout">
+        <div class="ct-step">
+          <span class="tag">01 · Decomposition</span>
+          <strong>Break problem apart</strong>
+          <span class="chart-sub">Define revenue; filter week; calculate each line; total by product; compare; verify.</span>
+        </div>
+        <div class="ct-step">
+          <span class="tag">02 · Pattern Recognition</span>
+          <strong>Spot what repeats</strong>
+          <span class="chart-sub">Every transaction line uses the identical formula—only the line inputs change.</span>
+        </div>
+        <div class="ct-step">
+          <span class="tag">03 · Abstraction</span>
+          <strong>Keep what matters</strong>
+          <span class="chart-sub">Keep product, quantity, price, discount, returned flag; ignore cashier and receipt time.</span>
+        </div>
+        <div class="ct-step">
+          <span class="tag story">04 · Algorithm</span>
+          <strong>Precise ordered steps</strong>
+          <span class="chart-sub">If not returned: qty × price − discount; sum by product; report highest total.</span>
+        </div>
+      </div>
+
+      <!-- Interactive Week A Ledger -->
+      <div class="figure-frame breakout">
+        <div class="figure-header">
+          <div>
+            <div class="chart-title">Riverside Transaction Lines: February 2–8, 2026</div>
+            <div class="chart-sub">Units: U.S. dollars · 8 lines across 3 products · Toggle definition or simulate a promo/return</div>
+          </div>
+          <div class="btn-row" role="group" aria-label="Ledger inspection controls">
+            <button type="button" class="btn btn-tab active" id="ledger-mode-net" aria-pressed="true" onclick="setLedgerMode('net')">Net Sales</button>
+            <button type="button" class="btn btn-tab" id="ledger-mode-gross" aria-pressed="false" onclick="setLedgerMode('gross')">Gross Sales</button>
+            <button type="button" class="btn" id="ledger-sim-toggle" aria-pressed="false" onclick="toggleFebSim()">Simulate 20% discount + 1 return</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="newsroom-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Line ID</th>
+                <th>Product</th>
+                <th class="num">Qty</th>
+                <th class="num">Unit Price</th>
+                <th class="num">Discount</th>
+                <th>Returned</th>
+                <th class="num" id="ledger-col-head">Net Sales</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="stat-row" id="ledger-summary-stats">
+          <div class="stat">
+            <span class="stat-label">Cotton Sheet Set Queen</span>
+            <span class="figure-value" id="feb-sheet-val">$356.00</span>
+            <span class="stat-delta" id="feb-sheet-meta">4 units · Rank #1</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Ceramic Mug Set (4)</span>
+            <span class="figure-value" id="feb-mug-val">$120.00</span>
+            <span class="stat-delta neutral" id="feb-mug-meta">5 units (most units sold) · Rank #2</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Scented Candle Trio</span>
+            <span class="figure-value" id="feb-candle-val">$87.00</span>
+            <span class="stat-delta neutral" id="feb-candle-meta">3 units · Rank #3</span>
+          </div>
+        </div>
+
+        <div class="aside-panel" id="ledger-insight-box">
+          <strong>Why this week misleads verification:</strong> In the actual February 2–8 records, every discount is <code class="inline-code">$0.00</code> and zero items were returned. Toggling between <span class="hl-1">Net Sales</span> and <span class="hl-2">Gross Sales</span> changes nothing—every product prints the exact same dollar total. Click <em>Simulate 20% discount + 1 return</em> above to see how one promotion immediately splits the two definitions. Notice also that the mug set sold the most <em>units</em> (5), while the sheet set generated the most <em>revenue</em> ($356.00) because its unit price ($89.00) is nearly four times higher.
+        </div>
+        <div class="source">Source: HarborPoint Retail Group POS extract, Riverside store (S02), February 2–8, 2026 (Chapter 1, Table 1.3).</div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PYTHON NOTEBOOK & EXECUTION ORDER -->
+    <section class="section-block reveal" id="sec-03">
+      <div class="section-head">
+        <span class="section-index">03 · Python in Practice &amp; Notebook Discipline</span>
+        <h2 class="section-title">A notebook runtime remembers every cell you ran—even the ones you ran twice</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Jordan reproduces the hand calculation in a Google Colab notebook, pairing Markdown cells (for the question, definitions, and limits) with code cells (for arithmetic). Even a literal, un-clever first program—such as <code class="inline-code">mug_set = 1 * 24.00 + 3 * 24.00 + 1 * 24.00</code>—has four decisive advantages over clicking in a spreadsheet: <strong>reading is judging</strong>, <strong>code is precise</strong>, <strong>code is reproducible</strong>, and <strong>code scales</strong> from eight lines to forty thousand.
+        </p>
+        <p>
+          Yet notebooks carry a subtle runtime hazard. The Python kernel remembers variables in the <em>order cells actually executed</em>, not the order they sit on the page. Running a markdown cell twice produces a plausible, wrong number with zero error message.
+        </p>
+      </div>
+
+      <!-- Interactive Notebook Execution-Order Simulator -->
+      <div class="notebook-shell breakout">
+        <div class="nb-cells">
+          <div class="chart-title">Interactive Notebook Kernel Simulator</div>
+          <div class="chart-sub">Click Run on cells in any order, or use a preset sequence to observe silent state corruption</div>
+
+          <div class="nb-cell" id="nb-cell-1">
+            <span class="nb-prompt" id="nb-prompt-1">[ ]</span>
+            <code class="nb-code">price = 24</code>
+            <button type="button" class="btn" onclick="runNbCell(1)">Run Cell 1</button>
+          </div>
+          <div class="nb-cell" id="nb-cell-2">
+            <span class="nb-prompt" id="nb-prompt-2">[ ]</span>
+            <code class="nb-code">price = price - 4  # $4 markdown</code>
+            <button type="button" class="btn" onclick="runNbCell(2)">Run Cell 2</button>
+          </div>
+          <div class="nb-cell" id="nb-cell-3">
+            <span class="nb-prompt" id="nb-prompt-3">[ ]</span>
+            <code class="nb-code">print(3 * price)</code>
+            <button type="button" class="btn" onclick="runNbCell(3)">Run Cell 3</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="restartAndRunAll()">Restart Runtime &amp; Run All</button>
+            <button type="button" class="btn" onclick="runPresetOrder('double')">Simulate: 1 → 2 → 2 → 3</button>
+            <button type="button" class="btn" onclick="runPresetOrder('ex7')">Exercise 7: 1 → 2 → 2 → 2 → 3</button>
+            <button type="button" class="btn" onclick="restartKernelOnly()">Restart Only (Empty)</button>
+          </div>
+        </div>
+
+        <div class="nb-state-panel" aria-live="polite">
+          <div class="stat-label">Kernel Memory &amp; Execution Log</div>
+          <div>
+            <span class="tag" id="nb-price-badge">price = undefined</span>
+            <span class="tag" id="nb-step-badge">Executions: 0</span>
+          </div>
+          <div class="nb-output-box" id="nb-output-box">
+            <span id="nb-output-text">Run cells or click “Restart Runtime &amp; Run All” to inspect Cell 3’s output.</span>
+          </div>
+          <div class="chart-sub" id="nb-diagnosis">
+            Expected top-to-bottom result: <strong>60</strong> (<code class="inline-code">3 × (24 − 4)</code>). Always restart and run all cells from the top before trusting or sharing a notebook.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: WORKING WITH AI, CRIT, AND THE VERIFICATION REVEAL -->
+    <section class="section-block reveal" id="sec-04">
+      <div class="section-head">
+        <span class="section-index">04 · CRIT Prompting &amp; The Verification Trap</span>
+        <h2 class="section-title">The AI’s program matched February to the cent—then failed on January by $106.80</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Jordan next asks a generative AI assistant for Python code using Woods’s <strong>CRIT</strong> framework—<em>Context, Role, Interview, Task</em>. Crucially, the assistant’s Interview asks two clarifying questions (“Does last week mean Monday–Sunday?” and “Are all three products included?”), yet never asks what “sales revenue” means. And Jordan, having just spoken to Wen Zhao, forgets to put the net-sales formula into the Context.
+        </p>
+        <p>
+          This is how <strong>confabulation</strong> appears in analytics (NIST, 2024): rarely as a wild fabrication, and almost always as clean, idiomatic code that executes without error while quietly solving a slightly different problem. Because human <strong>automation bias</strong>—both omission and commission errors—cannot be cured by mere awareness (Parasuraman &amp; Manzey, 2010), checking must be built into the workflow itself.
+        </p>
+      </div>
+
+      <!-- Interactive CRIT Inspector -->
+      <div class="figure-frame breakout">
+        <div class="figure-header">
+          <div>
+            <div class="chart-title">Jordan’s CRIT Prompt—and the Single Omitted Line</div>
+            <div class="chart-sub">Inspect what Jordan specified vs. what the Interview missed</div>
+          </div>
+          <button type="button" class="btn btn-tab" id="crit-fix-btn" aria-pressed="false" onclick="toggleCritFix()">Show Corrected CRIT Context</button>
+        </div>
+
+        <div class="crit-grid">
+          <div class="crit-part alert" id="crit-context-card">
+            <span class="tag story" id="crit-context-tag">C · Context (Incomplete)</span>
+            <strong>What Jordan provided</strong>
+            <p class="chart-sub" id="crit-context-text">
+              “Home-goods retailer. Manager asked which of three products brought in the most sales revenue at Riverside last week (Feb 2–8, 2026). Eight lines with product, quantity, unit price, discount, and returned status. Beginner in Google Colab.”
+            </p>
+          </div>
+          <div class="crit-part">
+            <span class="tag">R · Role</span>
+            <strong>Cast the expert</strong>
+            <p class="chart-sub">“Act as a business data analyst and Python tutor.”</p>
+          </div>
+          <div class="crit-part">
+            <span class="tag compare">I · Interview (Missed Revenue Definition)</span>
+            <strong>Up to 3 clarifying questions, one at a time</strong>
+            <p class="chart-sub">Asked about Monday–Sunday and whether all 3 products were present—never asked whether revenue meant gross list price or net sales after discounts and returns.</p>
+          </div>
+          <div class="crit-part">
+            <span class="tag">T · Task</span>
+            <strong>Clear output request</strong>
+            <p class="chart-sub">“Write a short Python program that totals sales revenue by product, ranks highest to lowest, explains each part, and tells me how to check it.”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          On February 2–8, the AI’s code prints <code class="inline-code">Cotton Sheet Set Queen $356.00</code>, <code class="inline-code">Ceramic Mug Set (4) $120.00</code>, <code class="inline-code">Scented Candle Trio $87.00</code>—an exact match to Jordan’s hand calculation. Why isn’t that proof? Because a match proves only that two independent methods agree <em>on inputs that never exercise discounts or returns</em>.
+        </p>
+        <p>
+          To test the hidden logic, Jordan picks an <strong>independent reference</strong> designed to exercise what February missed: HarborPoint’s January 12–18 promotion week (20% off bedding, plus a returned sheet set), and later checks April 6–12 (10% off candles, plus a 2-unit sheet set return). Switch weeks below to watch <span class="hl-2">the AI’s unverified gross-sales code</span> diverge sharply from <span class="hl-1">HarborPoint’s verified net-sales truth</span>.
+        </p>
+      </div>
+
+      <!-- BREAKOUT CENTERPIECE DATA FIGURE -->
+      <div class="figure-frame breakout" id="smoking-gun-figure">
+        <div class="figure-header">
+          <div>
+            <div class="chart-title" id="chart-week-title">Week B (Jan 12–18, 2026): Gross Sales Reverses the Ranking</div>
+            <div class="chart-sub" id="chart-week-sub">Comparison of verified Net Sales vs. unverified AI Gross Sales (USD, Riverside S02)</div>
+          </div>
+          <div class="btn-row" role="group" aria-label="Select test week">
+            <button type="button" class="btn btn-tab" id="week-btn-feb" aria-pressed="false" onclick="setChartWeek('feb')">Feb 2–8 (Zero Trap)</button>
+            <button type="button" class="btn btn-tab active" id="week-btn-jan" aria-pressed="true" onclick="setChartWeek('jan')">Jan 12–18 (Rank Reversal)</button>
+            <button type="button" class="btn btn-tab" id="week-btn-apr" aria-pressed="false" onclick="setChartWeek('apr')">Apr 6–12 (Exercise 8)</button>
+          </div>
+        </div>
+
+        <div class="chart-box" id="comparison-chart-container" aria-live="polite">
+          <!-- Rendered cleanly via JS SVG builder -->
+        </div>
+
+        <!-- 3 Ink-Ruled Stat Readouts Under Chart -->
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">Verified Net-Sales Leader</span>
+            <span class="figure-value" id="stat-net-leader">Scented Candle Trio</span>
+            <span class="stat-delta" id="stat-net-leader-amt">$116.00 · Sheet Set is #3 ($71.20)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Unverified AI Gross Leader</span>
+            <span class="figure-value" id="stat-gross-leader">Cotton Sheet Set</span>
+            <span class="stat-delta compare" id="stat-gross-leader-amt">$178.00 · Inflated by $106.80</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Unreported Overstatement</span>
+            <span class="figure-value" id="stat-gap-total">$106.80</span>
+            <span class="stat-delta neutral" id="stat-gap-note">Discounts &amp; returns silently ignored</span>
+          </div>
+        </div>
+
+        <div class="source" id="chart-source-line">Source: HarborPoint Riverside (S02), Tables 1.3, 1.5, and Exercise 8. Direct end labels replace detached legends.</div>
+      </div>
+
+      <!-- Code Diff Inspector -->
+      <div class="code-compare breakout">
+        <div class="code-panel buggy">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag compare">Unverified AI Program (Gross Sales)</span>
+            <span class="chart-sub">ai_revenue_week_a.py</span>
+          </div>
+          <pre class="code-block"><code>revenue = {}
+for line in sales:
+<span class="code-line-highlight-bad">    amount = line["quantity"] * line["unit_price"]</span>
+    revenue[line["product"]] = revenue.get(line["product"], 0) + amount</code></pre>
+          <p class="chart-sub">
+            The dictionary stores <code class="inline-code">"discount"</code> and <code class="inline-code">"returned"</code> fields, making the code <em>look</em> complete—yet this single line ignores both columns completely.
+          </p>
+        </div>
+
+        <div class="code-panel fixed">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag story">Corrected Program (Net Sales)</span>
+            <span class="chart-sub">net_sales_week_b.py</span>
+          </div>
+          <pre class="code-block"><code>net_sales = {}
+for line in sales:
+<span class="code-line-highlight-good">    if line["returned"]:</span>
+<span class="code-line-highlight-good">        continue  # returned line adds nothing</span>
+<span class="code-line-highlight-good">    amount = line["quantity"] * line["unit_price"] - line["discount"]</span>
+    net_sales[line["product"]] = net_sales.get(line["product"], 0) + amount</code></pre>
+          <p class="chart-sub">
+            Drops returned lines first, then subtracts the line discount—matching hand calculations on February, January, and April.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: RESEARCH & BOUNDARY TESTING -->
+    <section class="section-block reveal" id="sec-05">
+      <div class="section-head">
+        <span class="section-index">05 · Empirical Evidence &amp; Verification Habits</span>
+        <h2 class="section-title">Faster output does not mean better judgment—and two passing weeks still aren’t proof</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Empirical studies of AI-assisted work reinforce Jordan’s experience. Speed and fluency depend sharply on the task, the user’s existing mastery, and whether verification guardrails are present. Across controlled experiments and field trials, unguarded AI assistance frequently trades long-term skill or hidden accuracy for short-term speed.
+        </p>
+      </div>
+
+      <!-- Research Evidence Grid -->
+      <div class="study-grid breakout">
+        <div class="study-card">
+          <span class="tag">Standardized Task · Peng et al. (2023)</span>
+          <div class="figure-value">55.8% faster</div>
+          <p class="chart-sub">Professional programmers built a small web server 55.8% faster with Copilot, though the experiment covered a single standardized task and did not evaluate code quality.</p>
+        </div>
+        <div class="study-card">
+          <span class="tag compare">Mature Codebases · Becker et al. (2025)</span>
+          <div class="figure-value">+19% slower</div>
+          <p class="chart-sub">Experienced open-source developers working on their own mature repositories took 19% <em>longer</em> with AI tools—even though they expected to be 24% faster and believed afterward they had sped up.</p>
+        </div>
+        <div class="study-card">
+          <span class="tag story">Jagged Frontier · Dell’Acqua et al. (2023)</span>
+          <div class="figure-value">−19 pts accuracy</div>
+          <p class="chart-sub">Consultants saw speed and quality gains inside AI’s capability frontier, but were 19 percentage points less likely to reach the right answer on a task just outside that frontier.</p>
+        </div>
+        <div class="study-card">
+          <span class="tag error">Learning Harm · Bastani et al. (2025)</span>
+          <div class="figure-value">−17% without AI</div>
+          <p class="chart-sub">High-school math students given unguarded AI chat scored higher in practice, then performed 17% worse on exams without it; a tutor with learning guardrails avoided the harm. Novices can finish with an “illusion of competence” (Prather et al., 2024).</p>
+        </div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Even after Jordan’s corrected program passes both February and January, it is still not proven for every edge case. What happens when a product sells zero units (like sheet sets during February 9–15), or when a line has a missing price or zero quantity? Predict each verification case below before revealing the outcome.
+        </p>
+      </div>
+
+      <!-- Interactive Predict-Then-Reveal Verification Cards -->
+      <div class="quiz-grid breakout">
+        <div class="quiz-card">
+          <span class="tag">Test Case 01 · Zero Sales Week</span>
+          <strong>Feb 9–15: Zero sheet sets sold</strong>
+          <p class="chart-sub">If Riverside sells zero Cotton Sheet Sets during Feb 9–15, what does the corrected loop print for that product?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'a', false)">Prints “Cotton Sheet Set Queen $0.00”</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'b', true)">Omits Cotton Sheet Set entirely from output</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'c', false)">Raises a ZeroDivisionError</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-card">
+          <span class="tag">Test Case 02 · Apr 6–12 Winner</span>
+          <strong>Does the buggy code change the April #1 winner?</strong>
+          <p class="chart-sub">In Exercise 8 (12 lines: 10% candle discount + 2-unit sheet set return), does Gross vs. Net change which product finishes #1?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'a', false)">Yes—Mug Set wins under Net Sales</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'b', true)">No—Sheet Set stays #1 ($178 Net vs $356 Gross), masking a $189.60 total error</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-card">
+          <span class="tag">Test Case 03 · Ethics &amp; PII</span>
+          <strong>Loyalty names &amp; emails appear in next extract</strong>
+          <p class="chart-sub">Before pasting a future customer-level extract into an AI assistant or public GitHub repo, what must Jordan do?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'a', false)">Ask the AI to promise not to store the emails</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'b', true)">Strip/anonymize PII first and use synthetic data for public repos</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PROPORTIONATE DECISION & NINE-STAGE METHOD -->
+    <section class="section-block reveal" id="sec-06">
+      <div class="section-head">
+        <span class="section-index">06 · Decide, Communicate &amp; Publish</span>
+        <h2 class="section-title">Match the strength of the recommendation to the strength of the evidence</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          With verified calculations in hand, Jordan practices <strong>thought leadership</strong>—joining critical thinking, creativity (noting whether profit per display slot might matter more than revenue), and clear communication. Because a front display table for March is a modest, reversible choice, one week of verified net sales is enough to support trying the Cotton Sheet Set Queen—so long as Jordan states its limits honestly and offers a multi-week check before April.
+        </p>
+      </div>
+
+      <!-- Audience Reframing Toggle -->
+      <div class="audience-box breakout">
+        <div class="figure-header">
+          <div>
+            <div class="chart-title">Tailoring the Verified Finding to Its Reader</div>
+            <div class="chart-sub">Switch audience to compare decision framing, store execution, and reproducibility documentation</div>
+          </div>
+          <div class="btn-row" role="group" aria-label="Audience perspective selector">
+            <button type="button" class="btn btn-tab active" id="aud-btn-ravi" aria-pressed="true" onclick="setAudience('ravi')">VP Ravi Mehta (Decision)</button>
+            <button type="button" class="btn btn-tab" id="aud-btn-store" aria-pressed="false" onclick="setAudience('store')">Store Manager (Under 80 words)</button>
+            <button type="button" class="btn btn-tab" id="aud-btn-readme" aria-pressed="false" onclick="setAudience('readme')">GitHub README (Publish)</button>
+          </div>
+        </div>
+        <div id="aud-content" aria-live="polite">
+          <span class="tag story" id="aud-tag">Decision Checkpoint · Executive Reply</span>
+          <p id="aud-text" style="margin-top: var(--space-sm); max-width: 65ch;">
+            “Last week (Feb 2–8) at Riverside, the Cotton Sheet Set Queen led net sales with $356, ahead of the Ceramic Mug Set ($120) and Scented Candle Trio ($87). I verified this by hand and in code, and tested the code on a January week with discounts and returns. One week is thin evidence, so I’d treat this as support for trying the sheet set on the March table rather than a general ranking. If helpful, I can compare several weeks before the April reset.”
+          </p>
+        </div>
+      </div>
+
+      <!-- Nine-Stage Methodology Summary -->
+      <div class="figure-frame breakout">
+        <div class="chart-title">The Nine-Stage Analytical Methodology Applied to Riverside</div>
+        <div class="stages-grid">
+          <div class="stage-item">
+            <span class="tag">01 · Frame</span>
+            <strong>Settle definitions</strong>
+            <span class="chart-sub">Confirm net sales and Monday–Sunday week with Wen Zhao.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">02 · Direct</span>
+            <strong>Write CRIT prompt</strong>
+            <span class="chart-sub">Include Context, Role, Interview, and Task—never omit definitions.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">03 · Inspect</span>
+            <strong>Read the lines</strong>
+            <span class="chart-sub">Verify unit of observation (transaction line) and 8 February rows.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">04 · Prepare</span>
+            <strong>Check cleanliness</strong>
+            <span class="chart-sub">Eight clean lines inspected by eye; nothing to impute.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">05 · Analyze</span>
+            <strong>Hand + Python</strong>
+            <span class="chart-sub">Compute net sales by product manually, then reproduce in code.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">06 · Visualize</span>
+            <strong>Right-sized display</strong>
+            <span class="chart-sub">Three-row summary table for one week; grouped bars across weeks.</span>
+          </div>
+          <div class="stage-item highlight">
+            <span class="tag story">07 · Verify</span>
+            <strong>Stress-test edge cases</strong>
+            <span class="chart-sub">Test on Jan 12–18 (discounts + returns) to catch gross-sales bug.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">08 · Decide</span>
+            <strong>Calibrated claim</strong>
+            <span class="chart-sub">Recommend reversible March trial while flagging 1-week sample limit.</span>
+          </div>
+          <div class="stage-item">
+            <span class="tag">09 · Publish</span>
+            <strong>Restart &amp; Run All</strong>
+            <span class="chart-sub">Clean run from top to bottom; save notebook and README to GitHub.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES NOTE -->
+    <footer class="footer-note">
+      <div>
+        <strong>Sources &amp; Grounding:</strong> All scenarios, transaction lines, Python snippets, and analytical frameworks are drawn from Chapter 1, <em>The AI-Enabled Business Professional</em> (HarborPoint Retail Group case). Research references cited in plain text: Bostrom &amp; Heinen (1977) on socio-technical systems; Wing (2006) on computational thinking; Facione (1990) on critical thinking; Parasuraman &amp; Manzey (2010) on automation bias; NIST AI 600-1 (2024) on confabulation; Shneiderman (2020) on human-centered AI; Woods on the CRIT framework; Peng et al. (2023), Becker et al. (2025), Dell’Acqua et al. (2023), Bastani et al. (2025), and Prather et al. (2024) on AI-assisted programming and learning.
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Socio-Technical Explorer Data & Handler
+    const socioLayers = {
+      people: {
+        tag: `Layer 01 · People`,
+        title: `Decision makers, data owners, and analysts`,
+        body: `Ravi owns the March display decision, Riverside staff build the table, Wen Zhao governs HarborPoint’s data definitions, and Jordan is accountable for the analysis.`,
+        failure: `<strong>How this layer fails:</strong> A cashier rings up a promotion incorrectly, or an analyst guesses a revenue definition instead of checking with the data owner.`
+      },
+      processes: {
+        tag: `Layer 02 · Processes`,
+        title: `Store operations and weekly reporting cadence`,
+        body: `Checkout scanning, return processing, promotional markdowns, and HarborPoint’s Monday–Sunday weekly reporting cycle shape every record before analysis starts.`,
+        failure: `<strong>How this layer fails:</strong> A return is processed days after the sale on the original line, causing a closed week’s net sales total to drop retroactively.`
+      },
+      data: {
+        tag: `Layer 03 · Data`,
+        title: `Transaction lines and organizational definitions`,
+        body: `Each row is one product on one receipt, storing quantity, unit price, discount, and return status—governed by Wen Zhao’s formal net-sales formula.`,
+        failure: `<strong>How this layer fails:</strong> Two teams define “sales revenue” differently (gross list price vs. net sales), reporting conflicting totals from identical records.`
+      },
+      technology: {
+        tag: `Layer 04 · Technology`,
+        title: `POS hardware, exports, notebooks, and AI assistants`,
+        body: `The point-of-sale system captures receipts, Colab runs Python calculations in cells, and an AI assistant drafts candidate scripts from English prompts.`,
+        failure: `<strong>How this layer fails:</strong> A script compiles cleanly yet ignores the discount and returned columns—or a notebook cell runs twice out of order.`
+      }
+    };
+
+    function selectSocio(key) {
+      const data = socioLayers[key];
+      if (!data) return;
+      const keys = [`people`, `processes`, `data`, `technology`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`socio-btn-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+      const tagEl = document.getElementById(`socio-detail-tag`);
+      const titleEl = document.getElementById(`socio-detail-title`);
+      const bodyEl = document.getElementById(`socio-detail-body`);
+      const failEl = document.getElementById(`socio-detail-failure`);
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (failEl) failEl.innerHTML = data.failure;
+    }
+
+    // 2. Week A Transaction Ledger Explorer
+    const febLines = [
+      { date: `Feb 3`, id: `L0003144`, product: `Cotton Sheet Set Queen`, qty: 3, price: 89, disc: 0, returned: false, simDisc: 53.40, simRet: false },
+      { date: `Feb 5`, id: `L0003287`, product: `Ceramic Mug Set (4)`, qty: 1, price: 24, disc: 0, returned: false, simDisc: 0, simRet: false },
+      { date: `Feb 5`, id: `L0003301`, product: `Ceramic Mug Set (4)`, qty: 3, price: 24, disc: 0, returned: false, simDisc: 0, simRet: false },
+      { date: `Feb 6`, id: `L0003405`, product: `Scented Candle Trio`, qty: 1, price: 29, disc: 0, returned: false, simDisc: 0, simRet: false },
+      { date: `Feb 7`, id: `L0003538`, product: `Cotton Sheet Set Queen`, qty: 1, price: 89, disc: 0, returned: false, simDisc: 17.80, simRet: true },
+      { date: `Feb 7`, id: `L0003539`, product: `Ceramic Mug Set (4)`, qty: 1, price: 24, disc: 0, returned: false, simDisc: 0, simRet: false },
+      { date: `Feb 8`, id: `L0003635`, product: `Scented Candle Trio`, qty: 1, price: 29, disc: 0, returned: false, simDisc: 0, simRet: false },
+      { date: `Feb 8`, id: `L0003639`, product: `Scented Candle Trio`, qty: 1, price: 29, disc: 0, returned: false, simDisc: 0, simRet: false }
+    ];
+
+    let ledgerMode = `net`;
+    let febSimulated = false;
+
+    function fmtMoney(val) {
+      return `$` + val.toFixed(2);
+    }
+
+    function setLedgerMode(mode) {
+      ledgerMode = mode;
+      const netBtn = document.getElementById(`ledger-mode-net`);
+      const grossBtn = document.getElementById(`ledger-mode-gross`);
+      if (netBtn) {
+        netBtn.classList.toggle(`active`, mode === `net`);
+        netBtn.setAttribute(`aria-pressed`, mode === `net` ? `true` : `false`);
+      }
+      if (grossBtn) {
+        grossBtn.classList.toggle(`active`, mode === `gross`);
+        grossBtn.setAttribute(`aria-pressed`, mode === `gross` ? `true` : `false`);
+      }
+      renderFebLedger();
+    }
+
+    function toggleFebSim() {
+      febSimulated = !febSimulated;
+      const simBtn = document.getElementById(`ledger-sim-toggle`);
+      if (simBtn) {
+        simBtn.classList.toggle(`active`, febSimulated);
+        simBtn.setAttribute(`aria-pressed`, febSimulated ? `true` : `false`);
+        simBtn.textContent = febSimulated ? `Reset to Actual Feb 2–8` : `Simulate 20% discount + 1 return`;
+      }
+      renderFebLedger();
+    }
+
+    function renderFebLedger() {
+      const tbody = document.getElementById(`ledger-tbody`);
+      const colHead = document.getElementById(`ledger-col-head`);
+      if (!tbody) return;
+      if (colHead) colHead.textContent = ledgerMode === `net` ? `Net Sales` : `Gross Sales`;
+
+      const totals = { sheet: 0, mug: 0, candle: 0 };
+      let html = ``;
+
+      febLines.forEach(function (row) {
+        const disc = febSimulated ? row.simDisc : row.disc;
+        const ret = febSimulated ? row.simRet : row.returned;
+        const gross = row.qty * row.price;
+        const net = ret ? 0 : gross - disc;
+        const shown = ledgerMode === `net` ? net : gross;
+
+        if (row.product === `Cotton Sheet Set Queen`) totals.sheet += shown;
+        if (row.product === `Ceramic Mug Set (4)`) totals.mug += shown;
+        if (row.product === `Scented Candle Trio`) totals.candle += shown;
+
+        const rowClass = (febSimulated && (disc > 0 || ret)) ? (ret && ledgerMode === `net` ? `row-returned` : `row-highlight`) : ``;
+        html += `<tr class="${rowClass}">
+          <td>${row.date}</td>
+          <td>${row.id}</td>
+          <td>${row.product}</td>
+          <td class="num">${row.qty}</td>
+          <td class="num">${fmtMoney(row.price)}</td>
+          <td class="num">${fmtMoney(disc)}</td>
+          <td>${ret ? `Yes` : `No`}</td>
+          <td class="num"><strong>${fmtMoney(shown)}</strong></td>
+        </tr>`;
+      });
+
+      tbody.innerHTML = html;
+
+      const ranks = [
+        { key: `sheet`, val: totals.sheet },
+        { key: `mug`, val: totals.mug },
+        { key: `candle`, val: totals.candle }
+      ].sort(function (a, b) { return b.val - a.val; });
+
+      const rankOf = {};
+      ranks.forEach(function (item, idx) { rankOf[item.key] = idx + 1; });
+
+      const sVal = document.getElementById(`feb-sheet-val`);
+      const mVal = document.getElementById(`feb-mug-val`);
+      const cVal = document.getElementById(`feb-candle-val`);
+      const sMeta = document.getElementById(`feb-sheet-meta`);
+      const mMeta = document.getElementById(`feb-mug-meta`);
+      const cMeta = document.getElementById(`feb-candle-meta`);
+
+      if (sVal) sVal.textContent = fmtMoney(totals.sheet);
+      if (mVal) mVal.textContent = fmtMoney(totals.mug);
+      if (cVal) cVal.textContent = fmtMoney(totals.candle);
+      if (sMeta) sMeta.textContent = (febSimulated && ledgerMode === `net` ? `3 kept, 1 returned` : `4 units`) + ` · Rank #${rankOf.sheet}`;
+      if (mMeta) mMeta.textContent = `5 units (most units sold) · Rank #${rankOf.mug}`;
+      if (cMeta) cMeta.textContent = `3 units · Rank #${rankOf.candle}`;
+    }
+
+    // 3. Notebook Execution-Order Simulator
+    let nbState = {
+      price: undefined,
+      execCount: 0,
+      lastCell: null,
+      prompts: { 1: `[ ]`, 2: `[ ]`, 3: `[ ]` }
+    };
+
+    function renderNbState(outputHtml, isError, diagnosisHtml) {
+      const p1 = document.getElementById(`nb-prompt-1`);
+      const p2 = document.getElementById(`nb-prompt-2`);
+      const p3 = document.getElementById(`nb-prompt-3`);
+      if (p1) p1.textContent = nbState.prompts[1];
+      if (p2) p2.textContent = nbState.prompts[2];
+      if (p3) p3.textContent = nbState.prompts[3];
+
+      [1, 2, 3].forEach(function (i) {
+        const cell = document.getElementById(`nb-cell-` + i);
+        if (cell) cell.classList.toggle(`ran-last`, nbState.lastCell === i);
+      });
+
+      const priceBadge = document.getElementById(`nb-price-badge`);
+      const stepBadge = document.getElementById(`nb-step-badge`);
+      const outBox = document.getElementById(`nb-output-box`);
+      const outText = document.getElementById(`nb-output-text`);
+      const diag = document.getElementById(`nb-diagnosis`);
+
+      if (priceBadge) priceBadge.textContent = nbState.price === undefined ? `price = undefined` : `price = ${nbState.price}`;
+      if (stepBadge) stepBadge.textContent = `Executions: ${nbState.execCount}`;
+      if (outBox) outBox.classList.toggle(`is-error`, Boolean(isError));
+      if (outText) outText.innerHTML = outputHtml;
+      if (diag && diagnosisHtml) diag.innerHTML = diagnosisHtml;
+    }
+
+    function runNbCell(cellNum) {
+      nbState.execCount += 1;
+      nbState.lastCell = cellNum;
+      nbState.prompts[cellNum] = `[${nbState.execCount}]`;
+
+      if (cellNum === 1) {
+        nbState.price = 24;
+        renderNbState(
+          `Assigned <code class="inline-code">price = 24</code> silently (no printed output).`,
+          false,
+          `Cell 1 initialized <code class="inline-code">price</code> to 24 in kernel memory.`
+        );
+      } else if (cellNum === 2) {
+        if (nbState.price === undefined) {
+          renderNbState(
+            `NameError: name 'price' is not defined`,
+            true,
+            `Cell 2 cannot subtract 4 because <code class="inline-code">price</code> does not exist until Cell 1 runs.`
+          );
+        } else {
+          nbState.price = nbState.price - 4;
+          renderNbState(
+            `Updated <code class="inline-code">price</code> in memory to <strong>${nbState.price}</strong>.`,
+            false,
+            nbState.price < 20
+              ? `<strong>Warning:</strong> Cell 2 has now applied the $4 markdown more than once, and Python raised no error.`
+              : `Cell 2 applied the $4 markdown once (<code class="inline-code">price = 20</code>).`
+          );
+        }
+      } else if (cellNum === 3) {
+        if (nbState.price === undefined) {
+          renderNbState(
+            `NameError: name 'price' is not defined`,
+            true,
+            `<strong>Fresh runtime failure:</strong> Running Cell 3 before Cell 1 fails because the kernel starts empty.`
+          );
+        } else {
+          const res = 3 * nbState.price;
+          const ok = res === 60;
+          renderNbState(
+            `Cell 3 output: <strong>${res}</strong>`,
+            false,
+            ok
+              ? `Matches top-to-bottom notebook order (<code class="inline-code">3 × 20 = 60</code>).`
+              : `<strong>Silent error:</strong> Output is <strong>${res}</strong> instead of 60 because Cell 2 altered <code class="inline-code">price</code> (${nbState.price}) out of order.`
+          );
+        }
+      }
+    }
+
+    function restartKernelOnly() {
+      nbState = { price: undefined, execCount: 0, lastCell: null, prompts: { 1: `[ ]`, 2: `[ ]`, 3: `[ ]` } };
+      renderNbState(
+        `Runtime restarted. Memory cleared.`,
+        false,
+        `Try clicking <strong>Run Cell 3</strong> first to observe a <code class="inline-code">NameError</code>, or run top-to-bottom.`
+      );
+    }
+
+    function restartAndRunAll() {
+      nbState = { price: undefined, execCount: 0, lastCell: null, prompts: { 1: `[ ]`, 2: `[ ]`, 3: `[ ]` } };
+      runNbCell(1);
+      runNbCell(2);
+      runNbCell(3);
+    }
+
+    function runPresetOrder(preset) {
+      nbState = { price: undefined, execCount: 0, lastCell: null, prompts: { 1: `[ ]`, 2: `[ ]`, 3: `[ ]` } };
+      if (preset === `double`) {
+        runNbCell(1);
+        runNbCell(2);
+        runNbCell(2);
+        runNbCell(3);
+      } else if (preset === `ex7`) {
+        runNbCell(1);
+        runNbCell(2);
+        runNbCell(2);
+        runNbCell(2);
+        runNbCell(3);
+      }
+    }
+
+    // 4. CRIT Fix Toggle
+    let critFixed = false;
+    function toggleCritFix() {
+      critFixed = !critFixed;
+      const btn = document.getElementById(`crit-fix-btn`);
+      const tag = document.getElementById(`crit-context-tag`);
+      const text = document.getElementById(`crit-context-text`);
+      if (btn) {
+        btn.classList.toggle(`active`, critFixed);
+        btn.setAttribute(`aria-pressed`, critFixed ? `true` : `false`);
+        btn.textContent = critFixed ? `Show Jordan’s Original Context` : `Show Corrected CRIT Context`;
+      }
+      if (tag) {
+        tag.textContent = critFixed ? `C · Context (Fixed with Definition)` : `C · Context (Incomplete)`;
+        tag.className = critFixed ? `tag positive` : `tag story`;
+      }
+      if (text) {
+        text.innerHTML = critFixed
+          ? `“Home-goods retailer. Manager asked which of three products brought in the most sales revenue at Riverside last week (Feb 2–8, 2026). <strong>Here, sales revenue means net sales: quantity × unit price − discount, and returned lines count as zero.</strong> Eight lines follow. Beginner in Google Colab.”`
+          : `“Home-goods retailer. Manager asked which of three products brought in the most sales revenue at Riverside last week (Feb 2–8, 2026). Eight lines with product, quantity, unit price, discount, and returned status. Beginner in Google Colab.”`;
+      }
+    }
+
+    // 5. Smoking Gun Comparison Chart (Week A / B / C)
+    const weekChartData = {
+      feb: {
+        title: `Week A (Feb 2–8, 2026): Both Methods Agree—By Accident`,
+        sub: `Zero discounts and zero returns let Gross Sales masquerade as Net Sales (USD, Riverside S02)`,
+        maxVal: 400,
+        ticks: [0, 100, 200, 300, 400],
+        items: [
+          { name: `Cotton Sheet Set Queen`, net: 356.00, gross: 356.00 },
+          { name: `Ceramic Mug Set (4)`, net: 120.00, gross: 120.00 },
+          { name: `Scented Candle Trio`, net: 87.00, gross: 87.00 }
+        ],
+        netLeader: `Cotton Sheet Set`,
+        netLeaderAmt: `$356.00 · 4 units (#1)`,
+        grossLeader: `Cotton Sheet Set`,
+        grossLeaderAmt: `$356.00 · Exact tie ($0.00 gap)`,
+        gapTotal: `$0.00`,
+        gapNote: `Neither discounts nor returns occurred`
+      },
+      jan: {
+        title: `Week B (Jan 12–18, 2026): Gross Sales Reverses the Ranking`,
+        sub: `20% bedding discount + 1 returned sheet set drop Cotton Sheet Set from #1 to #3 (USD, Riverside S02)`,
+        maxVal: 200,
+        ticks: [0, 50, 100, 150, 200],
+        items: [
+          { name: `Scented Candle Trio`, net: 116.00, gross: 116.00 },
+          { name: `Ceramic Mug Set (4)`, net: 72.00, gross: 72.00 },
+          { name: `Cotton Sheet Set Queen`, net: 71.20, gross: 178.00 }
+        ],
+        netLeader: `Scented Candle Trio`,
+        netLeaderAmt: `$116.00 · Sheet Set is #3 ($71.20)`,
+        grossLeader: `Cotton Sheet Set`,
+        grossLeaderAmt: `$178.00 · Overstated by $106.80`,
+        gapTotal: `$106.80`,
+        gapNote: `1 returned line ($89) + 1 discount ($17.80)`
+      },
+      apr: {
+        title: `Week C (Apr 6–12, 2026): Same Winner, $189.60 Overstatement`,
+        sub: `10% candle discounts + 2-unit sheet set return inflate totals by 47% under Gross Sales (Exercise 8)`,
+        maxVal: 400,
+        ticks: [0, 100, 200, 300, 400],
+        items: [
+          { name: `Cotton Sheet Set Queen`, net: 178.00, gross: 356.00 },
+          { name: `Ceramic Mug Set (4)`, net: 120.00, gross: 120.00 },
+          { name: `Scented Candle Trio`, net: 104.40, gross: 116.00 }
+        ],
+        netLeader: `Cotton Sheet Set`,
+        netLeaderAmt: `$178.00 · 2 kept units (#1)`,
+        grossLeader: `Cotton Sheet Set`,
+        grossLeaderAmt: `$356.00 · Double actual net sales`,
+        gapTotal: `$189.60`,
+        gapNote: `$178.00 returned sheets + $11.60 candle discounts`
+      }
+    };
+
+    function setChartWeek(weekKey) {
+      const d = weekChartData[weekKey];
+      if (!d) return;
+
+      [`feb`, `jan`, `apr`].forEach(function (k) {
+        const b = document.getElementById(`week-btn-` + k);
+        if (b) {
+          b.classList.toggle(`active`, k === weekKey);
+          b.setAttribute(`aria-pressed`, k === weekKey ? `true` : `false`);
+        }
+      });
+
+      const titleEl = document.getElementById(`chart-week-title`);
+      const subEl = document.getElementById(`chart-week-sub`);
+      const nLead = document.getElementById(`stat-net-leader`);
+      const nAmt = document.getElementById(`stat-net-leader-amt`);
+      const gLead = document.getElementById(`stat-gross-leader`);
+      const gAmt = document.getElementById(`stat-gross-leader-amt`);
+      const gapT = document.getElementById(`stat-gap-total`);
+      const gapN = document.getElementById(`stat-gap-note`);
+
+      if (titleEl) titleEl.textContent = d.title;
+      if (subEl) subEl.textContent = d.sub;
+      if (nLead) nLead.textContent = d.netLeader;
+      if (nAmt) nAmt.textContent = d.netLeaderAmt;
+      if (gLead) gLead.textContent = d.grossLeader;
+      if (gAmt) gAmt.textContent = d.grossLeaderAmt;
+      if (gapT) gapT.textContent = d.gapTotal;
+      if (gapN) gapN.textContent = d.gapNote;
+
+      const container = document.getElementById(`comparison-chart-container`);
+      if (!container) return;
+
+      const svgW = 860;
+      const svgH = 276;
+      const padL = 205;
+      const padR = 155;
+      const padT = 26;
+      const padB = 34;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+      const rowH = plotH / d.items.length;
+
+      let gridSvg = ``;
+      d.ticks.forEach(function (t) {
+        const x = padL + (t / d.maxVal) * plotW;
+        const lineClass = t === 0 ? `baseline` : `gridline`;
+        gridSvg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" class="${lineClass}" />`;
+        gridSvg += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" class="axis-tick">$${t}</text>`;
+      });
+
+      let barsSvg = ``;
+      d.items.forEach(function (item, idx) {
+        const yCenter = padT + idx * rowH + rowH / 2;
+        const netW = Math.max(2, (item.net / d.maxVal) * plotW);
+        const grossW = Math.max(2, (item.gross / d.maxVal) * plotW);
+        const barH = 16;
+
+        // Product name on left
+        barsSvg += `<text x="${padL - 14}" y="${yCenter + 4}" text-anchor="end" class="label-product">${item.name}</text>`;
+
+        // Top bar: Gross Sales (blue comparison)
+        barsSvg += `<rect x="${padL}" y="${yCenter - barH - 2}" width="${grossW}" height="${barH}" class="bar-gross" />`;
+        barsSvg += `<text x="${padL + grossW + 8}" y="${yCenter - 6}" class="label-compare">$${item.gross.toFixed(2)} Gross</text>`;
+
+        // Bottom bar: Net Sales (orange story)
+        barsSvg += `<rect x="${padL}" y="${yCenter + 2}" width="${netW}" height="${barH}" class="bar-net" />`;
+        const matchNote = Math.abs(item.gross - item.net) < 0.01 ? `Net (matches)` : `Net (verified)`;
+        barsSvg += `<text x="${padL + netW + 8}" y="${yCenter + 14}" class="label-story">$${item.net.toFixed(2)} ${matchNote}</text>`;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${d.title}">
+          ${gridSvg}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    // 6. Predict -> Reveal Verification Quizzes
+    const quizExplanations = {
+      1: `The corrected loop builds keys only from transaction lines present in <code class="inline-code">sales</code>. Because no sheet-set lines occurred in Feb 9–15, Cotton Sheet Set is omitted completely. A manager needs an explicit <code class="inline-code">$0.00</code> row so they know the product had zero sales rather than being forgotten.`,
+      2: `Both programs pick Cotton Sheet Set Queen as #1, so a manager checking only the winner would miss the defect. Yet Gross Sales doubles the sheet set’s total ($356 vs. $178) and ignores $11.60 in candle discounts—a $189.60 total inflation.`,
+      3: `Never share customer PII (names, emails) with unapproved external AI tools or commit it to public repositories. Strip/anonymize identifiers before analysis and keep course or public repos strictly synthetic.`
+    };
+
+    function answerQuiz(qNum, opt, isCorrect) {
+      const fb = document.getElementById(`quiz-fb-` + qNum);
+      if (!fb) return;
+      fb.classList.add(`visible`);
+      fb.classList.toggle(`correct`, isCorrect);
+      fb.classList.toggle(`wrong`, !isCorrect);
+      const prefix = isCorrect ? `<strong>Verified:</strong> ` : `<strong>Not quite:</strong> `;
+      fb.innerHTML = prefix + quizExplanations[qNum];
+    }
+
+    // 7. Audience Perspective Reframing
+    const audienceTexts = {
+      ravi: {
+        tag: `Decision Checkpoint · Executive Reply`,
+        text: `“Last week (Feb 2–8) at Riverside, the Cotton Sheet Set Queen led net sales with $356, ahead of the Ceramic Mug Set ($120) and Scented Candle Trio ($87). I verified this by hand and in code, and tested the code on a January week with discounts and returns. One week is thin evidence, so I’d treat this as support for trying the sheet set on the March table rather than a general ranking. If helpful, I can compare several weeks before the April reset.”`
+      },
+      store: {
+        tag: `Exercise 18 · Store Manager Note (57 words)`,
+        text: `“For March’s front display table, let’s feature the Cotton Sheet Set Queen. It led Riverside net sales during Feb 2–8 at $356 (4 sets), ahead of the Ceramic Mug Set ($120) and Scented Candle Trio ($87). We’ll monitor March sales and review a multi-week comparison before resetting the table in April.”`
+      },
+      readme: {
+        tag: `Stage 09 · Repository README Documentation`,
+        text: `“This notebook answers which of three focus products generated the highest net sales at HarborPoint’s Riverside store during February 2–8, 2026. Data consists of eight POS transaction lines copied into the notebook, evaluated using Wen Zhao’s net sales definition (quantity × unit price − discount; returned lines = $0) and verified against January 12–18. To rerun: open in Google Colab, select Restart runtime and run all.”`
+      }
+    };
+
+    function setAudience(key) {
+      const item = audienceTexts[key];
+      if (!item) return;
+      [`ravi`, `store`, `readme`].forEach(function (k) {
+        const b = document.getElementById(`aud-btn-` + k);
+        if (b) {
+          b.classList.toggle(`active`, k === key);
+          b.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+        }
+      });
+      const tag = document.getElementById(`aud-tag`);
+      const text = document.getElementById(`aud-text`);
+      if (tag) tag.textContent = item.tag;
+      if (text) text.textContent = item.text;
+    }
+
+    // 8. Scroll Reveal Observer (once per element)
+    (function initReveals() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (el) { obs.observe(el); });
+    })();
+
+    // Initialize interactive views
+    renderFebLedger();
+    setChartWeek(`jan`);
+  </script>
+</body>
+</html>

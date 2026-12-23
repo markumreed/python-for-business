@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>48.4% or 48.6%? GitHub, Documentation, and Reproducibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e6f0f3;
+      --secondary-border: #b6ced6;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fceceb;
+      --error-border: #e6b4af;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e5f2ec;
+      --positive-border: #aed3c2;
+      --warning: #785008;
+      --warning-container: #f8edd5;
+      --warning-border: #dfca96;
+
+      /* Code & Diff surfaces */
+      --code-bg: #17181a;
+      --code-surface: #22252a;
+      --code-ink: #f4f2ec;
+      --code-muted: #a6abb3;
+      --code-accent: #f2b705;
+      --diff-add-bg: #e5f2ec;
+      --diff-add-ink: #1b4d37;
+      --diff-del-bg: #fceceb;
+      --diff-del-ink: #8b1e15;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.45rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.13;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; }
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1rem 0.32rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Standfirst & prose wrappers */
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    .prose-lead {
+      font-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+    }
+
+    /* Jump navigation */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .jump-num {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Cards & Surfaces */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .detail {
+      margin-top: var(--space-xs);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .figure-card.is-verified {
+      border-top: 3px solid var(--positive);
+    }
+    .figure-card.is-flawed {
+      border-top: 3px solid var(--error);
+    }
+    .figure-card.is-delta {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .even-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .split-inner { grid-template-columns: 1fr !important; }
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--tag-bg);
+      border-color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.84rem;
+    }
+    .btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Status tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      line-height: 1.3;
+    }
+    .tag-amber {
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+    .tag-error {
+      background-color: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .tag-slate {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+
+    /* Section spacing & reveals */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.will-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Margin Bridge SVG Card */
+    .bridge-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    .bridge-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Notebook Simulator */
+    .nb-shell {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .nb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .nb-cells {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .nb-cell {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .nb-cell.is-ran {
+      border-color: var(--secondary);
+    }
+    .nb-cell.is-error {
+      border-color: var(--error);
+    }
+    .nb-cell.is-deleted-note {
+      border-style: dashed;
+      border-color: var(--warning);
+    }
+    .nb-cell-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .nb-cell-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .nb-code {
+      margin: 0;
+      padding: var(--space-md);
+      background-color: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-label);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .nb-output {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+    .nb-output.is-err {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .nb-output.is-stale {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+    .nb-output.is-ok {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Kernel Inspector */
+    .kernel-panel {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .var-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .var-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-high);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    .var-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      vertical-align: top;
+    }
+    .var-table tr:last-child td { border-bottom: none; }
+
+    /* Verdict alert banner */
+    .callout-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background-color: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .callout-banner.is-error {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+    .callout-banner.is-warning {
+      border-left-color: var(--warning);
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .callout-banner.is-positive {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Commit History & Diff */
+    .commit-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .commit-item {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .commit-item:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .commit-item.is-selected {
+      border-color: var(--secondary);
+      background-color: var(--secondary-container);
+    }
+    .commit-sha {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .commit-msg {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+    .commit-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .diff-box {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+    }
+    .diff-line {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 0.15rem var(--space-md);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diff-line.is-add {
+      background-color: var(--diff-add-bg);
+      color: var(--diff-add-ink);
+    }
+    .diff-line.is-del {
+      background-color: var(--diff-del-bg);
+      color: var(--diff-del-ink);
+    }
+    .diff-line.is-ctx {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    /* Reference Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Permalink URL strip */
+    .url-box {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      word-break: break-all;
+      color: var(--on-surface);
+    }
+
+    /* AI README Auditor */
+    .audit-line {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .audit-line.is-flagged {
+      border-left: 4px solid var(--error);
+      background-color: var(--error-container);
+    }
+    .audit-line.is-fixed {
+      border-left: 4px solid var(--positive);
+      background-color: var(--positive-container);
+    }
+
+    /* Repo file tree */
+    .file-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .file-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .file-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Checklist items */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-row:hover {
+      border-color: var(--outline);
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Details / Collapsible */
+    details.inline-drawer {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .even-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .figure-card { padding: var(--space-md); }
+      .nb-shell, .kernel-panel { padding: var(--space-md); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header class="story-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Case Dossier</span>
+          <span class="dossier-meta">Chapter 05 · GitHub, Documentation &amp; Reproducibility · HarborPoint Retail Group</span>
+        </div>
+        <h1>48.4% or 48.6%? Tracing a Board Pack Figure Back to Its Code</h1>
+        <p class="standfirst">
+          On May 11, 2026, HarborPoint’s CFO found two conflicting March gross margins for the Riverside store—and neither notebook in the finance folder could reproduce the number already sent to the board.
+        </p>
+        <p class="prose-lead">
+          Five weeks after the April 9 business review reported <strong>48.6%</strong>, an analyst opened the shared folder, clicked “run all,” and copied <strong>48.4%</strong> onto page four of the May board pack. The folder held two unversioned copies—<code>riverside_margin_v2.ipynb</code> and <code>riverside_margin_FINAL_fixed.ipynb</code>. Both displayed 48.6% in their saved cell outputs, yet running them from the top produced 48.4% in one and a crash in the other.
+        </p>
+
+        <nav class="jump-nav" aria-label="Dossier sections">
+          <a class="jump-link" href="#sec-four-pillars"><span class="jump-num">01</span> Four Requirements</a>
+          <a class="jump-link" href="#sec-hidden-state"><span class="jump-num">02</span> Hidden State Lab</a>
+          <a class="jump-link" href="#sec-version-control"><span class="jump-num">03</span> Commits &amp; Permalinks</a>
+          <a class="jump-link" href="#sec-readme-crit"><span class="jump-num">04</span> README &amp; CRIT</a>
+          <a class="jump-link" href="#sec-security-verify"><span class="jump-num">05</span> Security &amp; Audit</a>
+        </nav>
+      </div>
+
+      <!-- HEADLINE KPI ROW -->
+      <div class="kpi-grid">
+        <div class="figure-card is-verified">
+          <div class="label">April 9 Review (Verified Definition)</div>
+          <div class="value">48.6%</div>
+          <div class="detail">
+            Net sales <strong>$25,524.20</strong> · COGS <strong>$13,110.20</strong> across <strong>291 kept lines</strong> (9 returned lines excluded).
+          </div>
+        </div>
+        <div class="figure-card is-flawed">
+          <div class="label">May 11 Draft Board Pack</div>
+          <div class="value">48.4%</div>
+          <div class="detail">
+            Net sales <strong>$26,230.20</strong> across <strong>all 300 lines</strong>. Copy <code>v2</code> ran the margin formula before filtering out returns.
+          </div>
+        </div>
+        <div class="figure-card is-delta">
+          <div class="label">Discrepancy Explained</div>
+          <div class="value">+$706.00</div>
+          <div class="detail">
+            Net sales from <strong>9 returned lines</strong> shifted margin by <strong>−0.2 percentage points</strong>—a cell-order bug, not a data revision.
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG MARGIN BRIDGE DIAGRAM -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-pill">Evidence Bridge</span>
+          <span class="dossier-meta">Riverside Store (S02) · March 1–31, 2026 · 300 Transaction Lines</span>
+        </div>
+        <div class="bridge-svg-wrap">
+          <svg class="bridge-svg" viewBox="0 0 880 215" role="img" aria-label="Comparison showing how including 9 returned lines adds 706 dollars to net sales and drops gross margin from 48.6 percent to 48.4 percent">
+            <rect x="0" y="0" width="880" height="215" fill="var(--surface-container-low)" />
+            <!-- Left box: Kept lines (April figure) -->
+            <rect x="20" y="24" width="245" height="165" rx="6" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="1.5" />
+            <text x="36" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--positive)">DATA DICTIONARY DEFINITION</text>
+            <text x="36" y="76" font-family="Source Serif 4, serif" font-size="28" font-weight="600" fill="var(--on-surface)">48.6%</text>
+            <text x="36" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">291 kept lines (returns excluded)</text>
+            <text x="36" y="128" font-family="Geist Mono, monospace" font-size="12" fill="var(--on-surface-variant)">Net sales: $25,524.20</text>
+            <text x="36" y="148" font-family="Geist Mono, monospace" font-size="12" fill="var(--on-surface-variant)">COGS:      $13,110.20</text>
+            <text x="36" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--positive)">Reproduced by riverside_margin.py</text>
+
+            <!-- Arrow 1 -->
+            <line x1="275" y1="106" x2="322" y2="106" stroke="var(--on-surface)" stroke-width="1.5" />
+            <polygon points="322,101 332,106 322,111" fill="var(--on-surface)" />
+
+            <!-- Middle box: The 9 returned lines -->
+            <rect x="340" y="42" width="205" height="128" rx="6" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="356" y="66" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--warning)">OUT-OF-ORDER TRAP</text>
+            <text x="356" y="92" font-family="Source Serif 4, serif" font-size="22" font-weight="600" fill="var(--on-surface)">+9 returned lines</text>
+            <text x="356" y="116" font-family="Geist Mono, monospace" font-size="12" fill="var(--on-surface)">+$706.00 net sales</text>
+            <text x="356" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Filter cell moved after margin</text>
+            <text x="356" y="156" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">cell in riverside_margin_v2.py</text>
+
+            <!-- Arrow 2 -->
+            <line x1="555" y1="106" x2="602" y2="106" stroke="var(--on-surface)" stroke-width="1.5" />
+            <polygon points="602,101 612,106 602,111" fill="var(--on-surface)" />
+
+            <!-- Right box: All 300 lines (May draft) -->
+            <rect x="620" y="24" width="240" height="165" rx="6" fill="var(--error-container)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="636" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">MAY DRAFT BOARD PACK</text>
+            <text x="636" y="76" font-family="Source Serif 4, serif" font-size="28" font-weight="600" fill="var(--on-surface)">48.4%</text>
+            <text x="636" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">All 300 lines (returns included)</text>
+            <text x="636" y="128" font-family="Geist Mono, monospace" font-size="12" fill="var(--on-surface-variant)">Net sales: $26,230.20</text>
+            <text x="636" y="148" font-family="Geist Mono, monospace" font-size="12" fill="var(--on-surface-variant)">Returns:   9 rows unremoved</text>
+            <text x="636" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--error)">Misleading printout masked bug</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- CASE STAKEHOLDERS & CONSTRAINTS -->
+      <aside class="aside-box">
+        <div class="aside-title">Case Context · Stakeholders &amp; Operating Constraints</div>
+        <div class="even-grid">
+          <div>
+            <p><strong>Accountability chain:</strong> CFO <strong>Adaeze Okonkwo</strong> signs off on the board pack; <strong>Ravi Mehta’s</strong> merchandising team uses store margins to decide which categories to promote; <strong>Jordan Ellis</strong> maintains the shared functions (<code>harborpoint_metrics.py</code>); and the finance analyst followed what the shared folder appeared to require.</p>
+          </div>
+          <div>
+            <p><strong>Browser-only constraints:</strong> Any replacement workflow must run in a browser using free tools (Google Colab and GitHub). HarborPoint repositories must stay <strong>private</strong> and never store customer records, credentials, or unapproved data.</p>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- SECTION 01: FOUR REQUIREMENTS -->
+    <section id="sec-four-pillars" class="story-section reveal-item">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">01 · Governance</span>
+          <span class="dossier-meta">The Business Standard · Sandve et al. (2013)</span>
+        </div>
+        <h2>Reproducibility Is a Business Requirement, Not a Coding Preference</h2>
+        <p class="standfirst">
+          If a board sees two values for one figure, it stops trusting both—and a figure that cannot be reproduced cannot be defended to an auditor, regulator, or skeptical director.
+        </p>
+        <p class="prose-lead">
+          Sandve and colleagues’ first rule of computational work states: <em>“For Every Result, Keep Track of How It Was Produced.”</em> Hand-kept notes quickly fall out of sync with the final analysis. Toggle below to compare how HarborPoint’s shared folder failed all four requirements versus how a version-controlled repository satisfies them.
+        </p>
+      </div>
+
+      <div class="control-row">
+        <button type="button" id="btn-pillar-before" class="btn btn-secondary is-active" onclick="setPillarMode('before')">Before: Shared Folder Copies</button>
+        <button type="button" id="btn-pillar-after" class="btn btn-secondary" onclick="setPillarMode('after')">After: Version-Controlled Repository</button>
+      </div>
+
+      <div id="pillar-grid" class="pillar-grid"></div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE HIDDEN STATE LAB -->
+    <section id="sec-hidden-state" class="story-section reveal-item">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">02 · Interactive Lab</span>
+          <span class="dossier-meta">Notebook Kernel Memory &amp; Execution Order</span>
+        </div>
+        <h2>Hidden State: When a Notebook Remembers What Its Cells No Longer Say</h2>
+        <p class="standfirst">
+          A notebook runtime remembers every variable created since it started—even after cells are moved, re-run out of order, or deleted.
+        </p>
+        <p class="prose-lead">
+          Inspect all four Python scripts from HarborPoint’s investigation below. Run cells one by one in any order, replay the analyst’s original session, or click <strong>Restart Runtime &amp; Run All</strong> to see what each file actually produces from a clean start.
+        </p>
+      </div>
+
+      <div class="nb-shell">
+        <div class="nb-toolbar">
+          <div class="control-row" role="group" aria-label="Choose notebook scenario">
+            <button type="button" id="tab-sc-v2" class="btn btn-secondary btn-sm is-active" onclick="loadScenario('v2')">1. v2.py (Moved Cell)</button>
+            <button type="button" id="tab-sc-final" class="btn btn-secondary btn-sm" onclick="loadScenario('final')">2. FINAL_fixed.py (Deleted Cell)</button>
+            <button type="button" id="tab-sc-ex06" class="btn btn-secondary btn-sm" onclick="loadScenario('ex06')">3. exercise06.py (Run Twice)</button>
+            <button type="button" id="tab-sc-clean" class="btn btn-secondary btn-sm" onclick="loadScenario('clean')">4. riverside_margin.py (Fix)</button>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="restartAndRunAll()">Restart Runtime &amp; Run All</button>
+            <button type="button" id="btn-replay-session" class="btn btn-accent btn-sm" onclick="replayHistoricalSession()">Replay Historical Session</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetKernelOnly()">Clear Memory</button>
+          </div>
+        </div>
+
+        <div id="scenario-brief" class="callout-banner"></div>
+
+        <div class="card-wrapper">
+          <div class="split-grid split-inner">
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-sm);">Notebook Cells (Click “Run Cell” in any order)</div>
+              <div id="nb-cells-container" class="nb-cells"></div>
+            </div>
+
+            <div class="kernel-panel">
+              <div>
+                <div class="aside-title">Kernel Runtime Inspector</div>
+                <div id="trace-line" class="url-box">Execution trace: (kernel idle — no cells run yet)</div>
+              </div>
+
+              <div>
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Live Variables in Memory</div>
+                <table class="var-table">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Value</th>
+                      <th>State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="kernel-vars-body"></tbody>
+                </table>
+              </div>
+
+              <div id="kernel-verdict" class="callout-banner"></div>
+
+              <details class="inline-drawer">
+                <summary>Think Before You Code: Jordan’s Pre-Run Prediction</summary>
+                <div id="prediction-note"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: VERSION CONTROL, DIFFS & PERMALINKS -->
+    <section id="sec-version-control" class="story-section reveal-item">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">03 · Version Control</span>
+          <span class="dossier-meta">Git, GitHub Browser Workflow &amp; Audit Trails</span>
+        </div>
+        <h2>Replacing Fragile Copies with Commit History, Diffs, and Permalinks</h2>
+        <p class="standfirst">
+          Git is the record-keeping system that tracks every change to a folder; GitHub hosts those repositories in the cloud and provides comparison views, pull requests, and immutable permalinks.
+        </p>
+        <p class="prose-lead">
+          Jordan’s first rule was to preserve the evidence unchanged: exporting both notebooks as Python files and committing them untouched as Commit 1 before making a single edit. Explore the four-commit story and inspect the line-by-line <code>/compare</code> diff below.
+        </p>
+      </div>
+
+      <!-- Commit History + Diff Viewer -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <span class="field-label">Repository History (harborpoint/margin-analysis)</span>
+            <button type="button" id="btn-toggle-diff" class="btn btn-accent btn-sm" onclick="toggleCompareDiff()">Compare c1a09b4 → a8f31c2 (/compare)</button>
+          </div>
+          <div id="commit-list" class="commit-list"></div>
+        </div>
+
+        <div class="figure-card">
+          <div id="commit-detail-pane"></div>
+        </div>
+      </div>
+
+      <!-- Commit Message Quality Clinic -->
+      <div class="figure-card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="label">Commit Message Clinic (Table 5.3)</div>
+            <h3>Why “fixed it” Fails an Auditor Months Later</h3>
+          </div>
+          <button type="button" id="btn-msg-toggle" class="btn btn-primary btn-sm" onclick="toggleCommitMessages()">Show Meaningful Messages</button>
+        </div>
+        <p style="margin-bottom: var(--space-md);">A meaningful commit message states <strong>what changed</strong> and, when it matters, <strong>why</strong>—without repeating the filenames Git already records.</p>
+        <div id="commit-msg-grid" class="even-grid"></div>
+      </div>
+
+      <!-- Four Meanings of "The Notebook" + Permalink Simulator -->
+      <div class="figure-card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="label">Board Pack Citation Test (Table 5.4)</div>
+            <h3>Four Meanings of “The Notebook”—Only One Belongs in a Board Pack</h3>
+          </div>
+          <div class="control-row">
+            <button type="button" id="btn-sim-june" class="btn btn-accent btn-sm" onclick="simulateNewCommit()">Simulate June Commit on main</button>
+            <button type="button" id="btn-reset-june" class="btn btn-secondary btn-sm" onclick="resetPermalinkSim()">Reset to May 11</button>
+          </div>
+        </div>
+        <p style="margin-bottom: var(--space-md);">
+          On GitHub, pressing the <code>y</code> key converts a branch URL into a <strong>permalink</strong> locked to one commit SHA. Click <strong>Simulate June Commit on main</strong> to watch what happens to a board pack link when someone edits the repository next month.
+        </p>
+        <div id="permalink-sim-banner" class="callout-banner" style="margin-bottom: var(--space-md);"></div>
+        <div id="four-meanings-grid" class="even-grid"></div>
+      </div>
+
+      <!-- Collaboration & Branch Governance -->
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>GitHub Feature</th>
+              <th>What It Is</th>
+              <th>When an Analyst Uses It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Branch</strong></td>
+              <td>A separate line of work inside the repository</td>
+              <td>Experimenting with a calculation change without touching the reported version</td>
+            </tr>
+            <tr>
+              <td><strong>Default branch (<code>main</code>)</strong></td>
+              <td>The primary branch displayed when anyone visits the repo</td>
+              <td>Holding the verified version others read, cite, and rerun</td>
+            </tr>
+            <tr>
+              <td><strong>Branch protection</strong></td>
+              <td>Rules restricting force-pushes, deletions, or unreviewed merges</td>
+              <td>Requiring a second person’s review before the reported version changes</td>
+            </tr>
+            <tr>
+              <td><strong>Clone</strong></td>
+              <td>A full local copy including all history of every file</td>
+              <td>Running and testing code on your own computer via command-line Git</td>
+            </tr>
+            <tr>
+              <td><strong>Fork</strong></td>
+              <td>A separate repository copied from an upstream repository</td>
+              <td>Proposing changes to a public repository you cannot write to directly</td>
+            </tr>
+            <tr>
+              <td><strong>Issue</strong></td>
+              <td>A tracked record of a question, bug, or task</td>
+              <td>Logging a discrepancy such as “Which copy produced 48.6%?”</td>
+            </tr>
+            <tr>
+              <td><strong>Pull request &amp; Code review</strong></td>
+              <td>A proposal to merge changes, reviewed with approve or change requests</td>
+              <td>Having a colleague verify a fix before it reaches <code>main</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="aside-box">
+        <div class="aside-title">Three Governance Cautions</div>
+        <div class="pillar-grid">
+          <div>
+            <p><strong>1. Admins bypass by default:</strong> Branch protection rules guard against collaborator mistakes, not against the repository owner unless explicitly enforced.</p>
+          </div>
+          <div>
+            <p><strong>2. Free plan limits:</strong> On GitHub’s free plan, branch protection works in public repositories only; private company repos require a paid plan or strict team agreement.</p>
+          </div>
+          <div>
+            <p><strong>3. A fork is not private:</strong> A fork shares Git data with its upstream repository. Never fork a company repository to a personal account “to experiment secretly”—use a branch instead.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 04: README & CRIT -->
+    <section id="sec-readme-crit" class="story-section reveal-item">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">04 · Documentation</span>
+          <span class="dossier-meta">Evidence-Based READMEs &amp; CRIT Prompting</span>
+        </div>
+        <h2>What the Code Proves vs. What an AI Assistant Invents</h2>
+        <p class="standfirst">
+          Asked to “write a README for my Riverside margin analysis” without supplying the code, an AI assistant produces polished prose—and five dangerous falsehoods.
+        </p>
+        <p class="prose-lead">
+          The most dangerous falsehood is claiming the results were validated when no check occurred. Inspect each flagged claim in the constructed AI draft below, view the exact contradiction in HarborPoint’s files, and apply the CRIT corrections to assemble Jordan’s verified <code>README.md</code>.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="label">Interactive Evidence Audit (Table 5.6)</div>
+            <h3 id="audit-progress-heading">AI README Draft Audit: 0 of 5 Claims Corrected</h3>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="fixAllReadmeClaims()">Apply All CRIT Corrections</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetReadmeAudit()">Reset to Flawed AI Draft</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div id="ai-draft-lines" class="nb-cells"></div>
+          <div class="kernel-panel">
+            <div class="aside-title">Evidence Inspector</div>
+            <div id="audit-inspector-body"></div>
+          </div>
+        </div>
+
+        <details class="inline-drawer" style="margin-top: var(--space-lg);">
+          <summary>View Jordan’s CRIT Prompt (Context · Role · Interview · Task)</summary>
+          <div class="even-grid">
+            <div>
+              <p><strong>Context:</strong> Python 3.12 standard library analysis, supplied with <code>riverside_margin.py</code>, data dictionary definition, <code>sales_export.csv</code> v1.0, and printed output.</p>
+              <p><strong>Role:</strong> Technical writer who documents only what the material shows.</p>
+            </div>
+            <div>
+              <p><strong>Interview:</strong> Ask one question at a time for missing details (maintainer, repo privacy, where figures are reported) before drafting.</p>
+              <p><strong>Task:</strong> Draft sections for question, data, dependencies, reproduction steps, and results—marking unconfirmed items <code>TO CONFIRM</code>.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Repository Structure Blueprint -->
+      <div class="figure-card">
+        <div class="label">Repository Anatomy (Table 5.2)</div>
+        <h3 style="margin-bottom: var(--space-md);">Inside a Reproducible Analysis Repository</h3>
+        <div class="split-grid">
+          <div id="repo-tree-buttons" class="nb-cells"></div>
+          <div id="repo-file-detail" class="aside-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SECURITY, TROUBLESHOOTING & VERIFICATION -->
+    <section id="sec-security-verify" class="story-section reveal-item">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">05 · Security &amp; Audit</span>
+          <span class="dossier-meta">Credential Incidents, Diagnostics &amp; Final Decision</span>
+        </div>
+        <h2>Never Delete First: Credential Leaks, Diagnostics, and Accountability</h2>
+        <p class="standfirst">
+          Deleting a committed password in a new commit does not remove it from Git history—anyone with access to the repository or any clone can still read it.
+        </p>
+      </div>
+
+      <!-- Credential Incident Simulator -->
+      <div class="figure-card">
+        <div class="label">Security Incident Drill · When AI Gets It Wrong</div>
+        <h3 style="margin-bottom: var(--space-sm);">An Analyst Committed a Reporting Database Password. What Is Step 1?</h3>
+        <p style="margin-bottom: var(--space-md);">Test both responses below to see why GitHub’s official security sequence places revocation ahead of editing files.</p>
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <button type="button" id="btn-sec-bad" class="btn btn-secondary" onclick="testSecurityResponse('delete_first')">Response A: Delete the cell &amp; commit immediately</button>
+          <button type="button" id="btn-sec-good" class="btn btn-primary" onclick="testSecurityResponse('revoke_first')">Response B: Revoke / rotate the password first</button>
+        </div>
+        <div id="security-outcome" class="callout-banner">
+          Select a response above to trace what happens to Commit #1, collaborator clones, and database access.
+        </div>
+      </div>
+
+      <!-- Troubleshooting Selector (Table 5.7) -->
+      <div class="figure-card">
+        <div class="label">Symptom Diagnostic Matrix (Table 5.7)</div>
+        <h3 style="margin-bottom: var(--space-md);">When Things Go Wrong in Notebooks &amp; GitHub</h3>
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group" style="flex: 1; min-width: 240px;">
+            <label class="field-label" for="symptom-select">Select Observed Symptom</label>
+            <select id="symptom-select" class="select-input" onchange="renderSymptomDiagnostic(this.value)">
+              <option value="name_error">NameError after a restart in a notebook that “worked”</option>
+              <option value="diff_number">A different number appears after “Run all”</option>
+              <option value="disagree">Saved notebook outputs disagree with a fresh run</option>
+              <option value="colab_fnf">FileNotFoundError in Colab for a previously uploaded file</option>
+              <option value="protected">Cannot edit or upload directly to main</option>
+              <option value="colab_auth">Colab asks for permission to push to GitHub</option>
+              <option value="secret">A password or personal access token appears in a commit</option>
+              <option value="readme_fail">The README’s steps fail for someone else</option>
+            </select>
+          </div>
+        </div>
+        <div id="symptom-output" class="even-grid"></div>
+      </div>
+
+      <!-- Ethics Check & Pre-Publication Checklist -->
+      <div class="split-grid">
+        <aside class="aside-box">
+          <div class="aside-title">Ethics Check · What History Proves (and Doesn’t)</div>
+          <p><strong>History is evidence of revision, not proof of authorship or understanding.</strong> A repository with 40 commits under one name does not show whether code was pasted from an AI assistant or understood by its committer.</p>
+          <p>In a workplace or course, proof of understanding is your ability to explain why every step exists, defend the definition, and interpret what a different result would mean.</p>
+          <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: var(--space-md) 0;">
+          <div class="aside-title">Jordan’s Decision Checkpoint to CFO Adaeze Okonkwo</div>
+          <p>Keep <strong>48.6%</strong> for Riverside’s March margin and correct page four of the May board pack. Cite the immutable <strong>permalink</strong> in the footnote, enforce reviewed pull requests before changing <code>main</code>, and audit the pack’s remaining figures with the same clean-start test before Friday.</p>
+        </aside>
+
+        <div class="figure-card">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <div>
+              <div class="label">Verify It · Pre-Publication Gate</div>
+              <h3>Board Pack Release Checklist</h3>
+            </div>
+            <span id="checklist-badge" class="tag tag-amber">0 / 5 Verified</span>
+          </div>
+          <div id="verify-checklist" class="nb-cells"></div>
+        </div>
+      </div>
+
+      <!-- Sources & Credits -->
+      <footer class="sources-footer">
+        <div class="aside-title">Sources &amp; Grounding</div>
+        <p>
+          Adapted from <em>Python for Business in the Age of AI</em>, Chapter 5: “GitHub, Documentation, and Reproducibility” (HarborPoint Retail Group case study, 2026). Methodological principles reference Sandve, Nekrutenko, Taylor, &amp; Hovig (2013), “Ten Simple Rules for Reproducible Computational Research” (<em>PLoS Computational Biology</em>); Wilson et al. (2017), “Good Enough Practices in Scientific Computing” (<em>PLOS Computational Biology</em>); Chacon &amp; Straub (2014), <em>Pro Git</em>; MIT Missing Semester (2026); Project Jupyter documentation; Google Colab FAQ &amp; GitHub workflow documentation; and GitHub Docs on repositories, commits, comparing commits, permalinks, protected branches, personal access tokens, and removing sensitive data.
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /* ================================================================
+       DATA DEFINITIONS (backtick template literals for apostrophe safety)
+       ================================================================ */
+
+    var PILLAR_DATA = [
+      {
+        id: `repro`,
+        num: `01`,
+        title: `Reproducibility`,
+        question: `Can the result be produced again from the same data and code?`,
+        beforeStatus: `FAILED`,
+        beforeText: `Copy v2 printed 48.4% from the top; copy FINAL_fixed crashed with NameError on line 20. Neither reproduced 48.6%.`,
+        afterStatus: `VERIFIED`,
+        afterText: `Running riverside_margin.py from a clean start prints 300 lines, 9 returned left out, Net sales $25,524.20, COGS $13,110.20, and 48.6%.`
+      },
+      {
+        id: `trans`,
+        num: `02`,
+        title: `Transparency`,
+        question: `Can a reader see the data, definitions, and steps used?`,
+        beforeStatus: `FAILED`,
+        beforeText: `No README or data version note explained whether returned lines were excluded or how gross margin was defined.`,
+        afterStatus: `VERIFIED`,
+        afterText: `README.md names data/synthetic/sales_export.csv (v1.0), Python 3.12, and the data dictionary formula: ratio of sums over kept lines.`
+      },
+      {
+        id: `acct`,
+        num: `03`,
+        title: `Accountability`,
+        question: `Can each change be tied to a person, a time, and a reason?`,
+        beforeStatus: `FAILED`,
+        beforeText: `Two files in a shared folder had no record showing who moved the filter cell, who deleted the cell, when, or why.`,
+        afterStatus: `VERIFIED`,
+        afterText: `Every Git commit records author, timestamp, unique SHA, and a commit message explaining what changed and why.`
+      },
+      {
+        id: `audit`,
+        num: `04`,
+        title: `Auditability`,
+        question: `Can an outsider trace a published figure to its exact evidence?`,
+        beforeStatus: `FAILED`,
+        beforeText: `Nothing in the April 9 review or May 11 draft deck linked the margin figure to any file or code snapshot.`,
+        afterStatus: `VERIFIED`,
+        afterText: `The board pack footnote cites an immutable GitHub permalink pointing directly to commit a8f31c2.`
+      }
+    ];
+
+    var SCENARIOS = {
+      v2: {
+        title: `riverside_margin_v2.py`,
+        summary: `Someone moved the returns-filter cell to the bottom to "group the checks" and saved the notebook without rerunning it. Running from the top prints 48.4%, yet the final line misleads readers into thinking returns were removed.`,
+        prediction: `Jordan predicted before running: Copy v2 computes gross margin from "lines" in Cell 3 before Cell 4 creates "kept". Therefore, a clean run from the top will print 48.4% (including the 9 returned lines) followed by "Returned lines removed: 9 | kept: 291".`,
+        replayOrder: [0, 1, 3, 2],
+        replayNote: `April session replay: Cell 1 -> Cell 2 -> Cell 4 (filter) -> Cell 3 (margin) produces 48.6%, then Cell 4 was dragged to the bottom!`,
+        cells: [
+          {
+            id: `Cell 1`,
+            code: `import csv\nfrom harborpoint_metrics import format_rate, gross_margin`,
+            note: `Imports CSV reader and shared tested functions.`
+          },
+          {
+            id: `Cell 2`,
+            code: `lines = []\nwith open("data/synthetic/sales_export.csv", newline="", encoding="utf-8") as f:\n    for row in csv.DictReader(f):\n        in_march = "2026-03-01" <= row["transaction_date"] <= "2026-03-31"\n        if row["store_id"] == "S02" and in_march:\n            lines.append(row)\nprint("Lines:", len(lines))`,
+            note: `Loads all 300 March rows for Store S02 (Riverside).`
+          },
+          {
+            id: `Cell 3`,
+            code: `net_total, cogs_total = 0.0, 0.0\nfor row in lines:\n    quantity = int(row["quantity"])\n    net_total += quantity * float(row["unit_price"]) - float(row["discount_amount"])\n    cogs_total += quantity * float(row["unit_cost"])\nprint("Gross margin:", format_rate(gross_margin(net_total, cogs_total)))`,
+            note: `Reads whatever list "lines" currently holds in kernel memory.`
+          },
+          {
+            id: `Cell 4`,
+            code: `kept = []\nfor row in lines:\n    if row["returned"] == "False":\n        kept.append(row)\nprint("Returned lines removed:", len(lines) - len(kept), "| kept:", len(kept))\nlines = kept`,
+            note: `Filters out 9 returned lines and reassigns "lines = kept" AFTER Cell 3!`
+          }
+        ]
+      },
+      final: {
+        title: `riverside_margin_final_fixed.py`,
+        summary: `While tidying the notebook after making the April slide, the analyst deleted the cell that created "kept". Because "kept" stayed alive in the running kernel, the saved output still displays 48.6%—until a clean restart crashes.`,
+        prediction: `Jordan predicted before running: Copy FINAL_fixed loops over "kept" in Cell 3, which none of its visible cells define. A clean start will stop with NameError: name 'kept' is not defined.`,
+        replayOrder: [0, 1, `deleted`, 2],
+        replayNote: `April 8 session replay: Cell 1 -> Cell 2 -> [Deleted Filter Cell] -> Cell 3 printed 48.6%, then the filter cell was deleted!`,
+        cells: [
+          {
+            id: `Cell 1`,
+            code: `import csv\nfrom harborpoint_metrics import format_rate, gross_margin`,
+            note: `Imports shared margin functions.`
+          },
+          {
+            id: `Cell 2`,
+            code: `lines = []\nwith open("data/synthetic/sales_export.csv", newline="", encoding="utf-8") as f:\n    for row in csv.DictReader(f):\n        in_march = "2026-03-01" <= row["transaction_date"] <= "2026-03-31"\n        if row["store_id"] == "S02" and in_march:\n            lines.append(row)\nprint("Lines:", len(lines))`,
+            note: `Loads 300 rows into "lines".`
+          },
+          {
+            id: `Cell 3`,
+            code: `net_total, cogs_total = 0.0, 0.0\nfor row in kept:\n    quantity = int(row["quantity"])\n    net_total += quantity * float(row["unit_price"]) - float(row["discount_amount"])\n    cogs_total += quantity * float(row["unit_cost"])\nprint("Gross margin:", format_rate(gross_margin(net_total, cogs_total)))`,
+            note: `Depends on "kept", which no visible cell creates.`
+          }
+        ]
+      },
+      ex06: {
+        title: `exercise06.py (Repeated Cell Execution)`,
+        summary: `Running a mutating cell twice in one session corrupts the accumulator. Try clicking Cell 1, Cell 2, Cell 3, then clicking Cell 2 and Cell 3 a second time!`,
+        prediction: `Running 1 -> 2 -> 3 prints Net sales: $25,524.20. Running 2 -> 3 again subtracts $706.00 a second time from the already-reduced net_total, printing $24,818.20.`,
+        replayOrder: [0, 1, 2, 1, 2],
+        replayNote: `Out-of-order replay (1 -> 2 -> 3 -> 2 -> 3): subtracts the $706.00 returned net sales twice!`,
+        cells: [
+          {
+            id: `Cell 1`,
+            code: `returned_net = 0.0\nnet_total = 26230.20  # all 300 lines, returned ones included`,
+            note: `Initializes net_total to $26,230.20.`
+          },
+          {
+            id: `Cell 2`,
+            code: `returned_net = 706.00  # the 9 returned lines\nnet_total = net_total - returned_net`,
+            note: `Mutates net_total in place every time this cell executes.`
+          },
+          {
+            id: `Cell 3`,
+            code: `print(f"Net sales: \${net_total:,.2f}")`,
+            note: `Prints current value of net_total.`
+          }
+        ]
+      },
+      clean: {
+        title: `riverside_margin.py (Jordan’s Reproducible Fix)`,
+        summary: `Keeps every dependency, data path, date filter, return exclusion, and diagnostic readout in a single clean-start program. Restarting and running all always produces 48.6%.`,
+        prediction: `A clean run prints Python 3.12, the CSV path, "S02, 2026-03-01 to 2026-03-31: 300 lines, 9 returned left out", "Net sales $25,524.20 | COGS $13,110.20", and "Gross margin: 48.6%".`,
+        replayOrder: [0, 1, 2],
+        replayNote: `Linear top-to-bottom execution matches Restart & Run All every time.`,
+        cells: [
+          {
+            id: `Cell 1`,
+            code: `import csv, sys\nfrom harborpoint_metrics import format_rate, gross_margin, line_net_sales\nDATA_FILE = "data/synthetic/sales_export.csv"\nSTORE, FIRST_DAY, LAST_DAY = "S02", "2026-03-01", "2026-03-31"`,
+            note: `Pins explicit constants, data file path, and tested shared module.`
+          },
+          {
+            id: `Cell 2`,
+            code: `lines, returned = 0, 0\nnet_total, cogs_total = 0.0, 0.0\nwith open(DATA_FILE, newline="", encoding="utf-8") as f:\n    for row in csv.DictReader(f):\n        if row["store_id"] != STORE or not (FIRST_DAY <= row["transaction_date"] <= LAST_DAY):\n            continue\n        lines += 1\n        if row["returned"] == "True":\n            returned += 1\n            continue\n        qty = int(row["quantity"])\n        net_total += line_net_sales(qty, float(row["unit_price"]), float(row["discount_amount"]))\n        cogs_total += qty * float(row["unit_cost"])`,
+            note: `Excludes returned lines immediately inside the single pass—cannot be reordered apart.`
+          },
+          {
+            id: `Cell 3`,
+            code: `print(f"Python {sys.version_info.major}.{sys.version_info.minor} | data: {DATA_FILE}")\nprint(f"{STORE}, {FIRST_DAY} to {LAST_DAY}: {lines} lines, {returned} returned left out")\nprint(f"Net sales \${net_total:,.2f} | COGS \${cogs_total:,.2f}")\nprint("Gross margin:", format_rate(gross_margin(net_total, cogs_total)))`,
+            note: `Prints full audit trail alongside the 48.6% margin.`
+          }
+        ]
+      }
+    };
+
+    var COMMITS = [
+      {
+        sha: `c1a09b4`,
+        shortMsg: `Add the two notebook copies from the finance folder, unchanged`,
+        author: `Jordan Ellis`,
+        date: `2026-05-11 09:18`,
+        files: [`archive/riverside_margin_v2.py`, `archive/riverside_margin_final_fixed.py`],
+        explanation: `First debugging principle: preserve the original files untouched before making any fix so the evidence behind both 48.4% and the crash survives.`
+      },
+      {
+        sha: `a8f31c2`,
+        shortMsg: `Add clean-start riverside_margin.py excluding returned lines (48.4% -> 48.6%)`,
+        author: `Jordan Ellis`,
+        date: `2026-05-11 10:04`,
+        files: [`riverside_margin.py`],
+        explanation: `Rebuilds the analysis in one self-contained script that skips returned rows before accumulating net sales and COGS, and prints Python version, file path, and row counts.`
+      },
+      {
+        sha: `d4e72f1`,
+        shortMsg: `Cite dataset v1.0, gross margin definition, and reproduction steps in README`,
+        author: `Jordan Ellis`,
+        date: `2026-05-11 11:12`,
+        files: [`README.md`],
+        explanation: `Replaces ungrounded claims with verifiable facts: Python 3.12 standard library only, sales_export.csv v1.0, ratio-of-sums definition, and clean-folder test results.`
+      },
+      {
+        sha: `f9b20e8`,
+        shortMsg: `Log May 11 decision to keep 48.6% and cite permalinks in board packs`,
+        author: `Adaeze Okonkwo / Jordan Ellis`,
+        date: `2026-05-11 14:30`,
+        files: [`README.md`],
+        explanation: `Records why the May chart showed 48.4% and establishes the team rule: every reported figure cites a commit permalink.`
+      }
+    ];
+
+    var DIFF_LINES = [
+      { type: `ctx`, ln: ` `, text: `--- a/archive/riverside_margin_v2.py (c1a09b4)` },
+      { type: `ctx`, ln: ` `, text: `+++ b/riverside_margin.py (a8f31c2)` },
+      { type: `del`, ln: `-`, text: `for row in lines:` },
+      { type: `del`, ln: `-`, text: `    net_total += quantity * float(row["unit_price"]) - float(row["discount_amount"])` },
+      { type: `del`, ln: `-`, text: `print("Gross margin:", format_rate(gross_margin(net_total, cogs_total)))` },
+      { type: `del`, ln: `-`, text: `# Filter cell ran AFTER margin calculation:` },
+      { type: `del`, ln: `-`, text: `if row["returned"] == "False": kept.append(row)` },
+      { type: `add`, ln: `+`, text: `if row["returned"] == "True":` },
+      { type: `add`, ln: `+`, text: `    returned += 1` },
+      { type: `add`, ln: `+`, text: `    continue  # Exclude returns BEFORE accumulating totals` },
+      { type: `add`, ln: `+`, text: `net_total += line_net_sales(quantity, price, discount)` },
+      { type: `add`, ln: `+`, text: `print(f"Python {sys.version_info.major}.{sys.version_info.minor} | data: {DATA_FILE}")` },
+      { type: `add`, ln: `+`, text: `print(f"{STORE}, {FIRST_DAY} to {LAST_DAY}: {lines} lines, {returned} returned left out")` },
+      { type: `add`, ln: `+`, text: `print("Gross margin:", format_rate(gross_margin(net_total, cogs_total)))` }
+    ];
+
+    var COMMIT_MSG_PAIRS = [
+      {
+        weak: `update`,
+        strong: `Move the returns filter above the margin calculation`,
+        why: `Tells a reviewer months later exactly what changed in the logic.`
+      },
+      {
+        weak: `fixed it`,
+        strong: `Restore the cell that removes returned lines (48.4% -> 48.6%)`,
+        why: `Explains the business impact of the fix and connects it to the margin shift.`
+      },
+      {
+        weak: `Add files via upload`,
+        strong: `Add the two notebook copies from the finance folder, unchanged`,
+        why: `Records provenance and guarantees future readers know these are raw evidence.`
+      },
+      {
+        weak: `final version`,
+        strong: `Cite the dataset version and definition in the README`,
+        why: `Git already knows which commit is newest; “final” adds zero information.`
+      }
+    ];
+
+    var AUDIT_CLAIMS = [
+      {
+        id: `claim1`,
+        badText: `The results have been validated and match the figures reported by the finance team.`,
+        goodText: `Reproduces Riverside (S02) March 2026 gross margin of 48.6% (300 lines read, 9 returned left out) using the data dictionary definition.`,
+        evidence: `Nothing was supplied to the AI to validate against finance reports. A README claiming unperformed validation creates a false audit record.`,
+        sourceFix: `State only the exact printed result and link the commit permalink.`
+      },
+      {
+        id: `claim2`,
+        badText: `Install the dependencies: pip install -r requirements.txt. This project uses Python 3 with pandas and NumPy.`,
+        goodText: `Dependencies: Python 3.12 and its standard library only (csv, sys). No packages to install.`,
+        evidence: `riverside_margin.py imports csv and sys only—there is no requirements.txt, pandas, or NumPy anywhere in Chapter 5.`,
+        sourceFix: `List Python 3.12 and standard library modules only.`
+      },
+      {
+        id: `claim3`,
+        badText: `Data: Sales data exported from the company's point-of-sale system, updated daily.`,
+        goodText: `Data: data/synthetic/sales_export.csv (HarborPoint synthetic course data, dataset v1.0, one row per transaction line).`,
+        evidence: `The file is a fixed synthetic export (dataset v1.0), not a live daily POS feed.`,
+        sourceFix: `Name the exact file path and dataset version 1.0.`
+      },
+      {
+        id: `claim4`,
+        badText: `Method: Gross margin is calculated as the average margin across all transactions.`,
+        goodText: `Definitions (data/data-dictionary.md): Gross margin is (net sales - COGS) / net sales over kept lines, a ratio of sums. Returned lines are left out.`,
+        evidence: `The AI invented the wrong formula! Adaeze’s April 6 decision and the data dictionary explicitly forbid averaging line margins.`,
+        sourceFix: `Quote the data dictionary’s ratio-of-sums definition and return exclusion.`
+      },
+      {
+        id: `claim5`,
+        badText: `Usage: Run the notebook cells to reproduce the results.`,
+        goodText: `How to reproduce: Clone repo, run python riverside_margin.py from its folder (or restart runtime and run all cells), and verify totals against the Results table.`,
+        evidence: `Simply running cells in arbitrary order caused both the 48.4% error and the NameError.`,
+        sourceFix: `Require a clean start (restart and run all) and checking printed counts.`
+      }
+    ];
+
+    var REPO_FILES = [
+      {
+        name: `README.md`,
+        role: `Front page & reproduction guide`,
+        body: `Documents the business question, data file & version, data dictionary definition, Python 3.12 dependency, step-by-step reproduction instructions, Results table with commit permalinks, and Decisions log.`
+      },
+      {
+        name: `riverside_margin.py`,
+        role: `Clean-start analysis script`,
+        body: `Runs linearly from the top, excludes returned rows before summing net sales ($25,524.20) and COGS ($13,110.20), and prints Python version, row counts, and 48.6% margin.`
+      },
+      {
+        name: `harborpoint_metrics.py`,
+        role: `Shared tested module (Chapter 4)`,
+        body: `Holds one single source of truth for line_net_sales(), gross_margin(), and format_rate() so notebooks never re-implement conflicting formulas.`
+      },
+      {
+        name: `data/synthetic/sales_export.csv`,
+        role: `Approved input dataset (v1.0)`,
+        body: `Synthetic transaction-line export. Private company customer records, unapproved extracts, and credentials are strictly excluded from repositories.`
+      },
+      {
+        name: `data/data-dictionary.md`,
+        role: `Business measure definitions`,
+        body: `Defines gross margin as (net sales - COGS) / net sales over kept lines (a ratio of sums), ensuring Finance and Merchandising agree on one rule.`
+      },
+      {
+        name: `Decisions log (in README.md)`,
+        role: `Dated decision record`,
+        body: `2026-04-06: Ratio of sums, never average of line margins (Adaeze Okonkwo). 2026-05-11: Reported figures cite a permalink to the commit that produced them.`
+      }
+    ];
+
+    var SYMPTOMS = {
+      name_error: {
+        cause: `A cell that created the variable (such as kept) was deleted or never ran after the runtime started.`,
+        fix: `Restore the missing cell in dependency order, then Restart Runtime and Run All.`
+      },
+      diff_number: {
+        cause: `Cells were moved out of order (like v2.py’s returns filter), or a mutating cell ran twice in the same session (like exercise06.py).`,
+        fix: `Place steps strictly in dependency order, then Restart Runtime and Run All.`
+      },
+      disagree: {
+        cause: `The notebook was saved or committed without rerunning all cells from a clean start.`,
+        fix: `Always Restart Runtime and Run All immediately before saving or committing to GitHub.`
+      },
+      colab_fnf: {
+        cause: `Google Colab virtual machines are temporary; uploaded files disappear when the session resets.`,
+        fix: `Re-upload the data file or load it automatically in a setup cell at the top of the notebook.`
+      },
+      protected: {
+        cause: `The default branch (main) is protected against direct pushes or edits.`,
+        fix: `Commit your change to a new branch and open a Pull Request for code review.`
+      },
+      colab_auth: {
+        cause: `Using File -> Save a copy to GitHub requires OAuth permission to push commits to your repository.`,
+        fix: `Grant access only to the specific repositories you need (and prefer fine-grained tokens if using tokens).`
+      },
+      secret: {
+        cause: `A password, API key, or personal access token was typed into a cell or committed file.`,
+        fix: `First revoke or rotate the credential so it can no longer grant access, then remove it in a new commit. Never rewrite history first.`
+      },
+      readme_fail: {
+        cause: `The README instructions were written from memory or AI guesses and never tested from a clean start.`,
+        fix: `Download the repo into an empty folder (or fresh Colab runtime), follow every step literally, and fix any gap.`
+      }
+    };
+
+    var VERIFY_ITEMS = [
+      { id: `v1`, title: `Restart runtime and run all cells`, desc: `Confirm the notebook or script runs cleanly from top to bottom and matches expected line counts and margin.` },
+      { id: `v2`, title: `Commit with a meaningful message`, desc: `Record what changed and why in the repository history instead of saving "FINAL_v2" file copies.` },
+      { id: `v3`, title: `Test the README from an empty folder`, desc: `Follow your own reproduction steps in a fresh environment—untested instructions are broken instructions.` },
+      { id: `v4`, title: `Cite the GitHub permalink beside the figure`, desc: `Press y on the verified file view to lock the board pack footnote to that exact commit SHA.` },
+      { id: `v5`, title: `Audit for credentials and unapproved data`, desc: `Verify no passwords, tokens, or unapproved customer records exist in the working tree or commit history.` }
+    ];
+
+    /* ================================================================
+       STATE
+       ================================================================ */
+    var pillarMode = `before`;
+    var currentScenarioKey = `v2`;
+    var kernelVars = {};
+    var executionTrace = [];
+    var cellOutputs = {};
+    var ranCells = {};
+    var selectedCommitSha = `a8f31c2`;
+    var showCompareDiff = false;
+    var showStrongMsgs = false;
+    var juneCommitted = false;
+    var fixedClaims = {};
+    var selectedRepoFile = `README.md`;
+    var checklistState = {};
+
+    /* ================================================================
+       HELPERS & SECTION 01: FOUR PILLARS
+       ================================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function setPillarMode(mode) {
+      pillarMode = mode;
+      var btnBefore = document.getElementById(`btn-pillar-before`);
+      var btnAfter = document.getElementById(`btn-pillar-after`);
+      if (btnBefore) btnBefore.classList.toggle(`is-active`, mode === `before`);
+      if (btnAfter) btnAfter.classList.toggle(`is-active`, mode === `after`);
+      renderPillars();
+    }
+
+    function renderPillars() {
+      var grid = document.getElementById(`pillar-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < PILLAR_DATA.length; i++) {
+        var p = PILLAR_DATA[i];
+        var isAfter = pillarMode === `after`;
+        var statusLabel = isAfter ? p.afterStatus : p.beforeStatus;
+        var statusClass = isAfter ? `tag-positive` : `tag-error`;
+        var bodyText = isAfter ? p.afterText : p.beforeText;
+        html += `<div class="figure-card ${isAfter ? `is-verified` : `is-flawed`}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="dossier-meta" style="color:var(--secondary);">${p.num}</span>
+            <span class="tag ${statusClass}">${statusLabel}</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-xs);">${p.title}</h3>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm);"><em>${p.question}</em></p>
+          <p style="font-size:0.93rem;">${bodyText}</p>
+        </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    /* ================================================================
+       SECTION 02: INTERACTIVE NOTEBOOK KERNEL SIMULATOR
+       ================================================================ */
+    function loadScenario(key) {
+      currentScenarioKey = key;
+      var keys = [`v2`, `final`, `ex06`, `clean`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`tab-sc-${keys[i]}`);
+        if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+      }
+      resetKernelOnly();
+    }
+
+    function resetKernelOnly() {
+      kernelVars = {};
+      executionTrace = [];
+      cellOutputs = {};
+      ranCells = {};
+      renderNotebookLab();
+    }
+
+    function executeCellLogic(cellIndex) {
+      var sc = SCENARIOS[currentScenarioKey];
+      if (!sc) return;
+
+      if (currentScenarioKey === `v2`) {
+        if (cellIndex === 0) {
+          kernelVars.harborpoint_metrics = { val: `loaded`, state: `CLEAN` };
+          cellOutputs[0] = { text: `(imported format_rate, gross_margin)`, type: `ok` };
+        } else if (cellIndex === 1) {
+          kernelVars.lines = { val: `300 rows (incl. 9 returned)`, state: `CLEAN` };
+          cellOutputs[1] = { text: `Lines: 300`, type: `ok` };
+        } else if (cellIndex === 2) {
+          if (!kernelVars.lines) {
+            cellOutputs[2] = { text: `NameError: name 'lines' is not defined (run Cell 2 first)`, type: `err` };
+          } else if (kernelVars.lines.val.indexOf(`291`) !== -1) {
+            kernelVars.net_total = { val: `$25,524.20`, state: `HIDDEN STATE` };
+            kernelVars.cogs_total = { val: `$13,110.20`, state: `HIDDEN STATE` };
+            cellOutputs[2] = { text: `Gross margin: 48.6%  (computed from stale 'lines' reassigned by Cell 4!)`, type: `stale` };
+          } else {
+            kernelVars.net_total = { val: `$26,230.20`, state: `CLEAN` };
+            kernelVars.cogs_total = { val: `300-row COGS`, state: `CLEAN` };
+            cellOutputs[2] = { text: `Gross margin: 48.4%  (includes 9 returned lines!)`, type: `err` };
+          }
+        } else if (cellIndex === 3) {
+          if (!kernelVars.lines) {
+            cellOutputs[3] = { text: `NameError: name 'lines' is not defined`, type: `err` };
+          } else {
+            kernelVars.kept = { val: `291 rows`, state: `CLEAN` };
+            kernelVars.lines = { val: `291 rows (mutated by Cell 4)`, state: `MUTATED` };
+            cellOutputs[3] = { text: `Returned lines removed: 9 | kept: 291`, type: `stale` };
+          }
+        }
+        executionTrace.push(`Cell ${cellIndex + 1}`);
+        ranCells[cellIndex] = true;
+      } else if (currentScenarioKey === `final`) {
+        if (cellIndex === `deleted`) {
+          kernelVars.kept = { val: `291 rows`, state: `PHANTOM (DELETED CELL)` };
+          executionTrace.push(`[Deleted Cell]`);
+          renderNotebookLab();
+          return;
+        }
+        if (cellIndex === 0) {
+          kernelVars.harborpoint_metrics = { val: `loaded`, state: `CLEAN` };
+          cellOutputs[0] = { text: `(imported format_rate, gross_margin)`, type: `ok` };
+        } else if (cellIndex === 1) {
+          kernelVars.lines = { val: `300 rows`, state: `CLEAN` };
+          cellOutputs[1] = { text: `Lines: 300`, type: `ok` };
+        } else if (cellIndex === 2) {
+          if (!kernelVars.kept) {
+            cellOutputs[2] = { text: `Traceback:\n  File "riverside_margin_final_fixed.py", line 20\n    for row in kept:\nNameError: name 'kept' is not defined`, type: `err` };
+          } else {
+            kernelVars.net_total = { val: `$25,524.20`, state: `HIDDEN STATE` };
+            kernelVars.cogs_total = { val: `$13,110.20`, state: `HIDDEN STATE` };
+            cellOutputs[2] = { text: `Gross margin: 48.6%  (succeeded only because deleted cell left 'kept' in memory!)`, type: `stale` };
+          }
+        }
+        executionTrace.push(`Cell ${cellIndex + 1}`);
+        ranCells[cellIndex] = true;
+      } else if (currentScenarioKey === `ex06`) {
+        if (cellIndex === 0) {
+          kernelVars.returned_net = { val: `0.0`, state: `CLEAN` };
+          kernelVars.net_total = { val: `26230.20`, state: `CLEAN` };
+          kernelVars._runs2 = 0;
+          cellOutputs[0] = { text: `Initialized net_total = $26,230.20`, type: `ok` };
+        } else if (cellIndex === 1) {
+          if (!kernelVars.net_total) {
+            cellOutputs[1] = { text: `NameError: name 'net_total' is not defined (run Cell 1 first)`, type: `err` };
+          } else {
+            var cur = parseFloat(kernelVars.net_total.val);
+            var nextVal = (cur - 706.0).toFixed(2);
+            kernelVars._runs2 = (kernelVars._runs2 || 0) + 1;
+            kernelVars.returned_net = { val: `706.00`, state: `CLEAN` };
+            kernelVars.net_total = {
+              val: nextVal,
+              state: kernelVars._runs2 > 1 ? `CORRUPTED (RUN ${kernelVars._runs2}x)` : `CLEAN`
+            };
+            cellOutputs[1] = {
+              text: `Subtracted $706.00 -> net_total is now $${Number(nextVal).toLocaleString(`en-US`, { minimumFractionDigits: 2 })}`,
+              type: kernelVars._runs2 > 1 ? `err` : `ok`
+            };
+          }
+        } else if (cellIndex === 2) {
+          if (!kernelVars.net_total) {
+            cellOutputs[2] = { text: `NameError: name 'net_total' is not defined`, type: `err` };
+          } else {
+            var valNum = parseFloat(kernelVars.net_total.val);
+            var formatted = Number(valNum).toLocaleString(`en-US`, { minimumFractionDigits: 2 });
+            var isCorrupt = kernelVars._runs2 !== 1;
+            cellOutputs[2] = {
+              text: `Net sales: $${formatted}`,
+              type: isCorrupt ? `err` : `ok`
+            };
+          }
+        }
+        executionTrace.push(`Cell ${cellIndex + 1}`);
+        ranCells[cellIndex] = true;
+      } else if (currentScenarioKey === `clean`) {
+        if (cellIndex === 0) {
+          kernelVars.DATA_FILE = { val: `"data/synthetic/sales_export.csv"`, state: `CLEAN` };
+          kernelVars.STORE = { val: `"S02" (2026-03-01..31)`, state: `CLEAN` };
+          cellOutputs[0] = { text: `(constants and harborpoint_metrics loaded)`, type: `ok` };
+        } else if (cellIndex === 1) {
+          if (!kernelVars.DATA_FILE) {
+            cellOutputs[1] = { text: `NameError: name 'DATA_FILE' is not defined`, type: `err` };
+          } else {
+            kernelVars.lines = { val: `300 (9 returned skipped)`, state: `CLEAN` };
+            kernelVars.net_total = { val: `$25,524.20`, state: `CLEAN` };
+            kernelVars.cogs_total = { val: `$13,110.20`, state: `CLEAN` };
+            cellOutputs[1] = { text: `Processed 300 S02 March rows; excluded 9 returned rows inline.`, type: `ok` };
+          }
+        } else if (cellIndex === 2) {
+          if (!kernelVars.net_total) {
+            cellOutputs[2] = { text: `NameError: name 'net_total' is not defined`, type: `err` };
+          } else {
+            cellOutputs[2] = {
+              text: `Python 3.12 | data: data/synthetic/sales_export.csv\nS02, 2026-03-01 to 2026-03-31: 300 lines, 9 returned left out\nNet sales $25,524.20 | COGS $13,110.20\nGross margin: 48.6%`,
+              type: `ok`
+            };
+          }
+        }
+        executionTrace.push(`Cell ${cellIndex + 1}`);
+        ranCells[cellIndex] = true;
+      }
+      renderNotebookLab();
+    }
+
+    function runSingleCell(idx) {
+      executeCellLogic(idx);
+    }
+
+    function restartAndRunAll() {
+      kernelVars = {};
+      executionTrace = [];
+      cellOutputs = {};
+      ranCells = {};
+      var sc = SCENARIOS[currentScenarioKey];
+      if (!sc) return;
+      for (var i = 0; i < sc.cells.length; i++) {
+        executeCellLogic(i);
+      }
+    }
+
+    function replayHistoricalSession() {
+      kernelVars = {};
+      executionTrace = [];
+      cellOutputs = {};
+      ranCells = {};
+      var sc = SCENARIOS[currentScenarioKey];
+      if (!sc) return;
+      for (var i = 0; i < sc.replayOrder.length; i++) {
+        executeCellLogic(sc.replayOrder[i]);
+      }
+    }
+
+    function renderNotebookLab() {
+      var sc = SCENARIOS[currentScenarioKey];
+      if (!sc) return;
+
+      var briefEl = document.getElementById(`scenario-brief`);
+      if (briefEl) {
+        briefEl.className = `callout-banner`;
+        briefEl.innerHTML = `<strong>${sc.title}:</strong> ${sc.summary}`;
+      }
+
+      var replayBtn = document.getElementById(`btn-replay-session`);
+      if (replayBtn) {
+        replayBtn.textContent = currentScenarioKey === `clean` ? `Run Clean Order (1 -> 2 -> 3)` : `Replay Historical Session`;
+      }
+
+      var predEl = document.getElementById(`prediction-note`);
+      if (predEl) {
+        predEl.innerHTML = `<p>${sc.prediction}</p><p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.9rem;">${sc.replayNote}</p>`;
+      }
+
+      var cellsEl = document.getElementById(`nb-cells-container`);
+      if (cellsEl) {
+        var html = ``;
+        if (currentScenarioKey === `final` && executionTrace.indexOf(`[Deleted Cell]`) !== -1) {
+          html += `<div class="nb-cell is-deleted-note">
+            <div class="nb-cell-head">
+              <span class="nb-cell-id">[PHANTOM CELL — DELETED AFTER APRIL 8 RUN]</span>
+              <span class="tag tag-amber">No longer in file</span>
+            </div>
+            <pre class="nb-code">kept = [row for row in lines if row["returned"] == "False"]</pre>
+          </div>`;
+        }
+        for (var i = 0; i < sc.cells.length; i++) {
+          var c = sc.cells[i];
+          var out = cellOutputs[i];
+          var cellCls = `nb-cell`;
+          if (out) {
+            cellCls += out.type === `err` ? ` is-error` : ` is-ran`;
+          }
+          html += `<div class="${cellCls}">
+            <div class="nb-cell-head">
+              <div>
+                <span class="nb-cell-id">${c.id}</span>
+                <span style="font-size:0.82rem; color:var(--on-surface-variant); margin-left:var(--space-sm);">${c.note}</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="runSingleCell(${i})">Run ${c.id}</button>
+            </div>
+            <pre class="nb-code">${escapeHtml(c.code)}</pre>
+            ${out ? `<div class="nb-output is-${out.type}">${escapeHtml(out.text)}</div>` : ``}
+          </div>`;
+        }
+        cellsEl.innerHTML = html;
+      }
+
+      var traceEl = document.getElementById(`trace-line`);
+      if (traceEl) {
+        traceEl.textContent = executionTrace.length ? `Execution trace: ` + executionTrace.join(` -> `) : `Execution trace: (kernel idle — click Restart & Run All or run individual cells)`;
+      }
+
+      var varsBody = document.getElementById(`kernel-vars-body`);
+      if (varsBody) {
+        var varKeys = Object.keys(kernelVars).filter(function (k) { return k !== `_runs2`; });
+        if (!varKeys.length) {
+          varsBody.innerHTML = `<tr><td colspan="3" style="color:var(--on-surface-variant);">Kernel memory is empty. Run cells or Restart &amp; Run All.</td></tr>`;
+        } else {
+          var vHtml = ``;
+          for (var j = 0; j < varKeys.length; j++) {
+            var k = varKeys[j];
+            var v = kernelVars[k];
+            var badgeCls = v.state === `CLEAN` ? `tag-positive` : (v.state.indexOf(`CORRUPT`) !== -1 ? `tag-error` : `tag-amber`);
+            vHtml += `<tr>
+              <td><code>${k}</code></td>
+              <td>${v.val}</td>
+              <td><span class="tag ${badgeCls}">${v.state}</span></td>
+            </tr>`;
+          }
+          varsBody.innerHTML = vHtml;
+        }
+      }
+
+      var verdictEl = document.getElementById(`kernel-verdict`);
+      if (verdictEl) {
+        if (!executionTrace.length) {
+          verdictEl.className = `callout-banner`;
+          verdictEl.innerHTML = `<strong>Ready:</strong> Test running from a clean start vs. replaying the out-of-order session.`;
+        } else if (currentScenarioKey === `clean` && cellOutputs[2] && cellOutputs[2].type === `ok`) {
+          verdictEl.className = `callout-banner is-positive`;
+          verdictEl.innerHTML = `<strong>Reproducible (48.6%):</strong> Output matches the data dictionary definition and succeeds from a fresh restart.`;
+        } else if (currentScenarioKey === `v2` && cellOutputs[2] && cellOutputs[2].text.indexOf(`48.4%`) !== -1) {
+          verdictEl.className = `callout-banner is-error`;
+          verdictEl.innerHTML = `<strong>May Pack Trap (48.4%):</strong> Margin computed before returns were filtered—even though Cell 4 printed "Returned lines removed: 9".`;
+        } else if (currentScenarioKey === `final` && cellOutputs[2] && cellOutputs[2].type === `err`) {
+          verdictEl.className = `callout-banner is-error`;
+          verdictEl.innerHTML = `<strong>Broken on Clean Start (NameError):</strong> Saved notebook showed 48.6% only from a deleted cell’s hidden state.`;
+        } else if (currentScenarioKey === `ex06` && kernelVars._runs2 > 1) {
+          verdictEl.className = `callout-banner is-error`;
+          verdictEl.innerHTML = `<strong>State Corruption:</strong> Cell 2 ran ${kernelVars._runs2} times, subtracting $706.00 repeatedly!`;
+        } else {
+          verdictEl.className = `callout-banner is-warning`;
+          verdictEl.innerHTML = `<strong>Hidden-State Risk:</strong> Observe how execution order changed runtime variables independently of top-to-bottom cell order.`;
+        }
+      }
+    }
+
+    /* ================================================================
+       SECTION 03: COMMITS, DIFFS & PERMALINKS
+       ================================================================ */
+    function selectCommit(sha) {
+      selectedCommitSha = sha;
+      showCompareDiff = false;
+      renderCommits();
+    }
+
+    function toggleCompareDiff() {
+      showCompareDiff = !showCompareDiff;
+      renderCommits();
+    }
+
+    function renderCommits() {
+      var listEl = document.getElementById(`commit-list`);
+      var detailEl = document.getElementById(`commit-detail-pane`);
+      var diffBtn = document.getElementById(`btn-toggle-diff`);
+      if (diffBtn) {
+        diffBtn.classList.toggle(`is-active`, showCompareDiff);
+        diffBtn.textContent = showCompareDiff ? `Viewing /compare Diff` : `Compare c1a09b4 -> a8f31c2 (/compare)`;
+      }
+
+      if (listEl) {
+        var cHtml = ``;
+        for (var i = 0; i < COMMITS.length; i++) {
+          var c = COMMITS[i];
+          var isSel = !showCompareDiff && c.sha === selectedCommitSha;
+          cHtml += `<button type="button" class="commit-item ${isSel ? `is-selected` : ``}" onclick="selectCommit('${c.sha}')">
+            <div style="display:flex; justify-content:space-between; width:100%; gap:var(--space-sm);">
+              <span class="commit-sha">Commit ${i + 1} · ${c.sha}</span>
+              <span class="commit-meta">${c.date}</span>
+            </div>
+            <div class="commit-msg">${c.shortMsg}</div>
+          </button>`;
+        }
+        listEl.innerHTML = cHtml;
+      }
+
+      if (detailEl) {
+        if (showCompareDiff) {
+          var dHtml = `<div class="label">GitHub /compare View</div>
+            <h3 style="margin-bottom:var(--space-xs);">c1a09b4..a8f31c2</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-md);">Comparing the preserved raw copy (base) against Jordan’s clean-start replacement:</p>
+            <div class="diff-box">`;
+          for (var d = 0; d < DIFF_LINES.length; d++) {
+            var dl = DIFF_LINES[d];
+            dHtml += `<div class="diff-line is-${dl.type}"><span>${dl.ln}</span><span>${escapeHtml(dl.text)}</span></div>`;
+          }
+          dHtml += `</div>`;
+          detailEl.innerHTML = dHtml;
+        } else {
+          var found = COMMITS[0];
+          for (var k = 0; k < COMMITS.length; k++) {
+            if (COMMITS[k].sha === selectedCommitSha) found = COMMITS[k];
+          }
+          var filesHtml = ``;
+          for (var f = 0; f < found.files.length; f++) {
+            filesHtml += `<code>${found.files[f]}</code> `;
+          }
+          detailEl.innerHTML = `<div class="label">Commit Snapshot · ${found.sha}</div>
+            <h3 style="margin-bottom:var(--space-xs);">${found.shortMsg}</h3>
+            <p class="dossier-meta" style="margin-bottom:var(--space-md);">Author: ${found.author} · ${found.date}</p>
+            <p style="margin-bottom:var(--space-md);">${found.explanation}</p>
+            <div class="aside-box">
+              <div class="aside-title">Files Recorded in Commit</div>
+              <div>${filesHtml}</div>
+            </div>`;
+        }
+      }
+    }
+
+    function toggleCommitMessages() {
+      showStrongMsgs = !showStrongMsgs;
+      var btn = document.getElementById(`btn-msg-toggle`);
+      if (btn) btn.textContent = showStrongMsgs ? `Compare Against Weak Messages` : `Show Meaningful Messages`;
+      renderCommitMessages();
+    }
+
+    function renderCommitMessages() {
+      var grid = document.getElementById(`commit-msg-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < COMMIT_MSG_PAIRS.length; i++) {
+        var pair = COMMIT_MSG_PAIRS[i];
+        html += `<div class="audit-line ${showStrongMsgs ? `is-fixed` : `is-flagged`}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag ${showStrongMsgs ? `tag-positive` : `tag-error`}">${showStrongMsgs ? `Meaningful Message` : `Weak Message`}</span>
+            <span class="dossier-meta">#0${i + 1}</span>
+          </div>
+          <div style="font-family:var(--font-label); font-size:0.9rem; font-weight:600;">"${showStrongMsgs ? pair.strong : pair.weak}"</div>
+          <div style="font-size:0.88rem; color:var(--on-surface-variant);">${showStrongMsgs ? pair.why : `Fails to explain what changed or why—click "Show Meaningful Messages" to compare.`}</div>
+        </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function simulateNewCommit() {
+      juneCommitted = true;
+      renderFourMeanings();
+    }
+
+    function resetPermalinkSim() {
+      juneCommitted = false;
+      renderFourMeanings();
+    }
+
+    function renderFourMeanings() {
+      var banner = document.getElementById(`permalink-sim-banner`);
+      var grid = document.getElementById(`four-meanings-grid`);
+      if (!grid) return;
+
+      if (banner) {
+        if (juneCommitted) {
+          banner.className = `callout-banner is-warning`;
+          banner.innerHTML = `<strong>June Update Simulated (Commit e7c4410 on main):</strong> Someone edited <code>riverside_margin.py</code> for Store S03 (Lakeshore) in June. Notice how the <code>main</code> branch link shifted—while the <strong>Permalink</strong> still points to <code>a8f31c2</code> (48.6% Riverside March)!`;
+        } else {
+          banner.className = `callout-banner`;
+          banner.innerHTML = `<strong>May 11 Baseline (HEAD = a8f31c2):</strong> Currently both the <code>main</code> link and the Permalink show Riverside’s 48.6% code. Simulate a June commit above to see them diverge.`;
+        }
+      }
+
+      var items = [
+        {
+          title: `1. Notebook Saved in Colab / Drive`,
+          records: `Current cells + last saved outputs`,
+          changes: `Yes — overwrites on every save`,
+          useFor: `Your own work in progress`,
+          url: juneCommitted ? `Colab Drive draft (unsaved or overwritten June cells)` : `Colab Drive draft (May 11 working state)`,
+          badge: juneCommitted ? `tag-error` : `tag-amber`,
+          badgeText: juneCommitted ? `Overwritten` : `Mutable`
+        },
+        {
+          title: `2. Latest Version on Branch (main)`,
+          records: `Whatever the branch’s newest commit holds`,
+          changes: `Yes — moves forward with every new commit`,
+          useFor: `Reading the team’s current code`,
+          url: `github.com/harborpoint/margin/blob/main/riverside_margin.py` + (juneCommitted ? `  [NOW AT e7c4410 -> S03 June!]` : `  [AT a8f31c2]`),
+          badge: juneCommitted ? `tag-error` : `tag-amber`,
+          badgeText: juneCommitted ? `Drifted to June` : `Mutable Pointer`
+        },
+        {
+          title: `3. A Commit (SHA Identifier)`,
+          records: `One recorded snapshot with author, time, and message`,
+          changes: `Never`,
+          useFor: `Repository audit history`,
+          url: `Commit a8f31c2 (needs repo context to open the exact file)`,
+          badge: `tag-slate`,
+          badgeText: `Immutable ID`
+        },
+        {
+          title: `4. GitHub Permalink (Press 'y')`,
+          records: `Exact link to one file at one exact commit`,
+          changes: `Never — permanently locked to a8f31c2`,
+          useFor: `Citing the code behind a published figure`,
+          url: `github.com/harborpoint/margin/blob/a8f31c2/riverside_margin.py  [LOCKED: 48.6%]`,
+          badge: `tag-positive`,
+          badgeText: `Board Pack Standard`
+        }
+      ];
+
+      var html = ``;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        html += `<div class="figure-card ${i === 3 ? `is-verified` : ``}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <h4 style="font-size:1.05rem;">${it.title}</h4>
+            <span class="tag ${it.badge}">${it.badgeText}</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm);">
+            <strong>Records:</strong> ${it.records}<br>
+            <strong>Changes later?</strong> ${it.changes}<br>
+            <strong>Use for:</strong> ${it.useFor}
+          </p>
+          <div class="url-box">${it.url}</div>
+        </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    /* ================================================================
+       SECTION 04: README & CRIT AUDITOR
+       ================================================================ */
+    var activeClaimId = `claim1`;
+
+    function inspectClaim(id) {
+      activeClaimId = id;
+      renderReadmeAudit();
+    }
+
+    function applyClaimFix(id) {
+      fixedClaims[id] = true;
+      activeClaimId = id;
+      renderReadmeAudit();
+    }
+
+    function fixAllReadmeClaims() {
+      for (var i = 0; i < AUDIT_CLAIMS.length; i++) {
+        fixedClaims[AUDIT_CLAIMS[i].id] = true;
+      }
+      renderReadmeAudit();
+    }
+
+    function resetReadmeAudit() {
+      fixedClaims = {};
+      activeClaimId = `claim1`;
+      renderReadmeAudit();
+    }
+
+    function renderReadmeAudit() {
+      var listEl = document.getElementById(`ai-draft-lines`);
+      var inspEl = document.getElementById(`audit-inspector-body`);
+      var headEl = document.getElementById(`audit-progress-heading`);
+
+      var fixedCount = 0;
+      for (var i = 0; i < AUDIT_CLAIMS.length; i++) {
+        if (fixedClaims[AUDIT_CLAIMS[i].id]) fixedCount++;
+      }
+      if (headEl) {
+        headEl.textContent = `AI README Draft Audit: ${fixedCount} of 5 Claims Corrected`;
+      }
+
+      if (listEl) {
+        var html = ``;
+        for (var j = 0; j < AUDIT_CLAIMS.length; j++) {
+          var cl = AUDIT_CLAIMS[j];
+          var isFixed = !!fixedClaims[cl.id];
+          html += `<div class="audit-line ${isFixed ? `is-fixed` : `is-flagged`}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="tag ${isFixed ? `tag-positive` : `tag-error`}">${isFixed ? `Evidence Verified` : `AI Hallucination #${j + 1}`}</span>
+              <div class="control-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="inspectClaim('${cl.id}')">Inspect Evidence</button>
+                ${!isFixed ? `<button type="button" class="btn btn-primary btn-sm" onclick="applyClaimFix('${cl.id}')">Apply CRIT Fix</button>` : ``}
+              </div>
+            </div>
+            <p style="font-size:0.93rem; margin-top:var(--space-xs);">${isFixed ? cl.goodText : cl.badText}</p>
+          </div>`;
+        }
+        listEl.innerHTML = html;
+      }
+
+      if (inspEl) {
+        var selected = AUDIT_CLAIMS[0];
+        for (var k = 0; k < AUDIT_CLAIMS.length; k++) {
+          if (AUDIT_CLAIMS[k].id === activeClaimId) selected = AUDIT_CLAIMS[k];
+        }
+        var isSelFixed = !!fixedClaims[selected.id];
+        inspEl.innerHTML = `<p style="font-size:0.94rem;"><strong>What the AI wrote:</strong><br><em>“${selected.badText}”</em></p>
+          <div class="callout-banner ${isSelFixed ? `is-positive` : `is-error`}" style="margin-bottom:var(--space-md);">
+            <strong>What the evidence shows:</strong> ${selected.evidence}
+          </div>
+          <p style="font-size:0.93rem;"><strong>CRIT Correction:</strong> ${selected.sourceFix}</p>
+          ${!isSelFixed ? `<button type="button" class="btn btn-primary btn-sm" style="margin-top:var(--space-sm);" onclick="applyClaimFix('${selected.id}')">Replace with Verified Statement</button>` : `<span class="tag tag-positive" style="margin-top:var(--space-sm);">Applied to README.md</span>`}`;
+      }
+    }
+
+    function selectRepoFile(name) {
+      selectedRepoFile = name;
+      renderRepoTree();
+    }
+
+    function renderRepoTree() {
+      var btnsEl = document.getElementById(`repo-tree-buttons`);
+      var detailEl = document.getElementById(`repo-file-detail`);
+      if (!btnsEl || !detailEl) return;
+
+      var bHtml = ``;
+      var activeFile = REPO_FILES[0];
+      for (var i = 0; i < REPO_FILES.length; i++) {
+        var rf = REPO_FILES[i];
+        var isAct = rf.name === selectedRepoFile;
+        if (isAct) activeFile = rf;
+        bHtml += `<button type="button" class="file-btn ${isAct ? `is-active` : ``}" onclick="selectRepoFile('${rf.name}')">
+          <span>${rf.name}</span>
+          <span style="font-size:0.74rem; opacity:0.85;">${rf.role}</span>
+        </button>`;
+      }
+      btnsEl.innerHTML = bHtml;
+      detailEl.innerHTML = `<div class="aside-title">${activeFile.name}</div>
+        <p style="font-weight:600; margin-bottom:var(--space-xs);">${activeFile.role}</p>
+        <p>${activeFile.body}</p>`;
+    }
+
+    /* ================================================================
+       SECTION 05: SECURITY, SYMPTOMS & CHECKLIST
+       ================================================================ */
+    function testSecurityResponse(choice) {
+      var outEl = document.getElementById(`security-outcome`);
+      var btnBad = document.getElementById(`btn-sec-bad`);
+      var btnGood = document.getElementById(`btn-sec-good`);
+      if (btnBad) btnBad.classList.toggle(`is-active`, choice === `delete_first`);
+      if (btnGood) btnGood.classList.toggle(`is-active`, choice === `revoke_first`);
+      if (!outEl) return;
+
+      if (choice === `delete_first`) {
+        outEl.className = `callout-banner is-error`;
+        outEl.innerHTML = `<strong>Dangerous AI Advice (Wrong in Two Ways):</strong><br>1. Deleting the cell in Commit #2 leaves the live password readable in Commit #1 across the repository and every clone or fork.<br>2. Rewriting history later carries a high risk of recontamination when collaborators still hold old clones. <strong>Always revoke or rotate the secret first!</strong>`;
+      } else {
+        outEl.className = `callout-banner is-positive`;
+        outEl.innerHTML = `<strong>Correct GitHub Security Sequence:</strong><br>1. <strong>Revoke or rotate the secret immediately</strong> so the exposed password can no longer grant access.<br>2. Remove the cell from the current file and commit the clean version.<br>3. Once invalidated, rewriting Git history is generally unnecessary unless compliance specifically requires scrubbing.`;
+      }
+    }
+
+    function renderSymptomDiagnostic(key) {
+      var outEl = document.getElementById(`symptom-output`);
+      if (!outEl) return;
+      var item = SYMPTOMS[key] || SYMPTOMS.name_error;
+      outEl.innerHTML = `<div class="aside-box">
+          <div class="aside-title">Likely Cause</div>
+          <p>${item.cause}</p>
+        </div>
+        <div class="aside-box">
+          <div class="aside-title">What To Do</div>
+          <p>${item.fix}</p>
+        </div>`;
+    }
+
+    function toggleChecklistItem(id) {
+      checklistState[id] = !checklistState[id];
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      var boxEl = document.getElementById(`verify-checklist`);
+      var badgeEl = document.getElementById(`checklist-badge`);
+      if (!boxEl) return;
+
+      var count = 0;
+      var html = ``;
+      for (var i = 0; i < VERIFY_ITEMS.length; i++) {
+        var it = VERIFY_ITEMS[i];
+        var checked = !!checklistState[it.id];
+        if (checked) count++;
+        html += `<label class="check-row">
+          <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${it.id}')">
+          <div>
+            <div style="font-weight:600; font-size:0.95rem;">${it.title}</div>
+            <div style="font-size:0.87rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">${it.desc}</div>
+          </div>
+        </label>`;
+      }
+      boxEl.innerHTML = html;
+
+      if (badgeEl) {
+        badgeEl.textContent = `${count} / 5 Verified`;
+        badgeEl.className = count === 5 ? `tag tag-positive` : `tag tag-amber`;
+      }
+    }
+
+    /* ================================================================
+       SCROLL REVEALS & INITIALIZATION
+       ================================================================ */
+    function initScrollReveals() {
+      var els = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.remove(`will-reveal`);
+            entries[i].target.classList.add(`is-visible`);
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var j = 0; j < els.length; j++) {
+        var rect = els[j].getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          els[j].classList.add(`will-reveal`);
+          observer.observe(els[j]);
+        }
+      }
+    }
+
+    function initApp() {
+      renderPillars();
+      renderNotebookLab();
+      renderCommits();
+      renderCommitMessages();
+      renderFourMeanings();
+      renderReadmeAudit();
+      renderRepoTree();
+      renderSymptomDiagnostic(`name_error`);
+      renderChecklist();
+      initScrollReveals();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
